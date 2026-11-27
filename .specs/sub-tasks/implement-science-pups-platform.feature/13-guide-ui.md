@@ -1,0 +1,84 @@
+# Step 13: Guide UI (Providers, Overlay, Word Card, Replay Bubble)
+
+**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+
+> The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
+
+**Phase:** Phase 3
+**Model:** sonnet
+**Agent:** sdd:developer
+**Depends on:** `10-guide-engine`, `11-narration-queue`, `12-audio-manager`, `03-content-foundation`, `05-content-validation`, `08-stores-wordbank`
+**Parallel with:** None
+**Note:** None
+
+**Goal:** Expose the guide and narration capabilities as React providers and render the visible learning surface: bilingual speech bubble, target pulse, ghost-hand demo, replay bubble, and the word-moment card with a 2-3 picture find-it check that records exposures and adds cards to the Word Garden (BR-8, BR-11, BR-13; CK-11, CK-15, CK-34).
+
+Implement:
+- `src/platform/guide/NarrationProvider.tsx`: React context exposing `NarrationApi` (`sayLine`, `sayWord`, `replayLastDisplay`, `cancel`). Wire `NarrationQueue` + `createBrowserSpeechPort` + settings languages + `AudioManager` duck callbacks, and inject `buildHelperLine` from step 10 as the queue's helper builder. Surface a missing-voice event to the settings store (`voiceWarning`) once per language.
+- `src/platform/guide/GuideProvider.tsx`: React context exposing `GuideApi` (`prompt`, `say`, `celebrate`, `word`, `cancelAll`).
+  - Create one `GuideEngine` with the real scheduler and narration; feed overlay callbacks (pulse/ghost hand/cheer) and the word-card controller.
+  - `prompt` returns the `GuideStep` handle unchanged.
+  - `word(wordId)` returns `Promise<boolean>`; resolve `false` when the card is dismissed without success (no fail state).
+  - `cancelAll` on unmount and when the screen changes (shell calls it).
+- `src/platform/guide/GuideOverlay.tsx`:
+  - DOM overlay above the game canvas (`pointer-events: none` except the bubble/replay).
+  - Speech bubble rendering the current `GuideLine` through `BilingualText` (display large, mother below), with a replay button (96×96) that calls `narration.replayLastDisplay()`.
+  - Pulse ring positioned from `TargetRect` or a resolver; recompute on resize and when the resolver returns a new rect; do nothing when the target is unavailable.
+  - Ghost-hand element animating from the target to `dragTo` for drag prompts; for tap/hold it points at the target.
+  - Cheer animation/confetti trigger; no blocking input.
+- `src/platform/guide/WordCard.tsx`:
+  - Picture (`word.image`), display word large, mother word small, through `BilingualText` with the `word` size.
+  - Card tap: call `narration.sayWord(id)` (both pronunciations) and `profileStore.recordExposure(id, 'tapped')`.
+  - On open: record `heard` exposure once.
+  - Find-it: 2-3 picture choices (correct word + distractors drawn deterministically from the lexicon, never duplicating the correct image). Wrong choice re-prompts gently (shake + re-say the word), keeps the card open, and never removes progress. Correct choice records `found`, adds the card to the derived garden (via store), plays a cheer, and closes.
+  - A close/skip control is always available (no dead end); it does not record `found`.
+- `src/platform/guide/ReplayBubble.tsx`: small always-available 96×96 button that replays the last full display sentence.
+- `src/platform/guide/guide.css`: overlay layering, pulse/ghost-hand animations, bubble and card typography, 96 px targets, `prefers-reduced-motion` fallbacks.
+
+Tests:
+- `src/platform/guide/WordCard.test.tsx` (RTL): card tap triggers exactly one display and one mother pronunciation; a wrong find-it choice leaves the card open and records no `found`; the correct choice records `found` and exposes the card through the store's garden; heard/tapped/found are distinct; close/skip leaves no `found`.
+- `src/platform/guide/GuideOverlay.test.tsx`: target resolver computes a rect and positions the pulse; resize repositions; replay calls `replayLastDisplay`; ghost hand renders for a drag prompt with `dragTo`.
+- `src/platform/guide/GuideProvider.test.tsx`: `prompt` returns a handle whose `complete` resolves `acted`; `cancelAll` clears timers; unmount cancels.
+
+#### Expected Output
+
+- `src/platform/guide/NarrationProvider.tsx`
+- `src/platform/guide/GuideProvider.tsx`
+- `src/platform/guide/GuideOverlay.tsx`
+- `src/platform/guide/WordCard.tsx`
+- `src/platform/guide/ReplayBubble.tsx`
+- `src/platform/guide/guide.css`
+- `src/platform/guide/{WordCard.test.tsx,GuideOverlay.test.tsx,GuideProvider.test.tsx}`
+
+#### Success Criteria
+
+- [ ] A word card tap plays both pronunciations and records a `tapped` exposure
+- [ ] Find-it offers 2-3 picture choices; a wrong choice never creates a fail state
+- [ ] Success records `found`, adds the card to the Word Garden, and closes the card
+- [ ] Heard/tapped/found exposures are recorded as distinct types
+- [ ] The bubble shows display large with mother directly beneath; replay returns the full display sentence
+- [ ] The overlay pulses the target at 6 s and shows the ghost hand at 12 s without blocking game input
+- [ ] All guide/narration timers are cancelled on unmount/navigation
+- [ ] `npm test src/platform/guide` passes
+
+#### Subtasks
+
+- [ ] Implement `NarrationProvider.tsx` wiring queue, speech, settings languages, audio ducking, and the voice warning
+- [ ] Implement `GuideProvider.tsx` with the engine, overlay callbacks, word controller, and `cancelAll`
+- [ ] Implement `GuideOverlay.tsx` with the bilingual bubble, pulse, ghost hand, cheer, and replay
+- [ ] Implement `WordCard.tsx` with both pronunciations, 2-3 choice find-it, no-fail re-prompt, and exposure recording
+- [ ] Implement `ReplayBubble.tsx` as an always-available replay control
+- [ ] Write `guide.css` with layering, animations, 96 px targets, and reduced-motion handling
+- [ ] Write `WordCard.test.tsx`, `GuideOverlay.test.tsx`, and `GuideProvider.test.tsx`
+- [ ] Run `npm run typecheck` and `npm test src/platform/guide`
+
+#### Blockers & Risks
+
+| Type | Item | Impact | Likelihood | Mitigation / Resolution |
+|------|------|--------|------------|-------------------------|
+| Risk | Overlay intercepts game input when it should not | High | High | `pointer-events: none` on the overlay; only bubble/replay/card are interactive; E2E verifies drags still work |
+| Risk | Target resolver returns stale/no rect (scene not laid out) | Medium | High | Hide the pulse when the rect is missing; recompute on resize; games resolve lazily |
+| Risk | Word-card distractors duplicate the correct image or repeat IDs | Medium | Medium | Deterministic distractor selection excluding the correct ID; test with 12-word lexicon |
+| Risk | Multiple narration sources overlap | High | Medium | One NarrationQueue instance; every new speak cancels the previous |
+| Risk | Readiness of the card before assets load | Low | Medium | Render a neutral placeholder background if the image fails; text remains |
+| Risk | RN/StrictMode double provider effects create two engines | Medium | Medium | Create the engine once per provider mount; cleanup cancels; test double-mount |
