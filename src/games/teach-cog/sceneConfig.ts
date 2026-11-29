@@ -12,7 +12,7 @@
 
 import Phaser from 'phaser';
 
-import { createSurfacePolicy } from '../../platform/contract';
+import { createSurfacePolicy, renderSurfaceSize } from '../../platform/contract';
 import { GAME_HEIGHT, GAME_WIDTH } from './content/targets';
 
 /** The warm clubhouse colour drawn behind the play surface. */
@@ -27,15 +27,19 @@ export const TEACH_COG_BACKGROUND = '#fff4e0';
 export const createTeachCogGameConfig = (
   parent: HTMLElement,
   scene: Phaser.Scene,
-): Phaser.Types.Core.GameConfig => ({
-  type: Phaser.AUTO,
-  parent,
-  width: GAME_WIDTH,
-  height: GAME_HEIGHT,
-  backgroundColor: TEACH_COG_BACKGROUND,
-  // The shared policy also disables window mouse mirroring; without it, a tap
-  // on the shell's guide overlay (bubble/replay DOM buttons) could be replayed
-  // into this scene.
-  ...createSurfacePolicy(Phaser.Scale),
-  scene: [scene],
-});
+): Phaser.Types.Core.GameConfig => {
+  const renderSize = renderSurfaceSize(GAME_WIDTH, GAME_HEIGHT);
+
+  return {
+    type: Phaser.AUTO,
+    parent,
+    width: renderSize.width,
+    height: renderSize.height,
+    backgroundColor: TEACH_COG_BACKGROUND,
+    // The shared policy also disables window mouse mirroring; without it, a tap
+    // on the shell's guide overlay (bubble/replay DOM buttons) could be replayed
+    // into this scene.
+    ...createSurfacePolicy(Phaser.Scale),
+    scene: [scene],
+  };
+};

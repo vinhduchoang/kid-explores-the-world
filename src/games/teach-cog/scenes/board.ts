@@ -9,7 +9,7 @@
 
 import Phaser from 'phaser';
 
-import type { GameHost } from '../../../platform/contract';
+import { renderSurfaceSize, type GameHost } from '../../../platform/contract';
 import type { BinId } from '../classifier';
 import {
   BIN_TARGET_IDS,
@@ -43,14 +43,18 @@ const COG_DISPLAY = { width: 220, height: 275 };
 
 /** Queue every board texture; called from the scene's `preload`. */
 export const preloadTeachBoard = (scene: Phaser.Scene, host: GameHost): void => {
-  scene.load.svg(COG_TEXTURE, host.assetUrl('cog-body.svg'), { width: 256, height: 320 });
-  scene.load.svg(BIN_TEXTURES.A, host.assetUrl('bin-red.svg'), { width: 256, height: 200 });
-  scene.load.svg(BIN_TEXTURES.B, host.assetUrl('bin-blue.svg'), { width: 256, height: 200 });
+  scene.load.svg(COG_TEXTURE, host.assetUrl('cog-body.svg'), renderSurfaceSize(256, 320));
+  scene.load.svg(BIN_TEXTURES.A, host.assetUrl('bin-red.svg'), renderSurfaceSize(256, 200));
+  scene.load.svg(BIN_TEXTURES.B, host.assetUrl('bin-blue.svg'), renderSurfaceSize(256, 200));
 
   for (const toy of TEACH_TOYS) {
-    scene.load.svg(toyTextureKey(toy.id), host.assetUrl(toy.asset), { width: 128, height: 128 });
+    scene.load.svg(
+      toyTextureKey(toy.id),
+      host.assetUrl(toy.asset),
+      renderSurfaceSize(128, 128),
+    );
   }
-  scene.load.svg(GUESS_TEXTURE, host.assetUrl(GUESS_PROBE_ASSET), { width: 128, height: 128 });
+  scene.load.svg(GUESS_TEXTURE, host.assetUrl(GUESS_PROBE_ASSET), renderSurfaceSize(128, 128));
 };
 
 /** Draws the warm workbench backdrop; static scenery needs no cleanup. */

@@ -113,10 +113,15 @@ describe('contract source boundary', () => {
 
   it('re-exports the geometry, lifecycle and surface helpers from the barrel', () => {
     expect(Object.keys(contract).toSorted()).toEqual([
+      'SURFACE_RENDER_SCALE',
+      'applySurfaceCamera',
+      'artScale',
       'createSurfacePolicy',
       'destroyPhaserGame',
       'gameRectToViewport',
+      'renderSurfaceSize',
       'resolveRect',
+      'surfaceShakeIntensity',
     ]);
   });
 });
@@ -135,7 +140,7 @@ type Equals<Left, Right> =
 const contractShapePins = {
   manifestFields: true satisfies Equals<
     keyof GameManifest,
-    'id' | 'title' | 'blurb' | 'icon' | 'stationArt' | 'accent' | 'version' | 'targetWordIds'
+    'id' | 'title' | 'blurb' | 'icon' | 'stationArt' | 'hostPup' | 'accent' | 'version' | 'targetWordIds'
   >,
   hostCapabilities: true satisfies Equals<
     keyof GameHost,

@@ -2,7 +2,12 @@ import { expect, type Page } from '@playwright/test';
 
 import { gameRectToViewport } from '../../src/platform/contract/geometry';
 import type { TargetRect } from '../../src/platform/contract/types';
-import { computeHubLayout, HUB_HEIGHT, HUB_WIDTH } from '../../src/hub/HubStationLayout';
+import {
+  computeHubLayout,
+  HUB_HEIGHT,
+  HUB_WIDTH,
+  type PupId,
+} from '../../src/hub/HubStationLayout';
 import { canvasViewportRect } from './canvasViewport';
 import { centreOf } from './pointerGeometry';
 import { isWaitTimeout, retryUntil } from './pollUntil';
@@ -69,6 +74,43 @@ export const stationIds = async (page: Page): Promise<string[]> => {
 /** One hub station's game ID and the viewport rect of its hit area. */
 export type HubStationViewportRect = { gameId: string; rect: TargetRect };
 
+/** The attribute's placeholder for a game that declares no host pup. */
+const NO_HOST = '-';
+
+/** The three valid host pup IDs. */
+const PUP_IDS = new Set<string>(['pip', 'cog', 'sprout']);
+
+/**
+ * Reads the hosts aligned with the station IDs.
+ *
+ * The hub exposes both lists in one catalogue order, so a missing station or a
+ * missing host is a defect, not something to paper over with a guessed layout.
+ */
+const stationHosts = async (
+  page: Page,
+  expectedCount: number,
+): Promise<Array<PupId | undefined>> => {
+  const raw = await page.getByTestId('hub-screen').getAttribute('data-hub-station-hosts');
+  if (raw === null) {
+    throw new Error('The hub screen does not expose data-hub-station-hosts.');
+  }
+  const values = raw.length === 0 ? [] : raw.split(' ');
+  if (values.length !== expectedCount) {
+    throw new Error(
+      `The hub exposes ${values.length} station host(s) for ${expectedCount} station(s).`,
+    );
+  }
+  return values.map((value) => {
+    if (value === NO_HOST) {
+      return undefined;
+    }
+    if (!PUP_IDS.has(value)) {
+      throw new Error(`The hub exposes an unknown host pup "${value}".`);
+    }
+    return value as PupId;
+  });
+};
+
 /**
  * Maps each station ID through the hub's pure layout and the shared FIT
  * geometry. This is the single owner of the station rect mapping; the 96 px
@@ -83,7 +125,10 @@ export const hubStationViewportRects = async (
     'clubhouse',
     { readiness: 'boot-swap' },
   );
-  const layout = computeHubLayout(enabledIds.map((id) => ({ id })));
+  const hosts = await stationHosts(page, enabledIds.length);
+  const layout = computeHubLayout(
+    enabledIds.map((id, index) => ({ id, hostPup: hosts[index] })),
+  );
   return layout.stations.map((station) => ({
     gameId: station.gameId,
     rect: gameRectToViewport(

@@ -167,14 +167,14 @@ test('the replay bubble repeats the last display sentence during play', async ({
   await gotoHub(page);
   await launchGame(page, 'volcano');
 
-  // The intro is announced first; wait for the first heat prompt so the
+  // The intro is announced first; wait for the first pressure prompt so the
   // replayed sentence is unambiguous and the 6 s escalation has not fired.
   const bubble = page.getByTestId('guide-bubble');
   await expect(bubble).toBeVisible();
   await expect(bubble.getByTestId('bilingual-display')).toHaveText(
-    VOLCANO_LINES.heatStone.display,
+    VOLCANO_LINES.pressurePump.display,
   );
-  const displayText = VOLCANO_LINES.heatStone.display;
+  const displayText = VOLCANO_LINES.pressurePump.display;
 
   const replay = page.getByTestId('replay-bubble');
   await expect(replay).toBeVisible();

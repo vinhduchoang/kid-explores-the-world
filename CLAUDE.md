@@ -27,3 +27,4 @@ Business rules, use cases, and test cases must never live outside their feature 
 - Original characters, names, art, and audio only — no licensed IP (Paw Patrol or otherwise). The repository folder name `paw-patrol-game` is historical and is not a theme direction.
 - Local-only data: no accounts, analytics, or network calls at runtime.
 - Target user is a pre-reading 4-year-old: no reading required, no fail states, no timers, touch targets 96 px or larger.
+- Science-first simulation: each mini-game models a real-world phenomenon. Its main interaction must map to a real cause, its design doc must cite the science and name the simplifications, and no arbitrary arcade mechanic is presented as science (BR-25).

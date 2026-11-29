@@ -17,8 +17,8 @@ import {
 } from './documentationBoundaryChecks';
 import type { RepoTextFile } from './repoFile';
 
-/** BR-1..BR-24 are defined once, in order, in the platform business rules. */
-export const PLATFORM_RULE_COUNT = 24;
+/** BR-1..BR-25 are defined once, in order, in the platform business rules. */
+export const PLATFORM_RULE_COUNT = 25;
 
 /** A game-owned test ID and the one file allowed to define it. */
 export const MOVED_TEST_IDS: Readonly<Record<string, string>> = {

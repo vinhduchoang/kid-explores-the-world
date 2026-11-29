@@ -9,7 +9,7 @@
 
 import type Phaser from 'phaser';
 
-import type { GameHost, TargetRect } from '../../../platform/contract';
+import type { GameHost, GuideStep, TargetRect } from '../../../platform/contract';
 import type { VolcanoLineId, VolcanoWordStage } from '../content/lines';
 import type { VolcanoStepContent } from '../content/steps';
 import type { VolcanoTargetId } from '../content/targets';
@@ -17,7 +17,12 @@ import type { VolcanoState, VolcanoTransition } from '../logic';
 import type { VolcanoArt } from './art';
 import { createPromptController } from './promptController';
 import { createStateController } from './stateController';
-import { waitForDragStep as waitForDrag, waitForTapStep as waitForTap } from './stepWait';
+import {
+  waitForDragStep as waitForDrag,
+  waitForHoldStep as waitForHold,
+  waitForTapStep as waitForTap,
+  type HoldOptions,
+} from './stepWait';
 import { runWordMoments, sayLine } from './wordMoments';
 
 /** Everything a kit needs; the scene builds exactly one per mount. */
@@ -27,6 +32,8 @@ export type StageKitOptions = {
   art: VolcanoArt;
   /** True once the host has begun tearing this mount down. */
   isCancelled: () => boolean;
+  /** True when the OS asks for reduced motion; decorative loops stay off. */
+  reducedMotion: boolean;
 };
 
 /** The ability set the stage controllers use. */
@@ -34,17 +41,24 @@ export type VolcanoStageKit = {
   scene: Phaser.Scene;
   host: GameHost;
   art: VolcanoArt;
+  reducedMotion: boolean;
   getState(): VolcanoState;
   apply(transition: VolcanoTransition): void;
   reset(): void;
   isCancelled(): boolean;
   viewportRect(id: VolcanoTargetId): TargetRect;
+  promptStep(step: VolcanoStepContent): GuideStep;
   waitForDragStep(
     step: VolcanoStepContent,
     sprite: Phaser.GameObjects.Image,
     dragToId: VolcanoTargetId,
   ): Promise<boolean>;
   waitForTapStep(step: VolcanoStepContent, sprite: Phaser.GameObjects.Image): Promise<boolean>;
+  waitForHoldStep(
+    step: VolcanoStepContent,
+    sprite: Phaser.GameObjects.Image,
+    options: HoldOptions,
+  ): Promise<boolean>;
   sayLine(lineId: VolcanoLineId): Promise<void>;
   runWordMoments(stage: VolcanoWordStage): Promise<boolean>;
   completeStep(id: string): void;
@@ -61,6 +75,7 @@ export const createStageKit = (options: StageKitOptions): VolcanoStageKit => {
     scene,
     host,
     art,
+    reducedMotion: options.reducedMotion,
     getState: state.getState,
     apply: state.apply,
     reset: () => {
@@ -69,9 +84,12 @@ export const createStageKit = (options: StageKitOptions): VolcanoStageKit => {
     },
     isCancelled: options.isCancelled,
     viewportRect: prompts.viewportRect,
+    promptStep: (step) => prompts.promptStep(step),
     waitForDragStep: (step, sprite, dragToId) =>
       waitForDrag(prompts.promptStep, step, sprite, dragToId),
     waitForTapStep: (step, sprite) => waitForTap(prompts.promptStep, step, sprite),
+    waitForHoldStep: (step, sprite, holdOptions) =>
+      waitForHold(scene, prompts.promptStep, step, sprite, holdOptions),
     sayLine: (lineId) => sayLine(host, lineId),
     runWordMoments: (stage) => runWordMoments(host, options.isCancelled, stage),
     completeStep: prompts.completeStep,

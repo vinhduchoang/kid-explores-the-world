@@ -40,6 +40,25 @@ export const mouseTap = async (page: Page, rect: TargetRect): Promise<void> => {
 };
 
 /**
+ * Holds one rect with the mouse for `holdMs`, then releases.
+ *
+ * The Volcano pressure step accumulates only while the pointer is down, so a
+ * real hold must keep the button pressed for the whole duration.
+ */
+export const mouseHold = async (
+  page: Page,
+  rect: TargetRect,
+  holdMs: number,
+): Promise<void> => {
+  const point = centreOf(rect);
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down();
+  await page.waitForTimeout(holdMs);
+  await page.mouse.up();
+  await nextFrames(page, 2);
+};
+
+/**
  * Drags with native touch events through the Chromium DevTools protocol.
  *
  * Touch emulation is page-wide, so its ownership must be explicit. When the
@@ -83,6 +102,46 @@ export const touchDrag = async (
     await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     // Chromium derives the pointer release from `touchend`; two frames let the
     // compatibility pointer events reach Phaser before emulation is restored.
+    await nextFrames(page, 2);
+  } finally {
+    if (ownsEmulation) {
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+      await session.detach();
+    }
+  }
+};
+
+/**
+ * Holds one rect with native touch events for `holdMs`, then releases.
+ *
+ * A long press is the one new motor skill Volcano Lab teaches; the touch lane
+ * proves the pressure step accumulates from a real finger, not only the mouse.
+ */
+export const touchHold = async (
+  page: Page,
+  rect: TargetRect,
+  holdMs: number,
+  emulationSession?: CDPSession,
+): Promise<void> => {
+  const point = centreOf(rect);
+  const ownsEmulation = emulationSession === undefined;
+  const session = emulationSession ?? (await page.context().newCDPSession(page));
+
+  try {
+    if (ownsEmulation) {
+      await session.send('Emulation.setTouchEmulationEnabled', {
+        enabled: true,
+        maxTouchPoints: 1,
+      });
+    }
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: point.x, y: point.y, id: 1 }],
+    });
+    await page.waitForTimeout(holdMs);
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    // Chromium derives the pointer release from `touchend`; two frames let the
+    // compatibility events reach Phaser before the caller detaches emulation.
     await nextFrames(page, 2);
   } finally {
     if (ownsEmulation) {

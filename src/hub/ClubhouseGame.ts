@@ -1,6 +1,10 @@
 import Phaser from 'phaser';
 
-import { createSurfacePolicy, type GameManifest } from '../platform/contract';
+import {
+  createSurfacePolicy,
+  renderSurfaceSize,
+  type GameManifest,
+} from '../platform/contract';
 import { ClubhouseScene } from './ClubhouseScene';
 import { HUB_HEIGHT, HUB_WIDTH } from './HubStationLayout';
 
@@ -28,12 +32,14 @@ export const createClubhouseGame = ({
   host,
   enabledGames,
   onStationTap,
-}: ClubhouseGameOptions): Phaser.Game =>
-  new Phaser.Game({
+}: ClubhouseGameOptions): Phaser.Game => {
+  const renderSize = renderSurfaceSize(HUB_WIDTH, HUB_HEIGHT);
+
+  return new Phaser.Game({
     type: Phaser.AUTO,
     parent: host,
-    width: HUB_WIDTH,
-    height: HUB_HEIGHT,
+    width: renderSize.width,
+    height: renderSize.height,
     backgroundColor: '#0d1b2a',
     // The shared policy also disables window mouse mirroring; without it, a
     // click on a parent-gate PIN key would hit-test a hub station and launch a
@@ -43,3 +49,4 @@ export const createClubhouseGame = ({
     ...createSurfacePolicy(Phaser.Scale),
     scene: [new ClubhouseScene({ enabledGames, onStationTap })],
   });
+};

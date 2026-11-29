@@ -42,7 +42,9 @@ export type Harness = {
   engine: GuideEngine;
   sayLine: Mock<(line: GuideLine) => Promise<void>>;
   onPulse: Mock<(target: TargetRect) => void>;
-  onGhostHand: Mock<(target: TargetRect, dragTo?: TargetRect) => void>;
+  onGhostHand: Mock<
+    (target: TargetRect, dragTo?: TargetRect, action?: GuidePrompt['action']) => void
+  >;
   onCheer: Mock<() => void>;
   onLine: Mock<(line: BilingualText) => void>;
   clearTimeoutSpy: Mock<(timer: GuideTimer) => void>;
@@ -53,7 +55,9 @@ export type Harness = {
 export const createHarness = (options: { sayLine?: GuideNarration['sayLine'] } = {}): Harness => {
   const sayLine = vi.fn<(line: GuideLine) => Promise<void>>(options.sayLine ?? (async () => {}));
   const onPulse = vi.fn<(target: TargetRect) => void>();
-  const onGhostHand = vi.fn<(target: TargetRect, dragTo?: TargetRect) => void>();
+  const onGhostHand = vi.fn<
+    (target: TargetRect, dragTo?: TargetRect, action?: GuidePrompt['action']) => void
+  >();
   const onCheer = vi.fn<() => void>();
   const onLine = vi.fn<(line: BilingualText) => void>();
   const clearTimeoutSpy = vi.fn<(timer: GuideTimer) => void>();

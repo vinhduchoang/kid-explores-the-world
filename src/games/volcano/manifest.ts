@@ -26,11 +26,13 @@ const manifest: GameManifest = {
   id: 'volcano',
   title: { display: 'Volcano Lab', mother: 'Phòng thí nghiệm núi lửa' },
   blurb: {
-    display: 'Warm the magma, make the volcano erupt, then cool the lava into rock.',
-    mother: 'Làm ấm mắc-ma, cho núi lửa phun trào rồi làm nguội dung nham thành đá.',
+    display: 'Pump gas-rich magma, let the pressure erupt the volcano, then cool the lava into rock.',
+    mother:
+      'Bơm mắc-ma giàu khí, để áp suất làm núi lửa phun trào rồi làm nguội dung nham thành đá.',
   },
   icon: '/assets/games/volcano/icon.svg',
   stationArt: '/assets/hub/station-volcano.svg',
+  hostPup: 'pip',
   accent: '#e2572b',
   version: 1,
   targetWordIds: [...VOLCANO_WORD_IDS],

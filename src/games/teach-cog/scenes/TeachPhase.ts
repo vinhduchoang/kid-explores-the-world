@@ -91,7 +91,7 @@ export class TeachPhase implements PhaseController {
     if (object !== this.context.board.toys[this.index]) {
       return;
     }
-    if (this.context.binAt(pointer.x, pointer.y) !== toy.bin) {
+    if (this.context.binAt(pointer.worldX, pointer.worldY) !== toy.bin) {
       this.context.returnToyHome(object);
       return;
     }

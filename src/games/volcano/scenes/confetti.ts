@@ -25,15 +25,38 @@ const CONFETTI_SPREAD = [
   { dx: 170, dy: -320, spin: 280 },
 ] as const;
 
+/** How a burst should move; reduced motion keeps the pieces near the origin. */
+export type ConfettiOptions = { reducedMotion?: boolean };
+
 /** Bounces the pre-created confetti pieces away from one origin. */
 export const burstConfetti = (
   scene: Phaser.Scene,
   pieces: readonly Phaser.GameObjects.Rectangle[],
   origin: { x: number; y: number },
+  options: ConfettiOptions = {},
 ): void => {
   pieces.forEach((piece, index) => {
     const spread = CONFETTI_SPREAD[index % CONFETTI_SPREAD.length];
     scene.tweens.killTweensOf(piece);
+
+    if (options.reducedMotion === true) {
+      // A static cluster that only fades: no flight, spin, or moving color.
+      piece
+        .setPosition(origin.x + spread.dx * 0.35, origin.y + spread.dy * 0.35)
+        .setAngle(0)
+        .setAlpha(0.9)
+        .setScale(1)
+        .setVisible(true);
+      scene.tweens.add({
+        targets: piece,
+        alpha: 0,
+        duration: 400,
+        ease: 'Quad.easeOut',
+        onComplete: () => piece.setVisible(false),
+      });
+      return;
+    }
+
     piece
       .setPosition(origin.x, origin.y)
       .setAngle(0)

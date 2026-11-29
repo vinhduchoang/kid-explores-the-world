@@ -16,7 +16,7 @@ vi.mock('phaser', () => ({
 
 import Phaser from 'phaser';
 
-import { createSurfacePolicy } from '../../platform/contract';
+import { createSurfacePolicy, renderSurfaceSize } from '../../platform/contract';
 import { GAME_HEIGHT, GAME_WIDTH } from './content/targets';
 import { createTeachCogGameConfig } from './sceneConfig';
 
@@ -32,11 +32,14 @@ const inputConfigOf = (config: Phaser.Types.Core.GameConfig): Phaser.Types.Core.
 };
 
 describe('teach-cog Phaser config', () => {
-  it('uses the 1280x720 landscape base with letterboxing', () => {
+  it('uses the 1280x720 landscape design surface at a 2x backing store', () => {
     const config = createTeachCogGameConfig(parent(), scene());
+    const renderSize = renderSurfaceSize(GAME_WIDTH, GAME_HEIGHT);
 
-    expect(config.width).toBe(1280);
-    expect(config.height).toBe(720);
+    expect(config.width).toBe(renderSize.width);
+    expect(config.height).toBe(renderSize.height);
+    expect(config.width).toBe(2560);
+    expect(config.height).toBe(1440);
     expect(GAME_WIDTH).toBe(1280);
     expect(GAME_HEIGHT).toBe(720);
   });

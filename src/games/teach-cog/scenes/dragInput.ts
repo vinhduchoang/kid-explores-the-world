@@ -9,8 +9,22 @@
 
 import Phaser from 'phaser';
 
-/** 180 game px still renders at 144 CSS px on the 4:3 reference viewport. */
-const TOY_HIT_AREA = new Phaser.Geom.Rectangle(-90, -90, 180, 180);
+import { SURFACE_RENDER_SCALE } from '../../../platform/contract';
+
+/**
+ * A custom hit area is measured in texture pixels, not design pixels.
+ *
+ * 180 design px still renders at 144 CSS px on the 4:3 reference viewport;
+ * with a 2x texture the same area is 360 texture px. A default (frame-based)
+ * hit area needs no such conversion.
+ */
+const TOY_HIT_WIDTH = 180 * SURFACE_RENDER_SCALE;
+const TOY_HIT_AREA = new Phaser.Geom.Rectangle(
+  -TOY_HIT_WIDTH / 2,
+  -TOY_HIT_WIDTH / 2,
+  TOY_HIT_WIDTH,
+  TOY_HIT_WIDTH,
+);
 
 /** Called when the child releases a dragged toy. */
 export type DragDropHandler = (

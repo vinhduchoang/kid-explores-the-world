@@ -72,7 +72,7 @@ export class CorrectPhase implements PhaseController {
     if (correctBin === null) {
       return;
     }
-    if (this.context.binAt(pointer.x, pointer.y) !== correctBin) {
+    if (this.context.binAt(pointer.worldX, pointer.worldY) !== correctBin) {
       this.context.returnGuessToyHome();
       return;
     }

@@ -17,6 +17,7 @@ export type {
   MiniGame,
   NarrationApi,
   Profile,
+  PupId,
   Screen,
   Settings,
   StorageApi,
@@ -30,7 +31,14 @@ export { gameRectToViewport, resolveRect, type FitOptions } from './geometry';
 export { destroyPhaserGame, type DestroyablePhaserGame } from './phaserLifecycle';
 
 export {
+  SURFACE_RENDER_SCALE,
+  applySurfaceCamera,
+  artScale,
   createSurfacePolicy,
+  renderSurfaceSize,
+  surfaceShakeIntensity,
+  type SurfaceCamera,
   type SurfacePolicy,
   type SurfaceScaleConstants,
+  type SurfaceSize,
 } from './phaserSurface';

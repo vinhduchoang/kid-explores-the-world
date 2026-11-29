@@ -12,10 +12,10 @@ import type { RepoTextFile } from '../../../test/repoFile';
 
 const PLATFORM_DIRECTORY = PLATFORM_DOC_DIRECTORY;
 
-/** Generates the BR-1..BR-24 definitions the platform rules file must own. */
+/** Generates the BR-1..BR-25 definitions the platform rules file must own. */
 const platformRules = (): string =>
   Array.from(
-    { length: 24 },
+    { length: 25 },
     (_value, index) => `- **BR-${index + 1} — Rule ${index + 1}.** Platform rule text.`,
   ).join('\n');
 

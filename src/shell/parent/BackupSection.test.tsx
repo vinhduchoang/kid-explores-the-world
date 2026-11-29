@@ -1,6 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { readBuildStamp } from '../../platform/build/buildStamp';
 import { resetErrorBuffer } from '../../platform/diagnostics/localDiagnostics';
 import { BACKUP_FORMAT, BACKUP_FORMAT_VERSION } from '../../platform/storage/backup';
 import { createMemoryBackend } from '../../platform/storage/backend';
@@ -22,6 +23,9 @@ import { BackupSection } from './BackupSection';
  * pressure, and a recorded write failure each render exactly one bilingual
  * warning line naming the backup path.
  */
+
+/** The app version the running build stamps into exports and file names. */
+const APP_VERSION = readBuildStamp().appVersion;
 
 const bindHermeticStores = (): void => {
   const backend = createMemoryBackend();
@@ -101,7 +105,7 @@ describe('export', () => {
     const exported = JSON.parse(await blob.text()) as Record<string, unknown>;
     expect(exported.format).toBe(BACKUP_FORMAT);
     expect(exported.formatVersion).toBe(BACKUP_FORMAT_VERSION);
-    expect(exported.appVersion).toBe('0.1.0');
+    expect(exported.appVersion).toBe(APP_VERSION);
     expect(exported.schemaVersion).toBe(SCHEMA_VERSION);
     expect(exported.settings).toEqual({
       displayLanguage: 'en',
@@ -131,7 +135,10 @@ describe('export', () => {
     await waitFor(() => expect(clickSpy).toHaveBeenCalledTimes(1));
 
     const anchor = clickSpy.mock.instances[0] as HTMLAnchorElement;
-    expect(anchor.download).toMatch(/^science-pups-backup-0\.1\.0-\d{4}-\d{2}-\d{2}\.json$/);
+    const versionPattern = APP_VERSION.replaceAll('.', '\\.');
+    expect(anchor.download).toMatch(
+      new RegExp(`^science-pups-backup-${versionPattern}-\\d{4}-\\d{2}-\\d{2}\\.json$`),
+    );
     expect(created).toHaveLength(1);
   });
 

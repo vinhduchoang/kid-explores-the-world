@@ -3,9 +3,9 @@
  *
  * The shape is a structural twin of the platform's `StepContent`: games import
  * only the contract, so the game owns this type and the shared validator
- * accepts it structurally. Heat and water drags are non-critical, so the guide
- * may auto-advance them after the ghost-hand demo; the eruption and the two
- * flower taps are critical and wait for the child (CK-14, CK-19).
+ * accepts it structurally. The pressure hold and the two flower taps are
+ * critical and wait for the child (CK-14, CK-19); the water drags are
+ * non-critical, so the guide may auto-advance them after the ghost-hand demo.
  */
 
 import type { VolcanoLineId } from './lines';
@@ -23,16 +23,21 @@ export type VolcanoStepContent = {
   critical?: boolean;
 };
 
-/** One stone drag; all three are forgiving, non-critical steps. */
-const stoneStep = (index: 1 | 2 | 3): VolcanoStepContent => ({
-  id: `heat-stone-${index}`,
-  lineId: 'heatStone',
-  targetId: `stone-${index}`,
-  action: 'drag',
-  critical: false,
-});
+/**
+ * The pressure hold: one long press on the magma pump.
+ *
+ * It is the stage-completing interaction, so it is critical: the guide
+ * demonstrates the press-and-wait gesture and never auto-erupts the volcano.
+ */
+export const PRESSURE_STEP: VolcanoStepContent = {
+  id: 'pressure',
+  lineId: 'pressurePump',
+  targetId: 'pump',
+  action: 'hold',
+  critical: true,
+};
 
-/** One water drag; non-critical like the stone drags. */
+/** One water drag; non-critical like the old heat drags were. */
 const waterStep = (index: 1 | 2 | 3): VolcanoStepContent => ({
   id: `cool-water-${index}`,
   lineId: 'coolDrop',
@@ -40,22 +45,6 @@ const waterStep = (index: 1 | 2 | 3): VolcanoStepContent => ({
   action: 'drag',
   critical: false,
 });
-
-/** The three heat drags, in the order the guide offers them. */
-export const HEAT_STEPS: readonly VolcanoStepContent[] = [
-  stoneStep(1),
-  stoneStep(2),
-  stoneStep(3),
-];
-
-/** The stage-completing eruption press; it waits for the child forever. */
-export const ERUPTION_STEP: VolcanoStepContent = {
-  id: 'eruption',
-  lineId: 'eruptionPrompt',
-  targetId: 'erupt-button',
-  action: 'tap',
-  critical: true,
-};
 
 /** The three cool-down water drags. */
 export const COOL_STEPS: readonly VolcanoStepContent[] = [
@@ -84,8 +73,7 @@ export const REPLAY_STEP: VolcanoStepContent = {
 
 /** Every authored step, in play order. */
 export const VOLCANO_STEPS: readonly VolcanoStepContent[] = [
-  ...HEAT_STEPS,
-  ERUPTION_STEP,
+  PRESSURE_STEP,
   ...COOL_STEPS,
   CELEBRATE_STEP,
   REPLAY_STEP,

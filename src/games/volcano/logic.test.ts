@@ -1,17 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  addStone,
+  addPressure,
   addWater,
   canAddWater,
   canErupt,
   createVolcanoState,
   erupt,
+  fillPressure,
   lavaLevel,
-  magmaLevel,
+  PRESSURE_FULL,
+  PRESSURE_PER_TICK,
+  pressureFull,
   replay,
   STARS_PER_GAME,
-  STONES_TO_ERUPT,
   WATER_DROPS_TO_COOL,
   type StageStar,
   type VolcanoState,
@@ -33,9 +35,12 @@ const applyAll = (
   return { state: current, stars };
 };
 
-/** A play whose heat stage is complete and whose eruption is waiting. */
+/** The number of pump ticks a full gauge needs at the authored tick step. */
+const TICKS_TO_FILL = PRESSURE_FULL / PRESSURE_PER_TICK;
+
+/** A play whose pressure stage is complete and whose eruption is waiting. */
 const atEruption = (): VolcanoState =>
-  applyAll(createVolcanoState(), addStone, STONES_TO_ERUPT).state;
+  applyAll(createVolcanoState(), addPressure, TICKS_TO_FILL).state;
 
 /** A play that has erupted and is waiting for water. */
 const atCool = (): VolcanoState => erupt(atEruption()).state;
@@ -45,48 +50,76 @@ const atComplete = (): VolcanoState =>
   applyAll(atCool(), addWater, WATER_DROPS_TO_COOL).state;
 
 describe('volcano stage machine', () => {
-  it('starts in the heat stage with nothing added and no stars', () => {
+  it('starts in the pressure stage with an empty gauge and no stars', () => {
     expect(createVolcanoState()).toEqual({
-      stage: 'heat',
-      stones: 0,
+      stage: 'pressure',
+      pressure: 0,
       waterDrops: 0,
-      starred: { heat: false, eruption: false, cool: false },
+      starred: { pressure: false, eruption: false, cool: false },
+    });
+    expect(PRESSURE_FULL).toBe(100);
+    expect(PRESSURE_PER_TICK).toBe(5);
+  });
+
+  it('adds pressure per pump tick and moves to eruption at full', () => {
+    const first = addPressure(createVolcanoState());
+    const second = addPressure(first.state);
+    const full = addPressure({
+      ...createVolcanoState(),
+      pressure: PRESSURE_FULL - PRESSURE_PER_TICK,
+    });
+
+    expect(first).toMatchObject({ star: null, state: { stage: 'pressure', pressure: 5 } });
+    expect(second).toMatchObject({ star: null, state: { pressure: 10 } });
+    expect(full).toMatchObject({
+      star: 'pressure',
+      state: { stage: 'eruption', pressure: PRESSURE_FULL },
     });
   });
 
-  it('brightens the magma with each stone and moves to eruption at three', () => {
-    const first = addStone(createVolcanoState());
-    const second = addStone(first.state);
-    const third = addStone(second.state);
+  it('clamps the gauge at full and rejects pressure after the stage moves on', () => {
+    const overflowing = addPressure(createVolcanoState(), PRESSURE_FULL * 2);
+    const extra = addPressure(overflowing.state);
+    const zero = addPressure(createVolcanoState(), 0);
 
-    expect(first).toMatchObject({ star: null, state: { stage: 'heat', stones: 1 } });
-    expect(second).toMatchObject({ star: null, state: { stage: 'heat', stones: 2 } });
-    expect(third).toMatchObject({ star: 'heat', state: { stage: 'eruption', stones: 3 } });
-    expect([magmaLevel(first.state), magmaLevel(second.state), magmaLevel(third.state)])
-      .toEqual([1, 2, 3]);
+    expect(overflowing.state.pressure).toBe(PRESSURE_FULL);
+    expect(overflowing.star).toBe('pressure');
+    expect(extra.star).toBeNull();
+    expect(extra.state).toEqual(overflowing.state);
+    expect(zero).toEqual({ state: createVolcanoState(), star: null });
+    expect(pressureFull(overflowing.state)).toBe(true);
   });
 
-  it('never accepts a fourth stone or awards the heat star twice', () => {
-    const third = addStone(atEruption());
-    const fourth = addStone(third.state);
+  it('fills the whole gauge in one step for a bridge-completed hold', () => {
+    const filled = fillPressure(createVolcanoState());
+    const afterFull = fillPressure(filled.state);
 
-    expect(third.star).toBeNull();
-    expect(fourth.star).toBeNull();
-    expect(fourth.state).toEqual(third.state);
+    expect(filled).toMatchObject({
+      star: 'pressure',
+      state: { stage: 'eruption', pressure: PRESSURE_FULL },
+    });
+    expect(afterFull).toEqual({ state: filled.state, star: null });
   });
 
-  it('enables the eruption control only after three stones', () => {
+  it('never awards the pressure star twice across a full play', () => {
+    const heat = applyAll(createVolcanoState(), addPressure, TICKS_TO_FILL + 3);
+
+    expect(heat.stars).toEqual(['pressure']);
+    expect(heat.state.starred.pressure).toBe(true);
+  });
+
+  it('enables the eruption only after the gauge is full', () => {
     expect(canErupt(createVolcanoState())).toBe(false);
-    expect(canErupt(addStone(addStone(createVolcanoState()).state).state)).toBe(false);
+    expect(canErupt(addPressure(createVolcanoState()).state)).toBe(false);
     expect(canErupt(atEruption())).toBe(true);
     expect(canErupt(atCool())).toBe(false);
   });
 
-  it('refuses to erupt before the heat stage is complete', () => {
-    const early = erupt(addStone(createVolcanoState()).state);
+  it('refuses to erupt before the pressure stage is complete', () => {
+    const early = erupt(addPressure(createVolcanoState()).state);
 
     expect(early.star).toBeNull();
-    expect(early.state.stage).toBe('heat');
+    expect(early.state.stage).toBe('pressure');
   });
 
   it('erupts once, awards the eruption star, and moves to cool-down', () => {
@@ -125,35 +158,36 @@ describe('volcano stage machine', () => {
   });
 
   it('awards exactly one star per stage across a full play', () => {
-    const heat = applyAll(createVolcanoState(), addStone, STONES_TO_ERUPT);
-    const eruption = erupt(heat.state);
+    const pressure = applyAll(createVolcanoState(), addPressure, TICKS_TO_FILL);
+    const eruption = erupt(pressure.state);
     const cool = applyAll(eruption.state, addWater, WATER_DROPS_TO_COOL);
 
-    expect([...heat.stars, eruption.star, ...cool.stars]).toEqual([
-      'heat',
+    expect([...pressure.stars, eruption.star, ...cool.stars]).toEqual([
+      'pressure',
       'eruption',
       'cool',
     ]);
-    expect(cool.state.starred).toEqual({ heat: true, eruption: true, cool: true });
+    expect(cool.state.starred).toEqual({ pressure: true, eruption: true, cool: true });
     expect(STARS_PER_GAME).toBe(3);
   });
 
-  it('replays to a fresh heat stage without mutating the finished play', () => {
+  it('replays to a fresh pressure stage without mutating the finished play', () => {
     const finished = atComplete();
     const snapshot = structuredClone(finished);
     const restarted = replay(finished);
 
     expect(restarted).toEqual(createVolcanoState());
-    expect(restarted.stage).toBe('heat');
+    expect(restarted.stage).toBe('pressure');
+    expect(restarted.pressure).toBe(0);
     expect(finished).toEqual(snapshot);
   });
 
   it('a replayed play can earn one star per stage again in its own flags', () => {
     const restarted = replay(atComplete());
-    const heat = applyAll(restarted, addStone, STONES_TO_ERUPT);
-    const eruption = erupt(heat.state);
+    const pressure = applyAll(restarted, addPressure, TICKS_TO_FILL);
+    const eruption = erupt(pressure.state);
 
-    expect(heat.stars).toEqual(['heat']);
+    expect(pressure.stars).toEqual(['pressure']);
     expect(eruption.star).toBe('eruption');
     expect(eruption.state.starred.eruption).toBe(true);
   });
@@ -162,13 +196,18 @@ describe('volcano stage machine', () => {
     const state = createVolcanoState();
 
     expect(Object.keys(state).toSorted()).toEqual([
+      'pressure',
       'stage',
       'starred',
-      'stones',
       'waterDrops',
     ]);
     expect(JSON.stringify(state)).not.toMatch(/fail|lives|penalt|timer/i);
-    expect(STONES_TO_ERUPT).toBe(3);
     expect(WATER_DROPS_TO_COOL).toBe(3);
+  });
+
+  it('refuses negative pressure so a gesture cannot drain the gauge', () => {
+    const state = addPressure(createVolcanoState(), 30).state;
+
+    expect(addPressure(state, -10)).toEqual({ state, star: null });
   });
 });

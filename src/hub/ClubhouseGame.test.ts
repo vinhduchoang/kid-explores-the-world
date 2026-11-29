@@ -35,8 +35,9 @@ vi.mock('phaser', () => ({
 
 import Phaser from 'phaser';
 
-import { createSurfacePolicy } from '../platform/contract';
+import { createSurfacePolicy, renderSurfaceSize } from '../platform/contract';
 import { createClubhouseGame } from './ClubhouseGame';
+import { HUB_HEIGHT, HUB_WIDTH } from './HubStationLayout';
 
 const HUB_DIR = join(process.cwd(), 'src', 'hub');
 
@@ -75,6 +76,16 @@ const inputConfigOf = (config: Phaser.Types.Core.GameConfig): Phaser.Types.Core.
 describe('clubhouse game input configuration', () => {
   beforeEach(() => {
     phaserSpies.createGame.mockClear();
+  });
+
+  it('renders the hub backing store at twice the design surface', () => {
+    const config = buildClubhouseGame();
+    const renderSize = renderSurfaceSize(HUB_WIDTH, HUB_HEIGHT);
+
+    expect(config.width).toBe(renderSize.width);
+    expect(config.height).toBe(renderSize.height);
+    expect(config.width).toBe(2560);
+    expect(config.height).toBe(1440);
   });
 
   it('disables Phaser window events so page clicks cannot reach the hub', () => {

@@ -6,8 +6,7 @@ import { discoverGames, folderOf } from '../../platform/registry/discovery';
 import { parseManifest } from '../../platform/registry/manifestSchema';
 import {
   COOL_STEPS,
-  ERUPTION_STEP,
-  HEAT_STEPS,
+  PRESSURE_STEP,
   VOLCANO_CONTENT,
   VOLCANO_LINES,
   VOLCANO_STEPS,
@@ -16,6 +15,7 @@ import {
 import { VOLCANO_HEIGHT, VOLCANO_WIDTH } from './designSurface';
 import manifest, { VOLCANO_WORD_IDS } from './manifest';
 import { MIN_INTERACTIVE_SIZE, TARGET_RECTS } from './content/targets';
+import { TEXTURES } from './scenes/textures';
 
 /** The 4:3 witness viewport (1024x768) scales the base down to 0.8. */
 const FOUR_THREE_SCALE = 0.8;
@@ -99,15 +99,13 @@ describe('volcano content integrity', () => {
       expect(stepIds.has(step.id), step.id).toBe(false);
       stepIds.add(step.id);
     }
-    expect(VOLCANO_STEPS).toHaveLength(9);
+    expect(VOLCANO_STEPS).toHaveLength(6);
   });
 
-  it('keeps heat and water drags non-critical and stage-completing taps critical', () => {
-    expect(HEAT_STEPS.every((step) => step.action === 'drag')).toBe(true);
-    expect(HEAT_STEPS.every((step) => step.critical === false)).toBe(true);
+  it('keeps water drags non-critical and the stage-completing steps critical', () => {
+    expect(PRESSURE_STEP).toMatchObject({ action: 'hold', critical: true });
     expect(COOL_STEPS.every((step) => step.action === 'drag')).toBe(true);
     expect(COOL_STEPS.every((step) => step.critical === false)).toBe(true);
-    expect(ERUPTION_STEP).toMatchObject({ action: 'tap', critical: true });
     expect(VOLCANO_STEPS.filter((step) => step.critical === true)).toHaveLength(3);
   });
 
@@ -143,6 +141,22 @@ describe('volcano target geometry', () => {
       expect(rect.height, id).toBeGreaterThanOrEqual(MIN_INTERACTIVE_SIZE);
       expect(rect.width * FOUR_THREE_SCALE, id).toBeGreaterThanOrEqual(96);
       expect(rect.height * FOUR_THREE_SCALE, id).toBeGreaterThanOrEqual(96);
+    }
+  });
+
+  it('authors every texture-backed target at its declared rect size', () => {
+    const targetTextures = [
+      ['pump', 'pump'],
+      ['lava', 'river'],
+      ['water-1', 'water'],
+      ['water-2', 'water'],
+      ['water-3', 'water'],
+      ['flower', 'flower'],
+    ] as const;
+
+    for (const [targetId, textureKey] of targetTextures) {
+      expect(TEXTURES[textureKey].width, targetId).toBe(TARGET_RECTS[targetId].width);
+      expect(TEXTURES[textureKey].height, targetId).toBe(TARGET_RECTS[targetId].height);
     }
   });
 });

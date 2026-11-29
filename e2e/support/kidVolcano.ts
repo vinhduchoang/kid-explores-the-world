@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-import { HEAT_STEPS } from '../../src/games/volcano/content/steps';
+import { PRESSURE_STEP } from '../../src/games/volcano/content/steps';
 import type { VolcanoTestSnapshot } from '../../src/games/volcano/testAdapter';
 import { completeStep, getGameState } from './bridge';
 import { openSeededGame, skipOpenWordCard, STEP_TIMEOUT_MS } from './kidFlow';
@@ -11,7 +11,7 @@ import { waitForPageValue } from './pollUntil';
  *
  * The scene exposes its pure state through the bridge. A stage opens exactly
  * one guide prompt at a time and records it in `activeStepIds`, so waiting for
- * that ID is the deterministic moment to drag, tap, or complete a step.
+ * that ID is the deterministic moment to drag, tap, hold, or complete a step.
  */
 
 /** Word moments that may block a stage flow; more than one stage carries. */
@@ -83,9 +83,7 @@ export const completeVolcanoStep = async (page: Page, stepId: string): Promise<v
     .toBe(false);
 };
 
-/** Completes every heat step through the bridge, in order. */
-export const completeHeatStage = async (page: Page): Promise<void> => {
-  for (const step of HEAT_STEPS) {
-    await completeVolcanoStep(page, step.id);
-  }
+/** Completes the pressure hold through the bridge, filling the whole gauge. */
+export const completePressureStage = async (page: Page): Promise<void> => {
+  await completeVolcanoStep(page, PRESSURE_STEP.id);
 };

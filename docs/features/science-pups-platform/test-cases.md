@@ -32,6 +32,8 @@ Maps to platform business rules: [`business-rules.md`](business-rules.md) and pl
 |----|------|----------|----------|-----|
 | TC-EXT-06 | Extensions | Parent disables Volcano Lab | Station disappears; Teach Cog still plays; re-enable restores stars | BR-4, BR-5 |
 | TC-EXT-07 | Extensions | A deliberately broken extension is tapped | "Game is napping" screen; home returns; hub unaffected | BR-3 |
+| TC-UI-01 | Rendering | Open a play surface at 16:9 and 4:3 | The canvas backing store is `surfaceRenderSize(1280, 720)` = 2560×1440 while the CSS box keeps the stage's aspect ratio | Design §5, §11 |
+| TC-UI-02 | Hub | Enable 1–3 games whose manifests declare distinct hosts | Each station sits directly above its host pup; a missing host, a duplicate host, or 4–6 enabled games falls back to the even station row | Design §5 |
 | TC-PAR-01 | Parent gate | Gear press under 3 s, wrong PIN, direct URL, or browser back | Parent area stays closed; a reload returns to the splash screen | BR-15 |
 | TC-PAR-02 | Parent gate | 3 s hold + correct PIN | Parent area opens | BR-15 |
 | TC-PAR-03 | Settings | Language dropdowns change | All screens re-render with the new pair | BR-10 |

@@ -12,7 +12,7 @@
 
 import Phaser from 'phaser';
 
-import { createSurfacePolicy } from '../../platform/contract';
+import { createSurfacePolicy, renderSurfaceSize } from '../../platform/contract';
 import { VOLCANO_HEIGHT, VOLCANO_WIDTH } from './designSurface';
 
 /** The warm sky colour drawn behind the volcano. */
@@ -27,15 +27,19 @@ export const VOLCANO_BACKGROUND = '#fde7c4';
 export const createVolcanoGameConfig = (
   parent: HTMLElement,
   scene: Phaser.Scene,
-): Phaser.Types.Core.GameConfig => ({
-  type: Phaser.AUTO,
-  parent,
-  width: VOLCANO_WIDTH,
-  height: VOLCANO_HEIGHT,
-  backgroundColor: VOLCANO_BACKGROUND,
-  // The shared policy also disables window mouse mirroring; without it, a tap
-  // on the shell's guide overlay (bubble/replay DOM buttons) could be replayed
-  // into this scene.
-  ...createSurfacePolicy(Phaser.Scale),
-  scene: [scene],
-});
+): Phaser.Types.Core.GameConfig => {
+  const renderSize = renderSurfaceSize(VOLCANO_WIDTH, VOLCANO_HEIGHT);
+
+  return {
+    type: Phaser.AUTO,
+    parent,
+    width: renderSize.width,
+    height: renderSize.height,
+    backgroundColor: VOLCANO_BACKGROUND,
+    // The shared policy also disables window mouse mirroring; without it, a tap
+    // on the shell's guide overlay (bubble/replay DOM buttons) could be replayed
+    // into this scene.
+    ...createSurfacePolicy(Phaser.Scale),
+    scene: [scene],
+  };
+};

@@ -133,6 +133,9 @@ export const HubScreen = ({ catalogue, enabledGameIds }: HubScreenProps): JSX.El
       data-testid="hub-screen"
       data-hub-pups={PUP_IDS.join(' ')}
       data-hub-stations={enabledGames.map((manifest) => manifest.id).join(' ')}
+      data-hub-station-hosts={enabledGames
+        .map((manifest) => manifest.hostPup ?? '-')
+        .join(' ')}
     >
       <div className="hub-canvas" ref={hostRef} data-testid="hub-canvas" aria-hidden="true" />
 

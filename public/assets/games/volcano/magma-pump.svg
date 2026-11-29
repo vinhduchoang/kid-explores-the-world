@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- Soft ground shadow -->
+  <ellipse cx="120" cy="214" rx="80" ry="10" fill="#e3c99b" opacity="0.8"/>
+  <!-- Bellows body with pleats -->
+  <rect x="56" y="124" width="112" height="76" rx="14" fill="#b9b3a8" stroke="#3b2a1f" stroke-width="8"/>
+  <path d="M84 136 L84 188" fill="none" stroke="#8f887c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M108 136 L108 188" fill="none" stroke="#8f887c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132 136 L132 188" fill="none" stroke="#8f887c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M156 136 L156 188" fill="none" stroke="#8f887c" stroke-width="5" stroke-linecap="round"/>
+  <!-- Press plate, piston rod, and grip handle -->
+  <rect x="64" y="108" width="96" height="20" rx="10" fill="#d7d1c4" stroke="#3b2a1f" stroke-width="7"/>
+  <rect x="112" y="56" width="16" height="60" fill="#8f887c" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="76" y="34" width="88" height="24" rx="12" fill="#ff7a3c" stroke="#3b2a1f" stroke-width="8"/>
+  <!-- Nozzle pushing gas-rich magma -->
+  <rect x="160" y="146" width="56" height="26" rx="10" fill="#ff7a3c" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M172 160 L206 160" fill="none" stroke="#ffc145" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="216" cy="159" r="8" fill="#ffc145" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="206" cy="120" r="8" fill="#ffd166" stroke="#d9503f" stroke-width="4"/>
+  <circle cx="222" cy="94" r="6" fill="#ffd166" stroke="#d9503f" stroke-width="4"/>
+  <circle cx="190" cy="88" r="5" fill="#ffd166" stroke="#d9503f" stroke-width="4"/>
+  <!-- Feet -->
+  <rect x="70" y="196" width="28" height="12" rx="6" fill="#8f887c" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="142" y="196" width="28" height="12" rx="6" fill="#8f887c" stroke="#3b2a1f" stroke-width="6"/>
+</svg>

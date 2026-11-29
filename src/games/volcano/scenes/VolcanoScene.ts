@@ -2,22 +2,25 @@
  * The Volcano Lab scene and its play loop (CK-22, CK-33).
  *
  * `preload` queues the public SVG art; `create` builds every object once and
- * starts the async flow. The flow runs heat -> heat words -> eruption ->
- * eruption words -> cool-down -> replay, and every stage reports cancellation
- * so an unmount mid-play leaves nothing running. The scene owns no DOM and
- * draws no text: all copy flows through the guide's bilingual overlay.
+ * starts the async flow. The flow runs pressure -> pressure words -> automatic
+ * eruption -> eruption words -> cool-down -> replay, and every stage reports
+ * cancellation so an unmount mid-play leaves nothing running. The scene owns no
+ * DOM and draws no text: all copy flows through the guide's bilingual overlay.
  */
 
 import Phaser from 'phaser';
 
-import type { GameHost, TargetRect } from '../../../platform/contract';
+import { applySurfaceCamera, type GameHost, type TargetRect } from '../../../platform/contract';
 import { isVolcanoTargetId } from '../content/targets';
+import { VOLCANO_HEIGHT, VOLCANO_WIDTH } from '../designSurface';
 import { canErupt, createVolcanoState } from '../logic';
 import type { VolcanoTestSnapshot } from '../testAdapter';
+import { startAmbientVisuals } from './ambientVisuals';
 import { createVolcanoArt } from './art';
 import { runCoolDownStage } from './CoolDownStage';
 import { runEruptionStage } from './EruptionStage';
-import { runHeatStage } from './HeatStage';
+import { prefersReducedMotion } from './motionPreference';
+import { runPressureStage } from './PressureStage';
 import { createStageKit, type VolcanoStageKit } from './stageKit';
 import { loadVolcanoTextures } from './textures';
 
@@ -69,7 +72,7 @@ export class VolcanoScene extends Phaser.Scene {
     return {
       status: this.ready ? (state.stage === 'complete' ? 'complete' : 'playing') : 'loading',
       stage: state.stage,
-      stones: state.stones,
+      pressure: state.pressure,
       waterDrops: state.waterDrops,
       canErupt: canErupt(state),
       hasFlower: state.stage === 'complete',
@@ -92,6 +95,7 @@ export class VolcanoScene extends Phaser.Scene {
   }
 
   private start(): void {
+    applySurfaceCamera(this.cameras.main, VOLCANO_WIDTH, VOLCANO_HEIGHT);
     this.options.live.current = this;
     const art = createVolcanoArt(this);
     this.kit = createStageKit({
@@ -99,7 +103,9 @@ export class VolcanoScene extends Phaser.Scene {
       host: this.options.host,
       art,
       isCancelled: () => this.cancelled,
+      reducedMotion: prefersReducedMotion(),
     });
+    startAmbientVisuals(this.kit);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.handleShutdown, this);
     this.events.once(Phaser.Scenes.Events.DESTROY, this.handleShutdown, this);
@@ -122,9 +128,9 @@ export class VolcanoScene extends Phaser.Scene {
     await kit.sayLine('intro');
 
     while (!this.cancelled) {
-      if (!(await runHeatStage(kit))) return;
-      await kit.sayLine('heatReady');
-      if (!(await kit.runWordMoments('heat'))) return;
+      if (!(await runPressureStage(kit))) return;
+      await kit.sayLine('pressureReady');
+      if (!(await kit.runWordMoments('pressure'))) return;
       if (!(await runEruptionStage(kit))) return;
       if (!(await kit.runWordMoments('eruption'))) return;
       if ((await runCoolDownStage(kit)) !== 'replay') return;

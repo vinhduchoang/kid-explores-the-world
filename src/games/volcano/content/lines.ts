@@ -20,15 +20,15 @@ const authoredLines = {
     mother: 'Pip tìm thấy một ngọn núi lửa. Đã đến lúc đánh thức nó!',
     keyWords: ['volcano'],
   },
-  heatStone: {
-    display: 'Drag a hot stone into the magma chamber.',
-    mother: 'Kéo một viên đá nóng vào buồng mắc-ma.',
-    keyWords: ['hot', 'magma'],
-    repeat: { display: 'Drag a hot stone.', mother: 'Kéo một viên đá nóng.' },
+  pressurePump: {
+    display: 'Squeeze the magma pump. Bubbles are rising!',
+    mother: 'Bóp máy bơm mắc-ma. Bong bóng đang nổi lên!',
+    keyWords: ['magma', 'hot'],
+    repeat: { display: 'Squeeze the pump!', mother: 'Bóp máy bơm!' },
   },
-  heatReady: {
-    display: 'The magma is glowing bright. It is hot!',
-    mother: 'Mắc-ma đang sáng rực lên. Nó rất nóng!',
+  pressureReady: {
+    display: 'The gas is pushing! The magma is ready to pop!',
+    mother: 'Khí đang đẩy! Mắc-ma sắp bùng nổ!',
     keyWords: ['magma', 'hot'],
   },
   wordMagma: {
@@ -37,19 +37,13 @@ const authoredLines = {
     keyWords: ['magma'],
   },
   wordHot: {
-    display: 'The stone is hot!',
-    mother: 'Viên đá này rất nóng!',
+    display: 'The magma is hot!',
+    mother: 'Mắc-ma rất nóng!',
     keyWords: ['hot'],
   },
-  eruptionPrompt: {
-    display: 'The magma is ready. Press the big red button!',
-    mother: 'Mắc-ma đã sẵn sàng. Bé bấm nút đỏ lớn nhé!',
-    keyWords: ['magma', 'volcano'],
-    repeat: { display: 'Press the red button!', mother: 'Bấm nút đỏ nhé!' },
-  },
   eruptionBoom: {
-    display: 'Boom! Smoke and hot lava!',
-    mother: 'Bùm! Khói và dung nham nóng!',
+    display: 'Boom! Gas pushes the hot lava out!',
+    mother: 'Bùm! Khí đẩy dung nham nóng trào ra!',
     keyWords: ['boom', 'lava'],
   },
   wordVolcano: {
@@ -102,7 +96,7 @@ export type VolcanoLineId = keyof typeof authoredLines;
 export const VOLCANO_LINES: Readonly<Record<VolcanoLineId, GuideLine>> = authoredLines;
 
 /** The three stages that teach a word moment; `complete` teaches none. */
-export type VolcanoWordStage = 'heat' | 'eruption' | 'cool';
+export type VolcanoWordStage = 'pressure' | 'eruption' | 'cool';
 
 /** One word moment: the card to open and the line that introduces it. */
 export type VolcanoWordMoment = {
@@ -112,11 +106,11 @@ export type VolcanoWordMoment = {
 
 /**
  * Every declared target word is surfaced exactly once, at the stage where the
- * child meets the concept: magma and hot after heating, volcano/lava/boom
- * around the eruption, and rock after the lava cools.
+ * child meets the concept: magma and hot as the gas-rich magma fills the
+ * chamber, volcano/lava/boom around the eruption, and rock after the lava cools.
  */
 export const WORD_MOMENTS = {
-  heat: [
+  pressure: [
     { wordId: 'magma', lineId: 'wordMagma' },
     { wordId: 'hot', lineId: 'wordHot' },
   ],

@@ -1,4 +1,4 @@
-import type { BilingualText, TargetRect } from '../contract';
+import type { BilingualText, GuidePrompt, TargetRect } from '../contract';
 
 /**
  * The visual state the shell-level guide overlay renders (CK-14).
@@ -14,7 +14,12 @@ export type GuideTarget = TargetRect | (() => TargetRect);
 export type GuidePulseState = { target: GuideTarget; key: number };
 
 /** One ghost-hand trigger; `dragTo` is present only for drag prompts. */
-export type GuideGhostState = { target: GuideTarget; dragTo?: GuideTarget; key: number };
+export type GuideGhostState = {
+  target: GuideTarget;
+  dragTo?: GuideTarget;
+  action: GuidePrompt['action'];
+  key: number;
+};
 
 /** Everything the shell-level overlay renders. */
 export type GuideOverlayState = {
@@ -39,7 +44,12 @@ export const EMPTY_GUIDE_OVERLAY: GuideOverlayModel = {
 export type GuideOverlayAction =
   | { type: 'line'; line: BilingualText }
   | { type: 'pulse'; target: GuideTarget }
-  | { type: 'ghost'; target: GuideTarget; dragTo?: GuideTarget }
+  | {
+      type: 'ghost';
+      target: GuideTarget;
+      dragTo?: GuideTarget;
+      action: GuidePrompt['action'];
+    }
   | { type: 'cheer' }
   | { type: 'reset' };
 
@@ -60,7 +70,12 @@ export const reduceGuideOverlay = (
       return {
         ...state,
         sequence,
-        ghost: { target: action.target, dragTo: action.dragTo, key: sequence },
+        ghost: {
+          target: action.target,
+          dragTo: action.dragTo,
+          action: action.action,
+          key: sequence,
+        },
       };
     }
     case 'cheer':

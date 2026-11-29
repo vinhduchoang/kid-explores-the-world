@@ -31,8 +31,12 @@ import {
  * already resolved, so the last prompt's targets are remembered here.
  */
 
-/** The target shapes of the most recently started prompt. */
-type PromptTargets = { target: GuideTarget; dragTo?: GuideTarget };
+/** The target shapes and gesture of the most recently started prompt. */
+type PromptTargets = {
+  target: GuideTarget;
+  dragTo?: GuideTarget;
+  action: GuidePrompt['action'];
+};
 
 /** Maps engine escalation callbacks onto overlay actions. */
 const createOverlayCallbacks = (
@@ -49,7 +53,12 @@ const createOverlayCallbacks = (
   onGhostHand: () => {
     const prompt = activePrompt.current;
     if (prompt) {
-      dispatch({ type: 'ghost', target: prompt.target, dragTo: prompt.dragTo });
+      dispatch({
+        type: 'ghost',
+        target: prompt.target,
+        dragTo: prompt.dragTo,
+        action: prompt.action,
+      });
     }
   },
   onCheer: () => dispatch({ type: 'cheer' }),
@@ -85,7 +94,11 @@ export const useGuideOverlayController = (
     // A new step starts from a clean cue state: the previous step's pulse or
     // hand must not linger over the object the child is now being shown.
     dispatch({ type: 'reset' });
-    activePrompt.current = { target: prompt.target, dragTo: prompt.dragTo };
+    activePrompt.current = {
+      target: prompt.target,
+      dragTo: prompt.dragTo,
+      action: prompt.action,
+    };
   }, []);
 
   const reset = useCallback((): void => {

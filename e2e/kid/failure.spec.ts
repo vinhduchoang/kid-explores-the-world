@@ -14,7 +14,11 @@ import {
   skipOpenWordCard,
   STEP_TIMEOUT_MS,
 } from '../support/kidFlow';
-import { completeHeatStage, openVolcanoLab } from '../support/kidVolcano';
+import {
+  completePressureStage,
+  openVolcanoLab,
+  waitForVolcanoStep,
+} from '../support/kidVolcano';
 import { returnHome, returnHomeFromNapping } from '../support/navigation';
 
 /**
@@ -80,7 +84,7 @@ test('a blocked word-card picture keeps both guide texts and the shell navigable
   await openVolcanoLab(page);
   await blockAsset(page, '**/assets/words/magma.svg');
 
-  await completeHeatStage(page);
+  await completePressureStage(page);
 
   const card = page.getByTestId('word-card');
   await expect(card).toBeVisible({ timeout: STEP_TIMEOUT_MS });
@@ -92,5 +96,10 @@ test('a blocked word-card picture keeps both guide texts and the shell navigable
 
   await skipOpenWordCard(page);
   await skipNextWordCard(page); // the `hot` moment that follows
+
+  // Settle the automatic eruption's word moments before leaving: an open card
+  // deliberately blocks the home button, so returning home earlier would race
+  // the next eruption card.
+  await waitForVolcanoStep(page, 'cool-water-1');
   await returnHome(page);
 });

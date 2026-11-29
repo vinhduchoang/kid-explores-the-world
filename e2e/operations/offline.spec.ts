@@ -5,7 +5,7 @@ import { TEACH_TARGETS } from '../../src/games/teach-cog/content/targets';
 import { launchGame, stubSpeech } from '../fixtures';
 import { LAUNCH_GAME_IDS } from '../support/kidFlow';
 import { returnHome, stationIds, tapSplashToHub } from '../support/navigation';
-import { dismissWordCards, dragGameTarget } from '../support/opsPlaySurface';
+import { dismissWordCards, dragGameTarget, holdGameTarget } from '../support/opsPlaySurface';
 import {
   fetchManifestThroughPage,
   loadServiceWorkerControlled,
@@ -22,7 +22,8 @@ import {
 
 test.describe.configure({ timeout: 90_000 });
 
-const STONE_TARGETS = ['stone-1', 'stone-2', 'stone-3'] as const;
+/** A hold long enough to fill the 2.4 s pressure gauge with margin. */
+const PRESSURE_HOLD_MS = 2_800;
 
 /** A word card appearing proves a whole stage ran offline, not just a tap. */
 const WORD_CARD_TIMEOUT_MS = 20_000;
@@ -45,15 +46,13 @@ test('reaches the hub and plays both games after the browser goes offline', asyn
     expect.arrayContaining([...LAUNCH_GAME_IDS]),
   );
 
-  // Volcano Lab: three heat drags complete a stage and open a word card.
+  // Volcano Lab: one real pressure hold completes a stage and opens a word card.
   await launchGame(page, 'volcano');
   await expect(page.locator('.game-screen[data-game-id="volcano"]')).toHaveAttribute(
     'data-game-status',
     'mounted',
   );
-  for (const stone of STONE_TARGETS) {
-    await dragGameTarget(page, 'volcano', TARGET_RECTS[stone], TARGET_RECTS.magma);
-  }
+  await holdGameTarget(page, 'volcano', TARGET_RECTS.pump, PRESSURE_HOLD_MS);
   await expect(page.getByTestId('word-card')).toBeVisible({ timeout: WORD_CARD_TIMEOUT_MS });
   await dismissWordCards(page);
   await returnHome(page);

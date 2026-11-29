@@ -11,9 +11,10 @@
 
 import Phaser from 'phaser';
 
-import type { GameHost } from '../../../platform/contract';
+import { applySurfaceCamera, type GameHost } from '../../../platform/contract';
 import type { TeachCogState } from '../logic';
 import { createInitialState } from '../logic';
+import { GAME_HEIGHT, GAME_WIDTH } from '../content/targets';
 import { createTeachBoard, preloadTeachBoard, type TeachBoard } from './board';
 import { resetBoard as resetBoardObjects } from './boardMotion';
 import { CorrectPhase } from './CorrectPhase';
@@ -53,6 +54,7 @@ export class TeachScene extends Phaser.Scene {
   }
 
   create(): void {
+    applySurfaceCamera(this.cameras.main, GAME_WIDTH, GAME_HEIGHT);
     this.boardRef = createTeachBoard(this);
     this.dragInput = createDragInput(this, (toy, pointer) =>
       this.activePhase?.handleDrop?.(toy, pointer),

@@ -142,20 +142,6 @@
       "status": "final"
     },
     {
-      "path": "public/assets/games/volcano/erupt-button.svg",
-      "sha256": "79db85987e33f19dadfd26dd21ab31288560049282314bb4182ccf42826cff25",
-      "kind": "art",
-      "origin": "in-house",
-      "author": "Science Pups project",
-      "license": "LicenseRef-Project-Authored",
-      "sourceFile": "public/assets/games/volcano/erupt-button.svg",
-      "date": "2026-11-28",
-      "modifications": [],
-      "attribution": "none",
-      "reviewedBy": "Science Pups owner",
-      "status": "final"
-    },
-    {
       "path": "public/assets/games/volcano/flower.svg",
       "sha256": "092417e41a099c1797bae3c5169ff2282640035575fb66f7fabcf8711981a131",
       "kind": "art",
@@ -198,42 +184,28 @@
       "status": "final"
     },
     {
-      "path": "public/assets/games/volcano/magma-1.svg",
-      "sha256": "26f2e313e75be1c3ad39be970c95c710120739bbf17762e4d835350e59fa5059",
+      "path": "public/assets/games/volcano/lava-river.svg",
+      "sha256": "8866f5e996d9d6832cc62508f5538e1712971adb11472328433b24601bb23e76",
       "kind": "art",
       "origin": "in-house",
       "author": "Science Pups project",
       "license": "LicenseRef-Project-Authored",
-      "sourceFile": "public/assets/games/volcano/magma-1.svg",
-      "date": "2026-11-28",
+      "sourceFile": "public/assets/games/volcano/lava-river.svg",
+      "date": "2026-11-29",
       "modifications": [],
       "attribution": "none",
       "reviewedBy": "Science Pups owner",
       "status": "final"
     },
     {
-      "path": "public/assets/games/volcano/magma-2.svg",
-      "sha256": "028bd7ed8bac1f8ab25f15506c6f410533bef566cac34def262f54b2a136104a",
+      "path": "public/assets/games/volcano/magma-pump.svg",
+      "sha256": "6121c7894c2b4f1ba3377e8c8cebcc1c99aa1e82413cb08cf28676d6058eb40a",
       "kind": "art",
       "origin": "in-house",
       "author": "Science Pups project",
       "license": "LicenseRef-Project-Authored",
-      "sourceFile": "public/assets/games/volcano/magma-2.svg",
-      "date": "2026-11-28",
-      "modifications": [],
-      "attribution": "none",
-      "reviewedBy": "Science Pups owner",
-      "status": "final"
-    },
-    {
-      "path": "public/assets/games/volcano/magma-3.svg",
-      "sha256": "a9eb867fdd9685c85cae5c370deddccff74688236969898b6ff8fd8f009992de",
-      "kind": "art",
-      "origin": "in-house",
-      "author": "Science Pups project",
-      "license": "LicenseRef-Project-Authored",
-      "sourceFile": "public/assets/games/volcano/magma-3.svg",
-      "date": "2026-11-28",
+      "sourceFile": "public/assets/games/volcano/magma-pump.svg",
+      "date": "2026-11-29",
       "modifications": [],
       "attribution": "none",
       "reviewedBy": "Science Pups owner",
@@ -268,28 +240,14 @@
       "status": "final"
     },
     {
-      "path": "public/assets/games/volcano/stone-hot.svg",
-      "sha256": "b40d2eddc19a044cb160c5fee2a2a2f0c56b7a0da05c80708c53dd0f5aaf0301",
-      "kind": "art",
-      "origin": "in-house",
-      "author": "Science Pups project",
-      "license": "LicenseRef-Project-Authored",
-      "sourceFile": "public/assets/games/volcano/stone-hot.svg",
-      "date": "2026-11-28",
-      "modifications": [],
-      "attribution": "none",
-      "reviewedBy": "Science Pups owner",
-      "status": "final"
-    },
-    {
       "path": "public/assets/games/volcano/volcano-cutaway.svg",
-      "sha256": "06eeb3e445556d312c8c27475e5f0cc7035d820bccfd13e86bf7b1f62e341c3d",
+      "sha256": "aa8471a9ff721ac39602aa2c67b8d81c952cf55d55d0e6c6aa9340b72271df3e",
       "kind": "art",
       "origin": "in-house",
       "author": "Science Pups project",
       "license": "LicenseRef-Project-Authored",
       "sourceFile": "public/assets/games/volcano/volcano-cutaway.svg",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "modifications": [],
       "attribution": "none",
       "reviewedBy": "Science Pups owner",
@@ -855,6 +813,6 @@
   "signOff": {
     "reviewedBy": "Science Pups owner",
     "reviewedAt": "2026-11-29",
-    "releaseVersion": "0.1.0"
+    "releaseVersion": "0.2.0"
   }
 }

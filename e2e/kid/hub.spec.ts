@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { computeHubLayout, type HubLayout } from '../../src/hub/HubStationLayout';
+import { computeHubLayout } from '../../src/hub/HubStationLayout';
 import type { TargetRect } from '../../src/platform/contract/types';
 import {
   DEFAULT_PIN,
@@ -27,10 +27,6 @@ import { returnHome, stationIds } from '../support/navigation';
  */
 
 test.describe.configure({ timeout: 90_000 });
-
-/** The horizontal spread of the three pups in one layout. */
-const pupSpread = (layout: HubLayout): number =>
-  (layout.pups.at(-1)?.x ?? 0) - (layout.pups[0]?.x ?? 0);
 
 /** One station rect as a screenshot clip, in whole CSS pixels inside the page. */
 const clipOf = (
@@ -85,6 +81,7 @@ test('the hub shows three pups and one animated station per enabled game', async
   const hub = page.getByTestId('hub-screen');
   await expect(hub).toHaveAttribute('data-hub-pups', 'pip cog sprout');
   await expect(hub).toHaveAttribute('data-hub-stations', 'teach-cog volcano');
+  await expect(hub).toHaveAttribute('data-hub-station-hosts', 'cog pip');
   const stations = await stationIds(page);
   expect(stations).toHaveLength(2);
 
@@ -110,12 +107,21 @@ test('disabling a game removes its station and the remaining layout rearranges',
   const hub = page.getByTestId('hub-screen');
   await expect(hub).toHaveAttribute('data-hub-stations', 'teach-cog');
   await expect(hub).toHaveAttribute('data-hub-pups', 'pip cog sprout');
+  await expect(hub).toHaveAttribute('data-hub-station-hosts', 'cog');
 
-  // The scene draws this exact pure layout; with one station the trio spreads
-  // differently, which is the visible rearrangement CK-24 requires.
-  const withBoth = computeHubLayout([{ id: 'teach-cog' }, { id: 'volcano' }]);
-  const remaining = computeHubLayout([{ id: 'teach-cog' }]);
-  expect(pupSpread(remaining)).not.toBe(pupSpread(withBoth));
+  // The scene draws this exact pure layout; with one station the hosts move to
+  // the centre slot and the remaining pups fill the outer slots, which is the
+  // visible rearrangement CK-24 requires.
+  const withBoth = computeHubLayout([
+    { id: 'teach-cog', hostPup: 'cog' },
+    { id: 'volcano', hostPup: 'pip' },
+  ]);
+  const remaining = computeHubLayout([{ id: 'teach-cog', hostPup: 'cog' }]);
+  expect(remaining.pups).not.toEqual(withBoth.pups);
+
+  const station = remaining.stations[0];
+  const cog = remaining.pups.find((pup) => pup.id === 'cog');
+  expect(station.x).toBe(cog?.x);
 
   await launchGame(page, 'teach-cog');
   await expect(page.locator('.game-screen[data-game-id="teach-cog"]')).toHaveAttribute(

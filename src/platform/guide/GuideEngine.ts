@@ -29,7 +29,7 @@ export type GuideCallbacks = {
   /** Pulses the target once, at the 6 s repeat. */
   onPulse?(target: TargetRect): void;
   /** Shows the ghost hand once, at the 12 s demo; `dragTo` only for drag prompts. */
-  onGhostHand?(target: TargetRect, dragTo?: TargetRect): void;
+  onGhostHand?(target: TargetRect, dragTo?: TargetRect, action?: GuidePrompt['action']): void;
   /** Plays the cheer that accompanies an auto-advance or an explicit celebration. */
   onCheer?(): void;
   /** Reports the line currently being presented so the bubble renders it. */
@@ -132,7 +132,7 @@ const createPromptStep = (scope: EngineScope, guidePrompt: GuidePrompt): GuideSt
     }
 
     const dragTo = guidePrompt.dragTo === undefined ? undefined : resolveRect(guidePrompt.dragTo);
-    scope.callbacks.onGhostHand?.(targetNow(), dragTo);
+    scope.callbacks.onGhostHand?.(targetNow(), dragTo, guidePrompt.action);
 
     if (guidePrompt.critical === true) {
       return;

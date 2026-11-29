@@ -55,7 +55,7 @@ describe('GuideEngine', () => {
 
     vi.advanceTimersByTime(1);
     expect(harness.onGhostHand).toHaveBeenCalledTimes(1);
-    expect(harness.onGhostHand).toHaveBeenCalledWith(TARGET, DRAG_DESTINATION);
+    expect(harness.onGhostHand).toHaveBeenCalledWith(TARGET, DRAG_DESTINATION, 'drag');
 
     vi.advanceTimersByTime(1);
     expect(harness.onGhostHand).toHaveBeenCalledTimes(1);
@@ -75,7 +75,7 @@ describe('GuideEngine', () => {
     vi.advanceTimersByTime(GUIDE_DEMO_DELAY_MS);
 
     expect(harness.onGhostHand).toHaveBeenCalledTimes(1);
-    expect(harness.onGhostHand).toHaveBeenCalledWith(TARGET, undefined);
+    expect(harness.onGhostHand).toHaveBeenCalledWith(TARGET, undefined, 'tap');
     expect(harness.onCheer).toHaveBeenCalledTimes(1);
     await expect(step.outcome).resolves.toBe('auto');
 
@@ -100,7 +100,7 @@ describe('GuideEngine', () => {
     expect(harness.onPulse).toHaveBeenCalledWith(TARGET);
 
     vi.advanceTimersByTime(GUIDE_DEMO_DELAY_MS - GUIDE_REPEAT_DELAY_MS);
-    expect(harness.onGhostHand).toHaveBeenCalledWith(TARGET, DRAG_DESTINATION);
+    expect(harness.onGhostHand).toHaveBeenCalledWith(TARGET, DRAG_DESTINATION, 'drag');
     expect(targetResolver).toHaveBeenCalledTimes(2);
     expect(dragResolver).toHaveBeenCalledTimes(1);
 

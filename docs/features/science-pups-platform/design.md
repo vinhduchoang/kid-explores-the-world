@@ -15,6 +15,16 @@ A web/PWA clubhouse game for one Vietnamese 4-year-old, built as an extensible m
 - English is learned as concrete vocabulary attached to action, not as abstract translation.
 - No fail states, no timers, no reading required; the kid cannot reach parent settings by accident.
 
+**Science authenticity (BR-25).** A mini-game is a simulation of a real phenomenon, not an arcade mechanic wearing a science theme. Every new game design must answer five questions before implementation:
+
+1. Which real-world phenomenon does the game model?
+2. What is the real causal chain, and which source states it?
+3. Which interaction maps to which real cause?
+4. Which simplifications does the game make for a 4-year-old, and why are they honest?
+5. What visible cause-and-effect feedback teaches the chain without reading?
+
+Volcano Lab's gas-pressure model in [`docs/game/volcano/design.md`](../../game/volcano/design.md) is the reference answer.
+
 ## 3. V1 scope
 
 In scope:
@@ -86,6 +96,7 @@ export type GameManifest = {
   blurb: BilingualText;
   icon: string;           // root-absolute `/assets/games/<id>/icon.svg`
   stationArt?: string;    // optional root-absolute clubhouse station art; falls back to icon
+  hostPup?: 'pip' | 'cog' | 'sprout'; // clubhouse host; the station stands above this pup
   accent: string;
   version: number;        // game-owned data-schema version for game:<id>:*
   targetWordIds: string[];
@@ -138,6 +149,7 @@ export type GameTestAdapter = {
 - `title` and `blurb` are `BilingualText`, so the hub catalogue and parent Games tab obey the global language rule (§6.3).
 - `icon` is the root-absolute public path `/assets/games/<id>/icon.svg`, identical to `assetUrl('icon.svg')` for that game, so the hub can render it before the game mounts. The file lives at `public/assets/games/<id>/icon.svg`; the registry rejects a mismatch, and the provenance set-equality test covers it.
 - `stationArt` is optional root-absolute clubhouse station artwork. When omitted, the hub draws `icon`, so adding a game folder never requires a hub edit (CK-1); the hub names no game and holds no game-ID catalogue.
+- `hostPup` names the clubhouse pup who hosts the game, so the station can stand above that pup. The hub still names no game: the field is data in each game's own manifest. When 1–3 enabled games declare distinct hosts, each station takes a fixed slot above its host; a missing host, a duplicate host, or 4–6 games falls back to the even station row (§5).
 - `version` is the game's own data-schema version for values under `game:<id>:*`. It is independent of the platform storage `SCHEMA_VERSION` (§9) and the app semver (§14.6).
 - Manifests remain pure data: no side effects, no Phaser or DOM imports, and no throwing at module evaluation.
 - `fail(error)` routes a runtime failure to the napping screen. `test` exposes state, target rectangles, and step completion only in `VITE_E2E` builds.
@@ -154,13 +166,14 @@ export type GameTestAdapter = {
 ## 5. Hub and kid flow
 
 - Splash "tap to play" (unlocks browser audio) → clubhouse → tap a station → Lumi names the game → lazy-load screen → play → house button (fixed corner) returns home.
-- The clubhouse is a cut-paper-style room with Pip the geologist, Cog the inventor, and Sprout the biologist, plus one experiment station per enabled mini-game. The clubhouse is the v1 world; there is no separate world map.
+- The clubhouse is a cut-paper-style room with Pip the geologist, Cog the inventor, and Sprout the biologist, plus one experiment station per enabled mini-game. Each station stands above the pup who hosts it: the manifest names the host, a non-hosting pup fills the remaining slot, and a game without a host, a duplicate host, or more than three enabled games falls back to an even station row. The clubhouse is the v1 world; there is no separate world map.
 - Enabled stations glow and gently bounce. Disabled stations disappear entirely (no empty sockets or locks) and the remaining pups rearrange.
 - The Word Garden is a hub overlay opened from the garden hotspot. It shows the cards derived from `found` word exposures (§6.2).
 - The sticker wall is a separate celebration overlay. With 0 stars, tapping it shows exactly one gentle bilingual empty-state line, with no confetti and no cheer. With 1–3 stars, each tap plays one celebration. Repeated taps never create a fail state.
 - No reading required: icons, preview animations, and spoken narration.
 - Touch targets are at least 96×96 px with generous spacing.
 - Layout is landscape-first, 16:9 to 4:3, using Phaser `Scale.FIT` with letterboxing. Touch and mouse are both first-class.
+- Play surfaces render a 2560×1440 backing store (2× the 1280×720 design surface) with a 2× camera while all scene and guide coordinates stay in design units; SVG textures are rasterized at 2×, camera shake is halved, and no camera shake runs while a guide cue is active.
 - Soft hub music loops by default and is mutable in the parent area.
 
 ## 6. Guide and language system
@@ -220,7 +233,7 @@ Guidance loop, identical in every game:
 
 1. Introduce — Lumi says the line and softly glows the target.
 2. Prompt — after ~6 s without action, repeat the shorter line and pulse the target.
-3. Demonstrate — after ~12 s, a ghost hand shows the tap/drag gesture.
+3. Demonstrate — after ~12 s, a ghost hand shows the gesture: a tap, a drag, or, for a `hold` prompt, a press-and-wait animation.
 4. Never stuck — after the demo, non-critical steps auto-advance with a cheer; critical steps keep waiting (BR-8).
 
 A game declares a step with `guide.prompt({ id, target, action, dragTo, line, wordIds, critical })` and the engine resolves it when the kid performs the action. Games may also call `guide.say`, `guide.celebrate`, `guide.word`, and `guide.cancelAll`.
@@ -306,6 +319,7 @@ Each game folder contains `design.md`, `business-rules.md`, `use-cases.md`, and 
 - The service worker precaches the shell, hub, and both games; the app is fully playable offline after the first load.
 - PWA updates are offered only in the parent area and applied only after parent confirmation, never mid-play. The running version and update state are visible in the About tab (§8, §14.8).
 - Performance baselines are measured, not assumed (CK-58): cold start under 3 seconds on a mid-range tablet and 60 fps on play surfaces at the reference viewport. The Playwright performance spec records both measurements.
+- High-DPI rendering: `Scale.FIT` only CSS-stretches a fixed bitmap, so every play surface draws into a 2560×1440 backing store at a 2× camera zoom; textures are rasterized at 2× and effects convert absolute scales with `artScale`. Camera shake intensity is halved with `surfaceShakeIntensity` because Phaser scales shake by camera width and zoom, and no shake runs while a guide cue is active — the DOM overlay resolves cues from sprite bounds, so a shaking camera would slide the art out from under a cue. A 4K/Retina desktop may still be slightly soft; a dynamic device-pixel render scale is a V2 enhancement, not a design-resolution change.
 
 ## 12. Testing and success criteria
 
@@ -317,6 +331,7 @@ Automated:
   - the E2E-mode build (`npm run build:e2e` → `dist-e2e/` with `VITE_E2E=1`) for the canvas test bridge and deliberately broken `_fixtures-*` extensions.
 - Production discovery uses `[!_]*` globs, so `_fixtures-*` folders are E2E-only and never ship. A build-output assertion verifies `dist/` contains no fixture chunks and no test bridge.
 - Content lint test — bilingual completeness, ID resolution, no duplicate word IDs.
+- Rendering and hub geometry — TC-UI-01 verifies the 2× backing store while the CSS box still fits the stage, and TC-UI-02 verifies each station sits above its host pup for 1–3 games.
 - CI runs the full automated gate: install, typecheck, lint, `npm test`, build, `npm run build:e2e`, and `npm run test:e2e`. Post-deploy host probes (headers and MIME with `curl -I`, origin isolation, production smoke, rollback/newer-schema behavior) cannot run in CI and remain named manual gates (§14.6–§14.7).
 
 Manual:

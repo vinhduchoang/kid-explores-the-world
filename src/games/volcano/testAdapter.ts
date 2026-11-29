@@ -23,7 +23,7 @@ export type VolcanoTestStatus = 'loading' | 'playing' | 'complete';
 export type VolcanoTestSnapshot = {
   status: VolcanoTestStatus;
   stage: VolcanoStage;
-  stones: number;
+  pressure: number;
   waterDrops: number;
   canErupt: boolean;
   hasFlower: boolean;
@@ -44,7 +44,7 @@ export const loadingVolcanoSnapshot = (): VolcanoTestSnapshot => {
   return {
     status: 'loading',
     stage: state.stage,
-    stones: state.stones,
+    pressure: state.pressure,
     waterDrops: state.waterDrops,
     canErupt: canErupt(state),
     hasFlower: false,

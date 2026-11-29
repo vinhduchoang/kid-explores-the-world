@@ -16,7 +16,7 @@ vi.mock('phaser', () => ({
 
 import Phaser from 'phaser';
 
-import { createSurfacePolicy } from '../../platform/contract';
+import { createSurfacePolicy, renderSurfaceSize } from '../../platform/contract';
 import { VOLCANO_HEIGHT, VOLCANO_WIDTH } from './designSurface';
 import { VOLCANO_BACKGROUND, createVolcanoGameConfig } from './sceneConfig';
 
@@ -32,11 +32,14 @@ const inputConfigOf = (config: Phaser.Types.Core.GameConfig): Phaser.Types.Core.
 };
 
 describe('volcano Phaser config', () => {
-  it('uses the 1280x720 landscape base with letterboxing', () => {
+  it('uses the 1280x720 landscape design surface at a 2x backing store', () => {
     const config = createVolcanoGameConfig(parent(), scene());
+    const renderSize = renderSurfaceSize(VOLCANO_WIDTH, VOLCANO_HEIGHT);
 
-    expect(config.width).toBe(1280);
-    expect(config.height).toBe(720);
+    expect(config.width).toBe(renderSize.width);
+    expect(config.height).toBe(renderSize.height);
+    expect(config.width).toBe(2560);
+    expect(config.height).toBe(1440);
     expect(VOLCANO_WIDTH).toBe(1280);
     expect(VOLCANO_HEIGHT).toBe(720);
   });

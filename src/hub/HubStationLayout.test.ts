@@ -7,128 +7,189 @@ import {
   PUP_IDS,
   stationForGame,
   type HubLayout,
+  type LayoutGame,
+  type PupId,
 } from './HubStationLayout';
 
 /**
  * The hub layout is the only testable half of the Phaser clubhouse (the scene
  * needs a real canvas). These tests pin the behaviour CK-24 relies on: one
  * station per enabled game in catalogue order, three pups that rearrange when
- * the station set changes, no placeholder sockets, and 96 px+ targets.
+ * the station set changes, host-over-station alignment, the even-row fallback,
+ * no placeholder sockets, and 96 px+ targets.
  */
 
-const game = (id: string): { id: string } => ({ id });
+const game = (id: string, hostPup?: PupId): LayoutGame => ({ id, hostPup });
 
-const games = (...ids: string[]): Array<{ id: string }> => ids.map(game);
+const pupOf = (layout: HubLayout, id: PupId) => layout.pups.find((pup) => pup.id === id);
 
-const stationXs = (layout: HubLayout): number[] => layout.stations.map((station) => station.x);
-
-const pupXs = (layout: HubLayout): Array<[string, number]> =>
-  layout.pups.map((pup) => [pup.id, pup.x]);
+const stationOf = (layout: HubLayout, gameId: string) =>
+  layout.stations.find((station) => station.gameId === gameId);
 
 const withinRoom = (value: number, size: number): boolean => value >= 0 && value <= size;
 
-describe('computeHubLayout stations', () => {
+const expectHostAligns = (layout: HubLayout, gameId: string, hostPup: PupId): void => {
+  expect(stationOf(layout, gameId)?.x, gameId).toBe(pupOf(layout, hostPup)?.x);
+};
+
+describe('computeHubLayout aligned mode', () => {
+  it('centres the station and host when one game is enabled', () => {
+    const layout = computeHubLayout([game('volcano', 'pip')]);
+
+    expect(layout.stations.map((station) => station.gameId)).toEqual(['volcano']);
+    expect(stationOf(layout, 'volcano')?.x).toBe(640);
+    expect(layout.pups).toEqual([
+      { id: 'cog', x: 320, y: 668 },
+      { id: 'pip', x: 640, y: 668 },
+      { id: 'sprout', x: 960, y: 668 },
+    ]);
+    expectHostAligns(layout, 'volcano', 'pip');
+  });
+
+  it('puts two hosts on the outer slots in catalogue order with the non-host between', () => {
+    const layout = computeHubLayout([game('teach-cog', 'cog'), game('volcano', 'pip')]);
+
+    expect(layout.stations.map((station) => station.gameId)).toEqual(['teach-cog', 'volcano']);
+    expect(layout.stations.map((station) => station.x)).toEqual([320, 960]);
+    expect(layout.pups).toEqual([
+      { id: 'cog', x: 320, y: 668 },
+      { id: 'sprout', x: 640, y: 668 },
+      { id: 'pip', x: 960, y: 668 },
+    ]);
+    expectHostAligns(layout, 'teach-cog', 'cog');
+    expectHostAligns(layout, 'volcano', 'pip');
+  });
+
+  it('fills all three slots when all three hosts are declared', () => {
+    const layout = computeHubLayout([
+      game('volcano', 'pip'),
+      game('teach-cog', 'cog'),
+      game('garden', 'sprout'),
+    ]);
+
+    expect(layout.stations.map((station) => station.gameId)).toEqual([
+      'volcano',
+      'teach-cog',
+      'garden',
+    ]);
+    expect(layout.stations.map((station) => station.x)).toEqual([320, 640, 960]);
+    expect(layout.pups).toEqual([
+      { id: 'pip', x: 320, y: 668 },
+      { id: 'cog', x: 640, y: 668 },
+      { id: 'sprout', x: 960, y: 668 },
+    ]);
+    expectHostAligns(layout, 'volcano', 'pip');
+    expectHostAligns(layout, 'teach-cog', 'cog');
+    expectHostAligns(layout, 'garden', 'sprout');
+  });
+
+  it('keeps every station in catalogue order regardless of input order', () => {
+    const layout = computeHubLayout([game('volcano', 'pip'), game('teach-cog', 'cog')]);
+
+    expect(layout.stations.map((station) => station.gameId)).toEqual(['volcano', 'teach-cog']);
+    expect(layout.stations.map((station) => station.x)).toEqual([320, 960]);
+  });
+
+  it('is deterministic for the same catalogue', () => {
+    const games = [game('teach-cog', 'cog'), game('volcano', 'pip')];
+
+    expect(computeHubLayout(games)).toEqual(computeHubLayout(games));
+  });
+});
+
+describe('computeHubLayout fallback row', () => {
   it('has no station when no game is enabled', () => {
     expect(computeHubLayout([]).stations).toEqual([]);
   });
 
-  it.each([1, 2, 3])('places %i enabled game(s) deterministically in catalogue order', (count) => {
-    const enabled = games('volcano', 'teach-cog', 'future-lab').slice(0, count);
-    const first = computeHubLayout(enabled);
-    const second = computeHubLayout(enabled);
+  it('falls back when a game has no host', () => {
+    const layout = computeHubLayout([game('volcano', 'pip'), game('teach-cog')]);
 
-    expect(second).toEqual(first);
-    expect(first.stations.map((station) => station.gameId)).toEqual(enabled.map((entry) => entry.id));
+    // The old even row centres the two stations; the aligned slots would be
+    // 320/960. The fallback is the deliberate contract for a missing host.
+    expect(layout.stations.map((station) => station.x)).toEqual([352, 928]);
+    expect(layout.pups.map((pup) => pup.x)).toEqual([310, 640, 970]);
   });
 
-  it('keeps catalogue order when the input order differs', () => {
-    const layout = computeHubLayout(games('teach-cog', 'volcano'));
+  it('falls back when two games declare the same host', () => {
+    const layout = computeHubLayout([game('one', 'pip'), game('two', 'pip')]);
 
-    expect(layout.stations.map((station) => station.gameId)).toEqual(['teach-cog', 'volcano']);
-    expect(layout.stations[0].x).toBeLessThan(layout.stations[1].x);
+    expect(layout.stations.map((station) => station.x)).toEqual([352, 928]);
   });
 
-  it('gives every enabled station a unique, in-room, 96 px+ target', () => {
-    for (const count of [1, 2, 3, 4, 5, 6]) {
-      const layout = computeHubLayout(games('a', 'b', 'c', 'd', 'e', 'f').slice(0, count));
-      const xs = stationXs(layout);
+  it('supports four to six stations with 96 px+ targets and no overlap', () => {
+    for (const count of [4, 5, 6]) {
+      const games = ['a', 'b', 'c', 'd', 'e', 'f']
+        .slice(0, count)
+        .map((id) => game(id));
+      const layout = computeHubLayout(games);
+      const { stations } = layout;
 
-      expect(new Set(xs).size).toBe(count);
-      for (const station of layout.stations) {
+      expect(stations).toHaveLength(count);
+      for (const [index, station] of stations.entries()) {
         expect(withinRoom(station.x, HUB_WIDTH)).toBe(true);
         expect(withinRoom(station.y, HUB_HEIGHT)).toBe(true);
         expect(station.width).toBeGreaterThanOrEqual(96);
         expect(station.height).toBeGreaterThanOrEqual(96);
+        if (index > 0) {
+          const previous = stations[index - 1];
+          expect(station.x - previous.x).toBeGreaterThanOrEqual(previous.width);
+        }
       }
     }
-  });
-
-  it('distributes stations evenly with non-overlapping hit areas', () => {
-    for (const count of [2, 3, 4, 5, 6]) {
-      const layout = computeHubLayout(games('a', 'b', 'c', 'd', 'e', 'f').slice(0, count));
-      const { stations } = layout;
-      const spacing = stations[1].x - stations[0].x;
-
-      for (let index = 1; index < stations.length; index += 1) {
-        const previous = stations[index - 1];
-        const current = stations[index];
-        // Centres are rounded to whole game pixels, so equal slots may differ by 1.
-        expect(Math.abs(current.x - previous.x - spacing)).toBeLessThanOrEqual(1);
-        expect(current.x - previous.x).toBeGreaterThanOrEqual(previous.width);
-      }
-    }
-  });
-
-  it('has no station for a disabled game and moves the remaining ones', () => {
-    const both = computeHubLayout(games('volcano', 'teach-cog'));
-    const onlyVolcano = computeHubLayout(games('volcano'));
-
-    expect(stationForGame(both, 'teach-cog')).toBeDefined();
-    expect(stationForGame(onlyVolcano, 'teach-cog')).toBeUndefined();
-    expect(stationForGame(onlyVolcano, 'volcano')).toBeDefined();
-    expect(stationForGame(onlyVolcano, 'volcano')?.x).not.toBe(stationForGame(both, 'volcano')?.x);
   });
 });
 
-describe('computeHubLayout pups', () => {
-  it('always places Pip, Cog, and Sprout in identity order', () => {
-    for (const enabled of [[], games('volcano'), games('volcano', 'teach-cog')]) {
-      const layout = computeHubLayout(enabled);
+describe('computeHubLayout invariants', () => {
+  const catalogues: ReadonlyArray<readonly LayoutGame[]> = [
+    [],
+    [game('volcano', 'pip')],
+    [game('teach-cog', 'cog'), game('volcano', 'pip')],
+    [game('volcano', 'pip'), game('teach-cog', 'cog'), game('garden', 'sprout')],
+    [game('one'), game('two')],
+    ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => game(id)),
+  ];
 
-      expect(layout.pups).toHaveLength(3);
-      expect(layout.pups.map((pup) => pup.id)).toEqual([...PUP_IDS]);
+  it('always places exactly Pip, Cog, and Sprout', () => {
+    for (const games of catalogues) {
+      const ids = computeHubLayout(games).pups.map((pup) => pup.id);
+
+      expect(ids.toSorted()).toEqual([...PUP_IDS].toSorted());
+      expect(new Set(ids).size).toBe(3);
+    }
+  });
+
+  it('keeps every pup and station inside the room', () => {
+    for (const games of catalogues) {
+      const layout = computeHubLayout(games);
+      for (const pup of layout.pups) {
+        expect(withinRoom(pup.x, HUB_WIDTH), pup.id).toBe(true);
+        expect(withinRoom(pup.y, HUB_HEIGHT), pup.id).toBe(true);
+      }
+      for (const station of layout.stations) {
+        expect(withinRoom(station.x, HUB_WIDTH), station.gameId).toBe(true);
+        expect(withinRoom(station.y, HUB_HEIGHT), station.gameId).toBe(true);
+        expect(withinRoom(station.x + station.width / 2, HUB_WIDTH), station.gameId).toBe(true);
+        expect(withinRoom(station.x - station.width / 2, HUB_WIDTH), station.gameId).toBe(true);
+      }
     }
   });
 
   it('rearranges the pups whenever the station set changes', () => {
     const empty = computeHubLayout([]);
-    const one = computeHubLayout(games('volcano'));
-    const two = computeHubLayout(games('volcano', 'teach-cog'));
-    const three = computeHubLayout(games('a', 'b', 'c'));
+    const one = computeHubLayout([game('volcano', 'pip')]);
+    const two = computeHubLayout([game('teach-cog', 'cog'), game('volcano', 'pip')]);
 
-    const positions = [empty, one, two, three].map(pupXs);
+    const placements = [empty, one, two].map((layout) => layout.pups);
 
-    expect(positions[0]).not.toEqual(positions[1]);
-    expect(positions[1]).not.toEqual(positions[2]);
-    expect(positions[2]).not.toEqual(positions[3]);
-  });
-
-  it('keeps the pups horizontally separated and inside the room', () => {
-    const layout = computeHubLayout(games('a', 'b', 'c', 'd', 'e', 'f'));
-    const xs = layout.pups.map((pup) => pup.x);
-
-    expect(new Set(xs).size).toBe(3);
-    expect(xs[0]).toBeLessThan(xs[1]);
-    expect(xs[1]).toBeLessThan(xs[2]);
-    for (const x of xs) {
-      expect(withinRoom(x, HUB_WIDTH)).toBe(true);
-    }
+    expect(placements[0]).not.toEqual(placements[1]);
+    expect(placements[1]).not.toEqual(placements[2]);
   });
 });
 
 describe('stationForGame', () => {
   it('returns the placement for an enabled game and nothing for an unknown one', () => {
-    const layout = computeHubLayout(games('volcano'));
+    const layout = computeHubLayout([game('volcano', 'pip')]);
 
     expect(stationForGame(layout, 'volcano')?.gameId).toBe('volcano');
     expect(stationForGame(layout, 'unknown-lab')).toBeUndefined();

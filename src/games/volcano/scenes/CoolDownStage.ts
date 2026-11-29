@@ -12,7 +12,7 @@ import { CELEBRATE_STEP, COOL_STEPS, REPLAY_STEP } from '../content/steps';
 import { addWater } from '../logic';
 import { setDragEnabled } from './art';
 import { burstConfetti } from './confetti';
-import { absorbWater, playCoolDown } from './effects';
+import { absorbWater, playCoolDown } from './coolingEffects';
 import { resetVisuals } from './resetVisuals';
 import type { VolcanoStageKit } from './stageKit';
 
@@ -45,7 +45,9 @@ export const runCoolDownStage = async (kit: VolcanoStageKit): Promise<CoolDownOu
   const celebrated = await kit.waitForTapStep(CELEBRATE_STEP, flower);
   if (!celebrated) return 'cancelled';
 
-  burstConfetti(kit.scene, kit.art.confetti, { x: flower.x, y: flower.y });
+  burstConfetti(kit.scene, kit.art.confetti, { x: flower.x, y: flower.y }, {
+    reducedMotion: kit.reducedMotion,
+  });
   kit.host.guide.celebrate();
 
   const replayRequested = await kit.waitForTapStep(REPLAY_STEP, flower);

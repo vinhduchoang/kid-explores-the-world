@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties, type JSX } from 'react';
 
 import './guide.css';
 
-import type { TargetRect } from '../contract';
+import type { GuidePrompt, TargetRect } from '../contract';
 import { resolveRect } from '../contract';
 import { BilingualText } from '../content/BilingualText';
 import { layoutCelebrationPieces } from './celebration';
@@ -77,14 +77,16 @@ const PulseRing = ({ target, pulseKey }: { target: GuideTarget; pulseKey: number
   );
 };
 
-/** The ghost hand: a drag animation to `dragTo`, or a tap gesture on the target. */
+/** The ghost hand: a drag to `dragTo`, a press-and-wait for hold, or a tap. */
 const GhostHand = ({
   target,
   dragTo,
+  action,
   ghostKey,
 }: {
   target: GuideTarget;
   dragTo?: GuideTarget;
+  action: GuidePrompt['action'];
   ghostKey: number;
 }): JSX.Element | null => {
   const from = useResolvedRect(target, ghostKey);
@@ -104,7 +106,9 @@ const GhostHand = ({
 
   return (
     <div
-      className={`guide-ghost${destination ? ' guide-ghost--drag' : ''}`}
+      className={`guide-ghost${destination ? ' guide-ghost--drag' : ''}${
+        !destination && action === 'hold' ? ' guide-ghost--hold' : ''
+      }`}
       data-testid="guide-ghost"
       style={style}
     >
@@ -161,7 +165,13 @@ export const GuideOverlay = (): JSX.Element => {
 
       {pulse ? <PulseRing key={pulse.key} target={pulse.target} pulseKey={pulse.key} /> : null}
       {ghost ? (
-        <GhostHand key={ghost.key} target={ghost.target} dragTo={ghost.dragTo} ghostKey={ghost.key} />
+        <GhostHand
+          key={ghost.key}
+          target={ghost.target}
+          dragTo={ghost.dragTo}
+          action={ghost.action}
+          ghostKey={ghost.key}
+        />
       ) : null}
       <CheerBurst cheerKey={cheerKey} />
     </div>

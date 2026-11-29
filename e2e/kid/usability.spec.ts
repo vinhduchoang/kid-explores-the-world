@@ -1,7 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import { TEACH_LINES } from '../../src/games/teach-cog/content/lines';
 import { TEACH_TOYS } from '../../src/games/teach-cog/content/steps';
+import { renderSurfaceSize } from '../../src/platform/contract';
 import {
   DEFAULT_PIN,
   VIEWPORT_16X9,
@@ -21,8 +22,7 @@ import {
   seedLaunchProfileAndReload,
   waitForGuideLine,
 } from '../support/kidFlow';
-import { enableTouchEmulation, touchDrag } from '../support/kidInput';
-import { dragWithMouse } from '../support/pointerDrag';
+import { enableTouchEmulation, mouseHold, touchHold } from '../support/kidInput';
 import { nextFrames } from '../support/pollUntil';
 import { returnHome, stationIds } from '../support/navigation';
 import { dragTeachToy, teachState } from '../support/kidTeachCog';
@@ -53,6 +53,20 @@ import { volcanoState, waitForVolcanoStep } from '../support/kidVolcano';
 
 test.describe.configure({ timeout: 120_000 });
 
+/** A hold long enough to fill the 2.4 s pressure gauge with margin. */
+const PRESSURE_HOLD_MS = 2_800;
+
+/**
+ * Skips the pressure word cards and runs the automatic eruption on the way to
+ * the first water prompt.
+ *
+ * A completed pressure stage opens a modal word card, so a lane that wants to
+ * leave through the home button must first settle the stage's cards.
+ */
+const settlePressureStage = async (page: Page): Promise<void> => {
+  await waitForVolcanoStep(page, 'cool-water-1');
+};
+
 test('every visible control meets the minimum touch target on splash, hub, tabs, and games', async ({
   page,
 }) => {
@@ -82,7 +96,7 @@ test('every visible control meets the minimum touch target on splash, hub, tabs,
   for (const gameId of LAUNCH_GAME_IDS) {
     await launchGame(page, gameId);
     if (gameId === 'volcano') {
-      await waitForVolcanoStep(page, 'heat-stone-1');
+      await waitForVolcanoStep(page, 'pressure');
     } else {
       await waitForGuideLine(page, TEACH_LINES['teach-red'].display);
     }
@@ -99,7 +113,7 @@ test('every visible control meets the minimum touch target on splash, hub, tabs,
   }
 });
 
-test('touch emulation and the mouse each complete a Volcano stone drag', async ({
+test('touch emulation and the mouse each complete a Volcano pump hold', async ({
   page,
   browserName,
 }) => {
@@ -115,23 +129,24 @@ test('touch emulation and the mouse each complete a Volcano stone drag', async (
     await openClubhouse(page);
 
     await enterGame(page, 'volcano');
-    await waitForVolcanoStep(page, 'heat-stone-1');
-    await dragWithMouse(page, await getTargetRect(page, 'stone-1'), await getTargetRect(page, 'magma'));
-    await expect.poll(async () => (await volcanoState(page)).stones, { timeout: 5_000 }).toBe(1);
+    await waitForVolcanoStep(page, 'pressure');
+    await mouseHold(page, await getTargetRect(page, 'pump'), PRESSURE_HOLD_MS);
+    await expect
+      .poll(async () => (await volcanoState(page)).pressure, { timeout: 5_000 })
+      .toBe(100);
+    await settlePressureStage(page);
 
-    // A fresh mount resets the stone, so the touch drag proves the same step.
+    // A fresh mount resets the gauge, so the touch hold proves the same step.
     await returnHome(page);
     await launchGame(page, 'volcano');
-    await waitForVolcanoStep(page, 'heat-stone-1');
-    // The drag dispatches through the caller-owned session, so emulation stays
+    await waitForVolcanoStep(page, 'pressure');
+    // The hold dispatches through the caller-owned session, so emulation stays
     // on for the whole touch lane instead of being switched off by the helper.
-    await touchDrag(
-      page,
-      await getTargetRect(page, 'stone-1'),
-      await getTargetRect(page, 'magma'),
-      touchSession,
-    );
-    await expect.poll(async () => (await volcanoState(page)).stones, { timeout: 5_000 }).toBe(1);
+    await touchHold(page, await getTargetRect(page, 'pump'), PRESSURE_HOLD_MS, touchSession);
+    await expect
+      .poll(async () => (await volcanoState(page)).pressure, { timeout: 5_000 })
+      .toBe(100);
+    await settlePressureStage(page);
   } finally {
     await touchSession.detach();
   }
@@ -141,21 +156,31 @@ test('the Phaser surface fits with letterboxing and survives a resize', async ({
   await seedLaunchProfileAndReload(page);
   await openClubhouse(page);
   await enterGame(page, 'volcano');
-  await waitForVolcanoStep(page, 'heat-stone-1');
+  await waitForVolcanoStep(page, 'pressure');
 
   await setViewport(page, VIEWPORT_4X3);
   await nextFrames(page, 2);
   const narrow = await gameCanvasBox(page);
   expect(narrow.width / narrow.height).toBeCloseTo(16 / 9, 1);
   expect(narrow.height).toBeLessThan(VIEWPORT_4X3.height);
-  await expectTargetInsideCanvas(page, 'stone-1', narrow);
+  await expectTargetInsideCanvas(page, 'pump', narrow);
 
   await setViewport(page, VIEWPORT_16X9);
   await nextFrames(page, 2);
   const wide = await gameCanvasBox(page);
   expect(wide.width / wide.height).toBeCloseTo(16 / 9, 1);
   expect(wide.height).toBeCloseTo(VIEWPORT_16X9.height, 0);
-  await expectTargetInsideCanvas(page, 'stone-1', wide);
+  await expectTargetInsideCanvas(page, 'pump', wide);
+
+  // The CSS box fits the stage while the backing store is the 2x supersample.
+  const backing = await page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>(
+      '.game-screen[data-game-id="volcano"] canvas',
+    );
+    return canvas === null ? null : { width: canvas.width, height: canvas.height };
+  });
+  expect(backing).toEqual(renderSurfaceSize(1280, 720));
+
   await expect(page.locator('.game-screen[data-game-id="volcano"]')).toHaveAttribute(
     'data-game-status',
     'mounted',
@@ -169,16 +194,19 @@ test('opening steps use narration and a visual target, with no text entry', asyn
   await openClubhouse(page);
 
   await launchGame(page, 'volcano');
-  await waitForVolcanoStep(page, 'heat-stone-1');
+  await waitForVolcanoStep(page, 'pressure');
   const volcanoLine = (await readGuideState(page)).line;
   expect(volcanoLine?.display.trim().length ?? 0).toBeGreaterThan(0);
   expect(volcanoLine?.mother.trim().length ?? 0).toBeGreaterThan(0);
   await expectRectsMeetTouchTarget(
-    await bridgeTargetRects(page, ['stone-1']),
+    await bridgeTargetRects(page, ['pump']),
     'volcano opening target',
   );
-  await dragWithMouse(page, await getTargetRect(page, 'stone-1'), await getTargetRect(page, 'magma'));
-  await expect.poll(async () => (await volcanoState(page)).stones, { timeout: 5_000 }).toBe(1);
+  await mouseHold(page, await getTargetRect(page, 'pump'), PRESSURE_HOLD_MS);
+  await expect
+    .poll(async () => (await volcanoState(page)).pressure, { timeout: 5_000 })
+    .toBe(100);
+  await settlePressureStage(page);
   await returnHome(page);
 
   await launchGame(page, 'teach-cog');

@@ -93,6 +93,13 @@ describe('parseManifest', () => {
     expect(parseManifest(manifestWith({ extra: true })).ok).toBe(false);
   });
 
+  it('accepts a known host pup and rejects an unknown one', () => {
+    expect(parseManifest(manifestWith({ hostPup: 'pip' })).ok).toBe(true);
+    expect(parseManifest(manifestWith({ hostPup: 'cog' })).ok).toBe(true);
+    expect(parseManifest(manifestWith({ hostPup: 'sprout' })).ok).toBe(true);
+    expect(rejectedFields(manifestWith({ hostPup: 'luna' }))).toContain('hostPup');
+  });
+
   it('never throws for values that are not objects', () => {
     for (const value of [null, undefined, 'manifest', 42, []]) {
       expect(() => parseManifest(value)).not.toThrow();

@@ -133,6 +133,23 @@ describe('GuideOverlay', () => {
     expect(ghost.style.getPropertyValue('--ghost-dy')).toBe('0px');
   });
 
+  it('holds the ghost hand on the target for a hold prompt', () => {
+    const { guide } = renderGuideTree();
+
+    act(() => {
+      guide.prompt({ id: 'hold', target: TARGET, action: 'hold', line: GUIDE_LINE, critical: true });
+    });
+    act(() => {
+      vi.advanceTimersByTime(GUIDE_DEMO_DELAY_MS);
+    });
+
+    const ghost = screen.getByTestId('guide-ghost');
+    expect(ghost).toHaveClass('guide-ghost--hold');
+    expect(ghost).not.toHaveClass('guide-ghost--drag');
+    expect(ghost.style.getPropertyValue('--ghost-dx')).toBe('0px');
+    expect(ghost.style.getPropertyValue('--ghost-dy')).toBe('0px');
+  });
+
   it('clears the previous step cues when the next prompt starts', () => {
     const { guide } = renderGuideTree();
 

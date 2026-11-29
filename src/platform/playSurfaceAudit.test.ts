@@ -34,6 +34,16 @@ const findUpdateAllocations = (source: string): string[] =>
     ALLOCATION_PATTERNS.filter((pattern) => pattern.test(body)).map((pattern) => pattern.source),
   );
 
+/** The three play surfaces that must keep the 2× camera over the design view. */
+const CAMERA_SCENE_FILES = [
+  'src/games/volcano/scenes/VolcanoScene.ts',
+  'src/games/teach-cog/scenes/TeachScene.ts',
+  'src/hub/ClubhouseScene.ts',
+] as const;
+
+/** A scene that installs the shared 2× camera on its main camera. */
+const APPLIES_SURFACE_CAMERA = /\bapplySurfaceCamera\s*\(\s*this\.cameras\.main\b/;
+
 describe('per-frame allocation audit', () => {
   it('scans every game scene folder and the clubhouse scene', () => {
     const files = sceneFiles();
@@ -80,5 +90,17 @@ describe('per-frame allocation audit', () => {
     ].join('\n');
 
     expect(findUpdateAllocations(mutating)).toEqual([]);
+  });
+});
+
+describe('play-surface camera audit', () => {
+  it.each(CAMERA_SCENE_FILES)('%s applies the shared 2x surface camera', (path) => {
+    expect(stripSourceComments(readRepoFile(path))).toMatch(APPLIES_SURFACE_CAMERA);
+  });
+
+  it('flags a scene that renders without the shared camera', () => {
+    const source = 'class Demo {\n  create() {\n    this.add.image(0, 0, "lava");\n  }\n}';
+
+    expect(source).not.toMatch(APPLIES_SURFACE_CAMERA);
   });
 });

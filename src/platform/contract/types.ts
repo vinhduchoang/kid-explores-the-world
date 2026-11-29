@@ -30,6 +30,9 @@ export type LanguageCode = 'en' | 'vi';
 /** The four guarded screens of the shell state machine; there is no router. */
 export type Screen = 'splash' | 'hub' | 'game' | 'parent';
 
+/** The three clubhouse pups, in their fixed identity order. */
+export type PupId = 'pip' | 'cog' | 'sprout';
+
 /**
  * A game's stable identity and catalogue metadata.
  *
@@ -48,6 +51,12 @@ export type GameManifest = {
    * means the hub draws `icon`, so a new game folder needs no hub edit.
    */
   stationArt?: string;
+  /**
+   * Optional clubhouse host pup. When every enabled game declares a distinct
+   * host (and at most three games are enabled), the hub places each station
+   * above its host; otherwise it falls back to the even station row.
+   */
+  hostPup?: PupId;
   /** Accent colour used by the hub station and parent rows. */
   accent: string;
   /** The game's own data-schema version for values under `game:<id>:*`. */

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { HEAT_STEPS } from '../../src/games/volcano/content/steps';
+import { PRESSURE_STEP } from '../../src/games/volcano/content/steps';
 import type { VolcanoTestSnapshot } from '../../src/games/volcano/testAdapter';
 import { storageFallbackWarning } from '../../src/platform/content/ui-strings';
 import {
@@ -38,8 +38,8 @@ import { getProfile, getStorageStatus } from './platformBridge';
 const volcanoSnapshot = async (page: Page): Promise<VolcanoTestSnapshot | null> =>
   (await getGameState(page, 'volcano')) as VolcanoTestSnapshot | null;
 
-/** Waits until the given heat step is the active one, then completes it. */
-const completeHeatStep = async (page: Page, stepId: string): Promise<void> => {
+/** Waits until the given pressure step is the active one, then completes it. */
+const completePressureStep = async (page: Page, stepId: string): Promise<void> => {
   await expect
     .poll(async () => (await volcanoSnapshot(page))?.activeStepIds ?? [])
     .toContain(stepId);
@@ -55,9 +55,7 @@ test('a star earned in play survives a reload and shows in Progress', async ({ p
   await waitForBridge(page);
   await launchGame(page, 'volcano');
 
-  for (const step of HEAT_STEPS) {
-    await completeHeatStep(page, step.id);
-  }
+  await completePressureStep(page, PRESSURE_STEP.id);
   await expect.poll(async () => (await getProfile(page)).stars.volcano).toBe(1);
   // Wait for the durable write, not the in-memory copy, before reloading.
   await expect

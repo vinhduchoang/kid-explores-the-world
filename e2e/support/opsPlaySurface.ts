@@ -4,7 +4,7 @@ import { gameRectToViewport } from '../../src/platform/contract/geometry';
 import type { TargetRect } from '../../src/platform/contract/types';
 import { canvasViewportRect } from './canvasViewport';
 import { skipOpenWordCard } from './kidFlow';
-import { DESIGN_SURFACE } from './pointerGeometry';
+import { centreOf, DESIGN_SURFACE } from './pointerGeometry';
 import { dragWithMouse } from './pointerDrag';
 
 /**
@@ -49,6 +49,21 @@ export const dragGameTarget = async (
   const start = await gameTargetRect(page, gameId, from);
   const end = await gameTargetRect(page, gameId, to);
   await dragWithMouse(page, start, end, { framePacing: 'game-loop' });
+};
+
+/** Holds one authored game target with the mouse for `holdMs`, then releases. */
+export const holdGameTarget = async (
+  page: Page,
+  gameId: string,
+  target: TargetRect,
+  holdMs: number,
+): Promise<void> => {
+  const rect = await gameTargetRect(page, gameId, target);
+  const point = centreOf(rect);
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down();
+  await page.waitForTimeout(holdMs);
+  await page.mouse.up();
 };
 
 /**

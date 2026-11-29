@@ -1,6 +1,44 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSurfacePolicy } from './phaserSurface';
+import {
+  SURFACE_RENDER_SCALE,
+  applySurfaceCamera,
+  artScale,
+  createSurfacePolicy,
+  renderSurfaceSize,
+  surfaceShakeIntensity,
+} from './phaserSurface';
+
+describe('surface render scale', () => {
+  it('renders the backing store at twice the design surface', () => {
+    expect(SURFACE_RENDER_SCALE).toBe(2);
+    expect(renderSurfaceSize(1280, 720)).toEqual({ width: 2560, height: 1440 });
+  });
+
+  it('converts design scale and shake to render values', () => {
+    expect(artScale(1)).toBe(0.5);
+    expect(artScale(0.35)).toBe(0.175);
+    expect(surfaceShakeIntensity(0.012)).toBe(0.006);
+  });
+
+  it('zooms and centres the camera so the visible world is the design surface', () => {
+    const calls: string[] = [];
+    const camera = {
+      setZoom: (value: number) => {
+        calls.push(`zoom:${value}`);
+        return camera;
+      },
+      centerOn: (x: number, y: number) => {
+        calls.push(`center:${x},${y}`);
+        return camera;
+      },
+    };
+
+    applySurfaceCamera(camera, 1280, 720);
+
+    expect(calls).toEqual(['zoom:2', 'center:640,360']);
+  });
+});
 
 describe('createSurfacePolicy', () => {
   it('pins the shared letterbox, no-audio and no-window-events policy', () => {

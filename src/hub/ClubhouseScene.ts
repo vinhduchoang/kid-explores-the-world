@@ -1,6 +1,10 @@
 import Phaser from 'phaser';
 
-import type { GameManifest } from '../platform/contract';
+import {
+  applySurfaceCamera,
+  renderSurfaceSize,
+  type GameManifest,
+} from '../platform/contract';
 import { releaseClubhouseResources } from './clubhouseTeardown';
 import {
   computeHubLayout,
@@ -45,13 +49,17 @@ const PUP_PATHS: Record<PupId, string> = {
   sprout: `${HUB_ASSET_ROOT}sprout.svg`,
 };
 
-/** Authored image sizes; `load.svg` rasterizes each at its display size. */
+/** Authored display sizes; each SVG is rasterized at `surfaceRenderSize` of these. */
 const ROOM_SIZE = { width: HUB_WIDTH, height: HUB_HEIGHT };
 const PUP_SIZE = { width: 150, height: 188 };
 const STATION_ART_SIZE = { width: 256, height: 220 };
 const STATION_ICON_SIZE = { width: 220, height: 220 };
 const STATION_BASE_SIZE = { width: 256, height: 160 };
 const STATION_BASE_RATIO = 160 / 256;
+
+/** The 2x raster size for one authored display size. */
+const loadSize = (size: { width: number; height: number }): { width: number; height: number } =>
+  renderSurfaceSize(size.width, size.height);
 
 /** Pixel height of the gentle station bounce. */
 const BOUNCE_HEIGHT = 10;
@@ -83,16 +91,20 @@ export class ClubhouseScene extends Phaser.Scene {
   }
 
   preload(): void {
-    this.load.svg(ROOM_TEXTURE, `${HUB_ASSET_ROOT}clubhouse-room.svg`, ROOM_SIZE);
+    this.load.svg(ROOM_TEXTURE, `${HUB_ASSET_ROOT}clubhouse-room.svg`, loadSize(ROOM_SIZE));
     for (const pupId of PUP_IDS) {
-      this.load.svg(PUP_TEXTURES[pupId], PUP_PATHS[pupId], PUP_SIZE);
+      this.load.svg(PUP_TEXTURES[pupId], PUP_PATHS[pupId], loadSize(PUP_SIZE));
     }
-    this.load.svg(STATION_BASE_TEXTURE, `${HUB_ASSET_ROOT}station-base.svg`, STATION_BASE_SIZE);
+    this.load.svg(
+      STATION_BASE_TEXTURE,
+      `${HUB_ASSET_ROOT}station-base.svg`,
+      loadSize(STATION_BASE_SIZE),
+    );
     for (const manifest of this.options.enabledGames) {
       this.load.svg(
         stationTextureKey(manifest.id),
         stationArtPath(manifest),
-        stationArtSize(manifest),
+        loadSize(stationArtSize(manifest)),
       );
     }
   }
@@ -100,10 +112,13 @@ export class ClubhouseScene extends Phaser.Scene {
   create(): void {
     // A restarted scene instance reuses this flag; re-arm cleanup for the run.
     this.shuttingDown = false;
+    applySurfaceCamera(this.cameras.main, HUB_WIDTH, HUB_HEIGHT);
     const layout = computeHubLayout(this.options.enabledGames);
     // Static scenery needs no reference: scene shutdown destroys it with the
     // display list. Only objects with tweens or input need explicit cleanup.
-    this.add.image(HUB_WIDTH / 2, HUB_HEIGHT / 2, ROOM_TEXTURE);
+    this.add
+      .image(HUB_WIDTH / 2, HUB_HEIGHT / 2, ROOM_TEXTURE)
+      .setDisplaySize(HUB_WIDTH, HUB_HEIGHT);
     this.drawStations(layout);
     this.drawPups(layout);
     // A scene stop emits SHUTDOWN; `game.destroy` emits only DESTROY

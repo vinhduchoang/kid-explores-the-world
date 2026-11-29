@@ -1,10 +1,11 @@
 # Volcano Lab — Business Rules
 
-Game-specific rules for Volcano Lab. Platform-wide rules (BR-1–BR-24) live in [the platform business rules](../../features/science-pups-platform/business-rules.md) and are not repeated here.
+Game-specific rules for Volcano Lab. Platform-wide rules (BR-1–BR-25) live in [the platform business rules](../../features/science-pups-platform/business-rules.md) and are not repeated here.
 
-- **BR-VOL-1 — Fixed stage order.** A play follows heat → eruption → cool-down; each stage completes before the next begins.
-- **BR-VOL-2 — Heat stage.** Dragging hot stones into the magma chamber brightens the magma, raises bubbles, and completes the heat stage.
-- **BR-VOL-3 — Eruption stage.** The pulsing tap/hold control triggers the eruption and awards the eruption star; the eruption shows screen shake, smoke, lava fountains, flowing lava, and a confetti cheer, with word moments for "volcano", "lava", and "boom".
-- **BR-VOL-4 — Cool-down stage.** Dragging water drops onto the lava makes it hiss and darken into rock, sprouts a flower, and awards the cool-down star.
+- **BR-VOL-1 — Fixed stage order.** A play follows pressure → eruption → cool-down; each stage completes before the next begins.
+- **BR-VOL-2 — Pressure stage.** Holding the magma pump pushes gas-rich magma into the chamber; bubbles rise and the pressure tube fills. The chamber keeps a subtle ambient pulse and rising bubbles even between presses, and a small fumarole appears above 60% pressure. Full pressure completes the stage and awards the pressure star. Releasing early pauses the fill without losing progress.
+- **BR-VOL-3 — Eruption stage.** Full pressure triggers the eruption automatically, with no separate control, and awards the eruption star. The eruption shows one warm flash, screen shake, a billowing smoke column, rising embers, lava bombs, lava jets, lava flowing down the dry flank channel into a shimmering surface river, and a confetti cheer, with word moments for "volcano", "lava", and "boom".
+- **BR-VOL-4 — Cool-down stage.** Dragging water drops onto the lava river makes it hiss into steam and darken into rock, sprouts a flower, and awards the cool-down star. Each drop raises a pair of steam puffs; the second drop stops the channel and river flow and crossfades the lava to its cooled colour, and the third fades it out as the rock appears.
 - **BR-VOL-5 — Scoring.** Each stage awards one star; a full play awards three.
 - **BR-VOL-6 — No cross-game dependency.** Volcano Lab does not require Teach Cog and remains fully playable when Teach Cog is disabled (platform BR-2 and BR-4).
+- **BR-VOL-7 — Decorative motion.** Visual effects never gate input, state, or stars. Every authored path, offset, and timing is fixed so a replay repeats the staged motion; only Phaser's internal camera-shake jitter is non-authored. With the OS reduced-motion preference, the scene skips decorative loops, flash, and camera shake while keeping short cause-and-effect fades.

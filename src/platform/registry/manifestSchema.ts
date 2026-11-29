@@ -36,6 +36,7 @@ const manifestSchema = z.strictObject({
   // Optional per-game station art: the hub falls back to `icon`, so a new
   // folder never needs a hub edit just to appear.
   stationArt: z.string().min(1).optional(),
+  hostPup: z.enum(['pip', 'cog', 'sprout']).optional(),
   accent: z.string().regex(ACCENT_PATTERN),
   version: z.number().int().min(0),
   targetWordIds: z

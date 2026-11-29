@@ -28,6 +28,7 @@ const manifest: GameManifest = {
   },
   icon: '/assets/games/teach-cog/icon.svg',
   stationArt: '/assets/hub/station-teach.svg',
+  hostPup: 'cog',
   accent: '#5fa8d3',
   version: 1,
   targetWordIds: [...TEACH_COG_WORD_IDS],

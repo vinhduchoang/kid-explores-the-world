@@ -13,12 +13,9 @@ import { tapSplashToHub } from './navigation';
  * inside the letterboxed canvas.
  */
 
-/** Every interactive Volcano target; all are draggable, tappable, or both. */
+/** Every interactive Volcano target; all are draggable, holdable, or tappable. */
 export const VOLCANO_CONTROLS = [
-  'stone-1',
-  'stone-2',
-  'stone-3',
-  'erupt-button',
+  'pump',
   'water-1',
   'water-2',
   'water-3',

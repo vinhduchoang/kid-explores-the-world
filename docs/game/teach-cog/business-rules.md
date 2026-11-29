@@ -1,6 +1,6 @@
 # Teach Cog — Business Rules
 
-Game-specific rules for Teach Cog. Platform-wide rules (BR-1–BR-24) live in [the platform business rules](../../features/science-pups-platform/business-rules.md) and are not repeated here.
+Game-specific rules for Teach Cog. Platform-wide rules (BR-1–BR-25) live in [the platform business rules](../../features/science-pups-platform/business-rules.md) and are not repeated here.
 
 - **BR-COG-1 — Fixed phase order.** A play follows teach → guess → correct and ends with the celebration.
 - **BR-COG-2 — Teach phase.** The kid drags 4–6 shape/color toys into two bins to give Cog examples.
