@@ -1,0 +1,170 @@
+/*
+ * Parent gate and PIN pad placement (BR-15, CK-17, CK-20).
+ *
+ * shell.css owns the `.parent-gate-entry` corner slot; this file owns the gate
+ * button's progress ring, the hold hint, and the PIN pad overlay. Everything
+ * interactive respects the 96 px target and renders through the shared
+ * `BilingualText` styles.
+ */
+
+/* --- gate button and progress ring (hub corner) --- */
+
+.parent-gate__gear {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Layers: the progress disc, a core hiding its centre, then the gear icon. */
+.parent-gate__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.parent-gate__core {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #16324f;
+  box-shadow: inset 0 0 0 3px rgb(247 243 232 / 14%);
+}
+
+.parent-gate__gear-icon {
+  position: absolute;
+  inset: 15px;
+  width: calc(100% - 30px);
+  height: calc(100% - 30px);
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 35%));
+}
+
+/* The hold hint (or the wrong-PIN alert) sits just below the corner gear. */
+.parent-gate__hint {
+  position: absolute;
+  top: calc(var(--touch-target-min) + 10px);
+  right: 0;
+  max-width: 240px;
+  padding: 8px 14px;
+  border: 2px solid rgb(247 243 232 / 18%);
+  border-radius: 14px;
+  background: rgb(13 27 42 / 88%);
+  text-align: right;
+}
+
+.parent-gate__hint[role='alert'] {
+  border-color: var(--guide-accent);
+}
+
+/* --- PIN pad overlay --- */
+
+.pin-pad {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* above the guide overlay (20) and the word card (30) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  background: rgb(13 27 42 / 86%);
+}
+
+.pin-pad__frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: min(92vw, 620px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 28px 36px;
+  border-radius: 32px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 45%);
+}
+
+.pin-pad__digits {
+  display: flex;
+  gap: 16px;
+}
+
+.pin-pad__dot {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--guide-ink);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pin-pad__dot--filled {
+  background: var(--guide-ink);
+}
+
+.pin-pad__keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(96px, 128px));
+  gap: 12px;
+}
+
+.pin-pad__key {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border: 4px solid var(--guide-accent);
+  border-radius: 22px;
+  background: #fffdf6;
+  color: var(--guide-ink);
+  font-size: 44px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pin-pad__key--backspace {
+  font-size: 30px;
+}
+
+.pin-pad__error {
+  min-height: 44px;
+  color: #a4262c;
+}
+
+.pin-pad__error--shake {
+  animation: pin-pad-shake 320ms ease-in-out;
+}
+
+@keyframes pin-pad-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+.pin-pad__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: 64px;
+  padding: 12px 28px;
+  border: 3px solid var(--guide-focus);
+  border-radius: 22px;
+  background: var(--guide-accent);
+  color: var(--guide-ink);
+  cursor: pointer;
+}

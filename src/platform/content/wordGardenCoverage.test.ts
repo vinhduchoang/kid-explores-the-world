@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest';
+
+import teachCogManifest from '../../games/teach-cog/manifest';
+import volcanoManifest from '../../games/volcano/manifest';
+import type { GameManifest } from '../contract';
+import { makeManifest } from './__fixtures__/contentFixtures';
+import { WORD_BANK } from './lexicon';
+import {
+  distinctCollectibleWordIds,
+  meetsWordGardenTarget,
+  WORD_GARDEN_TARGET,
+} from './wordGardenCoverage';
+
+/**
+ * CK-16: completing every declared word moment across the launch games must
+ * yield at least ten distinct Word Garden cards. The union is taken over the
+ * games' declared target words; the per-game 6-8 band is the manifest rule's
+ * job (`validateTargetWords`), so these fixtures use two valid six-word games.
+ */
+
+/** A manifest with no discovery meaning: only its declared words are read. */
+const manifestWithWords = (id: string, targetWordIds: string[]): GameManifest =>
+  makeManifest({
+    id,
+    title: { display: id, mother: id },
+    blurb: { display: id, mother: id },
+    icon: `/assets/games/${id}/icon.svg`,
+    targetWordIds,
+  });
+
+/** Two six-word games sharing enough IDs to reach the requested union size. */
+const unionOf = (distinctCount: 9 | 10 | 11): string[] => {
+  const shared = 12 - distinctCount;
+  const firstGame = Array.from({ length: 6 }, (_, index) => `word-${index}`);
+  const secondGame = [
+    ...firstGame.slice(0, shared),
+    ...Array.from({ length: 6 - shared }, (_, index) => `word-${6 + index}`),
+  ];
+
+  return distinctCollectibleWordIds([
+    manifestWithWords('first', firstGame),
+    manifestWithWords('second', secondGame),
+  ]);
+};
+
+describe('word garden coverage (CK-16)', () => {
+  it('pins the minimum of ten distinct collectible words', () => {
+    expect(WORD_GARDEN_TARGET).toBe(10);
+  });
+
+  it('yields twelve distinct collectible words from the two launch manifests', () => {
+    const wordIds = distinctCollectibleWordIds([volcanoManifest, teachCogManifest]);
+
+    expect(volcanoManifest.targetWordIds).toHaveLength(6);
+    expect(teachCogManifest.targetWordIds).toHaveLength(6);
+    expect(wordIds).toEqual([
+      'boom', 'color', 'hot', 'lava', 'learn', 'magma',
+      'robot', 'rock', 'shape', 'sort', 'toy', 'volcano',
+    ]);
+    expect(wordIds).toHaveLength(12);
+    expect(meetsWordGardenTarget(wordIds.length)).toBe(true);
+    for (const wordId of wordIds) {
+      expect(WORD_BANK[wordId], wordId).toBeDefined();
+    }
+  });
+
+  it.each<[9 | 10 | 11, boolean]>([
+    [9, false],
+    [10, true],
+    [11, true],
+  ])('applies the >=10 threshold to %i distinct words', (count, expected) => {
+    expect(unionOf(count)).toHaveLength(count);
+    expect(meetsWordGardenTarget(count)).toBe(expected);
+  });
+});

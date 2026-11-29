@@ -1,4 +1,21 @@
-
-.specs/scratchpad/*.md
+.specs/scratchpad/
 .specs/analysis/*.md
 .specs/reports/*.md
+
+# Dependencies and build output
+node_modules/
+dist/
+dist-*/
+coverage/
+test-results/
+playwright-report/
+
+# Wrangler local dev/deploy state (never committed)
+.wrangler/
+
+# Local environment overrides (.env.e2e is committed)
+.env.local
+.env.*.local
+
+# JetBrains project metadata
+.idea/

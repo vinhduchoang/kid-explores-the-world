@@ -1,6 +1,6 @@
 # Step 23: E2E Platform Suite (Gate, Extensions, Persistence, Updates)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -60,26 +60,34 @@ Rules:
 
 #### Success Criteria
 
-- [ ] A 2 999 ms press does nothing; a 3 000 ms press + wrong PIN stays closed; + correct PIN opens
-- [ ] 3/4/5-digit PIN BVA is covered
-- [ ] Direct navigation/back/reload cannot open the parent area
-- [ ] Disabling Volcano removes its station, keeps Teach Cog playable, and preserves data
-- [ ] Re-enabling restores the earned stars
-- [ ] The broken fixture shows the napping screen with a working home route and no hub damage
-- [ ] The invalid fixture is quarantined from the hub
-- [ ] Stars survive reload; blocked storage reaches the hub and warns the parent
-- [ ] The parent area has five tabs and About shows the running version with no network request
-- [ ] Updates never render over a game and apply only after parent confirmation; declining keeps the version
-- [ ] The lane command above (ports 4183/4184, `dist-23`/`dist-e2e-23`, `--project=e2e-16x9 --project=e2e-4x3`) passes
+- [X] A 2 999 ms press does nothing; a 3 000 ms press + wrong PIN stays closed; + correct PIN opens
+- [X] 3/4/5-digit PIN BVA is covered
+- [X] Direct navigation/back/reload cannot open the parent area
+- [X] Disabling Volcano removes its station, keeps Teach Cog playable, and preserves data
+- [X] Re-enabling restores the earned stars
+- [X] The broken fixture shows the napping screen with a working home route and no hub damage
+- [X] The invalid fixture is quarantined from the hub
+- [X] Stars survive reload; blocked storage reaches the hub and warns the parent
+- [X] The parent area has five tabs and About shows the running version with no network request
+- [X] Updates never render over a game and apply only after parent confirmation; declining keeps the version
+- [X] The lane command above (ports 4183/4184, `dist-23`/`dist-e2e-23`, `--project=e2e-16x9 --project=e2e-4x3`) passes
 
 #### Subtasks
 
-- [ ] Write `e2e/parentGate.spec.ts` with hold BVA, PIN BVA, wrong PIN, correct PIN, bypass attempts, five-tab order, About version, and no-network About
-- [ ] Write `e2e/extensions.spec.ts` with disable/enable, data retention, broken fixture and invalid fixture cases
-- [ ] Write `e2e/persistence.spec.ts` with star reload and blocked-storage warning
-- [ ] Write `e2e/pwaUpdate.spec.ts` with mid-play suppression, non-interactive Games banner, About version/indicator, decline, and parent-confirmed apply
-- [ ] Run the four specs in isolation and then together
-- [ ] Fix flakiness by using deterministic bridge/state waits, not arbitrary timeouts
+- [X] Write `e2e/parentGate.spec.ts` with hold BVA, PIN BVA, wrong PIN, correct PIN, bypass attempts, five-tab order, About version, and no-network About
+- [X] Write `e2e/extensions.spec.ts` with disable/enable, data retention, broken fixture and invalid fixture cases
+- [X] Write `e2e/persistence.spec.ts` with star reload and blocked-storage warning
+- [X] Write `e2e/pwaUpdate.spec.ts` with mid-play suppression, non-interactive Games banner, About version/indicator, decline, and parent-confirmed apply
+- [X] Run the four specs in isolation and then together
+- [X] Fix flakiness by using deterministic bridge/state waits, not arbitrary timeouts
+
+#### Implementation Notes
+
+- Specs and their helpers live in `e2e/platform/` per the concurrent-lane coordination note. `playwright.config.ts` routes every suite by basename at any depth, so `e2e/platform/`, `e2e/kid/`, and `e2e/operations/` all match their intended projects; the lane command is identical apart from the folder-qualified spec paths.
+- Hold-boundary tests install Playwright's fake clock and **pause** it before pressing the gear. `clock.install()` alone still lets fake time flow with real time (~75 ms of mouse movement), which made a 2 999 ms hold indistinguishable from 3 000 ms.
+- Existing-credential specs seed the production PBKDF2 credential via `seedSettings` (the step-20 seed helper and its risk note prescribe this), so the gate verify path runs without re-paying first-run setup per test. The first-run BVA spec and the blocked-storage spec still exercise the real set/confirm path, on the frozen clock.
+- The star-persistence spec waits for the `profile:stars` IndexedDB record itself before reloading, so durability is proven rather than racing the in-memory publish.
+- Confirmation is observed end to end by shadowing `ServiceWorkerRegistration.prototype.waiting` with an opt-in counting fake: the shipped `updateServiceWorker` → Workbox `messageSkipWaiting` path posts exactly one SKIP_WAITING message, the apply control disables, and no navigation/reload occurs. A real deployed update remains the manual release smoke named in the task.
 
 | Sub-task | Description | Agent | Can Parallel |
 |----------|-------------|-------|--------------|

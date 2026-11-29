@@ -1,6 +1,6 @@
 # Step 16: Parent Gate and Parent Area
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -60,33 +60,33 @@ Tests:
 
 #### Success Criteria
 
-- [ ] Parent area is reachable only by a >=3 000 ms gear hold followed by a correct 4-digit PIN
-- [ ] A 2 999 ms hold or any wrong PIN leaves the kid in the clubhouse with the gate closed
-- [ ] The stored credential is PBKDF2-SHA256 with salt and iterations; no plaintext PIN exists anywhere
-- [ ] First-run setup sets and confirms the PIN; mismatch restarts setup without unlocking
-- [ ] Games tab toggles take effect immediately and only affect the selected game, verified against a synthetic catalogue fixture with no real game folders
-- [ ] `GamesTab` accepts an injected catalogue and contains no game-ID literal or static game import
-- [ ] `ParentSlot.tsx` exports the real parent area and `Shell.tsx` is unchanged by this step
-- [ ] Language tab has exactly two dropdowns and one warning slot
-- [ ] Audio tab persists music/effects volumes
-- [ ] Progress tab resets stars only, preserving word history
-- [ ] The parent area has exactly five tabs in the frozen order, and the About shell opens with all five section headings and no network call
-- [ ] No tab is renamed, removed, or reordered relative to `parentTabs.ts`
-- [ ] All gate tests use BVA at 2 999/3 000 ms and 3/4/5 digits
-- [ ] `npm test src/shell` passes
+- [X] Parent area is reachable only by a >=3 000 ms gear hold followed by a correct 4-digit PIN
+- [X] A 2 999 ms hold or any wrong PIN leaves the kid in the clubhouse with the gate closed
+- [X] The stored credential is PBKDF2-SHA256 with salt and iterations; no plaintext PIN exists anywhere
+- [X] First-run setup sets and confirms the PIN; mismatch restarts setup without unlocking
+- [X] Games tab toggles take effect immediately and only affect the selected game, verified against a synthetic catalogue fixture with no real game folders
+- [X] `GamesTab` accepts an injected catalogue and contains no game-ID literal or static game import
+- [X] `ParentSlot.tsx` exports the real parent area and `Shell.tsx` is unchanged by this step
+- [X] Language tab has exactly two dropdowns and one warning slot
+- [X] Audio tab persists music/effects volumes
+- [X] Progress tab resets stars only, preserving word history
+- [X] The parent area has exactly five tabs in the frozen order, and the About shell opens with all five section headings and no network call
+- [X] No tab is renamed, removed, or reordered relative to `parentTabs.ts`
+- [X] All gate tests use BVA at 2 999/3 000 ms and 3/4/5 digits
+- [X] `npm test src/shell` passes
 
 #### Subtasks
 
-- [ ] Implement `src/shell/pin.ts` with PBKDF2 hashing/verification and fail-closed behavior
-- [ ] Implement the hold hook and pure timing helper in `src/shell/useHoldToActivate.ts`
-- [ ] Implement `PinPad.tsx` with set/confirm/verify modes and 96 px buttons
-- [ ] Implement `ParentGate.tsx` with the gear, progress ring, and failure behavior
-- [ ] Implement `ParentArea.tsx`, `StorageWarning.tsx`, and the five tab components (GamesTab takes an injected catalogue; AboutTab is the section shell)
-- [ ] Render the tabs from `parentTabs.ts` in the frozen order and add the About section frame
-- [ ] Replace the placeholder in `src/shell/screens/ParentSlot.tsx` with the real `ParentArea` export; leave `Shell.tsx` untouched
-- [ ] Write `pin.test.ts` and `useHoldToActivate.test.ts`
-- [ ] Write `ParentGate.test.tsx`, `ParentArea.test.tsx`, and one test file per tab (including `AboutTab.test.tsx`)
-- [ ] Run `npm run typecheck` and `npm test src/shell`
+- [X] Implement `src/shell/pin.ts` with PBKDF2 hashing/verification and fail-closed behavior
+- [X] Implement the hold hook and pure timing helper in `src/shell/useHoldToActivate.ts`
+- [X] Implement `PinPad.tsx` with set/confirm/verify modes and 96 px buttons
+- [X] Implement `ParentGate.tsx` with the gear, progress ring, and failure behavior
+- [X] Implement `ParentArea.tsx`, `StorageWarning.tsx`, and the five tab components (GamesTab takes an injected catalogue; AboutTab is the section shell)
+- [X] Render the tabs from `parentTabs.ts` in the frozen order and add the About section frame
+- [X] Replace the placeholder in `src/shell/screens/ParentSlot.tsx` with the real `ParentArea` export; leave `Shell.tsx` untouched
+- [X] Write `pin.test.ts` and `useHoldToActivate.test.ts`
+- [X] Write `ParentGate.test.tsx`, `ParentArea.test.tsx`, and one test file per tab (including `AboutTab.test.tsx`)
+- [X] Run `npm run typecheck` and `npm test src/shell`
 
 #### Blockers & Risks
 
@@ -104,3 +104,15 @@ Tests:
 | Risk | The About shell duplicates copy that steps 29/30 also add | Medium | Medium | This step adds section headings/frame only; steps 29/30 own the bodies; a copy test asserts the shell has no privacy/FAQ body text |
 | Risk | A fifth tab breaks the existing tab keyboard/scroll layout | Medium | Medium | Reuse the same tab chrome and 96 px targets; test five-tab order and overflow at 4:3 |
 | Risk | The update banner is placed in Games but made actionable there | High | Medium | Games may show a non-interactive banner only; About owns `applyUpdate`; step 21's gating test asserts no update UI over a game |
+
+### Implementation notes (deviations & discoveries)
+
+- **`parentTabs.test.ts` (step 14's test) updated**: its "ParentSlot placeholder" describe block asserted `data-screen-placeholder` markup that this step is required to remove. That block was replaced with re-export identity assertions (`ParentSlot === ParentArea`, `ParentGateEntry === ParentGate`) plus a no-placeholder-marker render check. The frozen-contract tests above it are untouched. `parentTabs.ts` itself was not modified.
+- **Hold activation is an exact, re-checked timer**: progress renders at rAF cadence from `performance.now()`, while activation uses `setTimeout(duration)` that re-checks the monotonic clock before firing (and re-schedules the remainder if a clamped early timer fires). This gives literal BVA semantics — 2 999 ms never, exactly 3 000 ms once — instead of rAF's 16 ms frame quantization. Pure helpers `holdProgressAt` / `hasHeldLongEnough` carry the boundary arithmetic.
+- **Gate tests settle real PBKDF2 work by briefly switching to real timers** (`waitForStore` in `src/shell/__fixtures__/gateHarness.tsx`): the hash/verify promise resolves on real event-loop turns (not timers), so a short real poll runs inside `act` and the fake clock is restored afterwards. No gate timer is pending at that point (the hold ended when the pad opened).
+- The About shell renders five empty section bodies with bilingual headings only; no step 29/30 copy is invented, duplicated, or networked.
+- `LanguageTab` implements the design's role-swap rule (§6.3): picking the language the other role uses swaps the two roles, so the pair always stays distinct.
+- No `UpdateAvailableBanner` was created or mounted (step 21 owns the update manager; the banner's optional Games-tab mount has no owner yet).
+- **Phase 2 review fix — `pin.ts` split**: the four-digit policy (`PinInputError`, `isFourDigitPin`, `requireFourDigitPin`) moved to `src/shell/pinPolicy.ts` (27 lines); `pin.ts` (185 lines, was exactly 200) keeps the PBKDF2 hash/verify path and re-exports the policy names, so `PinPad`, `ParentGate`, and the tests still import only `./pin`. `pin.test.ts` was not modified; every title and assertion is unchanged.
+- **Phase 2 review fix — gate test harness timing**: `waitForStore` now uses Testing Library's act-aware `waitFor` (2 s budget preserved) instead of a 200 × 10 ms hand-rolled poll. The old loop never observed the gate's promise-turn React commit until the enclosing `act` exited, so it burned nearly the whole 5 s test budget (~3.2 s for the wrong-PIN case) and timed out once the full suite grew; the act-aware poll settles in ~16 ms. No test title or assertion changed.
+- **Phase 3 review fix (iteration 1) — CSS size**: `src/shell/parent/parentTabs.css` (220 lines) was split by tab surface: `parentTabs.css` keeps the Games/Language/Audio/Progress styles (173 lines) and the new `src/shell/parent/parentAboutTab.css` holds the About tab frame and version rows (57 lines), imported immediately after `parentTabs.css` in `ParentArea.tsx` so cascade order is unchanged; a normalized rule-block diff confirmed all 27 rules are identical and in the same order. No component logic, test, or other CSS file was modified.

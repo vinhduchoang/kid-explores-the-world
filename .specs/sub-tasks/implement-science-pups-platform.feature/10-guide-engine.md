@@ -1,6 +1,6 @@
 # Step 10: Guide Engine (Helper Lines, Short Lines, Escalation)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -54,22 +54,22 @@ Tests `src/platform/guide/GuideEngine.test.ts` with fake timers (Vitest):
 
 #### Success Criteria
 
-- [ ] Escalation fires exactly at 6 000 ms and 12 000 ms, once each, and not at 5 999/6 001 or 11 999/12 001
-- [ ] Non-critical steps auto-advance with a cheer; critical steps wait
-- [ ] All timers are cleared on complete, cancel, and cancelAll
-- [ ] Helper mode generates mother + display key words when `helper` is omitted and preserves an explicit helper
-- [ ] Replay returns the full display-language sentence
-- [ ] The engine is pure (injected clock/scheduler) and imports no React/Phaser/IDB/audio
-- [ ] `npm test src/platform/guide/GuideEngine.test.ts` passes
+- [X] Escalation fires exactly at 6 000 ms and 12 000 ms, once each, and not at 5 999/6 001 or 11 999/12 001
+- [X] Non-critical steps auto-advance with a cheer; critical steps wait
+- [X] All timers are cleared on complete, cancel, and cancelAll
+- [X] Helper mode generates mother + display key words when `helper` is omitted and preserves an explicit helper
+- [X] Replay returns the full display-language sentence
+- [X] The engine is pure (injected clock/scheduler) and imports no React/Phaser/IDB/audio
+- [X] `npm test src/platform/guide/GuideEngine.test.ts` passes
 
 #### Subtasks
 
-- [ ] Implement helper generation and replay string in `src/platform/guide/helperLine.ts`
-- [ ] Implement short-line derivation in `src/platform/guide/shortLine.ts`
-- [ ] Implement the escalation state machine and `GuideStep` handle in `src/platform/guide/GuideEngine.ts`
-- [ ] Write fake-timer boundary tests in `src/platform/guide/GuideEngine.test.ts`
-- [ ] Add helper/short-line tests (explicit, generated, degraded, replay)
-- [ ] Run `npm run typecheck` and `npm test src/platform/guide/GuideEngine.test.ts`
+- [X] Implement helper generation and replay string in `src/platform/guide/helperLine.ts`
+- [X] Implement short-line derivation in `src/platform/guide/shortLine.ts`
+- [X] Implement the escalation state machine and `GuideStep` handle in `src/platform/guide/GuideEngine.ts`
+- [X] Write fake-timer boundary tests in `src/platform/guide/GuideEngine.test.ts`
+- [X] Add helper/short-line tests (explicit, generated, degraded, replay)
+- [X] Run `npm run typecheck` and `npm test src/platform/guide/GuideEngine.test.ts`
 
 #### Blockers & Risks
 
@@ -80,3 +80,12 @@ Tests `src/platform/guide/GuideEngine.test.ts` with fake timers (Vitest):
 | Risk | Timer leaks after unmount/navigation | High | Medium | `cancelAll` clears all timers; overlay provider calls it on unmount; test asserts no callbacks |
 | Risk | Helper sentence becomes a display-language sentence (violating helper mode) | High | Medium | Generated helper keeps mother text and embeds only key words; explicit helper is trusted |
 | Risk | Fake timers interact with async narration promises | Medium | Medium | Narration is an injected port; tests use synchronous fakes and `await` microtasks |
+
+#### Implementation Notes
+
+- `createGuideEngine` returns `GuideEngine = Omit<GuideApi, 'word'>`; `word()` is composed by the guide provider (step 13) because a word moment needs the card UI and profile storage. The engine otherwise implements the contract exactly.
+- The introduce line is announced through `onLine`; the soft target glow is drawn by the overlay from the prompt the provider receives. The engine's only target signals are the 6 s pulse and the 12 s ghost hand, which keeps the 5 999 ms boundary free of escalation emissions.
+- Both escalation timers are scheduled at prompt start (the binding decision in the risks table), and every settle clears both, so `complete`/`cancel` are idempotent and silent afterwards.
+- Helper segments carry the language role (`mother`/`display`) rather than a language code, per this step's signature; step 13 maps roles to the configured languages when wiring the narration queue.
+- Verified: `npm run typecheck`, targeted `oxlint --deny-warnings` on the four step files, and `npm test src/platform/guide/{GuideEngine,GuideEngineCommands,helperLine,shortLine}.test.ts` (17 tests).
+- Review fix (Phase 2, iteration 1): split the 341-line `GuideEngine.test.ts` into `GuideEngine.test.ts` (126), `GuideEngineCommands.test.ts` (74), `helperLine.test.ts` (56), and `shortLine.test.ts` (38), with the shared harness/line fixtures extracted to `__fixtures__/guideEngineFixtures.ts` (86); every test title and body is unchanged.

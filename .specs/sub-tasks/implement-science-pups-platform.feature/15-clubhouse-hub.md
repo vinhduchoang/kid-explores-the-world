@@ -1,6 +1,6 @@
 # Step 15: Clubhouse Hub (Phaser Scene, Layout, Garden, Sticker Wall)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -54,27 +54,27 @@ Tests:
 
 #### Success Criteria
 
-- [ ] The hub shows Pip, Cog, Sprout and exactly one station per enabled game
-- [ ] Enabled stations glow and bounce; disabled stations are absent with pups rearranged
-- [ ] Station taps launch the correct game after a bilingual title narration
-- [ ] The Word Garden shows found cards and updates immediately
-- [ ] The sticker wall maps stars to stickers; 0 stars shows one gentle empty-state line with no confetti/cheer, and 1-3 stars plays exactly one celebration per tap
-- [ ] `HubSlot.tsx` exports the real hub screen and `Shell.tsx` is unchanged by this step
-- [ ] One Phaser instance exists; unmount destroys it and removes the canvas
-- [ ] Update loops allocate no new sprites/images
-- [ ] `npm test src/hub` passes
+- [X] The hub shows Pip, Cog, Sprout and exactly one station per enabled game
+- [X] Enabled stations glow and bounce; disabled stations are absent with pups rearranged
+- [X] Station taps launch the correct game after a bilingual title narration
+- [X] The Word Garden shows found cards and updates immediately
+- [X] The sticker wall maps stars to stickers; 0 stars shows one gentle empty-state line with no confetti/cheer, and 1-3 stars plays exactly one celebration per tap
+- [X] `HubSlot.tsx` exports the real hub screen and `Shell.tsx` is unchanged by this step
+- [X] One Phaser instance exists; unmount destroys it and removes the canvas
+- [X] Update loops allocate no new sprites/images
+- [X] `npm test src/hub` passes
 
 #### Subtasks
 
-- [ ] Implement pure station/pup placement in `src/hub/HubStationLayout.ts`
-- [ ] Implement `ClubhouseScene.ts` with pre-created objects, glow/bounce, station input, and shutdown cleanup
-- [ ] Implement `HubScreen.tsx` with the single Phaser lifecycle and station navigation
-- [ ] Implement `HubOverlay.tsx` with garden/sticker controls, bubble area, and gear slot
-- [ ] Implement `WordGarden.tsx` and `StickerWall.tsx` (fixed zero-star gentle / 1-3-star celebration rule)
-- [ ] Replace the placeholder in `src/shell/screens/HubSlot.tsx` with the real `HubScreen` export; leave `Shell.tsx` untouched
-- [ ] Write `hub.css`
-- [ ] Write `HubStationLayout.test.ts`, `WordGarden.test.tsx`, and `StickerWall.test.tsx`
-- [ ] Run `npm run typecheck` and `npm test src/hub`
+- [X] Implement pure station/pup placement in `src/hub/HubStationLayout.ts`
+- [X] Implement `ClubhouseScene.ts` with pre-created objects, glow/bounce, station input, and shutdown cleanup
+- [X] Implement `HubScreen.tsx` with the single Phaser lifecycle and station navigation
+- [X] Implement `HubOverlay.tsx` with garden/sticker controls, bubble area, and gear slot
+- [X] Implement `WordGarden.tsx` and `StickerWall.tsx` (fixed zero-star gentle / 1-3-star celebration rule)
+- [X] Replace the placeholder in `src/shell/screens/HubSlot.tsx` with the real `HubScreen` export; leave `Shell.tsx` untouched
+- [X] Write `hub.css`
+- [X] Write `HubStationLayout.test.ts`, `WordGarden.test.tsx`, and `StickerWall.test.tsx`
+- [X] Run `npm run typecheck` and `npm test src/hub`
 
 #### Blockers & Risks
 
@@ -88,3 +88,16 @@ Tests:
 | Risk | Word Garden duplicates card components | Medium | Medium | Reuse `WordCard`/`BilingualText`; no second card design |
 | Risk | Sticker-wall behavior is left ambiguous and fails review | Medium | Medium | Fixed rule in this file: 0 stars -> one `stickerWallEmpty` line, no confetti/cheer; 1-3 stars -> one celebration; tests pin both |
 | Risk | The hub slot is not replaced and Phase 4 ships a placeholder | High | Medium | Replace `HubSlot.tsx` in this step; Phase 4 review greps for `data-screen-placeholder` |
+
+#### Implementation Notes
+
+- **Lazy Phaser module.** Phaser is not in the shell's module graph. `HubScreen` calls `useClubhouseGame` (`src/hub/useClubhouseGame.ts`), which dynamically imports `src/hub/ClubhouseGame.ts` (the `new Phaser.Game(...)` bootstrap, `Scale.FIT` + `CENTER_BOTH` at 1280x720). This keeps jsdom unit tests free of Phaser (a static import throws in jsdom) and emits Phaser as a separate production chunk (`ClubhouseGame-*.js`). The hook owns the one `useLayoutEffect`, destroys with `destroy(true)`, and awaits its `'destroy'` event through a persistent destroy queue before any remount, so StrictMode leaves exactly one canvas.
+- **Scene teardown.** `ClubhouseScene` registers the same idempotent cleanup on both `Phaser.Scenes.Events.SHUTDOWN` and `DESTROY`, because Phaser 3.90's `Game.destroy` emits only the scene `DESTROY` event (verified in `node_modules/phaser/src/scene/Systems.js`). Cleanup kills tweens, clears timers, detaches station listeners, and drops the pup/station references.
+- **Station art.** `volcano` and `teach-cog` use the shipped `station-volcano.svg` / `station-teach.svg`; any future game falls back to its manifest `icon` drawn square. Stations are created only from the enabled catalogue, so a disabled game leaves no socket.
+- **Extra modules for reuse/size limits.** `src/hub/HubDialog.tsx` is the one dialog frame and 96 px close control shared by both overlays; `src/hub/wordGarden.css` and `src/hub/stickerWall.css` split the over-200-line hub stylesheet beside their components (same pattern as `wordCard.css`); `src/hub/HubScreen.test.tsx` pins the one-instance/StrictMode/destroy/welcome/station-navigation lifecycle over a scene double. All functions stay under 50 lines and every module under 200 lines.
+- **Runtime verification.** Production `vite build` emits the Phaser scene as a lazy chunk; a Chromium smoke at 1280x720 and 1024x768 reached the hub with exactly one canvas (1280x720 internal, letterboxed), three pups, the welcome bubble, a 96x96 dialog close control, the garden empty state, and the zero-star sticker line with no confetti — zero page/console errors. Station art rendering awaits real game folders (steps 18/19) and their E2E.
+- **Post-review teardown fix (game launch pageerror).** A real-browser smoke by the step-19 agent showed every game launch logging `Cannot read properties of undefined (reading 'sys')` from `handleShutdown`. Cause: Phaser's `DisplayList` registers its SHUTDOWN/DESTROY listeners during scene boot (`start`/`boot`), before `ClubhouseScene.create` registers teardown, so the display list destroys every station (nulling `station.scene` and its input plugin) before `handleShutdown` runs; `station.disableInteractive()` then reads `scene.sys` on `undefined`. Teardown now lives in `src/hub/clubhouseTeardown.ts`, which disables station input only while the station's scene still exposes its input plugin (`hasLiveInput`); `create()` re-arms the idempotence flag for a restarted scene. The extraction also keeps `ClubhouseScene.ts` under the 200-line module limit. Regression: `src/hub/ClubhouseScene.test.ts` pins the destroyed-station path, the missing-input-plugin path, and the live-station/one-time cleanup path; it reproduced the exact production error before the fix.
+- **Concurrent-step observation (not this step's files).** While step 17 was landing, `src/shell/Shell.test.tsx` ("keeps exactly one guide overlay across every screen state") fails because the real `GameScreen` calls `navigateToHub` when `enabledGameIds` does not contain the directly-set `currentGameId`; the test's profile store is unseeded. The same test passed with this step's hub when `GameSlot` was still the placeholder, and `src/hub`/lint/typecheck for this step's files are clean.
+- **Review fix (Phase 2 iteration 1).** `StickerWall` now derives its confetti from the shared `src/platform/guide/celebration.ts` layout (`{ count: 18, spread: 37, offset: 5, delaySteps: 6 }`) instead of a local palette and piece copy, and `StickerWall.test.tsx` pins the rendered 18-piece data (first/last piece position, delay, and colour) so the output cannot drift.
+- **Review fix (Phase 2 iteration 2).** `useClubhouseGame` now delegates teardown to the shared contract `destroyPhaserGame` helper instead of restating the destroy-await locally; the StrictMode-safe destroy queue and both call sites are unchanged.
+- **Pre-review fix (parent-gate input leak).** Phaser's default window-level `mousedown` mirror fed page clicks on the open parent gate into the hub scene and could launch a game behind it; `ClubhouseGame.ts` now sets `input: { windowEvents: false }`, and `ClubhouseGame.test.ts` pins the flag plus the absence of any hub-level window `mousedown` handler (both launch-game configs still use Phaser's default and are reported, not changed).

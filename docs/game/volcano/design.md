@@ -19,13 +19,15 @@ Roughly 3 minutes per play. The platform no-fail and replay rule (BR-7) applies.
 
 ## Scoring
 
-Each stage awards one star, so a full play awards three. The platform star cap and replay rule (BR-20) applies.
+Each stage awards one star, so a full play awards three. A finished play can be replayed: replay resets the stages, keeps earned stars within the cap, and never awards more than one star per stage (BR-20).
 
 ## Host and guide usage
 
 Pip the geologist hosts Volcano Lab and idles beside its clubhouse station. Guidance uses the Lumi guide engine (platform design §6.1); word moments use the shared word bank (§6.2).
 
 ## Target words
+
+Volcano Lab declares exactly six target words: `magma`, `hot`, `volcano`, `lava`, `boom`, and `rock`.
 
 | Word ID | Stage | Surfacing |
 |---------|-------|-----------|

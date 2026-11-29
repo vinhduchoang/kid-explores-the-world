@@ -1,0 +1,18 @@
+// Cloudflare Workers Static Assets hosting (design §14.2-§14.5, CK-50).
+// Assets-only Worker: no `main`, bindings, routes, or server code. The
+// `_headers` policy ships inside `dist/` through `public/_headers`.
+{
+  "name": "science-pups",
+  "compatibility_date": "2026-11-27",
+  // Version preview URLs are separate origins from production, each with its
+  // own service worker and IndexedDB (design §14.5). A preview is never the
+  // installed family app.
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths fall back to the SPA entry; v1 has no router and only `/`
+    // is a real entry, but the fallback keeps deep links and the PWA shell
+    // working (design §14.4).
+    "not_found_handling": "single-page-application"
+  }
+}

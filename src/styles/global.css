@@ -1,0 +1,146 @@
+/*
+ * Global design tokens and the shared bilingual typography rule.
+ *
+ * Screen layout lives in shell.css / hub.css / guide.css. This file owns the
+ * values every screen shares: the landscape letterbox stage, the 96 px minimum
+ * touch target, and the display-large / mother-small type pairs.
+ *
+ * Fonts are system-only. The app downloads no webfont or remote stylesheet, so
+ * text rendering stays offline and request-free.
+ */
+
+:root {
+  /* Landscape-first stage: screens render inside a fixed-aspect area; this
+     colour fills the letterbox bars at other aspect ratios. */
+  --letterbox-bg: #0d1b2a;
+  --stage-foreground: #f7f3e8;
+  --font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Every interactive control is at least 96x96 CSS px (CK-20). */
+  --touch-target-min: 96px;
+
+  /* Space between the display line and the mother line beneath it. */
+  --bilingual-gap: 0.15em;
+
+  /* Guide layer: speech bubble, target cues, and the word-moment card. */
+  --guide-ink: #1e2a3a;
+  --guide-paper: #fffaf0;
+  --guide-accent: #ffd166;
+  --guide-focus: #26547c;
+  --guide-overlay-z: 20;
+  --guide-card-z: 30;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  /* No double-tap zoom: a kid's fast taps must stay taps. */
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--letterbox-bg);
+  color: var(--stage-foreground);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  touch-action: manipulation;
+
+  /* No selecting, dragging, or long-press callouts while playing. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.boot-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+/** Utility for any control that must honour the 96 px rule. */
+.touch-target {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+}
+
+/*
+ * Bilingual pair: display first and large, mother smaller directly beneath.
+ * Each size variant sets its own two font-size tokens, so the display line is
+ * strictly larger than the mother line at every scale.
+ */
+
+.bilingual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bilingual-gap);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.bilingual__display {
+  font-size: var(--bilingual-display-size);
+  font-weight: 700;
+}
+
+.bilingual__mother {
+  font-size: var(--bilingual-mother-size);
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.bilingual--hero {
+  --bilingual-display-size: 56px;
+  --bilingual-mother-size: 28px;
+}
+
+.bilingual--title {
+  --bilingual-display-size: 40px;
+  --bilingual-mother-size: 22px;
+}
+
+.bilingual--body {
+  --bilingual-display-size: 28px;
+  --bilingual-mother-size: 18px;
+}
+
+.bilingual--caption {
+  --bilingual-display-size: 20px;
+  --bilingual-mother-size: 16px;
+}
+
+.bilingual--word {
+  --bilingual-display-size: 64px;
+  --bilingual-mother-size: 30px;
+}
+
+/* Motion is decoration only; honour the OS reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

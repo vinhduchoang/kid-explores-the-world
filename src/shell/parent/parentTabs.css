@@ -1,0 +1,173 @@
+/*
+ * The four settings tab surfaces (BR-10, CK-18, CK-20): Games, Language,
+ * Audio, and Progress.
+ *
+ * The About tab frame and version rows live in parentAboutTab.css; the area
+ * chrome lives in parentArea.css; the gate and PIN pad live in parentGate.css.
+ * Every interactive control respects the 96 px target and all copy renders
+ * through the shared `BilingualText` pair.
+ */
+
+/* --- Games tab --- */
+
+.games-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* A game row and a progress row share the bordered card. */
+.games-tab__game,
+.progress-tab__game {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 14px 18px;
+  border: 3px solid var(--guide-accent);
+  border-radius: 24px;
+  background: rgb(247 243 232 / 6%);
+}
+
+.games-tab__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 12px 22px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 26px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.games-tab__toggle[aria-checked='true'] {
+  background: var(--guide-accent);
+}
+
+.games-tab__target-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-basis: 100%;
+}
+
+.games-tab__word {
+  padding: 6px 14px;
+  border: 2px solid var(--guide-accent);
+  border-radius: 14px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+}
+
+/* --- Language tab --- */
+
+.language-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.language-tab__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.language-tab__select {
+  min-width: 260px;
+  min-height: var(--touch-target-min);
+  padding: 10px 22px;
+  border: 3px solid var(--guide-accent);
+  border-radius: 20px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  font-size: 26px;
+}
+
+.language-tab__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 22px;
+  border: 3px dashed var(--guide-accent);
+  border-radius: 24px;
+}
+
+.language-tab__voice-warning {
+  min-height: 44px;
+  color: var(--guide-accent);
+}
+
+/* --- Audio tab --- */
+
+.audio-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.audio-tab__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.audio-tab__slider {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  accent-color: var(--guide-accent);
+}
+
+/* --- Progress tab --- */
+
+.progress-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.progress-tab__stars {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--guide-accent);
+}
+
+.progress-tab__reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 12px 20px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 24px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.progress-tab__reset-all {
+  align-self: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 12px 28px;
+  border: 4px solid var(--guide-focus);
+  border-radius: 26px;
+  background: var(--guide-accent);
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.progress-tab__note {
+  align-self: center;
+  color: var(--guide-accent);
+}

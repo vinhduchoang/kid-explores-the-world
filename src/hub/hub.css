@@ -1,0 +1,164 @@
+/*
+ * Clubhouse hub: Phaser canvas placement, the DOM overlay, and the shared
+ * dialog frame. Garden and sticker-wall content styles live beside their
+ * components in `wordGarden.css` and `stickerWall.css`.
+ *
+ * The overlay is pointer-transparent except for its 96 px+ controls, so taps
+ * reach the station hit areas on the canvas. Colours and type tokens come from
+ * global.css; this file only owns hub layout and layering.
+ */
+
+.hub-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--letterbox-bg);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Phaser attaches its canvas here; Scale.FIT + CENTER_BOTH own the letterbox. */
+.hub-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.hub-canvas canvas {
+  display: block;
+}
+
+/* ---- DOM layer above the canvas (below the guide layer's z-index: 20) ---- */
+
+.hub-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hub-overlay__bubble {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(600px, 62vw);
+  padding: 12px 18px;
+  border: 4px solid var(--guide-ink);
+  border-radius: 28px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+}
+
+.hub-overlay__bubble-icon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.hub-overlay__bubble .bilingual {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hub-overlay__actions {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 16px;
+}
+
+.hub-overlay__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 120px;
+  min-height: 120px;
+  padding: 8px 14px;
+  border: 4px solid var(--guide-ink);
+  border-radius: 24px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hub-overlay__action-icon {
+  width: 56px;
+  height: 56px;
+}
+
+/* The real 3-second-hold gear is rendered by Shell.tsx over this corner. */
+.hub-overlay__gear-space {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: calc(var(--touch-target-min) + 16px);
+  height: calc(var(--touch-target-min) + 16px);
+}
+
+.hub-overlay__action:focus-visible,
+.hub-dialog__close:focus-visible {
+  outline: 4px solid var(--guide-focus);
+  outline-offset: 3px;
+}
+
+/* ---- Shared dialog frame for the Word Garden and the sticker wall ---- */
+
+.hub-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(13 27 42 / 58%);
+  pointer-events: auto;
+}
+
+.hub-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(920px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+  padding: 20px;
+  border: 5px solid var(--guide-ink);
+  border-radius: 30px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+}
+
+.hub-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hub-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 8px 16px;
+  border: 4px solid var(--guide-ink);
+  border-radius: 24px;
+  background: #ffffff;
+  color: inherit;
+  cursor: pointer;
+}

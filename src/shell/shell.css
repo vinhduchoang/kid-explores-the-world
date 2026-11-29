@@ -1,0 +1,115 @@
+/*
+ * Shell layout: the landscape-first stage, the splash tap surface, the
+ * hub-corner parent-gate entry, and the top-level error fallback.
+ *
+ * Tokens (letterbox colour, 96 px target, bilingual type scale) come from
+ * global.css. This file only owns placement, safe areas, and the no-selection
+ * rules a fast toddler tap needs.
+ */
+
+.shell-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--letterbox-bg);
+  color: var(--stage-foreground);
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* One screen fills the stage; safe-area padding keeps controls off notches. */
+.screen-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
+
+/* Placeholders fill the stage silently until their owning step replaces them. */
+[data-screen-placeholder] {
+  width: 100%;
+  height: 100%;
+}
+
+/* The splash is one full-screen 96 px+ target; the whole screen is the button. */
+.splash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 38%, #1f4068 0%, var(--letterbox-bg) 68%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.splash .bilingual {
+  padding: 28px 48px;
+  border: 6px solid var(--guide-accent);
+  border-radius: 40px;
+  background: rgb(13 27 42 / 72%);
+}
+
+.splash:focus-visible {
+  outline: 6px solid var(--guide-focus);
+  outline-offset: -12px;
+}
+
+/* The gear entry sits in the top-right corner of the clubhouse only. */
+.parent-gate-entry {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  border-radius: 50%;
+}
+
+/* The last-resort fallback after a render error: still bilingual, still 96 px. */
+.shell-fallback {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+  background: var(--letterbox-bg);
+  color: var(--stage-foreground);
+  text-align: center;
+}
+
+.shell-fallback__home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 18px 32px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 28px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  cursor: pointer;
+}

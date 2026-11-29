@@ -3,8 +3,7 @@ name: Vite Phaser Mini-Game Platform
 description: Build and ship extensible, offline-first mini-game platforms with Vite 8, React 19, TypeScript 7, Phaser 3.90, Zustand 5, Zod 4, idb-keyval, vite-plugin-pwa, static hosting, and asset provenance.
 topics: vite, react, typescript, phaser, extension-registry, pwa, offline, web-speech, indexeddb, vitest, playwright, deployment, vercel, cloudflare, github-pages, asset-provenance, licensing, cc0
 created: 2026-11-27
-updated: 2026-11-28
-scratchpad: .specs/scratchpad/5b8d2a47.md
+updated: 2026-11-29
 ---
 
 # Vite Phaser Mini-Game Platform
@@ -230,7 +229,7 @@ Offline test sequence (Chromium only): build + preview, `goto('/')`, await `navi
 
 ## Sources & Verification
 
-All verified 2026-11-27. Full sources: `.specs/scratchpad/5b8d2a47.md` (deployment/provenance) and `.specs/scratchpad/786f3ee2.md` (stack/testing/speech).
+All verified 2026-11-27. The research scratchpads that held the full source list were removed after the platform task completed; the key sources are listed below.
 
 | Area | Key sources |
 |------|-------------|

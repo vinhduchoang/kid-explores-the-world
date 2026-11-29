@@ -1,6 +1,6 @@
 # Step 22: Static Audits (Architecture, Network, Per-Frame, Content, Pins, Build)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -12,6 +12,12 @@
 **Note:** Individual audit test files MUST be written in parallel by multiple agents; every audit is read-only over sources/build output, so they do not conflict. This step runs after the delivery configuration (27–30) because the deployment, CI, release-doc, and About/notices audits read the committed files. It MAY run in the same wave as the e2e suites: it builds into its own `dist-audit/` and never touches their `dist-2*` outputs.
 
 **Goal:** Prove the invariants that cannot be observed through the UI: game import isolation, no hardcoded game list, zero network calls, no per-frame allocations, real-content integrity, original IP, centralized shared modules, pinned dependencies, a clean lazy-chunk production build, a deployable root-origin artifact with the committed headers/CI contract, current release/rollback documentation, provenance enforcement, and the two-scope documentation boundary (CK-2, CK-9, CK-10, CK-16, CK-26, CK-32, CK-33, CK-35, CK-36, CK-37, CK-40, CK-42, CK-43, CK-45..CK-49, CK-50..CK-52, CK-55).
+
+> **Implementation notes (step 22):**
+> - Game imports allow `phaser` (the mandated play-surface dependency; the contract itself stays Phaser-free) and the game's own folder + `src/platform/contract/*`. Tests and `__fixtures__` are excluded from the scan; the fixtures are audited separately.
+> - The hub's former game-ID-keyed station-art map was replaced by an optional `GameManifest.stationArt` field (contract, Zod schema, both manifests, hub scene, design §4.3, and the compile-time contract-shape pin). The hub now falls back to the manifest icon, so adding a game folder needs no hub edit and the shell/hub/registry contain no game-ID catalogue.
+> - The build-output audit builds with Vite's JS API and `manifest: true` only for the audit; it also sets `NODE_ENV=production` around the build because Workbox `generateSW` emits its raw runtime without the precache manifest under Vitest's `NODE_ENV=test`.
+> - Design §14.5 gained the subpath-hosting bullet required by the deployment audit; the README lint row now matches the `--deny-warnings` gate; `.gitignore` ignores the whole `.specs/scratchpad/` so concurrent probe scripts cannot fail lint.
 
 Implement these Vitest tests (all read-only over sources/build output; no product code changes except fixes they expose):
 
@@ -83,39 +89,39 @@ Implement these Vitest tests (all read-only over sources/build output; no produc
 
 #### Success Criteria
 
-- [ ] Game sources import only contract types or their own files; no cross-game or shell imports
-- [ ] No shell/registry hardcoded game-ID catalogue exists
-- [ ] Only `registry/glob.ts` calls `import.meta.glob` over `games/*`
-- [ ] Runtime sources contain zero network calls or remote asset URLs
-- [ ] No `add.sprite`/`add.image` allocation inside any update loop
-- [ ] Real game content passes the full content lint; union of words is ≥10
-- [ ] Every asset is original/listed; no banned franchise term appears in assets, UI strings, manifests, or game content (the UI/manifest/content scan completes the step-04 asset-only scan)
-- [ ] One registry, one lexicon, one bilingual renderer; no duplicated word entries
-- [ ] All dependency versions are exact and the lockfile matches
-- [ ] The production build emits per-game lazy chunks, ships no fixture chunk, and the precache includes both games
-- [ ] The build-output audit builds into a private `dist-audit/` and leaves `dist/`/`dist-e2e/` untouched
-- [ ] The glob-ownership scan excludes test files and does not flag itself
-- [ ] The deploy config is root-origin only, `_headers` rules and CSP are present, and no second origin or subpath appears in the build
-- [ ] The CI audit sees every required stage, the artifact hand-off, the main-only deploy, and secrets-only credentials
-- [ ] The documentation audit proves four artifacts per game, platform purity, unique IDs, resolving links, moved-ID traceability, and no product docs in `.specs/`
-- [ ] Each synthetic violation fixture fails the checker
-- [ ] `npm test` passes with all audits green
+- [X] Game sources import only contract types or their own files; no cross-game or shell imports
+- [X] No shell/registry hardcoded game-ID catalogue exists
+- [X] Only `registry/glob.ts` calls `import.meta.glob` over `games/*`
+- [X] Runtime sources contain zero network calls or remote asset URLs
+- [X] No `add.sprite`/`add.image` allocation inside any update loop
+- [X] Real game content passes the full content lint; union of words is ≥10
+- [X] Every asset is original/listed; no banned franchise term appears in assets, UI strings, manifests, or game content (the UI/manifest/content scan completes the step-04 asset-only scan)
+- [X] One registry, one lexicon, one bilingual renderer; no duplicated word entries
+- [X] All dependency versions are exact and the lockfile matches
+- [X] The production build emits per-game lazy chunks, ships no fixture chunk, and the precache includes both games
+- [X] The build-output audit builds into a private `dist-audit/` and leaves `dist/`/`dist-e2e/` untouched
+- [X] The glob-ownership scan excludes test files and does not flag itself
+- [X] The deploy config is root-origin only, `_headers` rules and CSP are present, and no second origin or subpath appears in the build
+- [X] The CI audit sees every required stage, the artifact hand-off, the main-only deploy, and secrets-only credentials
+- [X] The documentation audit proves four artifacts per game, platform purity, unique IDs, resolving links, moved-ID traceability, and no product docs in `.specs/`
+- [X] Each synthetic violation fixture fails the checker
+- [X] `npm test` passes with all audits green
 
 #### Subtasks
 
-- [ ] Write the game import-boundary and no-hardcoded-catalogue audit
-- [ ] Write the zero-network source audit
-- [ ] Write the per-frame allocation audit for games and hub
-- [ ] Write the real-content lint integration test over both games
-- [ ] Finalize the asset provenance and banned-term test
-- [ ] Write the centralization/shared-module audit
-- [ ] Write the pinned-dependency audit
-- [ ] Extend the production build-output/lazy-chunk/precache audit (Vite JS API, private `dist-audit` outDir)
-- [ ] Extend the deployment-config audit with README/design preview-origin and no-subpath assertions
-- [ ] Extend the CI-workflow audit with package-script, single-deploy-workflow, and required-check assertions
-- [ ] Write `documentationStructure.test.ts` with the pure checker, real-tree assertions, and synthetic violation fixtures
-- [ ] Fix any violation the audits expose in the owning module
-- [ ] Run `npm run build`, `npm run typecheck`, and `npm test`
+- [X] Write the game import-boundary and no-hardcoded-catalogue audit
+- [X] Write the zero-network source audit
+- [X] Write the per-frame allocation audit for games and hub
+- [X] Write the real-content lint integration test over both games
+- [X] Finalize the asset provenance and banned-term test
+- [X] Write the centralization/shared-module audit
+- [X] Write the pinned-dependency audit
+- [X] Extend the production build-output/lazy-chunk/precache audit (Vite JS API, private `dist-audit` outDir)
+- [X] Extend the deployment-config audit with README/design preview-origin and no-subpath assertions
+- [X] Extend the CI-workflow audit with package-script, single-deploy-workflow, and required-check assertions
+- [X] Write `documentationStructure.test.ts` with the pure checker, real-tree assertions, and synthetic violation fixtures
+- [X] Fix any violation the audits expose in the owning module
+- [X] Run `npm run build`, `npm run typecheck`, and `npm test`
 
 | Sub-task | Description | Agent | Can Parallel |
 |----------|-------------|-------|--------------|

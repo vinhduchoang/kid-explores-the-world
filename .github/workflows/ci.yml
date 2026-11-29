@@ -1,0 +1,127 @@
+# Science Pups CI gate and production deploy (design §14.3, BR-21/BR-22, CK-51).
+#
+# Required checks: mark the `gate` job as a required status check in GitHub
+# branch protection for `main`. Every pull request targeting `main` and every
+# push to `main` must pass `gate` before merge; `deploy` runs only after `gate`
+# succeeds on a push to `main`. Cloudflare credentials come only from GitHub
+# Actions secrets; no secret is exposed through a `VITE_*` value because every
+# `VITE_*` value ships to the browser and is public.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# One run per ref: a newer push cancels the older in-progress run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install from the lockfile
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Lint runs against the tracked source tree. `.specs/` holds Markdown
+      # task notes whose scratch files are gitignored, so local task artifacts
+      # can never reach or fail the clean-runner lint.
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit, integration, and static audits
+        run: npm test
+
+      - name: Build the production bundle with the build stamp
+        run: npm run build
+        env:
+          # The stamp records the commit that produced this artifact.
+          GIT_SHA: ${{ github.sha }}
+
+      - name: Upload the tested production artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-dist
+          # The build stamp is compiled into this bundle (parent About tab),
+          # so uploading the whole output uploads the stamp with it.
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+      # Best-effort cache keyed on the lockfile, which pins the Playwright
+      # version. The install below stays authoritative.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the E2E bundle
+        run: npm run build:e2e
+
+      # The same command as the local full gate. The config builds both the
+      # production and E2E bundles and runs all four viewport projects.
+      - name: E2E suite
+        run: npm run test:e2e
+
+  deploy:
+    name: deploy
+    needs: gate
+    # Production deploys only from a push to main, after the gate passed.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout deploy configuration
+        uses: actions/checkout@v4
+
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the pinned Wrangler from the lockfile
+        run: npm ci
+
+      # Download the exact artifact the gate built and tested. The deploy job
+      # never runs a build command.
+      - name: Download the tested production artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: production-dist
+          path: dist
+
+      - name: Deploy the tested artifact
+        # `@4.169.0` must equal the exact `wrangler` devDependency that
+        # `npm ci` installed from the lockfile; `--no-install` stops npx from
+        # fetching any other version.
+        run: npx --no-install wrangler@4.169.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

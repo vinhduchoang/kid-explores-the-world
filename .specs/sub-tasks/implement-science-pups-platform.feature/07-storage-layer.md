@@ -1,6 +1,6 @@
 # Step 07: Storage Layer (Backends, Namespaces, Defaults, Migrations)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -12,6 +12,18 @@
 **Note:** None
 
 **Model rationale:** `opus` — critical data-integrity domain (schema migrations, backup/restore, namespace isolation) with breadth across the storage port, adapters, defaults, migrations, backup format, and durability probe; a mistake here can destroy the child's progress or silently corrupt a restore.
+
+> **Implementation note (done):** the 200-lines-per-file rule split the step's `backup.ts` deliverable into `backup.ts` (format contract, `createBackup`, `planRestore`) plus `backupValidation.ts` (whole-document `validateBackup` with field-level issues), and the backup tests into `backup.test.ts` (export/planning) plus `backupValidation.test.ts` (validation), sharing one `backupFixtures.ts`. The validation result type it emits is unchanged. Memory-backend `keys()` is sorted to match IndexedDB's key-ascending cursor order.
+
+> **Implementation note (review fix, iteration 1):** added `import.meta.env.DEV`-guarded `console.warn` calls to the `db.ts` boot-probe catch and both `durability.ts` probe catches (degraded return values and warning codes unchanged), proven by `storageDiagnostics.test.ts` (DEV warns with the caught error; production stays silent) with the warning strings dead-code eliminated from the production bundle.
+
+> **Implementation note (review fix, iteration 2):** `MemoryBackend.snapshot()` now returns a detached deep copy through the same `cloneValue` structured clone used by reads and writes, with a mutation-through regression test in `fallback.test.ts`; `runMigrations` (exported as a test seam) now returns `warning: 'migration-missing'` instead of silently skipping a gap in the ordered chain, covered in `migrations.test.ts`. Valid chains behave exactly as before.
+
+> **Implementation note (Phase 3 review fix, iteration 1):** split `backup.test.ts` (202 lines) into `backup.test.ts` (export shape, file name/size bound, game-namespace boundary) and `backupRestore.test.ts` (restore planning), moving the shared `validated()` helper into `backupFixtures.ts`; every test title and body is preserved verbatim.
+
+> **Implementation note (Phase 3 review fix, iteration 2):** the fixture-contract check now has exactly one implementation in `backupFixtureValidation.ts`; `backupFixtures.ts` and `profileStoreFixtures.ts` re-export it (the former under its existing `validated` name), deleting the restated body with every test title and assertion unchanged.
+
+> **Implementation note (Phase 3 review iteration 1 follow-up):** `backupFixtures.ts` now imports `pinCredential` from `profileStoreFixtures.ts` for `settingsWithPin.pin` instead of restating the credential literal; exactly one credential literal remains across the storage fixture modules, with every test title and assertion unchanged.
 
 **Goal:** Implement the local-only, namespaced, schema-versioned persistence layer with an IndexedDB backend, an in-memory fallback, ordered idempotent migrations that preserve stars/enabled games/word-bank history, the versioned JSON backup format with forward-only validation, and the storage-durability probe (`persist`/`estimate`/quota/write-failure signals) used by the parent About tab (BR-16, BR-17, BR-19, BR-24; CK-6, CK-7, CK-8, CK-38, CK-56).
 
@@ -71,36 +83,36 @@ Tests (`fake-indexeddb` from setup; reset the IDB factory between tests):
 
 #### Success Criteria
 
-- [ ] A game storage instance cannot read or write `settings:*`, `profile:*`, or another `game:<other>:*` key
-- [ ] Settings and profile APIs write only their own prefixes
-- [ ] Empty storage creates defaults at `SCHEMA_VERSION`, including `seeded: false`
-- [ ] A fabricated v0 fixture migrates with stars, enabled IDs, and word exposures intact
-- [ ] A stored v0 profile (even with an empty enabled list) migrates with `seeded: true`; only absent storage yields `seeded: false`
-- [ ] Migrations are idempotent and write the version last
-- [ ] An IndexedDB open failure returns the memory backend and a warning flag; no crash
-- [ ] A backup exports exactly the contract fields and never the PIN; validation rejects a wrong format, missing fields, and invalid values before any write
-- [ ] A newer-schema backup is rejected with no writes; an older one plans a forward migration that preserves stars, enabled games, exposures, and settings
-- [ ] Restore planning sets `seeded: true` and never touches `game:<id>:*`
-- [ ] Persistence request, estimate, quota-pressure threshold, write failure, and memory fallback each produce a distinct warning code
-- [ ] No storage code touches `localStorage`, `sessionStorage`, or the network
-- [ ] All six storage test files pass with `npm test src/platform/storage`
+- [X] A game storage instance cannot read or write `settings:*`, `profile:*`, or another `game:<other>:*` key
+- [X] Settings and profile APIs write only their own prefixes
+- [X] Empty storage creates defaults at `SCHEMA_VERSION`, including `seeded: false`
+- [X] A fabricated v0 fixture migrates with stars, enabled IDs, and word exposures intact
+- [X] A stored v0 profile (even with an empty enabled list) migrates with `seeded: true`; only absent storage yields `seeded: false`
+- [X] Migrations are idempotent and write the version last
+- [X] An IndexedDB open failure returns the memory backend and a warning flag; no crash
+- [X] A backup exports exactly the contract fields and never the PIN; validation rejects a wrong format, missing fields, and invalid values before any write
+- [X] A newer-schema backup is rejected with no writes; an older one plans a forward migration that preserves stars, enabled games, exposures, and settings
+- [X] Restore planning sets `seeded: true` and never touches `game:<id>:*`
+- [X] Persistence request, estimate, quota-pressure threshold, write failure, and memory fallback each produce a distinct warning code
+- [X] No storage code touches `localStorage`, `sessionStorage`, or the network
+- [X] All six storage test files pass with `npm test src/platform/storage`
 
 #### Subtasks
 
-- [ ] Implement `StorageBackend`, the memory backend, and the idb-keyval backend in `backend.ts`
-- [ ] Implement scoped prefixing and cross-namespace rejection in `namespace.ts`
-- [ ] Implement the boot probe and fallback selection in `db.ts`
-- [ ] Implement current schema defaults in `defaults.ts`, including `seeded: false`
-- [ ] Implement ordered, idempotent migrations with a v0 fixture path and the stored-record `seeded: true` rule in `migrations.ts`
-- [ ] Implement the backup document, validation, and restore planner in `backup.ts`
-- [ ] Implement the persistence/estimate/quota/write-failure probe in `durability.ts`
-- [ ] Write `storageApi.test.ts` for namespace isolation and key rejection
-- [ ] Write `persistence.test.ts` for defaults, round-trip, and write-failure degradation
-- [ ] Write `fallback.test.ts` for the memory fallback and warning
-- [ ] Write `migrations.test.ts` for preservation, idempotence, and newer-version safety
-- [ ] Write `backup.test.ts` for export shape, validation, forward migration, newer rejection, no-PIN, and no-game-namespace writes
-- [ ] Write `durability.test.ts` for persist/estimate, quota BVA, write failure, and fallback codes
-- [ ] Run `npm run typecheck` and `npm test src/platform/storage`
+- [X] Implement `StorageBackend`, the memory backend, and the idb-keyval backend in `backend.ts`
+- [X] Implement scoped prefixing and cross-namespace rejection in `namespace.ts`
+- [X] Implement the boot probe and fallback selection in `db.ts`
+- [X] Implement current schema defaults in `defaults.ts`, including `seeded: false`
+- [X] Implement ordered, idempotent migrations with a v0 fixture path and the stored-record `seeded: true` rule in `migrations.ts`
+- [X] Implement the backup document, validation, and restore planner in `backup.ts`
+- [X] Implement the persistence/estimate/quota/write-failure probe in `durability.ts`
+- [X] Write `storageApi.test.ts` for namespace isolation and key rejection
+- [X] Write `persistence.test.ts` for defaults, round-trip, and write-failure degradation
+- [X] Write `fallback.test.ts` for the memory fallback and warning
+- [X] Write `migrations.test.ts` for preservation, idempotence, and newer-version safety
+- [X] Write `backup.test.ts` for export shape, validation, forward migration, newer rejection, no-PIN, and no-game-namespace writes
+- [X] Write `durability.test.ts` for persist/estimate, quota BVA, write failure, and fallback codes
+- [X] Run `npm run typecheck` and `npm test src/platform/storage`
 
 #### Blockers & Risks
 

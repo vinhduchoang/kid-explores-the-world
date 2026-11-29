@@ -1,0 +1,96 @@
+/*
+ * Sticker-wall content: one row per enabled game, the earned-star stickers, and
+ * the celebration confetti. The dialog frame and layering live in hub.css.
+ */
+
+.sticker-wall__board {
+  display: flex;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 14px;
+  border: 4px dashed #9ac6e8;
+  border-radius: 24px;
+  background: #ffffff;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sticker-wall__board:focus-visible {
+  outline: 4px solid var(--guide-focus);
+  outline-offset: 3px;
+}
+
+.sticker-wall__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.sticker-wall__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--touch-target-min);
+  padding: 8px 12px;
+  border-radius: 18px;
+  background: #f4f8fb;
+}
+
+.sticker-wall__game-icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.sticker-wall__game-title {
+  flex: 1;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.sticker-wall__stars {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.sticker-wall__star {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.sticker-wall__empty {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+/* Confetti is decoration: it never intercepts a tap and never blocks close. */
+.sticker-wall__confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sticker-wall__confetti-piece {
+  position: absolute;
+  top: -24px;
+  width: 14px;
+  height: 22px;
+  border-radius: 4px;
+  animation: sticker-wall-fall 1.6s ease-in forwards;
+}
+
+@keyframes sticker-wall-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(80vh) rotate(540deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-wall__confetti-piece { animation: none; opacity: 0; }
+}

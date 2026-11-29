@@ -23,7 +23,7 @@ In scope:
 - Clubhouse hub with the three Science Pups and one station per enabled game.
 - Lumi guide engine with a single fixed speech mode (helper) and Word Garden collection.
 - One global language rule with two settings (mother language, display language).
-- PIN-gated parent area: Games, Language, Audio, Progress.
+- PIN-gated parent area: Games, Language, Audio, Progress, About.
 - Launch games: [Volcano Lab](../../game/volcano/design.md), [Teach Cog](../../game/teach-cog/design.md).
 - Local-only persistence, offline PWA, automated tests.
 
@@ -46,12 +46,18 @@ Pin exact dependency versions at implementation time.
 
 ```
 src/
-  shell/        app frame, navigation, parent area, PIN gate
-  hub/          clubhouse Phaser scene + React overlays
+  shell/          app frame, screen state machine, parent area, PIN gate
+  hub/            clubhouse Phaser scene + React overlays
   platform/
-    guide/      Lumi engine, speech bubble, narration queue
-    registry/   extension discovery, manifest validation, toggling
-    content/    types, ui-strings, lexicon/
+    contract/     game-facing types and Phaser-to-viewport geometry
+    registry/     extension discovery, manifest validation, toggling
+    storage/      namespaced storage, migrations, backup
+    guide/        Lumi engine, speech bubble, narration queue
+    content/      bilingual text, ui-strings, lexicon, content validation
+    audio/        Web Audio music and effects
+    pwa/          service-worker update state
+    diagnostics/  local diagnostics
+    build/        build stamp
   games/
     volcano/
       manifest.ts
@@ -69,38 +75,78 @@ Mini-games are discovered with `import.meta.glob`: manifests are loaded eagerly 
 
 ### 4.3 Extension contract
 
+`src/platform/contract/` is the only module a game may import. It contains the game-facing types and pure geometry helpers and has no runtime dependencies.
+
 ```ts
+export type BilingualText = { display: string; mother: string };
+
 export type GameManifest = {
-  id: string;             // stable; keys storage and toggles
-  title: string;
-  icon: string;
+  id: string;             // stable; equals the folder name; keys storage and toggles
+  title: BilingualText;
+  blurb: BilingualText;
+  icon: string;           // root-absolute `/assets/games/<id>/icon.svg`
+  stationArt?: string;    // optional root-absolute clubhouse station art; falls back to icon
   accent: string;
-  blurb: string;
-  version: number;        // storage migration hook
+  version: number;        // game-owned data-schema version for game:<id>:*
   targetWordIds: string[];
 };
 
-export type GameHost = {
-  root: HTMLElement;      // the game's own container
-  storage: StorageApi;    // namespaced game:<id>:*
-  narration: NarrationApi;
-  progress: { getStars(): number; awardStar(max: number): void };
-  assetUrl(path: string): string;
-  exit(): void;           // back to the clubhouse
-};
-
-export type MiniGame = {
-  manifest: GameManifest;
+export type GameModule = {
   mount(host: GameHost): Promise<void>;
   unmount(): Promise<void>;
 };
+
+export type MiniGame = {
+  manifest: GameManifest;  // eager: src/games/<id>/manifest.ts
+  module: GameModule;      // lazy: src/games/<id>/index.ts
+};
+
+export type GameHost = {
+  root: HTMLElement;       // the game's own container
+  storage: StorageApi;     // transparently game:<id>:*
+  narration: NarrationApi;
+  guide: GuideApi;
+  progress: { getStars(): number; awardStar(max: number): void };
+  assetUrl(path: string): string;   // /assets/games/<id>/<path>
+  fail(error: unknown): void;       // shows the napping screen
+  exit(): void;                     // back to the clubhouse
+  test?: GameTestAdapter;           // VITE_E2E builds only
+};
+
+export type StorageApi = {
+  get<T>(key: string): Promise<T | undefined>;
+  set<T>(key: string, value: T): Promise<void>;
+  remove(key: string): Promise<void>;
+  keys(): Promise<string[]>;
+};
+
+export type NarrationApi = {
+  sayLine(line: GuideLine): Promise<void>;
+  sayWord(wordId: string): Promise<void>;
+  replayLastDisplay(): void;
+  cancel(): void;
+};
+
+export type GameTestAdapter = {
+  state(): unknown;
+  targetRect(id: string): TargetRect | null;
+  complete(id: string): void;
+};
 ```
+
+- `src/games/<id>/manifest.ts` default-exports the `GameManifest`; Vite loads it eagerly for the catalogue. `src/games/<id>/index.ts` default-exports `GameModule = { mount, unmount }`; Vite loads it lazily when the station is tapped. The registry pairs the eager manifest with the lazy module into `MiniGame`, and manifests are never duplicated in game code.
+- `title` and `blurb` are `BilingualText`, so the hub catalogue and parent Games tab obey the global language rule (§6.3).
+- `icon` is the root-absolute public path `/assets/games/<id>/icon.svg`, identical to `assetUrl('icon.svg')` for that game, so the hub can render it before the game mounts. The file lives at `public/assets/games/<id>/icon.svg`; the registry rejects a mismatch, and the provenance set-equality test covers it.
+- `stationArt` is optional root-absolute clubhouse station artwork. When omitted, the hub draws `icon`, so adding a game folder never requires a hub edit (CK-1); the hub names no game and holds no game-ID catalogue.
+- `version` is the game's own data-schema version for values under `game:<id>:*`. It is independent of the platform storage `SCHEMA_VERSION` (§9) and the app semver (§14.6).
+- Manifests remain pure data: no side effects, no Phaser or DOM imports, and no throwing at module evaluation.
+- `fail(error)` routes a runtime failure to the napping screen. `test` exposes state, target rectangles, and step completion only in `VITE_E2E` builds.
 
 ### 4.4 Discovery and isolation
 
 - Manifests are Zod-validated at startup; invalid extensions are quarantined with a dev log and excluded from the hub.
 - Each game runs in its own container with its own Phaser instance, destroyed on exit.
-- Games never import shell internals or other games, only the contract types.
+- Games never import shell internals or other games, only `src/platform/contract/*`.
 - Game storage is namespaced `game:<id>:*`; disabling a game never deletes its data.
 - A mount or runtime failure shows a friendly "this game is napping" screen with a home button; the hub and other games are unaffected.
 - Parent toggles filter the catalogue immediately; disabled games' code is never loaded.
@@ -110,7 +156,8 @@ export type MiniGame = {
 - Splash "tap to play" (unlocks browser audio) → clubhouse → tap a station → Lumi names the game → lazy-load screen → play → house button (fixed corner) returns home.
 - The clubhouse is a cut-paper-style room with Pip the geologist, Cog the inventor, and Sprout the biologist, plus one experiment station per enabled mini-game. The clubhouse is the v1 world; there is no separate world map.
 - Enabled stations glow and gently bounce. Disabled stations disappear entirely (no empty sockets or locks) and the remaining pups rearrange.
-- A sticker wall shows rewards; tapping it triggers a celebration.
+- The Word Garden is a hub overlay opened from the garden hotspot. It shows the cards derived from `found` word exposures (§6.2).
+- The sticker wall is a separate celebration overlay. With 0 stars, tapping it shows exactly one gentle bilingual empty-state line, with no confetti and no cheer. With 1–3 stars, each tap plays one celebration. Repeated taps never create a fail state.
 - No reading required: icons, preview animations, and spoken narration.
 - Touch targets are at least 96×96 px with generous spacing.
 - Layout is landscape-first, 16:9 to 4:3, using Phaser `Scale.FIT` with letterboxing. Touch and mouse are both first-class.
@@ -118,43 +165,79 @@ export type MiniGame = {
 
 ## 6. Guide and language system
 
-### 6.1 Lines and the guidance loop
+### 6.1 Lines, prompts, and the guidance loop
 
 Every line is a keyed bilingual object with a stable ID:
 
 ```ts
 export type GuideLine = {
-  display: string;      // large on-screen text; display-language speech
-  mother: string;       // small subtitle; mother-language speech
-  helper?: string;      // explicit helper-mode sentence
-  keyWords?: string[];  // word IDs embedded in helper mode
+  display: string;          // large on-screen text; display-language speech
+  mother: string;           // small subtitle; mother-language speech
+  helper?: string;          // explicit helper-mode sentence
+  repeat?: BilingualText;   // shorter idle line; derived when omitted
+  keyWords?: string[];      // word IDs embedded in helper mode
 };
 ```
 
-If `helper` is omitted, the engine generates it from `mother` plus the display-language forms of `keyWords`.
+If `helper` is omitted, the engine generates it from `mother` plus the display-language forms of `keyWords`. If `repeat` is omitted, the engine derives it from the first sentence or clause of the display and mother text, so every existing line has a shorter idle prompt without a new field.
+
+Guide contract, exposed to games as `GameHost.guide`:
+
+```ts
+export type TargetRect = { x: number; y: number; width: number; height: number }; // viewport CSS px
+
+export type GuideApi = {
+  prompt(prompt: GuidePrompt): GuideStep;
+  say(line: GuideLine): Promise<void>;
+  celebrate(): void;
+  word(wordId: string): Promise<boolean>;
+  cancelAll(): void;
+};
+
+export type GuidePrompt = {
+  id: string;
+  target: TargetRect | (() => TargetRect);
+  action: 'tap' | 'drag' | 'hold';
+  dragTo?: TargetRect | (() => TargetRect);
+  line: GuideLine;
+  wordIds?: string[];
+  critical?: boolean;
+};
+
+export type GuideStep = {
+  id: string;
+  outcome: Promise<'acted' | 'auto' | 'cancelled'>;
+  complete(): void;
+  cancel(): void;
+};
+```
+
+- Rectangles are viewport CSS pixels. A game converts its Phaser `Scale.FIT` coordinates with `src/platform/contract/geometry.ts`; the DOM overlay never imports Phaser.
+- `dragTo` marks the destination for the ghost-hand drag demonstration. `wordIds` links the step to word records. `critical: true` disables auto-advance so a required step waits for the kid.
+- `GuideStep.outcome` resolves to `acted` (the kid completed the action), `auto` (a non-critical step auto-advanced), or `cancelled` (navigation or unmount). `complete()` and `cancel()` settle the step directly.
 
 Guidance loop, identical in every game:
 
 1. Introduce — Lumi says the line and softly glows the target.
-2. Prompt — after ~6 s without action, repeat a shorter line and pulse the target.
+2. Prompt — after ~6 s without action, repeat the shorter line and pulse the target.
 3. Demonstrate — after ~12 s, a ghost hand shows the tap/drag gesture.
-4. Never stuck — after the demo, non-critical steps auto-advance with a cheer.
+4. Never stuck — after the demo, non-critical steps auto-advance with a cheer; critical steps keep waiting (BR-8).
 
-A game declares a step with `guide.prompt({ target, action, line, wordIds })` and the engine resolves it when the kid performs the action. Games may also call `guide.say`, `guide.celebrate`, and `guide.word`.
+A game declares a step with `guide.prompt({ id, target, action, dragTo, line, wordIds, critical })` and the engine resolves it when the kid performs the action. Games may also call `guide.say`, `guide.celebrate`, `guide.word`, and `guide.cancelAll`.
 
 ### 6.2 Word moments and the word bank
 
-- Each game declares 6–8 target words (`targetWordIds`).
-- A word card shows a picture, the display word large, and the mother word small; tapping plays both pronunciations.
-- The kid completes a 2–3 choice "find it!" check.
-- Success adds the card to the Word Garden and records a "found" exposure; hearing and tapping record their own exposure events.
+- Each game declares 6–8 target words (`targetWordIds`); the two launch games together yield 12 distinct collectible English words, meeting the ≥10 Word Garden target.
+- A word card shows one picture, the display word large, and the mother word small; tapping the card plays both pronunciations.
+- A 2–3 picture "find it!" choice check follows. A wrong choice leaves the card available with no fail state (BR-7).
+- Exposures are recorded as `heard`, `tapped`, and `found` event records. The Word Garden is a projection derived from `found` exposures, so a card appears only after the find-it success; a word ID shared across games accumulates into one card and one exposure history.
 - Word IDs are shared across games, so the same card and audio are reused; the word bank is the seed for later spaced review and adaptive modes.
 
 ### 6.3 Language rule
 
-- Exactly two settings: mother language (default Vietnamese) and display language (default English).
+- Exactly two supported languages: `en` (English) and `vi` (Vietnamese). V1 has no third language.
+- Exactly two settings: display language (default `en`) and mother language (default `vi`). The two parent dropdowns swap these roles; either supported language can be display or mother. There is no separate parent language.
 - One rendering rule everywhere, kid screens and parent area alike: display language large, mother language smaller directly underneath.
-- No separate parent language.
 - V1 speech is fixed helper mode: a mother-language sentence with display-language key words. The full display-language sentence is replayable via the speech bubble.
 - Alternate speech modes are a later enhancement, not a v1 setting.
 
@@ -173,35 +256,42 @@ A game declares a step with `guide.prompt({ target, action, line, wordIds })` an
 - Shell and parent strings live in `src/platform/content/ui-strings.ts`.
 - A dev-mode check plus a unit test verify: every line has display and mother text; every `keyWords`/`targetWordIds` ID resolves; every step references a real line and target; no word ID is duplicated.
 - Line IDs are stable so future recorded audio maps 1:1 to `game:lineId`.
-- Original or CC0 assets only, in one shared cut-paper style. Sourcing routes are fixed: in-house original SVG (an editable master plus rasterized PNGs where needed) for Pip, Cog, Sprout, the clubhouse, stations, stickers, word cards, game art, and icons; Web Audio synthesis for music and SFX; device TTS for speech; system fonts only. Verified Kenney CC0 packs may supply generic visual filler or placeholders only; v1 ships no audio files. No AI-generated asset ships. Word cards use `/assets/words/<id>.svg`. Provenance, licensing, and enforcement live in [asset-provenance.md](asset-provenance.md).
+- Original or CC0 assets only, in one shared cut-paper style. Sourcing routes are fixed: in-house original SVG (an editable master plus rasterized PNGs where needed) for Pip, Cog, Sprout, the clubhouse, stations, stickers, word cards, game art, and icons; Web Audio synthesis for music and SFX; device TTS for speech; system fonts only. Verified Kenney CC0 packs may supply generic visual filler or placeholders only; v1 ships no audio files. No AI-generated asset ships. Word cards use `/assets/words/<id>.svg`. No asset is fetched at runtime. Every bundled file appears in `assets-src/provenance.json`, and `src/platform/content/assetProvenance.test.ts` enforces set equality, the license allowlist, SHA-256 checksums, source retention, franchise-term exclusion, no remote runtime asset, no audio files, no AI-generated shipped asset, and Kenney-CC0 filler-only use. The owner signs off the manifest before every release (BR-23, §14.11). Provenance policy, manifest schema, and the enforcement gate live in [asset-provenance.md](asset-provenance.md).
 
 ## 8. Parent area
 
-- Entry: small gear in a screen corner → 3-second hold → 4-digit PIN (set on first run, stored hashed).
-- Tabs:
+- Entry: small gear in a screen corner → 3-second hold → 4-digit PIN (set on first run, stored hashed). A failed hold or PIN leaves the kid in the clubhouse. The app starts at the splash screen and has no router, so direct URL or browser-back navigation cannot open the parent area (§9).
+- Five tabs:
   - Games — toggle each extension; preview its target words.
   - Language — the two language dropdowns plus the voice warning line.
   - Audio — music and effects volume.
-  - Progress — stars per game; reset one or all.
-  - About — app version and build stamp, local diagnostics, storage status, JSON backup export and import, privacy statement, credits, and parent FAQ.
+  - Progress — stars per game; reset one or all. Reset clears stars only and preserves word-bank history.
+  - About — build stamp, local diagnostics, storage status, JSON backup export and import, privacy statement, third-party credits, parent FAQ, and PIN recovery guidance.
 - Toggles apply immediately and the hub rearranges.
 - All text-heavy parent screens use the same bilingual pair rendering as everything else.
+- The PWA update indicator and the parent-confirmed apply action live in About. They are parent-area-only and are never rendered while a game is mounted; the Games tab may show a non-interactive update banner. An update is applied only after parent confirmation (§14.8).
 
 ## 9. Data and privacy
 
-- Local-only IndexedDB:
-  - `settings:*` — languages, volumes, PIN hash.
-  - `profile:*` — enabled game IDs, per-game stars, word-bank exposure events.
-  - `game:<id>:*` — private game state.
-- A schema version enables migrations.
+- Local-only IndexedDB, versioned by `schemaVersion` and namespaced:
+  - `settings:*` — schema version, display and mother languages, music and effects volumes, PIN credential.
+  - `profile:*` — schema version, `seeded`, enabled game IDs, per-game stars, word-bank exposure events.
+  - `game:<id>:*` — private game state, owned solely by that game's scoped API.
+- The scoped storage API constructs these prefixes and rejects raw or cross-namespace keys; no game reads or writes another game's namespace.
+- Stars: `awardStar(max)` adds exactly one star and caps the game at the `max` it supplies, never above the platform maximum of 3. Awards are replay-safe: replaying a completed stage never exceeds the cap or removes a star, and each award persists immediately.
+- Progress reset, one game or all, clears stars only. Word-bank history and enabled-game choices are preserved.
+- First boot is explicit, not inferred. `Profile.seeded` is persisted: empty storage creates defaults with `seeded: false` and `enabledGameIds: []`, then boot seeds every valid discovered game ID once and writes `seeded: true`. A game added later is absent from the stored list and therefore disabled, and appears in the parent Games tab for opt-in. A stored profile with `enabledGameIds: []` and `seeded: true` — the parent disabled every game — is never reseeded. A stored v0 profile with no `seeded` field migrates with `seeded: true`, including when its enabled list is empty. Only absent storage yields `seeded: false`, and a backup import writes `seeded: true`.
+- The storage schema is forward-only. Migrations run in order, write the new version last, and are idempotent (§14.7).
 - No accounts, network calls, or analytics.
 - If storage is unavailable, the app falls back to in-memory state and shows a parent-visible warning.
-- V1 data is local-only. The parent area exports and imports a JSON backup (§14.9).
+- V1 data is local-only. The parent area exports and imports one versioned JSON backup; the format, validation, and durability rules live in §14.9. The PIN is excluded, the parent sets a new PIN after import, older exports migrate forward, and a newer-schema file is rejected without writes.
+- There is no PIN reset screen. Recovery is clearing site data with an explicit data-loss warning, after exporting a backup (§14.9).
+- Navigation is a Zustand screen state machine — `splash`, `hub`, `game`, and `parent` — with guarded transitions and an in-memory parent unlock. There is no router; a reload returns to splash, and direct URL or browser-back navigation cannot open the parent area.
 - Storage stays behind the `StorageApi` boundary: values are serializable, keys use stable IDs, and word exposures are event records. A future cloud adapter (Cloudflare D1/KV, Supabase, or Firebase) can replace the local backend without changing game code. No cloud sync code ships in v1.
 
 ## 10. Launch mini-games
 
-V1 ships two launch mini-games. Gameplay details live with each game under `docs/game/<slug>/`; this document covers only platform concerns.
+V1 ships two launch mini-games. Gameplay details, including each game's target-word list, live with each game under `docs/game/<slug>/`; this document covers only platform concerns and the catalogue.
 
 | Game | Extension folder | Game documentation |
 |------|------------------|--------------------|
@@ -213,17 +303,21 @@ Each game folder contains `design.md`, `business-rules.md`, `use-cases.md`, and 
 ## 11. Resilience, offline, and performance
 
 - Per-game error boundary plus mount try/catch; invalid extensions quarantined; asset, TTS, and storage failures degrade gracefully with both texts still visible.
-- PWA updates are confirmed by the parent, never mid-play.
 - The service worker precaches the shell, hub, and both games; the app is fully playable offline after the first load.
-- Cold-start target: under 3 seconds on a mid-range tablet; 60 fps target for play surfaces.
+- PWA updates are offered only in the parent area and applied only after parent confirmation, never mid-play. The running version and update state are visible in the About tab (§8, §14.8).
+- Performance baselines are measured, not assumed (CK-58): cold start under 3 seconds on a mid-range tablet and 60 fps on play surfaces at the reference viewport. The Playwright performance spec records both measurements.
 
 ## 12. Testing and success criteria
 
 Automated:
 
-- Vitest — extension registry/discovery/toggling, manifest and line validation, storage namespacing, helper-line generation, word bank, migrations, storage fallback.
-- Playwright — PIN gate; toggle isolation; star persistence across reload; broken-extension quarantine; offline smoke; PWA update confirmation.
+- Vitest — extension registry/discovery/toggling, manifest and line validation, storage namespacing, helper-line generation, word bank, migrations, backup/restore, storage fallback, plus the read-only documentation, asset-provenance, network, architecture, and build-output audits.
+- Playwright runs against two builds:
+  - the production build (`npm run build` → `dist/`) for offline play, zero-network, install metadata, cold start, and PWA update confirmation;
+  - the E2E-mode build (`npm run build:e2e` → `dist-e2e/` with `VITE_E2E=1`) for the canvas test bridge and deliberately broken `_fixtures-*` extensions.
+- Production discovery uses `[!_]*` globs, so `_fixtures-*` folders are E2E-only and never ship. A build-output assertion verifies `dist/` contains no fixture chunks and no test bridge.
 - Content lint test — bilingual completeness, ID resolution, no duplicate word IDs.
+- CI runs the full automated gate: install, typecheck, lint, `npm test`, build, `npm run build:e2e`, and `npm run test:e2e`. Post-deploy host probes (headers and MIME with `curl -I`, origin isolation, production smoke, rollback/newer-schema behavior) cannot run in CI and remain named manual gates (§14.6–§14.7).
 
 Manual:
 
@@ -310,19 +404,20 @@ Host headers (`public/_headers`, copied into `dist/`):
 | `/sw.js`, `/workbox-*`, `/index.html`, `/` | `Cache-Control: no-cache` |
 | `/assets/*` (hashed filenames) | `Cache-Control: public, max-age=31536000, immutable` |
 | `/manifest.webmanifest` | `Content-Type: application/manifest+json` and `Cache-Control: no-cache` |
-| `/*` | `X-Content-Type-Options: nosniff` |
+| `/*` | `X-Content-Type-Options: nosniff` and the CSP baseline below |
 
 - `sw.js` and its imported Workbox scripts must not be cached: browsers ignore HTTP cache for the top-level service-worker script by default, but `importScripts()` respects it.
 - Hashed build assets are immutable and safe to cache for a year.
 - Manifest MIME is verified after deploy; a wrong MIME prevents install. If the host cannot set it through `_headers`, rename the manifest to `manifest.json` with VitePWA `manifestFilename` and update every reference.
 - SPA fallback is `not_found_handling: "single-page-application"` in `wrangler.jsonc`; Workbox `navigateFallback: 'index.html'` covers offline navigation. V1 has no router, so `/` is the only entry.
-- CSP baseline: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`. Verify Phaser and Workbox against this baseline at the first production deploy; if either requires an additional allowance, record the final CSP here. The app makes no cross-origin requests; CSP is defense in depth, not a substitute for the no-network rule.
+- CSP baseline (final; committed for `/*` in `public/_headers`): `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`. Verified 2026-11-29 against the production bundles: Phaser 3.90.0 uses no `eval` or `new Function` and starts no Web Workers, and Workbox 7.4.1 calls `importScripts()` only for the same-origin `workbox-*.js`, so neither needs an additional allowance. Re-verify with `curl -I` at the first production deploy; if a future dependency needs an allowance, change this policy and `public/_headers` together. The app makes no cross-origin requests; CSP is defense in depth, not a substitute for the no-network rule.
 - `frame-ancestors 'none'` prevents the clubhouse from being embedded in another page.
 
 ### 14.5 Preview versus production
 
 - Every deploy gets an immutable version URL. Previews are separate origins from production and have their own service worker and IndexedDB.
 - Do not install a preview as the family app and do not enter real progress there. Installing a preview creates a second app with empty data.
+- Subpath hosting is unsupported: the artifact is built with `base: '/'`, and a subpath deploy breaks service-worker scope, `start_url`, and asset URLs (BR-21).
 - Promotion path: pull request → preview deploy → manual smoke → merge to `main` → production deploy → post-deploy smoke (§14.6). There is no direct local-to-production path.
 - Preview access: v1 has one owner-maintainer, so previews are shared only with the owner. Workers preview URLs are unlisted but not secret; protect them with Cloudflare Access if they must be shared beyond the owner.
 
@@ -342,7 +437,7 @@ Release checklist:
 7. Keep the previous production version available for rollback; tag and publish release notes.
 8. Record the rollback decision: previous version retained, and whether the release changed the schema (which requires a backup and the forward-fix rule in §14.7).
 
-Update policy: updates are offered in the parent area and applied only after parent confirmation; no update is forced or applied during play (BR-18). The parent area shows the running version and build and whether a newer build is available. A critical fix is explained in the release notes; the parent still applies it.
+Update policy: updates are offered in the parent area and applied only after parent confirmation; no update is forced or applied during play (BR-18). The About tab shows the running version and build and whether a newer build is available; the update indicator is never rendered over a mounted game. A critical fix is explained in the release notes; the parent still applies it.
 
 ### 14.7 Rollback and data compatibility
 
@@ -373,7 +468,7 @@ iPad (Safari):
 
 Parent update flow:
 
-1. The parent opens the parent area (3-second hold plus PIN) and sees the running version and an update indicator when a newer build is waiting.
+1. The parent opens the parent area (3-second hold plus PIN) and opens About. It shows the running version and an update indicator when a newer build is waiting. The Games tab may show a non-interactive banner; the update is never rendered over a mounted game.
 2. The parent confirms the update. The app reloads into the new version; the update is never applied during play.
 3. If the update is declined, the current version keeps working and the indicator remains.
 
@@ -424,6 +519,8 @@ Support and recovery:
 | Desktop (Chromium, Firefox, Safari) | Best effort | Useful for development and parent review, not a kid-play target; voices and install behavior vary. |
 
 - Landscape-first, 16:9 to 4:3; touch targets at least 96 px; no reading required (BR-6).
+- Localization and accessibility checks are recorded for each release: English and Vietnamese are exercised through the two language settings on kid and parent screens (display large, mother smaller directly beneath); every interactive control is at least 96 px; the guide overlay is an `aria-live="polite"` region; and keyboard, mouse, and touch input work alongside each other.
+- Performance baseline, measured with the production build on the reference devices: cold start under 3 seconds and 60 fps on play surfaces (CK-58). Record the measurements with the release.
 - Private and incognito modes are unsupported: storage is ephemeral and install is unavailable.
 - Keep the OS and browser current. Older OS or browser versions are untested.
 

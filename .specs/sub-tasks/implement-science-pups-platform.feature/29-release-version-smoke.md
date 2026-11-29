@@ -1,6 +1,6 @@
 # Step 29: Release Version, Build Stamp, Smoke and Rollback
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -39,6 +39,14 @@ Tests:
 - `src/platform/releaseReadiness.test.ts` (read-only; Node `fs`): `README.md` contains every release-checklist item, the post-deploy smoke list, the rollback statements (host vs client, forward-only, backup-before-schema-change, newer-schema non-mutation), and the rehearsal record fields; `design.md` §14.6/§14.7 still contains the authoritative procedure; a missing item fails the test. It also re-checks the documentation boundary affected by the release edits: every relative link in `README.md`, design §14, and `asset-provenance.md` resolves; both `docs/game/<slug>/` sets still contain all four artifacts; and the release/notices edits introduce no game-specific section, no `BR-VOL-*`/`BR-COG-*`/`TC-GAM-*` definition, and no second definition of a platform rule/use-case/test ID.
 - `src/shell/parent/AboutVersionSection.test.tsx`: renders all five stamp fields with display/mother pairs; renders the injected version and schema version; no network call is made.
 
+**Implementation notes (step 29):**
+
+- `AboutVersionSection` is mounted in `AboutTab.tsx`'s Version body beside step 21's `PwaUpdateStatus` (orchestrator integration contract); step 30 still owns the final About composition and can re-arrange it.
+- `vite.config.ts` now builds one `BuildStamp` object, asserts it, and injects exactly those values; it imports `SCHEMA_VERSION` from the storage module instead of mirroring it, so the define cannot drift.
+- The read-only audit helpers live in `src/test/releaseRunbookChecks.ts` and `src/test/documentationBoundaryChecks.ts` (both under the 200-line module limit); the test file itself is only the assertions.
+- A production build with `GIT_SHA=unknown` was executed and failed with `Production build stamp is not release-ready: missing-git-sha`; the emitted `dist/` and `dist-e2e/` bundles were inspected and carry the five fields with `environment: production` and `environment: e2e` respectively.
+- Phase-3 review fix: `releaseReadiness.test.ts` now also audits design §14.8 install guidance (CK-54) and §14.10 device matrix/performance baseline (CK-58) via `src/test/deviceSupportChecks.ts`, with synthetic-loss proofs.
+
 #### Expected Output
 
 - `src/platform/build/buildStamp.ts` (completed) and `src/platform/build/buildStamp.test.ts`
@@ -49,23 +57,23 @@ Tests:
 
 #### Success Criteria
 
-- [ ] Every production build exposes app version, git SHA, build time (UTC ISO 8601), storage schema version, and environment
-- [ ] A production build with a placeholder stamp fails, and the e2e build reports `environment: 'e2e'`
-- [ ] The About version section renders all stamp fields with the bilingual rule
-- [ ] The release checklist covers gate → stamp verification → deploy record → post-deploy smoke → tag/notes → previous-artifact retention
-- [ ] The rollback documentation distinguishes host rollback from client rollback, states the schema is forward-only, requires a backup before schema changes, and forbids mutating newer-schema data
-- [ ] The rehearsal procedure and record template exist, and the manual rehearsal is recorded as a pre-v1 gate
-- [ ] `npm test src/platform/build src/platform/releaseReadiness.test.ts src/shell/parent/AboutVersionSection.test.tsx` passes
+- [X] Every production build exposes app version, git SHA, build time (UTC ISO 8601), storage schema version, and environment
+- [X] A production build with a placeholder stamp fails, and the e2e build reports `environment: 'e2e'`
+- [X] The About version section renders all stamp fields with the bilingual rule
+- [X] The release checklist covers gate → stamp verification → deploy record → post-deploy smoke → tag/notes → previous-artifact retention
+- [X] The rollback documentation distinguishes host rollback from client rollback, states the schema is forward-only, requires a backup before schema changes, and forbids mutating newer-schema data
+- [X] The rehearsal procedure and record template exist, and the manual rehearsal is recorded as a pre-v1 gate
+- [X] `npm test src/platform/build src/platform/releaseReadiness.test.ts src/shell/parent/AboutVersionSection.test.tsx` passes
 
 #### Subtasks
 
-- [ ] Complete `src/platform/build/buildStamp.ts` with the typed model, placeholder rejection, and formatters
-- [ ] Verify/extend the Vite `define` values and mode mapping; fail the production build on a placeholder stamp
-- [ ] Implement `src/shell/parent/AboutVersionSection.tsx` with bilingual stamp fields
-- [ ] Add the Release section to `README.md` (checklist, smoke, rollback, rehearsal template)
-- [ ] Write `buildStamp.test.ts`, `releaseReadiness.test.ts`, and `AboutVersionSection.test.tsx`
-- [ ] Run `npm run build` and inspect the emitted stamp; run the three test files
-- [ ] Record the manual rehearsal plan as a pre-v1 gate in the release section
+- [X] Complete `src/platform/build/buildStamp.ts` with the typed model, placeholder rejection, and formatters
+- [X] Verify/extend the Vite `define` values and mode mapping; fail the production build on a placeholder stamp
+- [X] Implement `src/shell/parent/AboutVersionSection.tsx` with bilingual stamp fields
+- [X] Add the Release section to `README.md` (checklist, smoke, rollback, rehearsal template)
+- [X] Write `buildStamp.test.ts`, `releaseReadiness.test.ts`, and `AboutVersionSection.test.tsx`
+- [X] Run `npm run build` and inspect the emitted stamp; run the three test files
+- [X] Record the manual rehearsal plan as a pre-v1 gate in the release section
 
 #### Blockers & Risks
 

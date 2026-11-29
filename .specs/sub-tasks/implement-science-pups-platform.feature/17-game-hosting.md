@@ -1,6 +1,6 @@
 # Step 17: Game Hosting and Failure Containment
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -52,27 +52,38 @@ Tests:
 
 #### Success Criteria
 
-- [ ] Each game mounts into its own container; unmount removes the container and calls `unmount` once
-- [ ] A mount rejection shows the napping screen with a working home button
-- [ ] A runtime error while mounted shows the napping screen without damaging the hub
-- [ ] The host exposes only contract capabilities (storage, narration, guide, progress, assetUrl, fail, exit, test)
-- [ ] `test` comes from `getHostTest(id)`: `undefined` without a registered provider, the adapter with one; the step imports no `bridge.ts`
-- [ ] `GameSlot.tsx` exports the real game screen and `Shell.tsx` is unchanged by this step
-- [ ] Failure of one game leaves other games and the hub playable
-- [ ] StrictMode double-mount cannot double-mount a game or leak listeners
-- [ ] Late async mount completion after navigation is ignored
-- [ ] `npm test src/shell/useGameMount.test.tsx src/shell/GameScreen.test.tsx` passes
+- [X] Each game mounts into its own container; unmount removes the container and calls `unmount` once
+- [X] A mount rejection shows the napping screen with a working home button
+- [X] A runtime error while mounted shows the napping screen without damaging the hub
+- [X] The host exposes only contract capabilities (storage, narration, guide, progress, assetUrl, fail, exit, test)
+- [X] `test` comes from `getHostTest(id)`: `undefined` without a registered provider, the adapter with one; the step imports no `bridge.ts`
+- [X] `GameSlot.tsx` exports the real game screen and `Shell.tsx` is unchanged by this step
+- [X] Failure of one game leaves other games and the hub playable
+- [X] StrictMode double-mount cannot double-mount a game or leak listeners
+- [X] Late async mount completion after navigation is ignored
+- [X] `npm test src/shell/useGameMount.test.tsx src/shell/GameScreen.test.tsx` passes
 
 #### Subtasks
 
-- [ ] Implement the mount lifecycle and host composition in `src/shell/useGameMount.ts`
-- [ ] Implement `src/shell/GameErrorBoundary.tsx`
-- [ ] Implement `src/shell/GameScreen.tsx` with loading, napping, and home states
-- [ ] Replace the placeholder in `src/shell/screens/GameSlot.tsx` with the real `GameScreen` export; leave `Shell.tsx` untouched
-- [ ] Wire `test: getHostTest(id)` from `bridgeRegistry.ts` in `useGameMount.ts`
-- [ ] Write `useGameMount.test.tsx` for mount failure, runtime failure, cleanup, and cancellation
-- [ ] Write `GameScreen.test.tsx` and `src/platform/hostContract.test.ts` for home/unknown-game behavior, host surface, and the no-`bridge.ts` rule
-- [ ] Run `npm run typecheck` and `npm test src/shell src/platform/hostContract.test.ts`
+- [X] Implement the mount lifecycle and host composition in `src/shell/useGameMount.ts`
+- [X] Implement `src/shell/GameErrorBoundary.tsx`
+- [X] Implement `src/shell/GameScreen.tsx` with loading, napping, and home states
+- [X] Replace the placeholder in `src/shell/screens/GameSlot.tsx` with the real `GameScreen` export; leave `Shell.tsx` untouched
+- [X] Wire `test: getHostTest(id)` from `bridgeRegistry.ts` in `useGameMount.ts`
+- [X] Write `useGameMount.test.tsx` for mount failure, runtime failure, cleanup, and cancellation
+- [X] Write `GameScreen.test.tsx` and `src/platform/hostContract.test.ts` for home/unknown-game behavior, host surface, and the no-`bridge.ts` rule
+- [X] Run `npm run typecheck` and `npm test src/shell src/platform/hostContract.test.ts`
+
+#### Implementation Notes
+
+- **Decomposition:** the React-free orchestration lives in `src/shell/gameMountLifecycle.ts` (load → container → storage → mount); the failure/cleanup state machine lives in `src/shell/gameMountSession.ts` (listeners, napping transition, exactly-once unmount); both are wrapped by the thin `useGameMount` effect. This keeps every function under the size limits and makes each exit path share one cleanup.
+- **Host composition:** `src/shell/gameHost.ts` builds a fresh literal with exactly `root`, `storage`, `narration`, `guide`, `progress`, `assetUrl`, `fail`, `exit`, `test`. Narration and guide are narrowed to their contract methods, so neither the speech port nor overlay state leaks. `assetUrl('icon.svg')` equals the manifest icon convention (`/assets/games/<id>/icon.svg`).
+- **Storage backend access:** boot binds `settings:*`/`profile:*` but keeps its backend private, so game hosting re-resolves the step-07 probe once per session (`gameStorageFor`, memoized promise) and wraps it with `createGameStorage`. The probe keeps its own memory fallback, matching boot.
+- **Fixed home button:** the screen keeps a 96 px corner house button while a game is playing (CK-24 and step 24's "fixed home button returns to the hub from both games"), in addition to the napping screen's own home control.
+- **Bilingual loading copy:** appended `gameLoading` to `src/platform/content/ui-strings.ts`, which the file's own rule invites ("later steps append their own keys here"). No other step's implementation file was changed.
+- **Cross-step test adaptation:** `src/shell/Shell.test.tsx`'s integration helper now renders the real `Shell` with its documented `slots` test seam. The old helper forced `currentGameId: 'volcano'` into the real slot; the new game screen correctly returns an unknown/disabled game to the hub, so the shell-overlay test uses marker screens and stays independent of slot internals (the file's stated design intent).
+- **E2E seam:** `test` is always present on the host but is `undefined` outside `VITE_E2E === '1'`; the adapter arrives only through `bridgeRegistry.getHostTest`. `src/platform/hostContract.test.ts` statically forbids importing `bridge.ts`, naming a game folder, or importing Phaser from any hosting module.
+- **Verification:** `npm run typecheck`, `npm run lint`, `npm test` (53 files / 534 tests), `npm run build` green; targeted hosting suite 35 tests across `useGameMount.test.tsx`, `GameScreen.test.tsx`, `GameErrorBoundary.test.tsx`, and `hostContract.test.ts`.
 
 #### Blockers & Risks
 

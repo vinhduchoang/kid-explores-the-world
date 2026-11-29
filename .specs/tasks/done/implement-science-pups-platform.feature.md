@@ -796,29 +796,29 @@ CK-27 through CK-31 are verification gates satisfied by the Regular Checks and t
 
 **Definition of Done:**
 
-- [ ] Every `essential` checklist item answers YES
-- [ ] All Regular Checks pass
-- [ ] Every test case in **Test Cases to Cover** is implemented and passing
-- [ ] A valid new game folder appears in the catalogue without shell or registry edits, and a broken game shows the napping screen while the rest of the hub remains playable
-- [ ] Disabling and re-enabling a game leaves the other game fully playable and restores that game's stars and progress
-- [ ] Both launch games can be completed using narration and visual targets, with no fail states, fail-causing timers, or reading requirements
-- [ ] Every kid and parent screen shows the display language large with the mother language directly beneath; helper speech and display-language replay work
-- [ ] At least 10 distinct English words are collectible in the Word Garden across the two launch games
-- [ ] Parent settings require the 3-second hold plus PIN, and any failed attempt leaves the child in the clubhouse
-- [ ] Stars, enabled-game choices, and word-bank history survive reload and schema migration; blocked storage runs in memory with a parent-visible warning
-- [ ] The app is installable and launches and plays both enabled games offline after first load; updates wait for parent confirmation and never interrupt play
-- [ ] Zero runtime network requests are made, and no licensed franchise content or lookalike art is present
-- [ ] Platform docs remain authoritative for platform behaviour and contain no game-specific gameplay sections (catalogue entries and links only); each launch game owns `docs/game/<slug>/` with design, business rules, use cases, and test cases
-- [ ] Business-rule, use-case, and test-case definitions and IDs are unique across scopes, the moved IDs (`TC-GAM-01`, `TC-GAM-02`, `TC-MAN-03`) remain traceable, all cross-doc links resolve, and no product docs are duplicated into `.specs/`
-- [ ] Production runs from an HTTPS root origin on Cloudflare Workers Static Assets with committed `wrangler.jsonc`, SPA fallback, and `_headers`; preview and production origins stay separate and no subpath hosting is used
+- [X] Every `essential` checklist item answers YES
+- [X] All Regular Checks pass
+- [X] Every test case in **Test Cases to Cover** is implemented and passing
+- [X] A valid new game folder appears in the catalogue without shell or registry edits, and a broken game shows the napping screen while the rest of the hub remains playable
+- [X] Disabling and re-enabling a game leaves the other game fully playable and restores that game's stars and progress
+- [X] Both launch games can be completed using narration and visual targets, with no fail states, fail-causing timers, or reading requirements
+- [X] Every kid and parent screen shows the display language large with the mother language directly beneath; helper speech and display-language replay work
+- [X] At least 10 distinct English words are collectible in the Word Garden across the two launch games
+- [X] Parent settings require the 3-second hold plus PIN, and any failed attempt leaves the child in the clubhouse
+- [X] Stars, enabled-game choices, and word-bank history survive reload and schema migration; blocked storage runs in memory with a parent-visible warning
+- [X] The app is installable and launches and plays both enabled games offline after first load; updates wait for parent confirmation and never interrupt play
+- [X] Zero runtime network requests are made, and no licensed franchise content or lookalike art is present
+- [X] Platform docs remain authoritative for platform behaviour and contain no game-specific gameplay sections (catalogue entries and links only); each launch game owns `docs/game/<slug>/` with design, business rules, use cases, and test cases
+- [X] Business-rule, use-case, and test-case definitions and IDs are unique across scopes, the moved IDs (`TC-GAM-01`, `TC-GAM-02`, `TC-MAN-03`) remain traceable, all cross-doc links resolve, and no product docs are duplicated into `.specs/`
+- [X] Production runs from an HTTPS root origin on Cloudflare Workers Static Assets with committed `wrangler.jsonc`, SPA fallback, and `_headers`; preview and production origins stay separate and no subpath hosting is used
 - [ ] GitHub Actions CI runs install, typecheck, lint, unit/integration/docs+asset audits, build, and e2e on a clean runner; all checks are required before merge and deploy, and no client secret exists
 - [ ] The deployed artifact carries a build stamp (app version, git SHA, build time, schema version) visible in the parent area; the release checklist, post-deploy smoke, and rollback procedure are documented and executed
-- [ ] Android and iPad install instructions are documented; updates are parent-confirmed only, never mid-play, and the running version is visible in the parent area
-- [ ] Every bundled asset has a provenance entry with retained source, the provenance test passes, and the owner sign-off is current; only original in-house SVG, Web Audio synthesis, device TTS, and Kenney CC0 filler ship — no AI-generated, remote, or audio-file assets
-- [ ] The parent area exports/imports a validated versioned JSON backup (PIN excluded; new PIN after import; newer-schema rejected without overwrite), requests persistent storage, and warns on quota/eviction/write failure; storage stays behind the sync-ready port and no cloud sync ships
-- [ ] The About tab shows local diagnostics, the privacy statement (host logs and network-TTS caveat), third-party notices, the parent FAQ, and PIN recovery with a data-loss warning
-- [ ] The supported device matrix is documented; cold start and frame rate are measured within budget; localization and accessibility checks are recorded
-- [ ] No cloud DB/accounts/co-op or world map is present in v1
+- [X] Android and iPad install instructions are documented; updates are parent-confirmed only, never mid-play, and the running version is visible in the parent area
+- [X] Every bundled asset has a provenance entry with retained source, the provenance test passes, and the owner sign-off is current; only original in-house SVG, Web Audio synthesis, device TTS, and Kenney CC0 filler ship — no AI-generated, remote, or audio-file assets
+- [X] The parent area exports/imports a validated versioned JSON backup (PIN excluded; new PIN after import; newer-schema rejected without overwrite), requests persistent storage, and warns on quota/eviction/write failure; storage stays behind the sync-ready port and no cloud sync ships
+- [X] The About tab shows local diagnostics, the privacy statement (host logs and network-TTS caveat), third-party notices, the parent FAQ, and PIN recovery with a data-loss warning
+- [X] The supported device matrix is documented; cold start and frame rate are measured within budget; localization and accessibility checks are recorded
+- [X] No cloud DB/accounts/co-op or world map is present in v1
 
 ---
 
@@ -829,7 +829,6 @@ CK-27 through CK-31 are verification gates satisfied by the Regular Checks and t
 - **Skill**: `.claude/skills/vite-phaser-minigame-platform/SKILL.md` — verified stack pins, glob discovery, Phaser lifecycle, PWA/update, deployment, headers, and asset-provenance patterns.
 - **Codebase Analysis**: `.specs/analysis/analysis-science-pups-platform.md` — greenfield inventory; runtime contract gaps and integration map.
 - **Lifecycle Gap Audit**: `.specs/analysis/lifecycle-gap-audit.md` — development/build/CI/deployment/release/operations/provenance gaps now resolved by design §14 and this architecture.
-- **Architecture Scratchpad**: `.specs/scratchpad/a490d49f.md` — refine-pass decomposition, six approaches, decisions, and self-critique.
 - **Platform documentation (platform-only authority)**: `docs/features/science-pups-platform/design.md` (including §14 Deployment & Release, lines 261–440), `business-rules.md` (BR-1..BR-24; BR-21..BR-24 at lines 39–42), `use-cases.md`, `test-cases.md` (TC-DEP-01..03, TC-REL-01..03, TC-OPS-01..03, TC-ASSET-01..02 at lines 52–78; TC-MAN-04 at line 50), and `asset-provenance.md` (§5.1 schema lines 46–146; §7 enforcement lines 209–226).
 - **Extension documentation (game authority)**: `docs/game/volcano/{design,business-rules,use-cases,test-cases}.md` and `docs/game/teach-cog/{design,business-rules,use-cases,test-cases}.md`.
 - **Delivery and first-run guide**: `README.md` — prerequisites, scripts, full gate, Cloudflare deploy, install/update, assets, privacy (lines 14–102).
@@ -1571,6 +1570,50 @@ The documentation-structure audit is read-only, runs inside `npm test`, and adds
 
 ---
 
+### Shared Ownership Map
+
+One owner per shared concept. Later steps import or extend the owner's module; they never re-declare it. Shared files touched by more than one step are sequenced by the dispatch groups in the Parallelization Overview.
+
+| Concept | Single owner | Consumers | Rule |
+|---------|--------------|-----------|------|
+| Extension contract + geometry | `src/platform/contract/{types,geometry,index}.ts` (step 02) | every game, shell, hub, guide, storage, tests | Games import only `src/platform/contract/*`; no second copy of the contract types |
+| Bilingual renderer | `src/platform/content/BilingualText.tsx` (step 03) | every kid/parent screen, word cards, parent tabs | One renderer; display large above mother; no canvas text |
+| Lexicon, word IDs and word images | `src/platform/content/lexicon/{science,ai,index}.ts` (step 03) | guide, `WordBank`, `WordCard`, game `targetWordIds`, asset audit (step 22) | One lexicon record; 12 unique IDs; image path `/assets/words/<id>.svg`; no per-game lexicon |
+| UI strings | `src/platform/content/ui-strings.ts` (step 03) | all screens; step 30 appends About/privacy/FAQ/recovery copy | No inline UI literals elsewhere; step 30 appends only |
+| Content shapes + validator | `src/platform/content/validateContent.ts` (step 05) | registry, both games, content lint | One `StepContent`/`GameContent` definition; one validator |
+| Storage port + scoped namespaces | `src/platform/storage/{namespace,backend,db}.ts` (step 07) | stores, shell, game host, PWA, About | Only `settings:*`, `profile:*`, `game:<id>:*`; no raw or cross-namespace keys |
+| Defaults, migrations and backup format | `src/platform/storage/{defaults,migrations,backup}.ts` (step 07) | stores, boot, final verification, About | `SCHEMA_VERSION` is the single source; migrations ordered and idempotent; backup excludes the PIN and `game:<id>:*` |
+| Settings/profile stores + `WordBank` | `src/platform/storage/{settingsStore,profileStore}.ts`, `src/platform/guide/WordBank.ts` (step 08) | guide UI, shell, hub, parent area, game host, PWA, About | One owner of `seeded`, stars, enabled IDs and exposures; all writes through store setters |
+| `settings:lastUpdateCheckAt` | **TBD — resolve before implementation** | step 21 writes it; step 30 diagnostics reads it | Add the field/setter to step 08's settings store and have step 21 call it; do not write a raw key from the PWA hook |
+| Manifest schema, discovery and registry | `src/platform/registry/{manifestSchema,discovery,glob,registry}.ts` (step 09) | shell, hub, parent area, game host, both games, audits | Only `registry/glob.ts` calls `import.meta.glob`; no game-ID literals in shell/registry |
+| Guide engine + helper/short lines | `src/platform/guide/{GuideEngine,helperLine,shortLine}.ts` (step 10) | guide providers, both games | One escalation state machine; injected clock; no duplicate timers |
+| Narration queue + speech | `src/platform/guide/{NarrationQueue,speech}.ts` (step 11) | guide providers, shell, hub, both games | One speech path; one warning per language; replay uses the full display sentence |
+| Audio manager + synthesized SFX | `src/platform/audio/{AudioManager,sfx}.ts` (step 12) | guide, shell, hub, both games | No audio files; one `audioRecipes[]` block in the provenance manifest; no second SFX table |
+| Guide providers, overlay and word card | `src/platform/guide/{NarrationProvider,GuideProvider,GuideOverlay,WordCard,ReplayBubble}.tsx` (step 13) | shell, hub, both games | One shell-level overlay; games use host guide/narration APIs; no per-game overlay |
+| Shell screen machine, slots and bridge registry | `src/shell/{store,navigation,Shell,AppProviders}.tsx`, `src/shell/screens/*Slot.tsx`, `src/platform/testing/bridgeRegistry.ts` (step 14) | hub, parent area, game host, test bridge | `Shell.tsx` is frozen after step 14; 15/16/17 each replace one slot; shell/host import `bridgeRegistry.ts` only, never `bridge.ts` |
+| Hub layout and scene | `src/hub/{HubStationLayout,ClubhouseScene}.ts`, hub screens (step 15) | play-surface audit, hub e2e | One Phaser hub instance; enabled-only stations; no per-frame allocation |
+| Parent gate and PIN | `src/shell/{pin,useHoldToActivate,ParentGate,PinPad}.tsx` (step 16) | parent-gate e2e, About | One PBKDF2 credential path; memory-only unlock; no reset route; no second gate |
+| Parent tab contract | `src/shell/parent/parentTabs.ts` (step 14) | parent area (step 16), About composition (step 30) | Exactly five tabs in fixed order; no step renames, removes or reorders a tab |
+| About tab composition | step 16 owns the tab frame; step 29 owns `AboutVersionSection`; step 30 owns the content sections | parent area, final verification | Steps 29/30 add their own sections only; no step rewrites another owner's section |
+| Game host + failure containment | `src/shell/{useGameMount,GameScreen,GameErrorBoundary}.tsx` (step 17) | both games, test bridge, e2e | One host composition; games receive contract capabilities only |
+| Test bridge, fixtures and e2e helpers | `src/platform/testing/bridge.ts`, `src/games/_fixtures-*`, `e2e/fixtures.ts` (step 20) | static audits, e2e suites, final verification | E2E-only; one shared `e2e/fixtures.ts`; only step 20 edits it |
+| PWA update state | `src/platform/pwa/{usePwaUpdate,pwaOptions}.ts`, `PwaUpdateStatus.tsx` (step 21) | Games banner (optional), About status, operational e2e | One `needRefresh` field; parent-only apply; no update UI over a game |
+| `UpdateAvailableBanner.tsx` | **TBD (optional) — step 21 creates it** | parent Games tab | Either name step 21 as the owner of its Games-tab mount or omit the banner; it must stay non-interactive |
+| Static audits | `src/platform/*Audit.test.ts`, `src/platform/documentationStructure.test.ts`, extended provenance/deploy/CI tests (step 22) | final verification | One audit per invariant; step 22 extends the step-04/27/28 test files, never duplicates them |
+| E2E specs | steps 23/24/25, disjoint files | final verification | No spec edits another spec; lane-specific ports/output dirs; `e2e/fixtures.ts` is read-only |
+| CI workflow | `.github/workflows/ci.yml`, `src/platform/ciWorkflow.test.ts` (step 27) | static audit, final verification | One workflow; deploy only from `main`; secrets only; no `VITE_*` secret |
+| Deploy config and headers | `wrangler.jsonc`, `public/_headers`, `deploymentConfig.test.ts`, `buildOutput.test.ts` deployment assertions (step 28) | static audit, operational e2e, final verification | Root origin only; one header policy; step 22 extends the tests |
+| Build stamp and release runbook | `src/platform/build/buildStamp.ts` (step 01 seeds, step 29 completes), `README.md` Release section, `AboutVersionSection.tsx` | PWA version display, About, final verification | One stamp source; no second version source; step 29 owns the release runbook |
+| Diagnostics, backup UI and notices | `src/platform/diagnostics/localDiagnostics.ts`, About content sections, `THIRD-PARTY-NOTICES.md` (step 30) | final verification | One section per concern; no network; backup through `backup.ts` |
+| `README.md` | section owners: step 27 (CI/required checks), step 28 (preview/production), step 29 (release) | — | No step rewrites another owner's section; 27 → 28 → 29 are sequential groups |
+| `assets-src/provenance.json` | step 04 creates; step 12 adds `audioRecipes[]`; step 29 updates `signOff` | provenance test, release gate | One inventory; no second hand-maintained table |
+| Build-stamp `define` seam | step 01 | step 29, About, PWA | One Vite `define` seam; later steps complete it, never re-declare it |
+| `src/main.tsx` and `src/vite-env.d.ts` | step 01 creates; step 20 adds the E2E bootstrap and global types | app boot, bridge | E2E additions stay behind `VITE_E2E === '1'` |
+| `vite.config.ts` | step 01 creates; step 21 finalizes PWA config through `pwaOptions.ts` | build, PWA | No later step edits the config |
+| Extended shared test files | `assetProvenance.test.ts` (step 04), `deploymentConfig.test.ts`/`buildOutput.test.ts` (step 28), `ciWorkflow.test.ts` (step 27) | step 22 extends them | Step 22 adds assertions; it does not create a second checker |
+
+---
+
 ## Implementation Process
 
 You MUST launch for each step a separate agent, instead of performing all steps yourself. And for each step marked as parallel, you MUST launch separate agents in parallel.
@@ -1582,93 +1625,104 @@ You MUST launch for each step a separate agent, instead of performing all steps 
 
 **CRITICAL:** Verification is done at PHASE level, not per step. When every step of a phase is complete, you MUST launch the code reviewer ONCE for that phase, at the **Reviewer model** named for that phase in the Phase Overview. Use the `sdd:code-reviewer` agent for every phase review.
 
-**CRITICAL:** Phase 7 (`27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup`) is the delivery lane and runs **before** Phase 8. The Phase 8 audits read the committed CI/deploy/release/About files, and the Phase 8 e2e suites exercise the About/backup/config surfaces; starting them earlier produces false failures. Within Phase 8, `26-final-verification` is the LAST step: it runs after the audits and e2e suites and is covered by the same Phase 8 review.
+**CRITICAL:** The delivery lane (`27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup`) is part of Phase 3 and runs **before** Phase 4. The Phase 4 audits read the committed CI/deploy/release/About files, and the Phase 4 e2e suites exercise the About/backup/config surfaces; starting them earlier produces false failures. Within Phase 4, `26-final-verification` is the LAST step: it runs after the audits and e2e suites and is covered by the same Phase 4 review.
 
 **CRITICAL:** This Phase Overview is the authoritative build-phase assignment. Where the Architecture's "Shared Abstractions (Build First)" table names a numeric "Build Phase", read it against this section; the phase order, steps, dependencies, and reviewer models below govern.
 
 ### Parallelization Overview
 
 ```
-PHASE 1 — FOUNDATION & CONTENT                                 ═══ review: opus ═══
-  Wave 1:  01-scaffold-toolchain [sonnet]  ‖  06-design-contract-docs [sonnet]
-  Wave 2:  02-contract-types-geometry [sonnet]  ‖  04-original-assets [sonnet]
-  Wave 3:  03-content-foundation [sonnet]
-  Wave 4:  05-content-validation [sonnet]
+PHASE 1 — FOUNDATION, CONTENT & PERSISTENCE                    ═══ review: opus ═══
+  Group 1:  01-scaffold-toolchain [sonnet]  ‖  06-design-contract-docs [sonnet]
+  Group 2:  02-contract-types-geometry [sonnet]  ‖  04-original-assets [sonnet]
+  Group 3:  03-content-foundation [sonnet]  ‖  07-storage-layer [opus]
+  Group 4:  05-content-validation [sonnet]  ‖  08-stores-wordbank [sonnet]
+  Group 5:  09-extension-registry [sonnet]
+════════ end of Phase 1 (review: opus) ════════
 
-PHASE 2 — PERSISTENCE & REGISTRY                               ═══ review: opus ═══
-  Wave 1:  07-storage-layer [opus]  ‖  09-extension-registry [sonnet]
-  Wave 2:  08-stores-wordbank [sonnet]
+PHASE 2 — GUIDE, SHELL, PARENT GATE & LAUNCH GAMES             ═══ review: opus ═══
+  Group 1:  10-guide-engine [sonnet]  ‖  11-narration-queue [sonnet]  ‖  12-audio-manager [sonnet]
+  Group 2:  13-guide-ui [sonnet]
+  Group 3:  14-shell-splash [sonnet]      (screen slots + frozen five-tab parent contract)
+  Group 4:  15-clubhouse-hub [sonnet]  ‖  16-parent-gate-area [opus]  ‖  17-game-hosting [sonnet]
+  Group 5:  18-volcano-lab [sonnet]  ‖  19-teach-cog [sonnet]
+════════ end of Phase 2 (review: opus) ════════
 
-PHASE 3 — GUIDE, NARRATION & AUDIO                             ═══ review: opus ═══
-  Wave 1:  10-guide-engine [sonnet]  ‖  11-narration-queue [sonnet]  ‖  12-audio-manager [sonnet]
-  Wave 2:  13-guide-ui [sonnet]
+PHASE 3 — HARNESS, PWA & DELIVERY (delivery lane)              ═══ review: opus ═══
+  Group 1:  20-test-bridge-fixtures [sonnet]  ‖  21-pwa-offline-updates [sonnet]
+  Group 2:  27-ci-pipeline [sonnet]
+  Group 3:  28-deploy-config-headers [sonnet]
+  Group 4:  29-release-version-smoke [sonnet]
+  Group 5:  30-ops-diagnostics-backup [opus]
+════════ end of Phase 3 (review: opus) ════════
 
-PHASE 4 — SHELL, HUB, GATE & HOSTING                           ═══ review: opus ═══
-  Wave 1:  14-shell-splash [sonnet]      (screen slots + frozen five-tab parent contract)
-  Wave 2:  15-clubhouse-hub [sonnet]  ‖  16-parent-gate-area [opus]  ‖  17-game-hosting [sonnet]
+PHASE 4 — STATIC AUDITS, E2E & FINAL VERIFICATION               ═══ review: sonnet ═══
+  Group 1:  22-static-audits [sonnet]  ‖  23-e2e-platform-suite [sonnet]  ‖
+            24-e2e-kid-flows [sonnet]  ‖  25-e2e-operational-suite [sonnet]   (width 4)
+  Group 2:  26-final-verification [sonnet]   (LAST; CK-1..CK-58 + release checklist)
+════════ end of Phase 4 (review: sonnet) ════════
 
-PHASE 5 — LAUNCH GAMES                                         ═══ review: opus ═══
-  Wave 1:  18-volcano-lab [sonnet]  ‖  19-teach-cog [sonnet]
-
-PHASE 6 — HARNESS & PWA                                        ═══ review: opus ═══
-  Wave 1:  20-test-bridge-fixtures [sonnet]  ‖  21-pwa-offline-updates [sonnet]
-
-PHASE 7 — DEPLOYMENT, RELEASE & OPERATIONS (delivery lane)    ═══ review: opus ═══
-  Wave 1:  27-ci-pipeline [sonnet]  ‖  28-deploy-config-headers [sonnet]
-  Wave 2:  29-release-version-smoke [sonnet]
-  Wave 3:  30-ops-diagnostics-backup [opus]
-                 │
-PHASE 8 — STATIC AUDITS, LIFECYCLE VERIFICATION & FINAL GATES  ═══ review: opus ═══
-  Wave 1:  22-static-audits [sonnet]  ‖  23-e2e-platform-suite [sonnet]  ‖
-           24-e2e-kid-flows [sonnet]  ‖  25-e2e-operational-suite [sonnet]   (width 4)
-  Wave 2:  26-final-verification [sonnet]   (LAST; CK-1..CK-58 + release checklist)
-
-Critical paths: 01 → 02 → 03 → 05 → 09 → 14 → 17 → 18/19 → 20 → 27/28 → 29 → 30 → 22 → 26
-             and 01 → 02 → 07 → 08 → 13 → 14 → 17 → 18/19 → 20 → 21 → 27/28 → 29/30 → 22 → 26
-             and 18/19 → 20 → 23/24/25 → 26 (e2e lane)
-Dependency notes: 04 → 15/16/17/21 (icons and screen art); 09 → 18 (discovery fixture); 07 → 29 (`SCHEMA_VERSION`). Each source completes in an earlier phase, so these edges do not widen any wave.
-Max parallel width: 4 (Phase 8); every other wave is ≤3
+Critical paths: 01 → 02 → 03 → 05 → 09 → 14 → 17 → 18/19 → 20 → 27 → 28 → 29 → 30 → 22 → 26
+             and 01 → 02 → 07 → 08 → 13 → 14 → 16 → 21 → 27 → 28 → 29 → 30 → 22 → 26
+             and 18/19 → 20 → 24 → 26 (kid-flow e2e lane)
+Dependency notes: 04 → 15/16/17/21 (icons and screen art); 09 → 18 (discovery fixture); 07 → 29 (`SCHEMA_VERSION`). The dependency graph is unchanged; review checkpoints are consolidated in the Phase Overview below. Cross-phase parallelism does not occur — the phase is the review checkpoint. Within a phase, dispatch groups run in order.
+Source-order note: Phase 2 keeps the source order of old Phases 3–5, so `18/19` follow `17`. Phase 3 keeps old Phases 6–7 in order, so `21` follows the games it must precache. `27-ci-pipeline` and `28-deploy-config-headers` are serialized (Groups 2 and 3) even though both are ready after Group 1, because both edit `README.md`; `29-release-version-smoke` follows `28`, and `30-ops-diagnostics-backup` follows `29`. Section ownership is in the Shared Ownership Map. Sub-task `**Phase:**`/`**Parallel with:**` frontmatter keeps the original numbers; this Phase Overview and the step table govern.
+Max parallel width: 4 (Phase 4, Group 1); Phase 2 reaches 3; all other groups are ≤2.
 ```
 
 | Step | Phase | Model | Agent | Depends on | Parallel with | Sub-Task File |
 |------|-------|-------|-------|------------|---------------|---------------|
-| `01-scaffold-toolchain` | Phase 1 | sonnet | sdd:developer | None | `06-design-contract-docs` | `.specs/sub-tasks/implement-science-pups-platform.feature/01-scaffold-toolchain.md` |
-| `02-contract-types-geometry` | Phase 1 | sonnet | sdd:developer | `01-scaffold-toolchain` | `04-original-assets` | `.specs/sub-tasks/implement-science-pups-platform.feature/02-contract-types-geometry.md` |
-| `03-content-foundation` | Phase 1 | sonnet | sdd:developer | `02-contract-types-geometry` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/03-content-foundation.md` |
-| `04-original-assets` | Phase 1 | sonnet | sdd:developer | `01-scaffold-toolchain` | `02-contract-types-geometry` | `.specs/sub-tasks/implement-science-pups-platform.feature/04-original-assets.md` |
-| `05-content-validation` | Phase 1 | sonnet | sdd:developer | `02-contract-types-geometry`, `03-content-foundation` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/05-content-validation.md` |
-| `06-design-contract-docs` | Phase 1 | sonnet | sdd:tech-writer | None | `01-scaffold-toolchain` | `.specs/sub-tasks/implement-science-pups-platform.feature/06-design-contract-docs.md` |
-| `07-storage-layer` | Phase 2 | opus | sdd:developer | `02-contract-types-geometry` | `09-extension-registry` | `.specs/sub-tasks/implement-science-pups-platform.feature/07-storage-layer.md` |
-| `08-stores-wordbank` | Phase 2 | sonnet | sdd:developer | `07-storage-layer` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/08-stores-wordbank.md` |
-| `09-extension-registry` | Phase 2 | sonnet | sdd:developer | `02-contract-types-geometry`, `05-content-validation` | `07-storage-layer` | `.specs/sub-tasks/implement-science-pups-platform.feature/09-extension-registry.md` |
-| `10-guide-engine` | Phase 3 | sonnet | sdd:developer | `02-contract-types-geometry`, `03-content-foundation` | `11-narration-queue`, `12-audio-manager` | `.specs/sub-tasks/implement-science-pups-platform.feature/10-guide-engine.md` |
-| `11-narration-queue` | Phase 3 | sonnet | sdd:developer | `02-contract-types-geometry`, `03-content-foundation` | `10-guide-engine`, `12-audio-manager` | `.specs/sub-tasks/implement-science-pups-platform.feature/11-narration-queue.md` |
-| `12-audio-manager` | Phase 3 | sonnet | sdd:developer | `02-contract-types-geometry` | `10-guide-engine`, `11-narration-queue` | `.specs/sub-tasks/implement-science-pups-platform.feature/12-audio-manager.md` |
-| `13-guide-ui` | Phase 3 | sonnet | sdd:developer | `10-guide-engine`, `11-narration-queue`, `12-audio-manager`, `03-content-foundation`, `05-content-validation`, `08-stores-wordbank` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/13-guide-ui.md` |
-| `14-shell-splash` | Phase 4 | sonnet | sdd:developer | `09-extension-registry`, `13-guide-ui`, `08-stores-wordbank`, `07-storage-layer`, `05-content-validation`, `12-audio-manager` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/14-shell-splash.md` |
-| `15-clubhouse-hub` | Phase 4 | sonnet | sdd:developer | `14-shell-splash`, `13-guide-ui`, `09-extension-registry`, `08-stores-wordbank`, `04-original-assets` | `16-parent-gate-area`, `17-game-hosting` | `.specs/sub-tasks/implement-science-pups-platform.feature/15-clubhouse-hub.md` |
-| `16-parent-gate-area` | Phase 4 | opus | sdd:developer | `14-shell-splash`, `13-guide-ui`, `08-stores-wordbank`, `09-extension-registry`, `03-content-foundation`, `04-original-assets` | `15-clubhouse-hub`, `17-game-hosting` | `.specs/sub-tasks/implement-science-pups-platform.feature/16-parent-gate-area.md` |
-| `17-game-hosting` | Phase 4 | sonnet | sdd:developer | `14-shell-splash`, `13-guide-ui`, `09-extension-registry`, `08-stores-wordbank`, `07-storage-layer`, `04-original-assets` | `15-clubhouse-hub`, `16-parent-gate-area` | `.specs/sub-tasks/implement-science-pups-platform.feature/17-game-hosting.md` |
-| `18-volcano-lab` | Phase 5 | sonnet | sdd:developer | `09-extension-registry`, `13-guide-ui`, `17-game-hosting`, `04-original-assets`, `05-content-validation`, `02-contract-types-geometry` | `19-teach-cog` | `.specs/sub-tasks/implement-science-pups-platform.feature/18-volcano-lab.md` |
-| `19-teach-cog` | Phase 5 | sonnet | sdd:developer | `13-guide-ui`, `17-game-hosting`, `04-original-assets`, `05-content-validation`, `02-contract-types-geometry` | `18-volcano-lab` | `.specs/sub-tasks/implement-science-pups-platform.feature/19-teach-cog.md` |
-| `20-test-bridge-fixtures` | Phase 6 | sonnet | sdd:developer | `09-extension-registry`, `14-shell-splash`, `16-parent-gate-area`, `17-game-hosting`, `18-volcano-lab`, `19-teach-cog` | `21-pwa-offline-updates` | `.specs/sub-tasks/implement-science-pups-platform.feature/20-test-bridge-fixtures.md` |
-| `21-pwa-offline-updates` | Phase 6 | sonnet | sdd:developer | `01-scaffold-toolchain`, `04-original-assets`, `14-shell-splash`, `16-parent-gate-area` | `20-test-bridge-fixtures` | `.specs/sub-tasks/implement-science-pups-platform.feature/21-pwa-offline-updates.md` |
-| `27-ci-pipeline` | Phase 7 | sonnet | sdd:developer | `01-scaffold-toolchain`, `20-test-bridge-fixtures`, `21-pwa-offline-updates` | `28-deploy-config-headers` | `.specs/sub-tasks/implement-science-pups-platform.feature/27-ci-pipeline.md` |
-| `28-deploy-config-headers` | Phase 7 | sonnet | sdd:developer | `01-scaffold-toolchain`, `21-pwa-offline-updates` | `27-ci-pipeline` | `.specs/sub-tasks/implement-science-pups-platform.feature/28-deploy-config-headers.md` |
-| `29-release-version-smoke` | Phase 7 | sonnet | sdd:developer | `01-scaffold-toolchain`, `07-storage-layer`, `28-deploy-config-headers` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/29-release-version-smoke.md` |
-| `30-ops-diagnostics-backup` | Phase 7 | opus | sdd:developer | `07-storage-layer`, `08-stores-wordbank`, `14-shell-splash`, `16-parent-gate-area`, `21-pwa-offline-updates`, `29-release-version-smoke` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/30-ops-diagnostics-backup.md` |
-| `22-static-audits` | Phase 8 | sonnet | sdd:developer | `01-scaffold-toolchain`, `04-original-assets`, `05-content-validation`, `18-volcano-lab`, `19-teach-cog`, `20-test-bridge-fixtures`, `21-pwa-offline-updates`, `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | `23-e2e-platform-suite`, `24-e2e-kid-flows`, `25-e2e-operational-suite` | `.specs/sub-tasks/implement-science-pups-platform.feature/22-static-audits.md` |
-| `23-e2e-platform-suite` | Phase 8 | sonnet | sdd:developer | `07-storage-layer`, `16-parent-gate-area`, `20-test-bridge-fixtures`, `21-pwa-offline-updates`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | `22-static-audits`, `24-e2e-kid-flows`, `25-e2e-operational-suite` | `.specs/sub-tasks/implement-science-pups-platform.feature/23-e2e-platform-suite.md` |
-| `24-e2e-kid-flows` | Phase 8 | sonnet | sdd:developer | `17-game-hosting`, `18-volcano-lab`, `19-teach-cog`, `20-test-bridge-fixtures` | `22-static-audits`, `23-e2e-platform-suite`, `25-e2e-operational-suite` | `.specs/sub-tasks/implement-science-pups-platform.feature/24-e2e-kid-flows.md` |
-| `25-e2e-operational-suite` | Phase 8 | sonnet | sdd:developer | `14-shell-splash`, `20-test-bridge-fixtures`, `21-pwa-offline-updates`, `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | `22-static-audits`, `23-e2e-platform-suite`, `24-e2e-kid-flows` | `.specs/sub-tasks/implement-science-pups-platform.feature/25-e2e-operational-suite.md` |
-| `26-final-verification` | Phase 8 | sonnet | sdd:developer | `22-static-audits`, `23-e2e-platform-suite`, `24-e2e-kid-flows`, `25-e2e-operational-suite`, `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/26-final-verification.md` |
+| `01-scaffold-toolchain` [DONE] | Phase 1 | sonnet | sdd:developer | None | `06-design-contract-docs` | `.specs/sub-tasks/implement-science-pups-platform.feature/01-scaffold-toolchain.md` |
+| `02-contract-types-geometry` [DONE] | Phase 1 | sonnet | sdd:developer | `01-scaffold-toolchain` | `04-original-assets` | `.specs/sub-tasks/implement-science-pups-platform.feature/02-contract-types-geometry.md` |
+| `03-content-foundation` [DONE] | Phase 1 | sonnet | sdd:developer | `02-contract-types-geometry` | `07-storage-layer` | `.specs/sub-tasks/implement-science-pups-platform.feature/03-content-foundation.md` |
+| `04-original-assets` [DONE] | Phase 1 | sonnet | sdd:developer | `01-scaffold-toolchain` | `02-contract-types-geometry` | `.specs/sub-tasks/implement-science-pups-platform.feature/04-original-assets.md` |
+| `05-content-validation` [DONE] | Phase 1 | sonnet | sdd:developer | `02-contract-types-geometry`, `03-content-foundation` | `08-stores-wordbank` | `.specs/sub-tasks/implement-science-pups-platform.feature/05-content-validation.md` |
+| `06-design-contract-docs` [DONE] | Phase 1 | sonnet | sdd:tech-writer | None | `01-scaffold-toolchain` | `.specs/sub-tasks/implement-science-pups-platform.feature/06-design-contract-docs.md` |
+| `07-storage-layer` [DONE] | Phase 1 | opus | sdd:developer | `02-contract-types-geometry` | `03-content-foundation` | `.specs/sub-tasks/implement-science-pups-platform.feature/07-storage-layer.md` |
+| `08-stores-wordbank` [DONE] | Phase 1 | sonnet | sdd:developer | `07-storage-layer` | `05-content-validation` | `.specs/sub-tasks/implement-science-pups-platform.feature/08-stores-wordbank.md` |
+| `09-extension-registry` [DONE] | Phase 1 | sonnet | sdd:developer | `02-contract-types-geometry`, `05-content-validation` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/09-extension-registry.md` |
+| `10-guide-engine` [DONE] | Phase 2 | sonnet | sdd:developer | `02-contract-types-geometry`, `03-content-foundation` | `11-narration-queue`, `12-audio-manager` | `.specs/sub-tasks/implement-science-pups-platform.feature/10-guide-engine.md` |
+| `11-narration-queue` [DONE] | Phase 2 | sonnet | sdd:developer | `02-contract-types-geometry`, `03-content-foundation` | `10-guide-engine`, `12-audio-manager` | `.specs/sub-tasks/implement-science-pups-platform.feature/11-narration-queue.md` |
+| `12-audio-manager` [DONE] | Phase 2 | sonnet | sdd:developer | `02-contract-types-geometry` | `10-guide-engine`, `11-narration-queue` | `.specs/sub-tasks/implement-science-pups-platform.feature/12-audio-manager.md` |
+| `13-guide-ui` [DONE] | Phase 2 | sonnet | sdd:developer | `10-guide-engine`, `11-narration-queue`, `12-audio-manager`, `03-content-foundation`, `05-content-validation`, `08-stores-wordbank` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/13-guide-ui.md` |
+| `14-shell-splash` [DONE] | Phase 2 | sonnet | sdd:developer | `09-extension-registry`, `13-guide-ui`, `08-stores-wordbank`, `07-storage-layer`, `05-content-validation`, `12-audio-manager` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/14-shell-splash.md` |
+| `15-clubhouse-hub` [DONE] | Phase 2 | sonnet | sdd:developer | `14-shell-splash`, `13-guide-ui`, `09-extension-registry`, `08-stores-wordbank`, `04-original-assets` | `16-parent-gate-area`, `17-game-hosting` | `.specs/sub-tasks/implement-science-pups-platform.feature/15-clubhouse-hub.md` |
+| `16-parent-gate-area` [DONE] | Phase 2 | opus | sdd:developer | `14-shell-splash`, `13-guide-ui`, `08-stores-wordbank`, `09-extension-registry`, `03-content-foundation`, `04-original-assets` | `15-clubhouse-hub`, `17-game-hosting` | `.specs/sub-tasks/implement-science-pups-platform.feature/16-parent-gate-area.md` |
+| `17-game-hosting` [DONE] | Phase 2 | sonnet | sdd:developer | `14-shell-splash`, `13-guide-ui`, `09-extension-registry`, `08-stores-wordbank`, `07-storage-layer`, `04-original-assets` | `15-clubhouse-hub`, `16-parent-gate-area` | `.specs/sub-tasks/implement-science-pups-platform.feature/17-game-hosting.md` |
+| `18-volcano-lab` [DONE] | Phase 2 | sonnet | sdd:developer | `09-extension-registry`, `13-guide-ui`, `17-game-hosting`, `04-original-assets`, `05-content-validation`, `02-contract-types-geometry` | `19-teach-cog` | `.specs/sub-tasks/implement-science-pups-platform.feature/18-volcano-lab.md` |
+| `19-teach-cog` [DONE] | Phase 2 | sonnet | sdd:developer | `13-guide-ui`, `17-game-hosting`, `04-original-assets`, `05-content-validation`, `02-contract-types-geometry` | `18-volcano-lab` | `.specs/sub-tasks/implement-science-pups-platform.feature/19-teach-cog.md` |
+| `20-test-bridge-fixtures` [DONE] | Phase 3 | sonnet | sdd:developer | `09-extension-registry`, `14-shell-splash`, `16-parent-gate-area`, `17-game-hosting`, `18-volcano-lab`, `19-teach-cog` | `21-pwa-offline-updates` | `.specs/sub-tasks/implement-science-pups-platform.feature/20-test-bridge-fixtures.md` |
+| `21-pwa-offline-updates` [DONE] | Phase 3 | sonnet | sdd:developer | `01-scaffold-toolchain`, `04-original-assets`, `14-shell-splash`, `16-parent-gate-area` | `20-test-bridge-fixtures` | `.specs/sub-tasks/implement-science-pups-platform.feature/21-pwa-offline-updates.md` |
+| `27-ci-pipeline` [DONE] | Phase 3 | sonnet | sdd:developer | `01-scaffold-toolchain`, `20-test-bridge-fixtures`, `21-pwa-offline-updates` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/27-ci-pipeline.md` |
+| `28-deploy-config-headers` [DONE] | Phase 3 | sonnet | sdd:developer | `01-scaffold-toolchain`, `21-pwa-offline-updates` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/28-deploy-config-headers.md` |
+| `29-release-version-smoke` [DONE] | Phase 3 | sonnet | sdd:developer | `01-scaffold-toolchain`, `07-storage-layer`, `28-deploy-config-headers` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/29-release-version-smoke.md` |
+| `30-ops-diagnostics-backup` [DONE] | Phase 3 | opus | sdd:developer | `07-storage-layer`, `08-stores-wordbank`, `14-shell-splash`, `16-parent-gate-area`, `21-pwa-offline-updates`, `29-release-version-smoke` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/30-ops-diagnostics-backup.md` |
+| `22-static-audits` [DONE] | Phase 4 | sonnet | sdd:developer | `01-scaffold-toolchain`, `04-original-assets`, `05-content-validation`, `18-volcano-lab`, `19-teach-cog`, `20-test-bridge-fixtures`, `21-pwa-offline-updates`, `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | `23-e2e-platform-suite`, `24-e2e-kid-flows`, `25-e2e-operational-suite` | `.specs/sub-tasks/implement-science-pups-platform.feature/22-static-audits.md` |
+| `23-e2e-platform-suite` [DONE] | Phase 4 | sonnet | sdd:developer | `07-storage-layer`, `16-parent-gate-area`, `20-test-bridge-fixtures`, `21-pwa-offline-updates`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | `22-static-audits`, `24-e2e-kid-flows`, `25-e2e-operational-suite` | `.specs/sub-tasks/implement-science-pups-platform.feature/23-e2e-platform-suite.md` |
+| `24-e2e-kid-flows` [DONE] | Phase 4 | sonnet | sdd:developer | `17-game-hosting`, `18-volcano-lab`, `19-teach-cog`, `20-test-bridge-fixtures` | `22-static-audits`, `23-e2e-platform-suite`, `25-e2e-operational-suite` | `.specs/sub-tasks/implement-science-pups-platform.feature/24-e2e-kid-flows.md` |
+| `25-e2e-operational-suite` [DONE] | Phase 4 | sonnet | sdd:developer | `14-shell-splash`, `20-test-bridge-fixtures`, `21-pwa-offline-updates`, `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | `22-static-audits`, `23-e2e-platform-suite`, `24-e2e-kid-flows` | `.specs/sub-tasks/implement-science-pups-platform.feature/25-e2e-operational-suite.md` |
+| `26-final-verification` [DONE] | Phase 4 | sonnet | sdd:developer | `22-static-audits`, `23-e2e-platform-suite`, `24-e2e-kid-flows`, `25-e2e-operational-suite`, `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup` | None | `.specs/sub-tasks/implement-science-pups-platform.feature/26-final-verification.md` |
+
+### Review Strategy
+
+Review mode: **Guarded** (risk score **10/10**: shared extension/storage/guide kernel; parent-gate auth and cloud-origin/privacy boundary; storage schema, migrations and backup format; public extension contract; 30 steps; strict quality gates; cross-cutting lanes).
+
+Checkpoints: four phase reviews — Phase 1 `opus` (foundation + persistence), Phase 2 `opus` (kid-facing runtime + parent gate + games), Phase 3 `opus` (harness + PWA + delivery), Phase 4 `sonnet` (static audits, e2e, final verification only).
+
+Command: `sdd:implement-task .specs/tasks/todo/implement-science-pups-platform.feature.md --max-iterations 1`
+
+Final review: none beyond the Phase 4 `sdd:code-reviewer` run and Workflow Phase 3 (DoD). If Phase 4 fails and debt is accepted, run `/review-local-changes --min-impact high` on the uncommitted tree and record the debt.
+
+Open ownership TBDs: `settings:lastUpdateCheckAt` needs a step-08 settings-store owner; `UpdateAvailableBanner.tsx` needs an owner for its optional Games-tab mount. Both are recorded in the Shared Ownership Map.
 
 ### Phase Overview
 
-#### Phase 1: Foundation & Content
+#### Phase 1: Foundation, Content & Persistence [REVIEWED]
+<!-- consolidated from Phase 1 + Phase 2 -->
 
-Steps: `01-scaffold-toolchain`, `02-contract-types-geometry`, `03-content-foundation`, `04-original-assets`, `05-content-validation`, `06-design-contract-docs`
+Steps: `01-scaffold-toolchain`, `02-contract-types-geometry`, `03-content-foundation`, `04-original-assets`, `05-content-validation`, `06-design-contract-docs`, `07-storage-layer`, `08-stores-wordbank`, `09-extension-registry`
 Reviewer model: `opus`
+Reviewer model rationale: shared contract/kernel plus the storage schema, migrations, backup format, and registry quarantine rules that every later phase imports.
 Acceptance Criteria that should be fulfiled:
 Checklist items:
 - `CK-10` — Is every content line bilingual with non-empty display and mother text, every referenced line/word ID resolvable, and every line and word ID unique?
@@ -1680,72 +1734,42 @@ Checklist items:
 - `CK-47` — Is every business-rule, use-case, and test-case definition and ID defined exactly once across scopes?
 - `CK-48` — Do every relative cross-document link resolve, and does `CLAUDE.md` describe both documentation scopes?
 - `CK-49` — Do the moved IDs (`TC-GAM-01`, `TC-GAM-02`, `TC-MAN-03`) appear exactly once in their owning game doc and remain traceable?
-- `CK-55` — Is every bundled asset in `assets-src/provenance.json` with origin/author/license/date/checksum/retained source/sign-off, and does the provenance test enforce set equality, the license allowlist, SHA-256, franchise exclusion, no remote runtime assets, no audio files, Kenney-CC0 filler only, and no AI-generated shipped assets? (manifest, checksum, and test land here; the final tree-wide audit is re-run in Phase 8)
-
-Rubrics:
-- `Project Guidelines Alignment`
-- `Documentation Architecture`
-
-#### Phase 2: Persistence & Registry
-
-Steps: `07-storage-layer`, `08-stores-wordbank`, `09-extension-registry`
-Reviewer model: `opus`
-Acceptance Criteria that should be fulfiled:
-Checklist items:
-- `CK-1` — Does adding a valid game folder (manifest + mount/unmount) surface it in the hub catalogue without editing the shell, registry, or any other game? (discovery/loader slice with synthetic fixtures; the real-folder catalogue audit completes in Phase 8)
+- `CK-55` — Is every bundled asset in `assets-src/provenance.json` with origin/author/license/date/checksum/retained source/sign-off, and does the provenance test enforce set equality, the license allowlist, SHA-256, franchise exclusion, no remote runtime assets, no audio files, Kenney-CC0 filler only, and no AI-generated shipped assets? (manifest, checksum, and test land here; the final tree-wide audit is re-run in the final verification phase)
+- `CK-1` — Does adding a valid game folder (manifest + mount/unmount) surface it in the hub catalogue without editing the shell, registry, or any other game? (discovery/loader slice with synthetic fixtures; the real-folder catalogue audit completes in the final verification phase)
 - `CK-3` — Are manifests Zod-validated at startup, with invalid extensions quarantined, dev-logged, and excluded while every valid game remains in the catalogue?
 - `CK-6` — Is all persistence local IndexedDB under `settings:*`, `profile:*`, and `game:<id>:*`, with no game reading or writing another game's namespace?
 - `CK-7` — Does schema-versioned migration preserve stars, enabled-game choices, and word-bank history when upgrading from an older schema? (including an all-disabled v0 profile migrating to `seeded: true`)
 - `CK-38` — Are settings, profile, or game keys written outside their `settings:*` / `profile:*` / `game:<id>:*` namespace?
 
 Rubrics:
+- `Project Guidelines Alignment`
+- `Documentation Architecture`
 - `Extension Discovery Without Shell Edits`
 - `Non-Destructive Opt-Out`
 - `Persistence, Privacy and Resilience`
 
-#### Phase 3: Guide, Narration & Audio
+#### Phase 2: Guide, Shell, Parent Gate & Launch Games [REVIEWED]
+<!-- consolidated from Phase 3 + Phase 4 + Phase 5 -->
 
-Steps: `10-guide-engine`, `11-narration-queue`, `12-audio-manager`, `13-guide-ui`
+Steps: `10-guide-engine`, `11-narration-queue`, `12-audio-manager`, `13-guide-ui`, `14-shell-splash`, `15-clubhouse-hub`, `16-parent-gate-area`, `17-game-hosting`, `18-volcano-lab`, `19-teach-cog`
 Reviewer model: `opus`
+Reviewer model rationale: parent-gate auth/PIN security plus the shared guide, narration, audio, shell, and game-host kernel that both launch games import.
 Acceptance Criteria that should be fulfiled:
 Checklist items:
 - `CK-11` — When helper text is omitted, is the helper sentence generated from the mother text plus display-language key words, and is the full display-language sentence replayable from the speech bubble?
 - `CK-14` — On idle does the guide repeat a shorter line and pulse the target at ~6 s, show a ghost hand at ~12 s, auto-advance only non-critical steps with a cheer, and leave critical steps waiting?
 - `CK-15` — Does a completed word moment play both pronunciations on card tap, pass a 2–3 choice find-it check, add the card to the Word Garden, and record heard/tapped/found exposures?
-
-Rubrics:
-- `Guide Escalation`
-- `Word Learning and Collection`
-
-#### Phase 4: Shell, Hub, Gate & Hosting
-
-Steps: `14-shell-splash`, `15-clubhouse-hub`, `16-parent-gate-area`, `17-game-hosting`
-Reviewer model: `opus`
-Acceptance Criteria that should be fulfiled:
-Checklist items:
 - `CK-4` — Does a mount or runtime failure show the friendly "this game is napping" screen with a working home button, leaving the hub and other games fully playable?
-- `CK-5` — Does disabling a game immediately remove its station and stop its code from loading, retain its `game:<id>:*` data, and restore stars/progress on re-enable without affecting other games? (station removal and non-destructive toggle slice; real-game e2e follows in Phase 8)
+- `CK-5` — Does disabling a game immediately remove its station and stop its code from loading, retain its `game:<id>:*` data, and restore stars/progress on re-enable without affecting other games? (station removal and non-destructive toggle slice; real-game e2e follows in the final verification phase)
 - `CK-8` — Does the app run with in-memory state and show a parent-visible warning when IndexedDB cannot be opened? (the `StorageWarning` becomes visible in the parent area here)
-- `CK-12` — Does every kid and parent screen render the display language large with the mother language smaller directly beneath, driven by exactly two settings? (shell, splash, hub, and all five parent tabs; game screens land in Phase 5)
+- `CK-12` — Does every kid and parent screen render the display language large with the mother language smaller directly beneath, driven by exactly two settings defaulting to English display and Vietnamese mother? (shell, splash, hub, all five parent tabs, and both game screens are in this phase)
 - `CK-13` — Are voices auto-selected per language with no per-voice or speech-mode picker, and when a language voice is unavailable do both texts remain visible with exactly one warning line in the Language tab? (the Language tab and its single warning slot land here)
 - `CK-17` — Is the parent area reachable only through a 3-second gear hold plus a correct 4-digit PIN set on first run and stored hashed, with every failure leaving the kid in the clubhouse?
-- `CK-18` — Does the parent area provide Games (toggles + target-word preview), Language (two dropdowns + voice warning), Audio (music and effects volume), Progress (per-game stars, reset one/all), and About (version/diagnostics/backup/privacy/FAQ)? (the five-tab area and About shell land here; About's full content lands in Phases 7–8)
-- `CK-34` — Does narration cancel on navigation, does music duck while speaking, does the splash tap unlock audio, does hub music loop by default and follow the parent volume, and is the replay bubble always available? (shell/splash/hub slice; gameplay replay follows in Phase 5)
+- `CK-18` — Does the parent area provide Games (toggles + target-word preview), Language (two dropdowns + voice warning), Audio (music and effects volume), Progress (per-game stars, reset one/all), and About (version/diagnostics/backup/privacy/FAQ)? (the five-tab area and About shell land here; the Games/Language/Audio/Progress controls are fully verifiable once both real games exist in this phase; About's full content lands in the delivery phase)
+- `CK-34` — Does narration cancel on navigation, does music duck while speaking, does the splash tap unlock audio, does hub music loop by default and follow the parent volume, and is the replay bubble always available? (shell/splash/hub and gameplay replay are both covered in this phase)
 - `CK-39` — Is the parent area reachable via single tap, direct URL, browser back, or an unguarded route without the 3-second hold and PIN?
-
-Rubrics:
-- `Failure Containment`
-
-#### Phase 5: Launch Games
-
-Steps: `18-volcano-lab`, `19-teach-cog`
-Reviewer model: `opus`
-Acceptance Criteria that should be fulfiled:
-Checklist items:
 - `CK-2` — Does each game mount into its own container with its own Phaser instance destroyed on exit, importing only the extension contract types (no shell internals, no other games)?
-- `CK-12` — Does every kid and parent screen render the display language large with the mother language smaller directly beneath, driven by exactly two settings defaulting to English display and Vietnamese mother?
 - `CK-16` — Do games declare 6–8 target word IDs each, reuse shared IDs across games with accumulated exposures, and yield at least 10 distinct collectible English words?
-- `CK-18` — Does the parent area provide Games (toggles + target-word preview), Language (two dropdowns + voice warning), Audio (music and effects volume), Progress (per-game stars, reset one/all), and About (version/diagnostics/backup/privacy/FAQ)? (the Games/Language/Audio/Progress controls are fully verifiable once both real games exist; About's full content lands in Phases 7–8)
 - `CK-19` — Is every flow free of fail-causing timers, lives, penalties, and dead ends, with every step completable and replayable?
 - `CK-20` — Are all interactive controls at least 96×96 CSS px, and does the layout render correctly landscape-first from 16:9 to 4:3 with both touch and mouse?
 - `CK-21` — Can both launch games be completed using only narration and visual cues, with no interaction gated on reading text?
@@ -1753,37 +1777,29 @@ Checklist items:
 - `CK-23` — Does Teach Cog implement teach, deterministic sometimes-wrong guess, correction, and celebration with drag-only input, and remain playable when Volcano Lab is disabled?
 - `CK-24` — Does the hub show three pups and one glowing/bouncing station per enabled game, remove disabled stations entirely with pups rearranging, provide a home button, and trigger a sticker-wall celebration? (real games now populate the stations)
 - `CK-33` — Do Phaser play surfaces reuse pre-created scene objects instead of allocating new objects in per-frame update loops?
-- `CK-34` — Does narration cancel on navigation, does music duck while speaking, does the splash tap unlock audio, does hub music loop by default and follow the parent volume, and is the replay bubble always available? (gameplay replay now exists)
 - `CK-41` — Is any kid-facing interaction text-only, reading-dependent, timed, or punishable by a fail state?
 - `CK-44` — Do asset, speech, and storage failures degrade gracefully with both language texts still visible and no shell crash? (game asset failure now reachable)
 
 Rubrics:
+- `Guide Escalation`
+- `Word Learning and Collection`
+- `Failure Containment`
 - `Bilingual Rule Fidelity`
 - `Child-Safe Usability`
 - `Launch-Game Completeness`
-- `Word Learning and Collection`
 - `Play-Surface Efficiency and Load Strategy`
 
-#### Phase 6: Harness & PWA
+#### Phase 3: Harness, PWA & Delivery [REVIEWED]
+<!-- consolidated from Phase 6 + Phase 7 -->
 
-Steps: `20-test-bridge-fixtures`, `21-pwa-offline-updates`
+Steps: `20-test-bridge-fixtures`, `21-pwa-offline-updates`, `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup`
 Reviewer model: `opus`
+Reviewer model rationale: deployment/origin/secrets security, backup/restore storage format, release/rollback policy, and PWA update gating — structural risk that must stay on `opus`.
 Acceptance Criteria that should be fulfiled:
 Checklist items:
-- `CK-25` — Does the PWA precache the shell, hub, and both launch games so the app launches and plays fully offline after first load, expose install metadata, and defer updates to parent confirmation, never mid-play? (precache/installability/update-gating slice; the offline reload e2e lands in Phase 8)
-- `CK-32` — Is game code lazy-loaded so disabled or unvisited games are not in the initial payload? (chunk/precache configuration slice; the cold-start measurement lands in Phase 8)
-- `CK-54` — Is the running version visible in the parent area, and is every update applied only after parent confirmation and never during play? (version/update-status slice; install-path documentation and the e2e confirmation land in Phases 7–8)
-
-Rubrics:
-- `Play-Surface Efficiency and Load Strategy`
-- `Persistence, Privacy and Resilience`
-
-#### Phase 7: Deployment, Release & Operations
-
-Steps: `27-ci-pipeline`, `28-deploy-config-headers`, `29-release-version-smoke`, `30-ops-diagnostics-backup`
-Reviewer model: `opus`
-Acceptance Criteria that should be fulfiled:
-Checklist items:
+- `CK-25` — Does the PWA precache the shell, hub, and both launch games so the app launches and plays fully offline after first load, expose install metadata, and defer updates to parent confirmation, never mid-play? (precache/installability/update-gating slice; the offline reload e2e lands in the final verification phase)
+- `CK-32` — Is game code lazy-loaded so disabled or unvisited games are not in the initial payload? (chunk/precache configuration slice; the cold-start measurement lands in the final verification phase)
+- `CK-54` — Are Android Chrome and iPad Safari install paths documented, is the running version visible in the parent area, and is every update applied only after parent confirmation and never during play? (the running-version/update-status slice lands in the PWA step; install-path documentation and the e2e confirmation land in this delivery phase)
 - `CK-18` — Does the parent area provide Games, Language, Audio, Progress, and About with version, diagnostics, backup, privacy, and FAQ? (the About tab becomes complete here)
 - `CK-43` — Are exact dependency versions pinned in the project manifest and lockfile? (including the pinned Wrangler used by CI)
 - `CK-45` — Does each launch game own `docs/game/<slug>/` containing all four artifacts? (re-verified after the release/notices documentation changes)
@@ -1795,20 +1811,22 @@ Checklist items:
 - `CK-51` — Does the committed GitHub Actions pipeline run install, typecheck, lint, unit/integration/docs+asset audits, build, and e2e on a clean runner with required checks, deploy-only-from-CI, secrets-only credentials, and no secret in the client bundle?
 - `CK-52` — Are `sw.js`/`workbox-*`/`index.html` served no-cache, hashed `/assets/*` immutable for a year, the manifest served as `application/manifest+json`, unknown paths served the SPA entry, and subpath hosting rejected?
 - `CK-53` — Does every production build carry a build stamp (app version, git SHA, build time, schema version, environment), and does the release procedure define the full gate, post-deploy smoke, release tag/notes, and rollback rules?
-- `CK-54` — Are Android Chrome and iPad Safari install paths documented, is the running version visible in the parent area, and is every update applied only after parent confirmation and never during play?
 - `CK-55` — Is every bundled asset in `assets-src/provenance.json` with origin/author/license/date/checksum/retained source/release sign-off, and does the provenance test gate the release? (the release sign-off and checklist gate land here)
 - `CK-56` — Does the parent area export/import one validated, versioned JSON backup (PIN excluded; new PIN after import; newer-schema rejected; older migrated), with persistent-storage and quota/eviction warnings, behind the sync-ready `StorageApi`?
 - `CK-57` — Does the About tab show local diagnostics, state the privacy and network-TTS caveats, list third-party notices, provide the parent FAQ, and document PIN recovery as clear-site-data with a data-loss warning?
-- `CK-58` — Is the supported device matrix documented, with cold start under 3 s and 60 fps measured, and localization/accessibility checks recorded? (the device matrix and release baseline are documented here; the measurements land in Phase 8)
+- `CK-58` — Is the supported device matrix documented, with cold start under 3 s and 60 fps measured, and localization/accessibility checks recorded? (the device matrix and release baseline are documented here; the measurements land in the final verification phase)
 
 Rubrics:
-- `Deployment, Release & Provenance Readiness`
+- `Play-Surface Efficiency and Load Strategy`
 - `Persistence, Privacy and Resilience`
+- `Deployment, Release & Provenance Readiness`
 
-#### Phase 8: Static Audits, Lifecycle Verification & Final Gates
+#### Phase 4: Static Audits, E2E & Final Verification [REVIEWED]
+<!-- consolidated from Phase 8 (unchanged) -->
 
 Steps: `22-static-audits`, `23-e2e-platform-suite`, `24-e2e-kid-flows`, `25-e2e-operational-suite`, `26-final-verification`
-Reviewer model: `opus`
+Reviewer model: `sonnet`
+Reviewer model rationale: static audits, e2e, and final verification only; test code and evidence, no new product architecture.
 Acceptance Criteria that should be fulfiled:
 Checklist items (complete end-of-task set):
 - `CK-1` — Does adding a valid game folder (manifest + mount/unmount) surface it in the hub catalogue without editing the shell, registry, or any other game?

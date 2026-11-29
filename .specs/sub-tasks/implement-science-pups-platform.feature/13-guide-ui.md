@@ -1,6 +1,6 @@
 # Step 13: Guide UI (Providers, Overlay, Word Card, Replay Bubble)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -52,25 +52,37 @@ Tests:
 
 #### Success Criteria
 
-- [ ] A word card tap plays both pronunciations and records a `tapped` exposure
-- [ ] Find-it offers 2-3 picture choices; a wrong choice never creates a fail state
-- [ ] Success records `found`, adds the card to the Word Garden, and closes the card
-- [ ] Heard/tapped/found exposures are recorded as distinct types
-- [ ] The bubble shows display large with mother directly beneath; replay returns the full display sentence
-- [ ] The overlay pulses the target at 6 s and shows the ghost hand at 12 s without blocking game input
-- [ ] All guide/narration timers are cancelled on unmount/navigation
-- [ ] `npm test src/platform/guide` passes
+- [X] A word card tap plays both pronunciations and records a `tapped` exposure
+- [X] Find-it offers 2-3 picture choices; a wrong choice never creates a fail state
+- [X] Success records `found`, adds the card to the Word Garden, and closes the card
+- [X] Heard/tapped/found exposures are recorded as distinct types
+- [X] The bubble shows display large with mother directly beneath; replay returns the full display sentence
+- [X] The overlay pulses the target at 6 s and shows the ghost hand at 12 s without blocking game input
+- [X] All guide/narration timers are cancelled on unmount/navigation
+- [X] `npm test src/platform/guide` passes
 
 #### Subtasks
 
-- [ ] Implement `NarrationProvider.tsx` wiring queue, speech, settings languages, audio ducking, and the voice warning
-- [ ] Implement `GuideProvider.tsx` with the engine, overlay callbacks, word controller, and `cancelAll`
-- [ ] Implement `GuideOverlay.tsx` with the bilingual bubble, pulse, ghost hand, cheer, and replay
-- [ ] Implement `WordCard.tsx` with both pronunciations, 2-3 choice find-it, no-fail re-prompt, and exposure recording
-- [ ] Implement `ReplayBubble.tsx` as an always-available replay control
-- [ ] Write `guide.css` with layering, animations, 96 px targets, and reduced-motion handling
-- [ ] Write `WordCard.test.tsx`, `GuideOverlay.test.tsx`, and `GuideProvider.test.tsx`
-- [ ] Run `npm run typecheck` and `npm test src/platform/guide`
+- [X] Implement `NarrationProvider.tsx` wiring queue, speech, settings languages, audio ducking, and the voice warning
+- [X] Implement `GuideProvider.tsx` with the engine, overlay callbacks, word controller, and `cancelAll`
+- [X] Implement `GuideOverlay.tsx` with the bilingual bubble, pulse, ghost hand, cheer, and replay
+- [X] Implement `WordCard.tsx` with both pronunciations, 2-3 choice find-it, no-fail re-prompt, and exposure recording
+- [X] Implement `ReplayBubble.tsx` as an always-available replay control
+- [X] Write `guide.css` with layering, animations, 96 px targets, and reduced-motion handling
+- [X] Write `WordCard.test.tsx`, `GuideOverlay.test.tsx`, and `GuideProvider.test.tsx`
+- [X] Run `npm run typecheck` and `npm test src/platform/guide`
+
+#### Implementation Notes
+
+- The overlay is published as state (`GuideOverlayState`) from `GuideProvider` and rendered by the shell-level `GuideOverlay` (step 14 mounts the one shared instance). The overlay reads `useGuideOverlay()` plus `useNarration()`; it has no props, so every screen shares one surface.
+- Files were decomposed to honour the 50-line-function / 200-line-file rules: `guideOverlayState.ts` (reducer + visual types), `guideContexts.ts` (contexts + hooks), `useGuideOverlayController.ts` (engine + overlay wiring), `useWordMoment.ts` (word-card controller), `findItChoices.ts` (deterministic picture selection), `WordCardFace.tsx` (card markup), and `wordCard.css` (card styles). `GuideProvider` re-exports the public hooks/types so consumers keep one import path.
+- `NarrationProvider.test.tsx` was added in addition to the three listed test files, to prove the helper-role language mapping, ducking hooks, and the one-per-language voice warning.
+- Guide colour tokens were added to the shared `:root` block in `src/styles/global.css` so the word card, the hub Word Garden, and the overlay all share one palette.
+- A new prompt resets the previous step's pulse/ghost state, and the ghost animation is finite (two demonstrations ending at opacity 0) so a cue cannot loop over a step the child already completed. The sub-task's "return the handle unchanged" rule is preserved: `prompt()` returns the engine handle directly.
+- The find-it check offers three pictures from the 12-word lexicon; `selectFindItChoices` excludes both the target ID and the target image, and degrades to a single target picture only if the pool cannot supply a distractor.
+- Phase-review iteration 1 fix: `celebration.ts` is now the single owner of the celebration visuals. It exports `CELEBRATION_COLORS` and `layoutCelebrationPieces(layout)`, a framework-free deterministic layout helper (pure data in, CSS-ready piece descriptors out). `GuideOverlay` imports it instead of declaring the palette and piece formula locally; the 12-piece layout it renders is unchanged. The hub sticker wall keeps its local copy until step 15 consumes the same module (its existing 18-piece layout is `layoutCelebrationPieces({ count: 18, spread: 37, offset: 5, delaySteps: 6 })`, which reproduces today's output exactly).
+- The best-effort `found` exposure catch in `WordCard.tsx` now emits a DEV-only `console.warn` carrying the caught error, following the codebase's `import.meta.env.DEV` convention. Production behavior is unchanged. `wordCardFailureLogging.test.tsx` pins both the warning and production silence; `celebration.test.ts` pins the shared palette and both surface layouts.
+- Phase-review iteration 2 fix: `WordCard.runQuietly` now logs a DEV-only `console.warn` carrying the caught error when a `heard`/`tapped` write or `sayWord` pronunciation rejects; production stays silent and card flow is unchanged, both pinned in `wordCardFailureLogging.test.tsx`.
 
 #### Blockers & Risks
 

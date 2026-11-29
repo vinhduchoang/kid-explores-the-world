@@ -21,8 +21,8 @@ Maps to platform business rules: [`business-rules.md`](business-rules.md) and pl
 | TC-CNT-01 | Content lint | Scan all game lines | Every line has non-empty display and mother text | BR-14 |
 | TC-CNT-02 | Content lint | Scan all word references | Every ID resolves; no duplicate word IDs | BR-13, BR-14 |
 | TC-CNT-03 | Content lint | Scan all guide steps | Every step references a real line and target | BR-14 |
-| TC-PER-01 | Persistence | Boot with empty storage | Default settings and empty profile are created | BR-19 |
-| TC-PER-02 | Persistence | Migrate an older schema version | Stars, enabled games, and word bank survive | BR-19 |
+| TC-PER-01 | Persistence | Boot with empty storage | Defaults are created with `seeded: false` and `enabledGameIds: []`; boot seeds all valid game IDs once and writes `seeded: true` | BR-19 |
+| TC-PER-02 | Persistence | Migrate an older schema version and boot a stored all-disabled profile | Stars, enabled games, and word bank survive; a v0 profile migrates with `seeded: true`, and `enabledGameIds: []` with `seeded: true` is never reseeded | BR-19 |
 | TC-RES-01 | Resilience | IndexedDB open fails | App runs in memory and flags the warning | BR-16 |
 | TC-RES-02 | Resilience | Speech synthesis has no voice for a language | Narration degrades; both texts remain visible | BR-12 |
 
@@ -32,7 +32,7 @@ Maps to platform business rules: [`business-rules.md`](business-rules.md) and pl
 |----|------|----------|----------|-----|
 | TC-EXT-06 | Extensions | Parent disables Volcano Lab | Station disappears; Teach Cog still plays; re-enable restores stars | BR-4, BR-5 |
 | TC-EXT-07 | Extensions | A deliberately broken extension is tapped | "Game is napping" screen; home returns; hub unaffected | BR-3 |
-| TC-PAR-01 | Parent gate | Gear press under 3 s, or wrong PIN | Parent area stays closed | BR-15 |
+| TC-PAR-01 | Parent gate | Gear press under 3 s, wrong PIN, direct URL, or browser back | Parent area stays closed; a reload returns to the splash screen | BR-15 |
 | TC-PAR-02 | Parent gate | 3 s hold + correct PIN | Parent area opens | BR-15 |
 | TC-PAR-03 | Settings | Language dropdowns change | All screens re-render with the new pair | BR-10 |
 | TC-PER-03 | Persistence | Earn a volcano star, reload | Star is still shown | BR-19 |
@@ -47,7 +47,7 @@ Game-specific end-to-end cases live with each game: [Volcano Lab](../../game/vol
 |----|------|-------|----------|-----|
 | TC-MAN-01 | Kid usability | 4-year-old plays both games unaided | No dead ends; 96 px targets; landscape and portrait work | BR-6, BR-7 |
 | TC-MAN-02 | Audio/voice | iOS Safari and Android Chrome | Vietnamese and English voices behave or degrade gracefully | BR-12 |
-| TC-MAN-04 | Parent flow | First-run PIN setup and reset | Clear, recoverable, and kid cannot bypass | BR-15 |
+| TC-MAN-04 | Parent flow | First-run PIN setup and recovery | First run sets and confirms the PIN; recovery is clear-site-data with a data-loss warning and there is no reset screen; the kid cannot bypass the gate | BR-15, BR-24 |
 
 ## Deployment, release, and operations
 

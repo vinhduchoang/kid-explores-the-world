@@ -1,6 +1,6 @@
 # Step 11: Narration Queue and Speech Adapter
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -57,23 +57,39 @@ Tests `src/platform/guide/NarrationQueue.test.ts` with a fake speech port:
 
 #### Success Criteria
 
-- [ ] Voice selection prefers exact locale, then language prefix, then local voices; no per-voice persistence
-- [ ] A missing voice keeps narration functional in the available language and emits exactly one warning per language
-- [ ] Word taps produce exactly two pronunciations (display then mother)
-- [ ] Replay returns the full display-language sentence, not the helper sentence
-- [ ] Navigation/cancel stops all queued speech and clears ducking
-- [ ] Stale async callbacks cannot speak after cancellation
-- [ ] The queue imports no React/Phaser/IDB code and no guide-engine/helper module; the browser port is the only browser API surface
-- [ ] Helper segments are supplied through the injected builder, preserving parallelism with step 10
-- [ ] `npm test src/platform/guide/NarrationQueue.test.ts` passes
+- [x] Voice selection prefers exact locale, then language prefix, then local voices; no per-voice persistence
+- [x] A missing voice keeps narration functional in the available language and emits exactly one warning per language
+- [x] Word taps produce exactly two pronunciations (display then mother)
+- [x] Replay returns the full display-language sentence, not the helper sentence
+- [x] Navigation/cancel stops all queued speech and clears ducking
+- [x] Stale async callbacks cannot speak after cancellation
+- [x] The queue imports no React/Phaser/IDB code and no guide-engine/helper module; the browser port is the only browser API surface
+- [x] Helper segments are supplied through the injected builder, preserving parallelism with step 10
+- [x] `npm test src/platform/guide/NarrationQueue.test.ts` passes
 
 #### Subtasks
 
-- [ ] Implement the injectable speech port and browser adapter with voice loading/error mapping in `speech.ts`
-- [ ] Implement ordered segment speaking, generation tokens, duck callbacks, and warning emission in `NarrationQueue.ts`
-- [ ] Wire helper-line segments and display replay into the queue
-- [ ] Write `src/platform/guide/NarrationQueue.test.ts` with a fake port covering ordering, cancel, duck, voices, warnings, replay
-- [ ] Run `npm run typecheck` and `npm test src/platform/guide/NarrationQueue.test.ts`
+- [x] Implement the injectable speech port and browser adapter with voice loading/error mapping in `speech.ts`
+- [x] Implement ordered segment speaking, generation tokens, duck callbacks, and warning emission in `NarrationQueue.ts`
+- [x] Wire helper-line segments and display replay into the queue
+- [x] Write `src/platform/guide/NarrationQueue.test.ts` with a fake port covering ordering, cancel, duck, voices, warnings, replay
+- [x] Run `npm run typecheck` and `npm test src/platform/guide/NarrationQueue.test.ts`
+
+#### Implementation Notes
+
+- `speech.ts` exports `selectVoice`, `createBrowserSpeechPort`, `SpeechFailure`, and `warmUp(speechPort)`. The splash step must bind `warmUp` to the created port (e.g. `warmUp: () => warmUp(speechPort)` on the provider's speech handle) because the queue/port stay injectable.
+- `NarrationQueueOptions.buildHelper` returns language-coded `Segment[]`; step 13 maps step 10's `HelperSegment` display/mother roles to the current language codes when it injects `buildHelperLine`.
+- `speakSegments(segments, { label })` treats `label` as the full narrated sentence and stores it as the replay sentence; `sayLine` passes `line.display` so replay never repeats the helper.
+- The browser speech adapter is unit-covered through the injected fake port; its `speechSynthesis` wiring and mocked-voice behavior are exercised by the plan's e2e speech mocking (Test Matrix, e2e row).
+
+#### Review Fix — Iteration 1 (Phase 2 review)
+
+- [x] Split `speech.ts` into focused modules: `speechPort.ts` (port contract and `SpeechFailure`), `voiceSelection.ts` (`selectVoice`), and `browserSpeechPort.ts` (the only runtime `speechSynthesis` surface). `speech.ts` is now a 33-line public facade that re-exports every previous export and keeps `warmUp`.
+- [x] Reduced `NarrationQueue.ts` from 221 to 198 counted lines (199 lines of content) with behavior unchanged and the DEV-only warning added. A module split was rejected on purpose: the module-boundary test reads `NarrationQueue.ts` and asserts its exact import list `['../contract', '../content/lexicon', './speech']`; adding any internal import would require editing a test body, which this fix must keep verbatim.
+- [x] Split `NarrationQueue.test.ts` (268 lines) into `NarrationQueue.test.ts` (queue behavior + module boundary) and `speech.test.ts` (`selectVoice` + `warmUp`), with shared helpers in `__fixtures__/narrationFixtures.ts`. Every existing test title and body is preserved verbatim.
+- [x] Added a DEV-only `console.warn('[narration] a segment failed; play continues.', error)` to the best-effort catch; production stays silent and behavior is unchanged.
+- [x] Added `narrationFailureLogging.test.ts` pinning the DEV warning (with the caught error) and production silence while ducking still ends.
+- [x] Gates re-run: `npm run typecheck`, `npm run lint` (`oxlint --deny-warnings`), `npm test`, `npm run build` — all green.
 
 #### Blockers & Risks
 

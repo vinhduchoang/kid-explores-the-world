@@ -1,0 +1,155 @@
+/*
+ * The About Storage & backup surface (CK-56): the durability warnings, the
+ * export and import controls with their overwrite confirmation, and the inline
+ * new-PIN form an import leaves behind. Sibling section bodies live in
+ * about.css; every button reuses the global `.touch-target` so each
+ * interactive control stays at least 96 px.
+ */
+
+/* --- Storage & backup section --- */
+
+.backup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.backup-section__warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.backup-section__warning {
+  padding: 10px 14px;
+  border-left: 6px solid var(--guide-accent);
+  border-radius: 10px;
+  background: rgb(255 209 102 / 12%);
+  color: var(--guide-accent);
+}
+
+.backup-section__last-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+}
+
+.backup-section__last-export-value {
+  font-family: ui-monospace, 'Cascadia Mono', monospace;
+  font-size: 15px;
+  color: var(--guide-paper);
+  overflow-wrap: anywhere;
+}
+
+.backup-section__export,
+.backup-import__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.backup-section__export-button,
+.backup-import__confirm-button {
+  flex: 0 0 auto;
+  padding: 12px 24px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 24px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.backup-import__input {
+  min-width: 320px;
+  padding: 10px;
+  border: 3px dashed var(--guide-accent);
+  border-radius: 14px;
+  background: rgb(247 243 232 / 6%);
+  color: var(--guide-paper);
+}
+
+.backup-import__error,
+.backup-section__error {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgb(150 60 60 / 20%);
+  color: var(--guide-paper);
+}
+
+.backup-import__success,
+.backup-section__success {
+  color: var(--guide-accent);
+}
+
+.backup-import__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 18px;
+  border: 4px solid var(--guide-focus);
+  border-radius: 18px;
+  background: rgb(38 84 124 / 14%);
+}
+
+.backup-import__cancel-button {
+  padding: 12px 22px;
+  border: 3px solid var(--guide-paper);
+  border-radius: 22px;
+  background: transparent;
+  color: var(--guide-paper);
+  cursor: pointer;
+}
+
+/* --- Inline new-PIN setup --- */
+
+.pin-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 18px;
+}
+
+.pin-setup__prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.pin-setup__field {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.pin-setup__input {
+  width: 180px;
+  min-height: var(--touch-target-min);
+  padding: 8px 14px;
+  border: 3px solid var(--guide-accent);
+  border-radius: 18px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  font-size: 26px;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.pin-setup__submit {
+  padding: 12px 26px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 24px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.pin-setup__error {
+  min-height: 28px;
+  color: var(--guide-paper);
+}

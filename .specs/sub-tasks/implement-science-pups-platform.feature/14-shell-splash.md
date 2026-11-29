@@ -1,6 +1,6 @@
 # Step 14: Shell, Navigation, Bootstrap and Splash
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -63,34 +63,46 @@ Tests:
 
 #### Success Criteria
 
-- [ ] Reload always lands on splash; there is no route that opens the parent area directly
-- [ ] Parent area opens only after in-memory unlock
-- [ ] Game navigation refuses disabled/unknown games
-- [ ] Every navigation cancels narration and guide timers
-- [ ] First boot (`seeded: false`) seeds all valid discovered games and persists `seeded: true`; later games default disabled
-- [ ] An all-disabled stored profile (`enabledGameIds: []`, `seeded: true`) boots with every game still disabled — no reseed
-- [ ] Blocked storage boots in memory with a warning, never a blank screen
-- [ ] Persistent storage is requested once and its granted/denied/unsupported result is recorded without blocking boot
-- [ ] The five-tab parent contract is frozen (Games, Language, Audio, Progress, About) and the ParentSlot placeholder forwards it
-- [ ] Splash tap unlocks audio and voices once and enters the hub
-- [ ] One shared `GuideOverlay` is mounted at shell level, so the replay bubble is present on splash, hub, game, and parent screens
-- [ ] `Shell.tsx` compiles against the three slot placeholders and renders each screen through its slot; no import points at a screen module built by a later step
-- [ ] `bridgeRegistry` is a no-op outside `VITE_E2E=1` and uses a registered provider/installer inside it
-- [ ] `npm test src/shell src/platform/testing` passes
+- [X] Reload always lands on splash; there is no route that opens the parent area directly
+- [X] Parent area opens only after in-memory unlock
+- [X] Game navigation refuses disabled/unknown games
+- [X] Every navigation cancels narration and guide timers
+- [X] First boot (`seeded: false`) seeds all valid discovered games and persists `seeded: true`; later games default disabled
+- [X] An all-disabled stored profile (`enabledGameIds: []`, `seeded: true`) boots with every game still disabled — no reseed
+- [X] Blocked storage boots in memory with a warning, never a blank screen
+- [X] Persistent storage is requested once and its granted/denied/unsupported result is recorded without blocking boot
+- [X] The five-tab parent contract is frozen (Games, Language, Audio, Progress, About) and the ParentSlot placeholder forwards it
+- [X] Splash tap unlocks audio and voices once and enters the hub
+- [X] One shared `GuideOverlay` is mounted at shell level, so the replay bubble is present on splash, hub, game, and parent screens
+- [X] `Shell.tsx` compiles against the three slot placeholders and renders each screen through its slot; no import points at a screen module built by a later step
+- [X] `bridgeRegistry` is a no-op outside `VITE_E2E=1` and uses a registered provider/installer inside it
+- [X] `npm test src/shell src/platform/testing` passes
 
 #### Subtasks
 
-- [ ] Implement the guarded screen store in `src/shell/store.ts`
-- [ ] Implement transition helpers with narration/guide/audio cancellation in `src/shell/navigation.ts`
-- [ ] Implement bootstrap hydration, migration, `seeded`-gated seeding, persistence request/result, registry discovery, and `installBridgeIfEnabled()` in `src/shell/AppProviders.tsx`
-- [ ] Implement `src/shell/Shell.tsx`, the `data-screen-root` wrapper, the single shell-level `GuideOverlay` mount, and the error fallback
-- [ ] Create the three slot placeholders in `src/shell/screens/{HubSlot,GameSlot,ParentSlot}.tsx`
-- [ ] Create `src/shell/parent/parentTabs.ts` with the frozen five-tab contract
-- [ ] Implement `src/platform/testing/bridgeRegistry.ts` with flag-gated provider/installer access
-- [ ] Implement `src/shell/SplashScreen.tsx` with the tap-to-play gesture
-- [ ] Write `src/shell/shell.css`
-- [ ] Write `navigation.test.ts`, `bootstrap.test.tsx`, `SplashScreen.test.tsx`, `Shell.test.tsx`, `parentTabs.test.ts`, and `bridgeRegistry.test.ts`
-- [ ] Run `npm run typecheck` and `npm test src/shell src/platform/testing`
+- [X] Implement the guarded screen store in `src/shell/store.ts`
+- [X] Implement transition helpers with narration/guide/audio cancellation in `src/shell/navigation.ts`
+- [X] Implement bootstrap hydration, migration, `seeded`-gated seeding, persistence request/result, registry discovery, and `installBridgeIfEnabled()` in `src/shell/AppProviders.tsx`
+- [X] Implement `src/shell/Shell.tsx`, the `data-screen-root` wrapper, the single shell-level `GuideOverlay` mount, and the error fallback
+- [X] Create the three slot placeholders in `src/shell/screens/{HubSlot,GameSlot,ParentSlot}.tsx`
+- [X] Create `src/shell/parent/parentTabs.ts` with the frozen five-tab contract
+- [X] Implement `src/platform/testing/bridgeRegistry.ts` with flag-gated provider/installer access
+- [X] Implement `src/shell/SplashScreen.tsx` with the tap-to-play gesture
+- [X] Write `src/shell/shell.css`
+- [X] Write `navigation.test.ts`, `bootstrap.test.tsx`, `SplashScreen.test.tsx`, `Shell.test.tsx`, `parentTabs.test.ts`, and `bridgeRegistry.test.ts`
+- [X] Run `npm run typecheck` and `npm test src/shell src/platform/testing`
+
+#### Implementation Notes
+
+- **Decomposition for the 200-line rule:** boot orchestration lives in `src/shell/boot.ts`; stored-record reading/migration/hydration lives in `src/shell/hydration.ts`; `AppProviders.tsx` owns provider composition and the memoized boot effect. The top-level render fallback is `src/shell/ShellFallback.tsx` (`ShellErrorBoundary`), distinct from step 17's per-game `GameErrorBoundary`.
+- **`main.tsx` wiring:** the step-01 boot placeholder now renders `<StrictMode><AppProviders><Shell /></AppProviders></StrictMode>`. This is the step where the shell becomes the live app; step 20 adds the flag-guarded `registerBridge()` call before the same render.
+- **`requestParentGate` semantics:** it is the hub gear's intent hook and is fail-closed (clubhouse only, and only after an in-memory unlock). Step 16's hold/PIN gate calls `unlockParentArea()` and then `navigateToParentArea()`; `goParentArea()` and `requestParentGate()` share the one `parentUnlocked` guard.
+- **Slot contract for steps 15/16/17:** `Shell.tsx` renders each slot as `<Slot catalogue={...} enabledGameIds={...} />`, so each replacement screen component must accept `ScreenSlotProps` (`{ catalogue: readonly GameManifest[]; enabledGameIds: readonly string[] }`). `ParentSlot.tsx` must keep the named `ParentGateEntry` export (the hub gear) when step 16 replaces its default export with `ParentArea`. `GameScreen` reads `currentGameId` from the shell store.
+- **Boot seeding vs newer schemas:** `hydrateStores()` reports settings and profile warnings separately. Boot seeds only when the profile warning is `null`, so a newer-schema or partially migrated stored profile is never reseeded or overwritten (BR-22); a migration warning also surfaces as `bootWarning: 'storage'` for the parent area.
+- **Dev content check:** boot calls `runDevContentCheck` with `manifests` from the registry catalogue, `lexicon: WORD_ENTRIES`, and `contents: []` because the step-09 glob owner exposes manifests only (the shell must not glob game folders itself). Per-game line/step lint runs in the content-lint integration test once the games ship.
+- **Extra test files:** `src/shell/AppProviders.test.tsx` (StrictMode boot-once and splash composition) and `src/shell/hydration.test.ts` (v0/newer-schema stored records) were split out to keep every test file within the 200-line rule.
+- **Verification:** `npm run lint`, `npm run typecheck`, `npm test src/shell src/platform/testing` (8 files / 60 tests), `npm test` (45 files / 464 tests), and `npm run build` are green.
+- **Phase-2 review fix (iteration 1):** the memory-seeding catch in `src/shell/boot.ts` now logs a DEV-only `console.warn` carrying the caught error (behavior unchanged; covered by `bootstrap.test.tsx` "warns in development when memory seeding fails during recovery"). The unused `PARENT_SLOT_CONTRACT` value was deleted from `src/shell/parent/parentTabs.ts` because a repo-wide grep found no consumer outside its own test and no downstream sub-task names it; `PARENT_TABS`, `ParentTabId`, the `ParentSlotContract` type, `isParentTabId`, and every frozen-tab test remain. No existing test titles or assertions changed except the deleted value's own assertions.
 
 #### Blockers & Risks
 

@@ -1,6 +1,6 @@
 # Step 06: Design Contract Documentation Update
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -51,29 +51,29 @@ Verification (no runtime tests; documentation checks):
 
 #### Success Criteria
 
-- [ ] All 14 resolved decisions from the task file are reflected in `design.md`
-- [ ] Platform §10 is a catalogue with links only; Teach Cog's six resolved words live in `docs/game/teach-cog/design.md`, and Volcano's six words/three stages in `docs/game/volcano/design.md`
-- [ ] Host, guide, prompt, repeat-line, bilingual-manifest and module-export contracts are documented
-- [ ] The five-tab parent area (including About diagnostics/backup/privacy/credits/FAQ) is documented
-- [ ] Star semantics, reset scope, persisted `seeded` flag (all-disabled never reseeds), new-game default, PIN recovery and no-router decisions are documented
-- [ ] Backup/restore, durability warnings, privacy, install/update, release/rollback, and the provenance gate are consistent with design §14 and `README.md`
-- [ ] Word Garden / sticker-wall overlay location, the zero-star gentle behavior, and the exactly-two-language rule are documented
-- [ ] PWA update location, the two-build test strategy, the CI/manual split, and the device/performance baseline are documented
-- [ ] No stale `§10.1`/`§10.2` reference remains, and no product documentation was created or duplicated under `.specs/`
-- [ ] All platform-doc, game-doc, and README cross-links resolve (manual greps here; step 22 automates link/ID/purity checks in `documentationStructure.test.ts`)
+- [X] All 14 resolved decisions from the task file are reflected in `design.md`
+- [X] Platform §10 is a catalogue with links only; Teach Cog's six resolved words live in `docs/game/teach-cog/design.md`, and Volcano's six words/three stages in `docs/game/volcano/design.md`
+- [X] Host, guide, prompt, repeat-line, bilingual-manifest and module-export contracts are documented
+- [X] The five-tab parent area (including About diagnostics/backup/privacy/credits/FAQ) is documented
+- [X] Star semantics, reset scope, persisted `seeded` flag (all-disabled never reseeds), new-game default, PIN recovery and no-router decisions are documented
+- [X] Backup/restore, durability warnings, privacy, install/update, release/rollback, and the provenance gate are consistent with design §14 and `README.md`
+- [X] Word Garden / sticker-wall overlay location, the zero-star gentle behavior, and the exactly-two-language rule are documented
+- [X] PWA update location, the two-build test strategy, the CI/manual split, and the device/performance baseline are documented
+- [X] No stale `§10.1`/`§10.2` reference remains, and no product documentation was created or duplicated under `.specs/`
+- [X] All platform-doc, game-doc, and README cross-links resolve (manual greps here; step 22 automates link/ID/purity checks in `documentationStructure.test.ts`)
 
 #### Subtasks
 
-- [ ] Update the extension/host/module contracts in `docs/features/science-pups-platform/design.md`
-- [ ] Add the guide, prompt, step-handle and repeat-line contracts
-- [ ] Update word-moment and exposure behavior, the two-language rule, and the asset-provenance pointer
-- [ ] Correct the Teach Cog word list in `docs/game/teach-cog/design.md` and confirm Volcano's words/stages in `docs/game/volcano/design.md`
-- [ ] Document the five parent tabs including About and the parent-confirmed update location
-- [ ] Document persistence keys, star semantics, reset scope, the `seeded` flag, first-boot seeding, new-game default, backup/durability, PIN recovery, and no-router navigation
-- [ ] Document the Word Garden/sticker-wall overlay location and zero-star behavior
-- [ ] Document the two-build Playwright strategy, `[!_]*` fixture exclusion, CI/manual split, and the 3 s/60 fps baseline
-- [ ] Reconcile §14 and `README.md`; remove stale `§10.1`/`§10.2` references
-- [ ] Run the documentation verification greps and link checks; record them and hand the executable documentation-structure audit to step 22 (no second checker here)
+- [X] Update the extension/host/module contracts in `docs/features/science-pups-platform/design.md`
+- [X] Add the guide, prompt, step-handle and repeat-line contracts
+- [X] Update word-moment and exposure behavior, the two-language rule, and the asset-provenance pointer
+- [X] Correct the Teach Cog word list in `docs/game/teach-cog/design.md` and confirm Volcano's words/stages in `docs/game/volcano/design.md`
+- [X] Document the five parent tabs including About and the parent-confirmed update location
+- [X] Document persistence keys, star semantics, reset scope, the `seeded` flag, first-boot seeding, new-game default, backup/durability, PIN recovery, and no-router navigation
+- [X] Document the Word Garden/sticker-wall overlay location and zero-star behavior
+- [X] Document the two-build Playwright strategy, `[!_]*` fixture exclusion, CI/manual split, and the 3 s/60 fps baseline
+- [X] Reconcile §14 and `README.md`; remove stale `§10.1`/`§10.2` references
+- [X] Run the documentation verification greps and link checks; record them and hand the executable documentation-structure audit to step 22 (no second checker here)
 
 #### Blockers & Risks
 
@@ -83,3 +83,31 @@ Verification (no runtime tests; documentation checks):
 | Risk | Over-editing business rules or use cases | Medium | Medium | Only change contradictions; keep BR numbering stable |
 | Risk | Product docs accidentally written into `.specs/` | High | Low | All edits target `docs/features/science-pups-platform/`; final check greps `.specs/` |
 | Risk | Markdown links break after edits | Low | Medium | Verify all cross-links before finishing |
+
+## Implementation Notes
+
+Documentation state verified during the Phase 1 review-iteration 1 record fix (2026-11-28). No product document was edited in this iteration; every Success Criterion and Subtask was checked against the shipped docs.
+
+Verification results:
+
+- `grep -n "guide: GuideApi" docs/features/science-pups-platform/design.md` → line 107.
+- `grep -n "repeat?: BilingualText" docs/features/science-pups-platform/design.md` → line 175 (derivation rule at line 180).
+- `grep -n "GameModule" docs/features/science-pups-platform/design.md` → lines 93, 100, 136 (line 136 states the default-export convention).
+- `grep -n "robot.*learn.*shape.*sort.*color.*toy" docs/game/teach-cog/design.md` → line 34; Volcano's six words and three stages are in `docs/game/volcano/design.md` lines 14-39.
+- Search for `§10.1`/`§10.2` across `docs/` → no matches; platform §10 (design.md lines 290-299) is a catalogue with links only.
+- `grep -n "About" docs/features/science-pups-platform/design.md` → lines 26, 267, 270, 305, 437, 468, 476, 491, 502, 506; the five tabs are listed at lines 262-267.
+- Relative-link check: a read-only Node `fs` walker extracted every relative `.md` link from the 13 platform/game docs plus `README.md` and `CLAUDE.md` (15 files) and resolved each against disk — all resolve.
+- `find .specs -name "*.md"` returns only task management artifacts (`tasks/`, `sub-tasks/`, `analysis/`, `scratchpad/`, reports) and no product design, business-rule, use-case, or test-case document.
+- README §14 cross-check: Workers Static Assets, `base: '/'`, no-subpath, CI gate, deploy secrets, headers/caching pointer, build stamp, release checklist, rollback, install/update, diagnostics/backup/privacy/support, device matrix, and the provenance gate agree with design §14.1-§14.11; no contradiction found.
+- The 14 Key Decisions map to design.md as follows: #1 §4.2/§4.4, #2 §4.3, #3 §4.3, #4 §4.3/§6.1, #5 §4.3/§6.3, #6 §9, #7 §9, #8 §7, #9 §12, #10 §14.2, #11 §12/§14.3, #12 §14.6-§14.7, #13 §9/§14.9, #14 §8/§14.9/§14.11.
+- Executable audit hand-off: `src/platform/documentationStructure.test.ts` is owned by step 22 (sub-task 22 lists it at lines 61 and 82 with its synthetic-fixture task at line 116); this step adds no second checker.
+
+### Phase 2 review follow-up (2026-11-29)
+
+Corrected the stale audio-recipe source rule in `docs/features/science-pups-platform/asset-provenance.md` §7 item 8 after Teach Cog added two synthesized feedback-tone recipes. No build was run; the change is Markdown-only.
+
+- Before: "every `audioRecipes[].id` resolves to a source module under `src/platform/audio/`".
+- After: "every `audioRecipes[].id` resolves to a reviewed source module on the explicit allowlist in `src/platform/audio/audioProvenance.test.ts` (currently `src/platform/audio/sfx.ts` and `src/games/teach-cog/scenes/feedbackTone.ts`), and every recipe uses the `LicenseRef-Synthesized` license".
+- Evidence: `src/platform/audio/audioProvenance.test.ts` line 24 defines `RECIPE_SOURCE_FILES = [SFX_SOURCE_FILE, 'src/games/teach-cog/scenes/feedbackTone.ts']`; `assets-src/provenance.json` lists 13 recipes (11 from `src/platform/audio/sfx.ts`, 2 from `src/games/teach-cog/scenes/feedbackTone.ts`); `npx vitest run src/platform/audio/audioProvenance.test.ts` passes 3/3.
+- Link check: all 9 relative links in the edited file resolve (platform docs, both game design docs, and `README.md`).
+- Not changed (out of scope): `asset-provenance.md` §2 line 17 still describes "Music and SFX" recipes as living under `src/platform/audio/`, which no longer covers the Teach Cog module.

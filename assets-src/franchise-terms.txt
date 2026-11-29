@@ -1,0 +1,44 @@
+# Banned franchise terms for the asset-provenance and content scans.
+# One term per line; matching is case-insensitive substring matching.
+# Lines starting with "#" and blank lines are ignored.
+#
+# Licensed franchise names
+paw patrol
+nickelodeon
+spin master
+nick jr
+#
+# Paw Patrol character names
+chase
+marshall
+rubble
+skye
+rocky
+zuma
+everest
+ryder
+tracker
+sweetie
+arrby
+chickaletta
+humdinger
+goodway
+turbot
+#
+# Paw Patrol lookalike and brand markers
+pup pad
+lookout tower
+ruff-ruff
+pawsome
+#
+# Other licensed children's franchises kept out of the product
+bluey
+peppa pig
+cocomelon
+mickey mouse
+minnie mouse
+disney
+pixar
+pj masks
+gabby's dollhouse
+baby shark

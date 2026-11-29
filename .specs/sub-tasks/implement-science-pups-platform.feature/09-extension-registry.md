@@ -1,6 +1,6 @@
 # Step 09: Extension Registry (Manifest Schema, Discovery, Globs, Loader)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -58,23 +58,32 @@ Tests:
 
 #### Success Criteria
 
-- [ ] Adding a valid game folder is discovered solely through the glob + discovery adapter; no shell/registry edit and no game-ID literal is needed
-- [ ] Invalid manifests are quarantined with a dev log and excluded while valid games remain in the catalogue
-- [ ] The effective folder ID must equal the manifest ID (except the documented E2E `_fixture` prefix rule)
-- [ ] Disabled games are filtered and their lazy loader is never invoked
-- [ ] `loadGame` rejects a module without `mount`/`unmount`
-- [ ] Catalogue order is deterministic by game ID
-- [ ] `npm test src/platform/registry` passes
+- [X] Adding a valid game folder is discovered solely through the glob + discovery adapter; no shell/registry edit and no game-ID literal is needed
+- [X] Invalid manifests are quarantined with a dev log and excluded while valid games remain in the catalogue
+- [X] The effective folder ID must equal the manifest ID (except the documented E2E `_fixture` prefix rule)
+- [X] Disabled games are filtered and their lazy loader is never invoked
+- [X] `loadGame` rejects a module without `mount`/`unmount`
+- [X] Catalogue order is deterministic by game ID
+- [X] `npm test src/platform/registry` passes
 
 #### Subtasks
 
-- [ ] Write `src/platform/registry/manifestSchema.ts` with the strict Zod schema and bilingual fields
-- [ ] Write the pure discovery builder with folder-ID checks, quarantine, fixture mode, and stable ordering in `discovery.ts`
-- [ ] Write `src/platform/registry/glob.ts` as the only `import.meta.glob` caller, with E2E-only fixture globs
-- [ ] Write the registry/loader with enabled filtering and module shape checks in `registry.ts`
-- [ ] Create the synthetic manifest/loader fixtures in `src/platform/registry/__fixtures__/`
-- [ ] Write `manifestSchema.test.ts`, `discovery.test.ts`, and `registry.test.ts`
-- [ ] Run `npm run typecheck` and `npm test src/platform/registry`
+- [X] Write `src/platform/registry/manifestSchema.ts` with the strict Zod schema and bilingual fields
+- [X] Write the pure discovery builder with folder-ID checks, quarantine, fixture mode, and stable ordering in `discovery.ts`
+- [X] Write `src/platform/registry/glob.ts` as the only `import.meta.glob` caller, with E2E-only fixture globs
+- [X] Write the registry/loader with enabled filtering and module shape checks in `registry.ts`
+- [X] Create the synthetic manifest/loader fixtures in `src/platform/registry/__fixtures__/`
+- [X] Write `manifestSchema.test.ts`, `discovery.test.ts`, and `registry.test.ts`
+- [X] Run `npm run typecheck` and `npm test src/platform/registry`
+
+**Implementation notes (2026-11-28):**
+
+- Quarantine records and their dev-only log live in `src/platform/registry/quarantine.ts` so `discovery.ts` stays under the 200-line file limit; `discovery.ts` re-exports `Quarantine`/`QuarantineReason`, so its public API is unchanged.
+- Discovery pairs a manifest with its loader by folder, because Vite's two globs key manifests (`.../manifest.ts`) and modules (`.../index.ts`) by different paths.
+- "duplicate letter-block" is implemented as a duplicated target-word block (`DUPLICATE_WORD_MANIFEST`); duplicate game IDs are covered separately by a fixture-mode plain/`_` folder twin test.
+- Duplicate effective IDs prefer the plain folder over its `_` E2E twin, then order by folder, so the winner never depends on glob enumeration order.
+- `glob.ts` was smoke-verified in both normal and `--mode e2e` transforms; it is not yet in the app module graph (step 14 imports it).
+- **Phase 1 review fix (2026-11-28):** ordering and the 6-8 target-word band now delegate to the content layer's single owner `src/platform/content/wordRules.ts`. `discovery.ts` imports `compareStrings` instead of declaring it, `quarantine.ts`'s `compareQuarantine` delegates to the same function, and `manifestSchema.ts` imports `TARGET_WORD_MIN`/`TARGET_WORD_MAX` instead of declaring `6`/`8`. No public API, test title, or assertion changed; `npm run typecheck`, `npm run lint`, `npm test` (27 files / 319 tests), `npm run build`, and `npm test src/platform/registry` (38 tests) are green.
 
 #### Blockers & Risks
 

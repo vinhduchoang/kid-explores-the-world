@@ -1,0 +1,142 @@
+/*
+ * Game hosting layout: the full-stage game container, the bilingual loading
+ * card, the fixed house button, and the friendly napping screen.
+ *
+ * Tokens (letterbox, 96 px target, guide accents) come from global.css; this
+ * file only owns placement and the one gentle loading pulse.
+ */
+
+.game-screen {
+  position: absolute;
+  inset: 0;
+}
+
+/* The stage fills the screen; Phaser's FIT scaling reads this box. */
+.game-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* One container per mount; the canvas fills it at the configured base size. */
+.game-stage__root {
+  position: absolute;
+  inset: 0;
+}
+
+.game-stage__root canvas {
+  display: block;
+}
+
+/* Loading sits above the empty stage but never steals a tap from the home key. */
+.game-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--letterbox-bg);
+  pointer-events: none;
+}
+
+.game-loading__star {
+  width: 120px;
+  height: 120px;
+  animation: game-loading-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes game-loading-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-loading__star {
+    animation: none;
+  }
+}
+
+/* The fixed house button: icon first, both home labels beneath. */
+.game-home {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 16px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 24px;
+  background: rgb(13 27 42 / 82%);
+  color: var(--stage-foreground);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-home:focus-visible {
+  outline: 6px solid var(--guide-focus);
+  outline-offset: -10px;
+}
+
+.game-home__icon {
+  width: 44px;
+  height: 44px;
+}
+
+/* The napping screen replaces the whole play area and keeps the home route. */
+.game-napping {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+  background: var(--letterbox-bg);
+  text-align: center;
+}
+
+.game-napping__image {
+  width: 160px;
+  height: 160px;
+}
+
+.game-napping__home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 32px;
+  border: 4px solid var(--guide-accent);
+  border-radius: 28px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-napping__home:focus-visible {
+  outline: 6px solid var(--guide-focus);
+  outline-offset: -10px;
+}

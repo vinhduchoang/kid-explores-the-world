@@ -1,0 +1,149 @@
+/*
+ * Guide layer: speech bubble, replay control, target pulse, ghost hand, and
+ * cheer. Layout only; typography comes from the shared bilingual classes in
+ * global.css and the card's own styles live in wordCard.css.
+ */
+
+/* The layer is click-through: a kid's tap or drag must reach the game canvas. */
+.guide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--guide-overlay-z);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The bubble and replay control are the only interactive overlay surfaces. */
+.guide-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: min(760px, 82vw);
+  padding: 14px 18px;
+  border: 4px solid var(--guide-ink);
+  border-radius: 28px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 28%);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.guide-bubble .bilingual {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.guide-bubble--compact {
+  padding: 6px;
+  border-radius: 50%;
+}
+
+/* Always-on replay control; 96x96 keeps it inside the touch-target rule. */
+.replay-bubble {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 0;
+  border: 4px solid var(--guide-ink);
+  border-radius: 50%;
+  background: var(--guide-accent);
+  cursor: pointer;
+}
+
+.replay-bubble img {
+  width: 56px;
+  height: 56px;
+}
+
+.replay-bubble:focus-visible {
+  outline: 4px solid var(--guide-focus);
+  outline-offset: 3px;
+}
+
+/* Pulse: a ring around the target, restarted by remounting on each escalation. */
+.guide-pulse {
+  position: absolute;
+  border: 8px solid var(--guide-accent);
+  border-radius: 999px;
+  box-shadow: 0 0 0 8px rgb(255 209 102 / 35%);
+  opacity: 0;
+  animation: guide-pulse-ring 1.2s ease-out 2;
+}
+
+@keyframes guide-pulse-ring {
+  0% { opacity: 0.95; transform: scale(0.92); }
+  70% { opacity: 0.45; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+/* Ghost hand: a cue only, never a hit area. */
+.guide-ghost {
+  position: absolute;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  transform: translate(-50%, -50%);
+  /* A finite demonstration: it shows the gesture, then fades instead of
+     looping forever over a step the child may already have completed. */
+  animation: guide-ghost-tap 1.4s ease-in-out 2 both;
+  pointer-events: none;
+}
+
+.guide-ghost img {
+  width: 100%;
+  height: 100%;
+}
+
+.guide-ghost--drag {
+  animation: guide-ghost-drag 1.8s ease-in-out 2 both;
+}
+
+@keyframes guide-ghost-tap {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -62%) scale(1.08); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+@keyframes guide-ghost-drag {
+  0% { transform: translate(-50%, -50%); opacity: 1; }
+  65% { transform: translate(calc(-50% + var(--ghost-dx)), calc(-50% + var(--ghost-dy))); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--ghost-dx)), calc(-50% + var(--ghost-dy))); opacity: 0; }
+}
+
+/* Cheer confetti; the layer ignores input so the game stays playable. */
+.guide-cheer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.guide-cheer__piece {
+  position: absolute;
+  top: -24px;
+  width: 14px;
+  height: 22px;
+  border-radius: 4px;
+  animation: guide-cheer-fall 1.4s ease-in forwards;
+}
+
+@keyframes guide-cheer-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(70vh) rotate(540deg); opacity: 0; }
+}
+
+/* Motion is decoration and instruction; reduced motion keeps a static cue. */
+@media (prefers-reduced-motion: reduce) {
+  .guide-pulse { animation: none; opacity: 0.9; transform: none; }
+  .guide-ghost { animation: none; }
+  .guide-ghost--drag { transform: translate(calc(-50% + var(--ghost-dx)), calc(-50% + var(--ghost-dy))); }
+  .guide-cheer { display: none; }
+}

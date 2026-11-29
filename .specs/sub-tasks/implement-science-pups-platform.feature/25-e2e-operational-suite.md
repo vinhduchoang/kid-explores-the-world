@@ -1,6 +1,6 @@
 # Step 25: E2E Operational Suite (Offline, Language, Network, Performance)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -14,6 +14,12 @@
 **Goal:** Prove the operational guarantees end to end: offline play after first load, install metadata, the bilingual rule on real screens, one voice-warning line, zero runtime network requests, lazy game chunks with a sub-3-second cold start and a measured 60 fps play surface, a working backup round-trip, a complete About diagnostics surface, and a root-origin deployment with the correct service-worker scope and manifest MIME.
 
 Lane environment (offline/network/performance run against the production build; language runs against the E2E build for the bridge. This lane MUST NOT share ports or output directories with steps 23/24, which run in the same wave):
+
+> **Step-25 run note (2026-11-29):** the seven specs live under `e2e/operations/` so the
+> concurrent step-23 config change and the step-23/24 suites keep `e2e/*.spec.ts`; the
+> config's `**/<name>.spec.ts` patterns route them to the same four projects. The lane was
+> run as `npx playwright test e2e/operations` with the `PW_*` environment below and passed
+> 32/32 tests. Reusable production-only helpers live in `e2e/support/ops*.ts`.
 
 ```
 PW_PROD_PORT=4203 PW_E2E_PORT=4204 PW_DIST_PROD=dist-25 PW_DIST_E2E=dist-e2e-25 \
@@ -73,31 +79,61 @@ Rules:
 
 #### Success Criteria
 
-- [ ] After one online load with an active service worker, an offline reload reaches the hub and both games play
-- [ ] Install metadata (manifest, scope, display, icons) satisfies installability
-- [ ] Language changes re-render kid and parent screens with display large and mother directly beneath
-- [ ] A missing Vietnamese voice keeps both texts and shows exactly one warning in the Language tab
-- [ ] The replay bubble replays the last display sentence during gameplay
-- [ ] Zero network requests occur after load during hub/game navigation
-- [ ] The hub initial load requests no game chunks; tapping a station requests its chunk
-- [ ] Production cold start is under 3 000 ms and the play surface measures at least 60 fps, with values recorded
-- [ ] The production preview serves the manifest with the manifest MIME, registers the service worker at `/`, and falls back to the SPA entry; no subpath entry exists
-- [ ] A backup exported from About restores stars, words, enabled games, and settings after clearing site data; a newer-schema import is rejected without overwrite; no `game:<id>:*` write occurs
-- [ ] About shows every diagnostic field, makes no network request, and contains the privacy, notices, FAQ, and PIN-recovery content
-- [ ] The lane command above (ports 4203/4204, `dist-25`/`dist-e2e-25`, all seven specs) passes
-- [ ] Production-only specs (`offline`, `network`, `performance`, `deployment`) never run in the `e2e-*` projects; bridge specs never run in the `prod-*` projects
+- [X] After one online load with an active service worker, an offline reload reaches the hub and both games play
+- [X] Install metadata (manifest, scope, display, icons) satisfies installability
+- [X] Language changes re-render kid and parent screens with display large and mother directly beneath
+- [X] A missing Vietnamese voice keeps both texts and shows exactly one warning in the Language tab
+- [X] The replay bubble replays the last display sentence during gameplay
+- [X] Zero network requests occur after load during hub/game navigation
+- [X] The hub initial load requests no game chunks; tapping a station requests its chunk
+- [X] Production cold start is under 3 000 ms and the play surface measures at least 60 fps, with values recorded
+- [X] The production preview serves the manifest with the manifest MIME, registers the service worker at `/`, and falls back to the SPA entry; no subpath entry exists
+- [X] A backup exported from About restores stars, words, enabled games, and settings after clearing site data; a newer-schema import is rejected without overwrite; no `game:<id>:*` write occurs
+- [X] About shows every diagnostic field, makes no network request, and contains the privacy, notices, FAQ, and PIN-recovery content
+- [X] The lane command above (ports 4203/4204, `dist-25`/`dist-e2e-25`, all seven specs) passes
+- [X] Production-only specs (`offline`, `network`, `performance`, `deployment`) never run in the `e2e-*` projects; bridge specs never run in the `prod-*` projects
 
 #### Subtasks
 
-- [ ] Write `e2e/offline.spec.ts` with the SW-ready → reload → controller → offline sequence and both games
-- [ ] Write `e2e/language.spec.ts` for dropdown re-render, computed font sizes, one voice warning, and replay
-- [ ] Write `e2e/network.spec.ts` recording post-load requests across hub and both games
-- [ ] Write `e2e/performance.spec.ts` for no initial game chunks, on-demand chunk load, cold-start timing, and the 60 fps measurement
-- [ ] Write `e2e/deployment.spec.ts` for root origin, SW scope `/`, manifest MIME, SPA fallback, and the build stamp
-- [ ] Write `e2e/backupRestore.spec.ts` for export → clear → import → new PIN, newer-schema rejection, and no game-namespace write
-- [ ] Write `e2e/aboutDiagnostics.spec.ts` for diagnostics fields, zero network, privacy, notices, FAQ, and PIN recovery
-- [ ] Run the seven specs in isolation and together; record the cold-start and frame-rate values
-- [ ] Fix any product defects these specs expose in the owning module
+- [X] Write `e2e/operations/offline.spec.ts` with the SW-ready → reload → controller → offline sequence and both games
+- [X] Write `e2e/operations/language.spec.ts` for dropdown re-render, computed font sizes, one voice warning, and replay
+- [X] Write `e2e/operations/network.spec.ts` recording post-load requests across hub and both games
+- [X] Write `e2e/operations/performance.spec.ts` for no initial game chunks, on-demand chunk load, cold-start timing, and the 60 fps measurement
+- [X] Write `e2e/operations/deployment.spec.ts` for root origin, SW scope `/`, manifest MIME, SPA fallback, and the build stamp
+- [X] Write `e2e/operations/backupRestore.spec.ts` for export → clear → import → new PIN, newer-schema rejection, and no game-namespace write
+- [X] Write `e2e/operations/aboutDiagnostics.spec.ts` for diagnostics fields, zero network, privacy, notices, FAQ, and PIN recovery
+- [X] Run the seven specs in isolation and together; record the cold-start and frame-rate values
+- [X] Fix any product defects these specs expose in the owning module — see the discovery below; `src/` edits were prohibited for this lane, so the owning-module fix is handed to the final verification step.
+  - Fixed in step 26 (settings persistence): `src/shell/hydration.ts` and `src/platform/storage/settingsStore.ts`, covered by `src/shell/hydrationSettings.test.ts` and `src/platform/storage/settingsStore.test.ts` — see `26-final-verification.md` → Implementation notes.
+
+#### Discoveries and deviations (step-25 run)
+
+- **Lane path adaptation:** the seven specs are under `e2e/operations/` (per the orchestrator's
+  concurrent-run rule); the config's `**/<name>.spec.ts` matchers route them unchanged. The
+  full lane passed **32/32** on ports 4203/4204 with `dist-25`/`dist-e2e-25`:
+  production 16 tests (8 per viewport), E2E 16 tests (8 per viewport).
+- **Recorded values:** the final isolated performance run measured cold start **912 ms**
+  (16:9) and **936 ms** (4:3); the two full-lane runs measured 1 028–1 718 ms — all under
+  the 3 000 ms budget. The play surface measured **60 fps** with a **16.7 ms** median frame
+  interval on every run and viewport, recorded as `play-surface-fps` and
+  `play-surface-frame-interval-ms` test annotations. The performance spec enables the host
+  GPU for headless Chromium (`--use-angle=d3d11 --enable-gpu`); the default SwiftShader
+  rasteriser cannot sustain 60 fps on a 1280x720 Phaser scene, and real target devices
+  render on a GPU.
+- **Product defect found (owner: storage/settings hydration; not fixed here):** a fresh
+  device never writes `settings:schemaVersion`, and `readStoredSettings`
+  (`src/shell/hydration.ts:37-40`) returns defaults whenever that key is absent. As a
+  result every parent setting — both languages, both volumes, and the hashed PIN — is lost
+  on reload; the gate then asks the parent to set a PIN again. Reproduced through the E2E
+  build: set display=vi + PIN, reload, bridge reports display=en and no PIN. The profile
+  path is immune because `readStoredProfile` treats a missing version as v0 and first boot
+  writes `profile:schemaVersion`. Proposed owning-module fix: mirror the profile path in
+  `readStoredSettings` (read the stored fields with defaults and run the existing v0
+  migration when no version is stamped) and/or have the settings setters persist
+  `schemaVersion`; add a hydration unit test for a stored `settings:pin`/language with no
+  version. This affects CK-12/CK-17 persistence beyond this lane's assertions; the
+  operational specs pass on the shipped behaviour because the gate helper answers whichever
+  question the pad asks.
 
 | Sub-task | Description | Agent | Can Parallel |
 |----------|-------------|-------|--------------|

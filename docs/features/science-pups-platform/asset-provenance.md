@@ -217,7 +217,7 @@ Any other value fails the test. Use SPDX identifiers for standard licenses and `
 5. Recompute `sha256` and compare; fail on mismatch.
 6. Franchise-term scan: read `assets-src/franchise-terms.txt`, then scan asset filenames, SVG text and attributes, manifest strings, UI strings, and game content. Case-insensitive; zero matches.
 7. Remote-runtime scan: runtime sources contain no `fetch`, `XMLHttpRequest`, `WebSocket`, beacon, remote `http(s)://` asset URL, remote font, or remote stylesheet. Manifest `sourceUrl` values are data and are never imported.
-8. No audio files under `public/`; every `audioRecipes[].id` resolves to a source module under `src/platform/audio/`; no `new Audio`, `<audio>`, or remote audio URL.
+8. No audio files under `public/`; every `audioRecipes[].id` resolves to a reviewed source module on the explicit allowlist in `src/platform/audio/audioProvenance.test.ts` (currently `src/platform/audio/sfx.ts` and `src/games/teach-cog/scenes/feedbackTone.ts`), and every recipe uses the `LicenseRef-Synthesized` license; no `new Audio`, `<audio>`, or remote audio URL.
 9. Word-card resolution: every lexicon `image` is `/assets/words/<id>.svg`, exists, and has a manifest entry; the image set equals the lexicon word-ID set.
 10. AI check: `files[]` uses no AI origin; every `conceptReferences[]` entry has a tool, terms URL, terms date, reviewer, and no file under `public/`.
 11. Character naming: character files are exactly `pip`, `cog`, and `sprout`; no extra character-like names or franchise terms.

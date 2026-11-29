@@ -1,6 +1,6 @@
 # Step 28: Deploy Configuration and Headers
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -51,23 +51,31 @@ Create `src/platform/buildOutput.test.ts` with the deployment assertions. Step 2
 
 #### Success Criteria
 
-- [ ] `wrangler.jsonc` is an assets-only Worker with `./dist` and SPA fallback, and declares no server entry or bindings
-- [ ] `public/_headers` sets no-cache for the service worker, Workbox scripts, entry HTML, and `/`; immutable one-year caching for hashed `/assets/*`; manifest MIME; nosniff; CSP baseline
-- [ ] `base: '/'` and `start_url`/`scope` `/` are enforced by the audit, and a subpath fails
-- [ ] The production build copies `_headers`, emits hashed assets, and contains no second-origin or subpath URL
-- [ ] Preview/production separation and the install warning are documented without duplicating design §14
-- [ ] `npm test src/platform/deploymentConfig.test.ts` passes, and the build-output assertions pass on a fresh build
+- [X] `wrangler.jsonc` is an assets-only Worker with `./dist` and SPA fallback, and declares no server entry or bindings
+- [X] `public/_headers` sets no-cache for the service worker, Workbox scripts, entry HTML, and `/`; immutable one-year caching for hashed `/assets/*`; manifest MIME; nosniff; CSP baseline
+- [X] `base: '/'` and `start_url`/`scope` `/` are enforced by the audit, and a subpath fails
+- [X] The production build copies `_headers`, emits hashed assets, and contains no second-origin or subpath URL
+- [X] Preview/production separation and the install warning are documented without duplicating design §14
+- [X] `npm test src/platform/deploymentConfig.test.ts` passes, and the build-output assertions pass on a fresh build
 
 #### Subtasks
 
-- [ ] Write `wrangler.jsonc` (assets-only, dist, SPA fallback, no main/bindings)
-- [ ] Write `public/_headers` with caching, manifest MIME, nosniff, and the CSP baseline
-- [ ] Verify `base: '/'`, `start_url`, and `scope` remain root-based; fail on subpath
-- [ ] Add the preview/production subsection to `README.md`
-- [ ] Write `src/platform/deploymentConfig.test.ts` including the subpath-rejection rule
-- [ ] Extend `src/platform/buildOutput.test.ts` with `_headers` copy, hashed assets, manifest, no-second-origin, and no-subpath assertions
-- [ ] Run `npm run build`, `npm test src/platform/deploymentConfig.test.ts`, and the extended build-output test
-- [ ] Record the CSP verification result (Phaser/Workbox allowances) in design §14.4 or confirm the baseline needs none
+- [X] Write `wrangler.jsonc` (assets-only, dist, SPA fallback, no main/bindings)
+- [X] Write `public/_headers` with caching, manifest MIME, nosniff, and the CSP baseline
+- [X] Verify `base: '/'`, `start_url`, and `scope` remain root-based; fail on subpath
+- [X] Add the preview/production subsection to `README.md`
+- [X] Write `src/platform/deploymentConfig.test.ts` including the subpath-rejection rule
+- [X] Extend `src/platform/buildOutput.test.ts` with `_headers` copy, hashed assets, manifest, no-second-origin, and no-subpath assertions
+- [X] Run `npm run build`, `npm test src/platform/deploymentConfig.test.ts`, and the extended build-output test
+- [X] Record the CSP verification result (Phaser/Workbox allowances) in design §14.4 or confirm the baseline needs none
+
+**Implementation notes:**
+
+- `wrangler.jsonc` also sets `preview_urls: true` so version preview URLs are real separate origins (design §14.1/§14.5); the CI command `npx --no-install wrangler@4.169.0 deploy` is unchanged and validates with `wrangler deploy --dry-run`.
+- The CSP baseline needed no allowance: the emitted Phaser 3.90.0 bundle has no `eval`/`new Function`/`new Worker`, and Workbox 7.4.1 calls `importScripts()` only for the same-origin `workbox-*.js`. Design §14.4 now records the verified final policy.
+- Verified the committed policy through `wrangler dev` on the built `dist/`: `/sw.js` and `/workbox-*` return `no-cache`, a hashed `/assets/*` file returns the immutable one-year policy, `/manifest.webmanifest` returns `application/manifest+json`, and an unknown path returns the SPA entry (200 HTML). Cloudflare honours the manifest MIME override; production `curl -I` remains the release gate.
+- Added `src/test/deploymentChecks.ts` (shared by both audits) so the header parser, JSONC stripper, root-origin predicate, CSP baseline, and deployment-origin pattern are single-sourced and each test file stays within the size limit.
+- Added `.wrangler/` to `.gitignore` so local Wrangler dev/deploy state can never be committed.
 
 #### Blockers & Risks
 

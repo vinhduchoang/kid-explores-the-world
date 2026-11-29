@@ -1,6 +1,6 @@
 # Step 24: E2E Kid Flows (Games, Hub, Usability, Failure)
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -64,25 +64,46 @@ Rules:
 
 #### Success Criteria
 
-- [ ] Volcano completes heat → eruption → cool-down with three stars and is replayable
-- [ ] Idling a non-critical step auto-advances with a cheer; no fail overlay
-- [ ] Teach Cog teaches, guesses wrong deterministically, corrects, celebrates, and works with Volcano disabled
-- [ ] Every visible interactive element is ≥96×96 CSS px at both 16:9 and 4:3
-- [ ] Touch and mouse both complete a Volcano drag
-- [ ] No step requires reading; every guide step has narration + a visual target
-- [ ] Broken mount, runtime throw, and blocked asset all degrade gracefully with home/navigation intact
-- [ ] The hub shows three pups, enabled-only stations, rearrangement, sticker celebration, and a working home button
-- [ ] The lane command above (ports 4193/4194, `dist-24`/`dist-e2e-24`, `--project=e2e-16x9 --project=e2e-4x3`) passes
+- [X] Volcano completes heat → eruption → cool-down with three stars and is replayable
+- [X] Idling a non-critical step auto-advances with a cheer; no fail overlay
+- [X] Teach Cog teaches, guesses wrong deterministically, corrects, celebrates, and works with Volcano disabled
+- [X] Every visible interactive element is ≥96×96 CSS px at both 16:9 and 4:3
+- [X] Touch and mouse both complete a Volcano drag
+- [X] No step requires reading; every guide step has narration + a visual target
+- [X] Broken mount, runtime throw, and blocked asset all degrade gracefully with home/navigation intact
+- [X] The hub shows three pups, enabled-only stations, rearrangement, sticker celebration, and a working home button
+- [X] The lane command above (ports 4193/4194, `dist-24`/`dist-e2e-24`, `--project=e2e-16x9 --project=e2e-4x3`) passes
 
 #### Subtasks
 
-- [ ] Write `e2e/volcano.spec.ts` for all three stages, stars, replay, and idle auto-advance
-- [ ] Write `e2e/teachCog.spec.ts` for teach/guess/correct/celebrate and Volcano-disabled independence
-- [ ] Write `e2e/usability.spec.ts` for 96 px at two viewports, touch and mouse drags, FIT config, and no-reading audit
-- [ ] Write `e2e/failure.spec.ts` for broken mount, runtime throw, and blocked asset
-- [ ] Write `e2e/hub.spec.ts` for pups, stations, glow/bounce, rearrangement, sticker wall, and home
-- [ ] Run the five specs in isolation and then together; remove arbitrary sleeps
-- [ ] Fix any product defects these specs expose in the owning module
+- [X] Write `e2e/kid/volcano.spec.ts` for all three stages, stars, replay, and idle auto-advance
+- [X] Write `e2e/kid/teachCog.spec.ts` for teach/guess/correct/celebrate and Volcano-disabled independence
+- [X] Write `e2e/kid/usability.spec.ts` for 96 px at two viewports, touch and mouse drags, FIT config, and no-reading audit
+- [X] Write `e2e/kid/failure.spec.ts` for broken mount, runtime throw, and blocked asset
+- [X] Write `e2e/kid/hub.spec.ts` for pups, stations, glow/bounce, rearrangement, sticker wall, and home
+- [X] Run the five specs in isolation and then together; remove arbitrary sleeps
+- [X] Fix any product defects these specs expose in the owning module (none exposed; no `src/` change was needed)
+
+#### Implementation Notes
+
+- Specs live under `e2e/kid/` per the orchestrator's concurrency instruction; the
+  Playwright `testMatch` patterns route them into the `e2e-*` projects. The lane
+  command was therefore run with `e2e/kid/...` file paths; ports and output
+  directories are unchanged.
+- Shared support modules added under `e2e/support/`: `kidInput.ts` (mouse and
+  native Chromium touch drags), `kidFlow.ts` (bridge snapshot, guide, word-card,
+  and game-entry waits), `kidVolcano.ts`, `kidTeachCog.ts`,
+  `kidTouchTargets.ts` (96 px measurements), and `kidUsability.ts` (surface
+  measurement helpers). `e2e/fixtures.ts` was not edited.
+- Touch drags require Chromium touch emulation to be active before the document
+  boots, because Phaser detects touch support once at startup. The helper keeps
+  its DevTools session attached across the reload; an emulation session that is
+  detached clears the setting again.
+- Word moments can open the next card immediately after the previous one
+  settles, so cards are skipped by their dialog label (not by waiting for the
+  generic card locator to disappear).
+- Lane result: 40/40 tests pass (5 specs × 2 viewport projects). Each spec also
+  passed in isolation on the 16:9 project before the combined run.
 
 | Sub-task | Description | Agent | Can Parallel |
 |----------|-------------|-------|--------------|

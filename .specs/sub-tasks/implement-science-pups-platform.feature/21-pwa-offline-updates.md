@@ -1,6 +1,6 @@
 # Step 21: PWA Offline and Parent-Gated Updates
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -53,27 +53,47 @@ Implement:
 - `src/platform/pwa/pwaOptions.ts` (testable exported config, imported by `vite.config.ts`)
 - `src/platform/pwa/{pwaManifest,updateGating,updatePolicy}.test.ts(x)` and `PwaUpdateStatus.test.tsx`
 
+#### Delivered Files
+
+- `src/platform/pwa/usePwaUpdate.ts` — registration wrapper, shell-store mirror, `runningVersion`, `swState`, `availableSince`, `getUpdatePolicy`, parent-only `applyUpdate`.
+- `src/platform/pwa/PwaUpdateProvider.tsx` — mounts the one registration at the app root and publishes the state to the About status.
+- `src/platform/pwa/PwaUpdateStatus.tsx` — About-only running version, waiting indicator, available-since/staleness line, apply, decline, and apply-failure line.
+- `src/platform/pwa/UpdateAvailableBanner.tsx` — non-interactive Games-tab banner reading the shared shell-store flag.
+- `src/platform/pwa/pwaOptions.ts`, `src/platform/pwa/pwa.css`, and the four required test files.
+- `src/test/pwaRegisterStub.ts` — controllable Vitest stand-in for `virtual:pwa-register/react`, wired through a `vitest.config.ts` alias.
+- Composed into `AboutTab.tsx` (Version body), `GamesTab.tsx` (banner mount), and `AppProviders.tsx` (provider). `ui-strings.ts` gained the bilingual update copy.
+
+#### Implementation Notes
+
+- **Banner mount ownership resolved.** The Shared Ownership Map left the optional Games-tab mount unowned; step 21 now owns it. `GamesTab.tsx` mounts `UpdateAvailableBanner`, which renders only while `needRefresh` is true and contains no control.
+- **Staleness threshold.** The sub-task fixes the BVA boundaries but not the number of days; the constant `UPDATE_STALENESS_THRESHOLD_DAYS = 7` is exported and documented as advisory-only. BVA tests cover 6/7/8 days and the sub-day boundary.
+- **Virtual module in Vitest.** `vi.mock('virtual:pwa-register/react')` cannot resolve an unregistered virtual module, so `vitest.config.ts` aliases it to `src/test/pwaRegisterStub.ts`. Production still imports the real module (verified in the build: the bundle registers `sw.js` through `workbox-window`).
+- **Precache verified against the production build.** `dist/sw.js` has 64 entries: shell (`index.html`, main JS, CSS), the hub chunk (`ClubhouseGame`), both lazy game chunks (`volcano`, `teach-cog`), Phaser, `workbox-window`, all 50 public SVGs, and the five icon files. `includeManifestIcons: false` avoids a second copy of the manifest icons. `npm run build:e2e` emits 67 entries in `dist-e2e/` and leaves `dist/sw.js` byte-identical (hash checked).
+- **AboutTab test updated.** Step 16's test asserted all five About bodies were empty; step 21 owns Version, so the test now asserts the Version body holds the update status and the other four stay empty for steps 29/30. The five headings and their order are unchanged.
+- **Update copy is bilingual.** New keys were appended to the shared `ui-strings.ts` table (no inline literals), and `PwaUpdateStatus` uses `BilingualText` for every line.
+- **Failed update-check metadata writes are DEV-logged.** `recordUpdateCheck` warns with the caught error only when `import.meta.env.DEV`; production stays silent, the in-memory timestamp still updates, and registration continues (`updateCheckLogging.test.tsx` covers both).
+
 #### Success Criteria
 
-- [ ] The precache covers shell, hub, both game chunks, icons and public assets
-- [ ] `npm run build` writes `dist/` and `npm run build:e2e` writes `dist-e2e/`; the config never shares one output directory between the two Playwright servers
-- [ ] The web app manifest satisfies installability (start_url, scope, display, 192/512 icons)
-- [ ] Updates use prompt mode; nothing applies automatically, including a `recommended` staleness policy
-- [ ] The actionable update status renders only in About inside the parent area; the Games banner is non-interactive; neither renders during play
-- [ ] Parent confirmation calls `updateServiceWorker(true)` exactly once; declining keeps the current version
-- [ ] The running version comes from the build stamp and is displayed to the parent
-- [ ] `availableSince` and the staleness severity are computed locally, with no network call
-- [ ] Icon files are real PNGs at the declared sizes
-- [ ] `npm test src/platform/pwa` passes
+- [X] The precache covers shell, hub, both game chunks, icons and public assets
+- [X] `npm run build` writes `dist/` and `npm run build:e2e` writes `dist-e2e/`; the config never shares one output directory between the two Playwright servers
+- [X] The web app manifest satisfies installability (start_url, scope, display, 192/512 icons)
+- [X] Updates use prompt mode; nothing applies automatically, including a `recommended` staleness policy
+- [X] The actionable update status renders only in About inside the parent area; the Games banner is non-interactive; neither renders during play
+- [X] Parent confirmation calls `updateServiceWorker(true)` exactly once; declining keeps the current version
+- [X] The running version comes from the build stamp and is displayed to the parent
+- [X] `availableSince` and the staleness severity are computed locally, with no network call
+- [X] Icon files are real PNGs at the declared sizes
+- [X] `npm test src/platform/pwa` passes
 
 #### Subtasks
 
-- [ ] Implement `src/platform/pwa/usePwaUpdate.ts` with the shell-store flag, parent-only apply, `runningVersion`, `swState`, `availableSince`, and `getUpdatePolicy`
-- [ ] Implement `src/platform/pwa/PwaUpdateStatus.tsx` (About, actionable) and `UpdateAvailableBanner.tsx` (Games, non-interactive)
-- [ ] Extract the testable `pwaOptions` config and wire it into `vite.config.ts`, preserving the separate `dist`/`dist-e2e` outputs
-- [ ] Write `pwaManifest.test.ts` (manifest fields, icons, prompt mode, size limit)
-- [ ] Write `updateGating.test.tsx`, `updatePolicy.test.ts`, and `PwaUpdateStatus.test.tsx`
-- [ ] Run `npm run typecheck`, `npm run build`, and `npm test src/platform/pwa`
+- [X] Implement `src/platform/pwa/usePwaUpdate.ts` with the shell-store flag, parent-only apply, `runningVersion`, `swState`, `availableSince`, and `getUpdatePolicy`
+- [X] Implement `src/platform/pwa/PwaUpdateStatus.tsx` (About, actionable) and `UpdateAvailableBanner.tsx` (Games, non-interactive)
+- [X] Extract the testable `pwaOptions` config and wire it into `vite.config.ts`, preserving the separate `dist`/`dist-e2e` outputs
+- [X] Write `pwaManifest.test.ts` (manifest fields, icons, prompt mode, size limit)
+- [X] Write `updateGating.test.tsx`, `updatePolicy.test.ts`, and `PwaUpdateStatus.test.tsx`
+- [X] Run `npm run typecheck`, `npm run build`, and `npm test src/platform/pwa`
 
 #### Blockers & Risks
 

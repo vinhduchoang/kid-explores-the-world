@@ -1,6 +1,6 @@
 # Step 30: Operations — About Diagnostics, Backup, Privacy and Support
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -42,6 +42,17 @@ Tests:
 - `src/shell/parent/BackupSection.test.tsx`: export triggers one download with the required fields and no PIN; import of a newer-schema fixture shows an error and leaves stores unchanged; import of a valid older fixture restores stars/words/enabled/settings and requires a new PIN; last export date renders after export.
 - `src/platform/content/notices.test.ts`: `THIRD-PARTY-NOTICES.md` exists and lists every runtime dependency from `package.json` with a license identifier, plus the asset-credit section.
 
+#### Implementation notes (step 30)
+
+- New-PIN enforcement after import: the import clears `settings:pin` and About renders an inline `PinSetupForm` (same `hashPin`/four-digit policy as the gate). If the parent leaves About first, the step-16 gate itself demands PIN setup on the next entry because no credential exists; the close button was not modified (ParentArea/ParentGate are step-16 owned and out of scope per the step note).
+- The About copy tables are split by concern (`aboutStrings.ts`, `privacyStrings.ts`, `helpStrings.ts`) and re-exported through `ui-strings.ts`, keeping every module near the 200-line guideline.
+- The durability `writeFailures` signal is wired: `trackStorageWrites` wraps the bound `settings:*`/`profile:*` scopes (`hydration.ts`) and the `game:<id>:*` factory (`gameHost.ts`); the in-memory counter feeds `evaluateDurability`.
+- `readStoragePersisted()` (new in `durability.ts`) reads the `persisted()` truth for the About status; `useStoragePersistence` lets a `false` outrank an earlier granted request result.
+- `THIRD-PARTY-NOTICES.md` is new at the repo root; `notices.test.ts` enforces that every runtime dependency row carries its pinned version and license identifier.
+- Review iteration 1: `BackupSection.test.tsx` imports the shared `pinCredential` fixture, `about.css` splits into `about.css` + `backupSection.css`, and the diagnostics tests split into `localDiagnostics.test.ts` + `localErrorBuffer.test.ts`, keeping every owned module under 200 lines.
+- Review iteration 1 follow-up: `backupSectionFixtures.tsx` imports and re-exports `pinCredential` from `profileStoreFixtures.ts`, so the duplicated credential literal is deleted while both backup suites keep their import path.
+- Review iteration 2: `readInstalledVoices` DEV-logs its caught probe error (production stays silent), the unread `DurabilityWarning.severity` field was removed, and boot re-hydrates `settings:lastUpdateCheckAt` for the new Diagnostics row.
+
 #### Expected Output
 
 - `src/platform/diagnostics/localDiagnostics.ts` and test
@@ -55,27 +66,27 @@ Tests:
 
 #### Success Criteria
 
-- [ ] The parent area has five tabs, and About shows app/schema version, git SHA, build time, storage kind and persistence, voice status, last error, and service-worker/update state
-- [ ] Diagnostics and About make zero network requests and upload nothing
-- [ ] Export produces one versioned JSON file with settings and progress, no PIN hash, and a visible last-export date
-- [ ] Import validates first, confirms overwrite, migrates older files, rejects newer-schema files without writes, clears the PIN, and requires a new PIN
-- [ ] No import or restore writes to any `game:<id>:*` namespace
-- [ ] Denied persistence, quota pressure, and write failure each produce one parent-visible warning while play continues
-- [ ] The privacy statement names Cloudflare request logs and the device/OS network-TTS caveat; no analytics or external error reporting is referenced
-- [ ] Third-party notices cover dependency licenses and asset credits; the FAQ covers install, update, backup, storage, voices, and offline; PIN recovery warns of data loss and prescribes export → clear → reinstall → import → new PIN
-- [ ] `npm test src/platform/diagnostics src/platform/storage/backup.test.ts src/shell/parent src/platform/content/notices.test.ts` passes
+- [X] The parent area has five tabs, and About shows app/schema version, git SHA, build time, storage kind and persistence, voice status, last error, and service-worker/update state
+- [X] Diagnostics and About make zero network requests and upload nothing
+- [X] Export produces one versioned JSON file with settings and progress, no PIN hash, and a visible last-export date
+- [X] Import validates first, confirms overwrite, migrates older files, rejects newer-schema files without writes, clears the PIN, and requires a new PIN
+- [X] No import or restore writes to any `game:<id>:*` namespace
+- [X] Denied persistence, quota pressure, and write failure each produce one parent-visible warning while play continues
+- [X] The privacy statement names Cloudflare request logs and the device/OS network-TTS caveat; no analytics or external error reporting is referenced
+- [X] Third-party notices cover dependency licenses and asset credits; the FAQ covers install, update, backup, storage, voices, and offline; PIN recovery warns of data loss and prescribes export → clear → reinstall → import → new PIN
+- [X] `npm test src/platform/diagnostics src/platform/storage/backup.test.ts src/shell/parent src/platform/content/notices.test.ts` passes
 
 #### Subtasks
 
-- [ ] Implement `localDiagnostics.ts` with the bounded error buffer and all diagnostic fields
-- [ ] Build the About sections and compose them into `AboutTab.tsx` without altering the other four tabs
-- [ ] Wire export/import to `backup.ts`, the scoped stores, `settings:lastExportAt`, and the new-PIN requirement
-- [ ] Wire persistence request and quota/eviction/write-failure warnings
-- [ ] Create `THIRD-PARTY-NOTICES.md` and the bundled summary
-- [ ] Add bilingual About/privacy/FAQ/recovery copy to `ui-strings.ts`
-- [ ] Extend `backup.test.ts` and write the diagnostics, About, backup-section, and notices tests
-- [ ] Run `npm run typecheck`, `npm test src/platform/diagnostics src/platform/storage src/shell/parent src/platform/content`, and `npm run build`
-- [ ] Fix any violation the network audit or provenance test exposes in the new copy or notices
+- [X] Implement `localDiagnostics.ts` with the bounded error buffer and all diagnostic fields
+- [X] Build the About sections and compose them into `AboutTab.tsx` without altering the other four tabs
+- [X] Wire export/import to `backup.ts`, the scoped stores, `settings:lastExportAt`, and the new-PIN requirement
+- [X] Wire persistence request and quota/eviction/write-failure warnings
+- [X] Create `THIRD-PARTY-NOTICES.md` and the bundled summary
+- [X] Add bilingual About/privacy/FAQ/recovery copy to `ui-strings.ts`
+- [X] Extend `backup.test.ts` and write the diagnostics, About, backup-section, and notices tests
+- [X] Run `npm run typecheck`, `npm test src/platform/diagnostics src/platform/storage src/shell/parent src/platform/content`, and `npm run build`
+- [X] Fix any violation the network audit or provenance test exposes in the new copy or notices
 
 #### Blockers & Risks
 

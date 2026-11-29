@@ -1,6 +1,6 @@
 # Step 08: Stores and Word Bank
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -39,6 +39,15 @@ Tests:
 - `src/platform/storage/settingsStore.test.ts`: language defaults; setters persist and hydrate; voice warning holds one language.
 - `src/platform/storage/profileStore.test.ts`: first-boot seeding (`seeded: false`) enables all discovered and sets `seeded: true`; a later-added game stays disabled; an **all-disabled round-trip** (toggle every game off, rehydrate a fresh store from the same persisted profile, run seeding again) leaves `enabledGameIds: []` and `seeded: true` — no reseed; toggle off/on leaves exposures and stars unchanged; `awardStar` caps at max and is idempotent on replay (no double award beyond cap); `resetStars` clears stars for one/all but preserves word exposures; `applyRestore` writes settings/profile, sets `seeded: true`, clears the PIN, leaves every `game:<id>:*` key untouched, and a newer-schema plan is never applied; `setLastExportAt` round-trips through hydration.
 
+**Implementation notes (completed):**
+- `profileStore.ts` was split into `profileStore.ts` (Zustand composition, app singleton, hooks) and `profileMutations.ts` (seeding, toggles, stars, exposures, restore writes); `MAX_STARS_PER_GAME` is re-exported from the store. Behavior is unchanged and every module stays under the project's 200-line file gate.
+- The profile-store tests were split into `profileStore.test.ts` (seeding/toggles plus a fake-indexeddb round-trip), `profileProgress.test.ts` (stars/reset/exposures), and `profileRestore.test.ts` (restore/newer-schema/no-game-write plus a fake-indexeddb restore), with shared setup in `profileStoreFixtures.ts`. Every required case is preserved.
+- `settings:lastUpdateCheckAt` (the task file's Shared Ownership TBD for this step) was added as `lastUpdateCheckAt` state plus `setLastUpdateCheckAt` in the settings store, so step 21 never writes a raw key.
+- `setLastExportAt` lives on the profile store (per the detailed profile-store bullet and its test) and persists under `settings:lastExportAt`; it is hydrated through `hydrate(profile, lastExportAt)`.
+- The `seeded` marker is persisted last during first-boot seeding and restore, so an interrupted write cannot mark a profile seeded while its data is missing (a failed first boot reseeds instead of hiding every game).
+- Phase-1 review iteration 1: `profileMutations.ts` was one line over the 200-line gate (201 by `wc -l`). The module comment and the first-boot seeding comment were condensed, and `withoutStar` now copies via a destructuring rest (same result, matching the `_clearedPin` pattern in `settingsStore.ts`); the file is 199 lines including a restored trailing newline. Behavior and the exported surface are unchanged; typecheck, lint, the full unit suite (27 files, 319 tests), and the production build are green.
+- Phase-3 review iteration 1: `settingsStore.test.ts` now imports the shared `pinCredential` fixture from `profileStoreFixtures.ts` instead of restating it; no test title or assertion changed, and typecheck, lint, the full unit suite, and the build are green.
+
 #### Expected Output
 
 - `src/platform/guide/WordBank.ts` + test
@@ -47,28 +56,28 @@ Tests:
 
 #### Success Criteria
 
-- [ ] Word-bank module is pure, deterministic, and records heard/tapped/found distinctly
-- [ ] Shared word IDs accumulate exposures in one entry
-- [ ] Garden is derived only from `found` exposures
-- [ ] `awardStar` increments by one, caps at max, and never double-awards on replay
-- [ ] Disabling a game changes only `enabledGameIds`; stars and exposures are untouched
-- [ ] Reset stars preserves word-bank history
-- [ ] First boot (`seeded: false`) enables all discovered games and persists `seeded: true`; later games default disabled
-- [ ] A parent who disables every game keeps an empty enabled list across rehydration; seeding never runs again
-- [ ] `applyRestore` restores settings/profile, sets `seeded: true`, clears the PIN, and never touches `game:<id>:*`
-- [ ] `lastExportAt` persists and hydrates
-- [ ] All three test files pass
+- [X] Word-bank module is pure, deterministic, and records heard/tapped/found distinctly
+- [X] Shared word IDs accumulate exposures in one entry
+- [X] Garden is derived only from `found` exposures
+- [X] `awardStar` increments by one, caps at max, and never double-awards on replay
+- [X] Disabling a game changes only `enabledGameIds`; stars and exposures are untouched
+- [X] Reset stars preserves word-bank history
+- [X] First boot (`seeded: false`) enables all discovered games and persists `seeded: true`; later games default disabled
+- [X] A parent who disables every game keeps an empty enabled list across rehydration; seeding never runs again
+- [X] `applyRestore` restores settings/profile, sets `seeded: true`, clears the PIN, and never touches `game:<id>:*`
+- [X] `lastExportAt` persists and hydrates
+- [X] All three test files pass (plus the two split suites: 44 step tests; the full unit suite is green)
 
 #### Subtasks
 
-- [ ] Implement `src/platform/guide/WordBank.ts` with exposures, counts, and garden derivation
-- [ ] Implement `src/platform/storage/settingsStore.ts` with persisted setters and warnings
-- [ ] Implement `src/platform/storage/profileStore.ts` with `seeded`-gated seeding, toggles, stars, resets, exposures, and `applyRestore`
-- [ ] Implement `setLastExportAt` in the settings store
-- [ ] Write `src/platform/guide/WordBank.test.ts`
-- [ ] Write `src/platform/storage/settingsStore.test.ts`
-- [ ] Write `src/platform/storage/profileStore.test.ts` (including restore and no-game-write assertions)
-- [ ] Run `npm run typecheck` and `npm test src/platform/guide/WordBank.test.ts src/platform/storage/settingsStore.test.ts src/platform/storage/profileStore.test.ts`
+- [X] Implement `src/platform/guide/WordBank.ts` with exposures, counts, and garden derivation
+- [X] Implement `src/platform/storage/settingsStore.ts` with persisted setters and warnings
+- [X] Implement `src/platform/storage/profileStore.ts` with `seeded`-gated seeding, toggles, stars, resets, exposures, and `applyRestore`
+- [X] Implement `setLastExportAt` in the settings store (implemented on the profile store per the detailed action list, persisting under `settings:lastExportAt`)
+- [X] Write `src/platform/guide/WordBank.test.ts`
+- [X] Write `src/platform/storage/settingsStore.test.ts`
+- [X] Write `src/platform/storage/profileStore.test.ts` (including restore and no-game-write assertions)
+- [X] Run `npm run typecheck` and `npm test src/platform/guide/WordBank.test.ts src/platform/storage/settingsStore.test.ts src/platform/storage/profileStore.test.ts`
 
 #### Blockers & Risks
 

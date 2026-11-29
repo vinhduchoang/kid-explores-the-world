@@ -1,0 +1,121 @@
+/*
+ * The About tab's informational section bodies (CK-20, CK-57): diagnostics
+ * rows, the privacy bullets, and the notices/FAQ/recovery lists. The section
+ * frame lives in parentTabs.css; the Storage & backup surface lives in
+ * backupSection.css. Every button reuses the global `.touch-target` so each
+ * interactive control stays at least 96 px.
+ */
+
+/* --- Diagnostics section --- */
+
+.diagnostics-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diagnostics-section__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+
+.diagnostics-section__label {
+  min-width: 180px;
+}
+
+.diagnostics-section__value {
+  color: var(--guide-paper);
+  overflow-wrap: anywhere;
+}
+
+.diagnostics-section__voices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diagnostics-section__voices > .diagnostics-section__label {
+  min-width: 180px;
+}
+
+.diagnostics-section__error-text {
+  font-family: ui-monospace, 'Cascadia Mono', monospace;
+  font-size: 15px;
+  color: var(--guide-paper);
+}
+
+/* --- Privacy section --- */
+
+.privacy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.privacy-section__point {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 6px solid var(--guide-focus);
+  border-radius: 10px;
+  background: rgb(247 243 232 / 6%);
+}
+
+/* --- Notices, FAQ, and recovery --- */
+
+.help-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.help-section__notices {
+  border: 2px dashed var(--guide-accent);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.help-section__subheading {
+  margin: 0 0 8px;
+}
+
+.help-section__faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.help-section__faq-entry {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgb(247 243 232 / 6%);
+}
+
+.help-section__faq-entry dt {
+  font-weight: 700;
+}
+
+.help-section__faq-entry dd {
+  margin: 2px 0 0;
+}
+
+.help-section__recovery-warning {
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border: 3px solid var(--guide-accent);
+  border-radius: 12px;
+  background: rgb(255 209 102 / 12%);
+  color: var(--guide-accent);
+}
+
+.help-section__recovery-steps {
+  margin: 0;
+  padding-left: 28px;
+}
+
+.help-section__recovery-steps li {
+  margin-bottom: 6px;
+}

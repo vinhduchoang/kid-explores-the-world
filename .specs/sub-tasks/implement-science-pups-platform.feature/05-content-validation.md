@@ -1,6 +1,6 @@
 # Step 05: Content Validation and Dev Check
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -57,20 +57,52 @@ Unit tests `src/platform/content/contentLint.test.ts` with synthetic fixtures:
 
 #### Success Criteria
 
-- [ ] Validator is pure TypeScript with no React/Phaser/IndexedDB imports
-- [ ] Every CK-10 unit row has a failing fixture and a passing control
-- [ ] Per-game target-word count is enforced as 6-8 with duplicate rejection
-- [ ] Every step reference resolves to a real line and declared target
-- [ ] Dev check logs issues only in development and never crashes the app
-- [ ] `npm test src/platform/content/contentLint.test.ts` passes
+- [X] Validator is pure TypeScript with no React/Phaser/IndexedDB imports
+- [X] Every CK-10 unit row has a failing fixture and a passing control
+- [X] Per-game target-word count is enforced as 6-8 with duplicate rejection
+- [X] Every step reference resolves to a real line and declared target
+- [X] Dev check logs issues only in development and never crashes the app
+- [X] `npm test src/platform/content/contentLint.test.ts` passes
+
+> **Implementation note:** the per-rule checks live in `src/platform/content/contentRules.ts` and are
+> re-exported from `validateContent.ts`. The split keeps every file under the 200-line rule while the
+> public shapes, aggregate validator (`validateAll`), and `assertValidContent` stay at the path named
+> above. `validateLines` defaults to the shared `WORD_ENTRIES` bank, and `validateAll` injects the
+> bank it validates target words against so both resolution checks share one source. `wordRules.ts`
+> (step 03) is the single owner of the target-word band and the duplicate scan; `contentRules.ts`
+> imports `TARGET_WORD_MIN`, `TARGET_WORD_MAX`, and `findDuplicateValues` instead of restating them.
+>
+> **Review iteration 3 cleanup:** removed the unused `validateContent = validateAll` alias export.
+> A repository-wide search found zero consumers — every importer (`contentRules.ts`, `devCheck.ts`,
+> `contentLint.test.ts`) uses `validateAll` or the per-rule re-exports, and the test's reference to
+> `'validateContent.ts'` is the module filename in the purity scan, not the alias. `validateAll`
+> remains the single aggregate entry point; the public shapes and per-rule re-exports are unchanged.
+>
+> **Phase 2 review iteration 2 coverage follow-up:** added the three content-layer checks the
+> review found missing. `wordGardenCoverage.ts` owns the ≥10 distinct-word union;
+> `wordGardenCoverage.test.ts` loads the two real launch manifests (12 distinct, all resolving in
+> the shared bank) and pins the 9/10/11 boundary against the ≥10 rule. `touchTarget.ts` owns
+> `MIN_TOUCH_TARGET_PX = 96` with a two-axis predicate; `touchTarget.test.ts` pins 95/96/97 on
+> each axis and accepts a guide `TargetRect` structurally. `readingGate.ts` adds the
+> `step-reading-gate` rule (every kid-facing step needs a narration line and a visual target) and
+> is wired into `validateAll`; `readingGate.test.ts` covers the passing fixture, a step whose only
+> cue is a UI string, a step with no narration, per-step auditing, and the empty-key edge that
+> `line-id-empty` already owns. The synthetic validator fixtures moved to
+> `__fixtures__/contentFixtures.ts` so the lint and reading-gate suites share one definition of
+> valid content instead of duplicating builders. The platform content shapes carry no target
+> sizes, so the touch predicate is exported for the game geometry tests rather than wired into
+> `validateAll`.
 
 #### Subtasks
 
-- [ ] Define `StepContent`, `GameContent`, and `ContentIssue` in `src/platform/content/validateContent.ts`
-- [ ] Implement line, step, target-word, and aggregate validation functions
-- [ ] Implement `src/platform/content/devCheck.ts` with a DEV-only console report
-- [ ] Write `src/platform/content/contentLint.test.ts` covering every rule and boundary
-- [ ] Run `npm run typecheck` and `npm test src/platform/content`
+- [X] Define `StepContent`, `GameContent`, and `ContentIssue` in `src/platform/content/validateContent.ts`
+- [X] Implement line, step, target-word, and aggregate validation functions
+- [X] Implement `src/platform/content/devCheck.ts` with a DEV-only console report
+- [X] Write `src/platform/content/contentLint.test.ts` covering every rule and boundary
+- [X] Run `npm run typecheck` and `npm test src/platform/content`
+- [X] Add the CK-16 collectible-word union helper and 9/10/11 boundary tests
+- [X] Add the CK-20 96 px touch-target predicate and 95/96/97 two-axis boundary tests
+- [X] Add the CK-21 reading-gate rule to `validateAll` with failing and passing fixtures
 
 #### Blockers & Risks
 

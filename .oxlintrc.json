@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "no-unused-vars": "error",
+    "no-underscore-dangle": [
+      "error",
+      {
+        "allow": [
+          "__APP_VERSION__",
+          "__GIT_SHA__",
+          "__BUILD_TIME__",
+          "__SCHEMA_VERSION__",
+          "__BUILD_ENV__",
+          "__sciencePups",
+          "__sciencePupsSpeech",
+          "__sciencePupsSpeechOptions"
+        ]
+      }
+    ]
+  }
+}

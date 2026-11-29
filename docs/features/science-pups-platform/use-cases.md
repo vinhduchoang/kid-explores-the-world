@@ -113,6 +113,14 @@ Feature: Parent gate
     When the kid presses for 3 seconds but the PIN is wrong
     Then the parent area stays closed
     And the kid remains in the clubhouse
+
+  Scenario: Parent gate cannot be bypassed by navigation
+    Given the parent area has not been unlocked in this session
+    When the app is reloaded or opened at any URL
+    Then the app starts at the splash screen
+    And the parent area stays closed
+    When the kid presses browser back
+    Then the parent area stays closed
 ```
 
 ## Persistence and offline

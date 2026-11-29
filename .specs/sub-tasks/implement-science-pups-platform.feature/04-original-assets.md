@@ -1,6 +1,6 @@
 # Step 04: Original Assets and Provenance Inventory
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -22,7 +22,7 @@ Deliver:
 - `public/assets/hub/`: clubhouse room background, `pip.svg`, `cog.svg`, `sprout.svg`, `station-base.svg`, `station-volcano.svg`, `station-teach.svg`, `gear.svg`, `home.svg`, `speech-bubble.svg`, `ghost-hand.svg`, `garden.svg`, and three stickers (`sticker-star-1.svg`, `sticker-star-2.svg`, `sticker-star-3.svg`). Enabled-station glow/bounce is a Phaser tween, not a second asset.
 - `public/assets/words/`: exactly the 12 lexicon images — `magma.svg`, `hot.svg`, `volcano.svg`, `lava.svg`, `boom.svg`, `rock.svg`, `robot.svg`, `learn.svg`, `shape.svg`, `sort.svg`, `color.svg`, `toy.svg`. Each is a simple, recognizable picture that does not depend on text.
 - `public/assets/games/volcano/`: `icon.svg`, `volcano-cutaway.svg`, `magma-1.svg`/`magma-2.svg`/`magma-3.svg`, `stone-hot.svg`, `erupt-button.svg`, `smoke.svg`, `lava-flow.svg`, `water-drop.svg`, `rock.svg`, `flower.svg`.
-- `public/assets/games/teach-cog/`: `icon.svg`, `cog-body.svg`, `bin-red.svg`, `bin-blue.svg`, `toy-circle-red.svg`, `toy-square-blue.svg`, `toy-triangle-red.svg`, `toy-circle-blue.svg`, `toy-star-red.svg`, `toy-hexagon-blue.svg`.
+- `public/assets/games/teach-cog/`: `icon.svg`, `cog-body.svg`, `bin-red.svg`, `bin-blue.svg`, `toy-circle-blue.svg`, `toy-circle-red.svg`, `toy-hexagon-blue.svg`, `toy-square-blue.svg`, `toy-star-red.svg`, `toy-triangle-red.svg`. This six-toy set is the authoritative inventory for step 19.
 - `assets-src/provenance.json`: the machine source of truth for every shipped file, validated against the JSON Schema in `docs/features/science-pups-platform/asset-provenance.md` §5.1. Each `files[]` entry has `path`, `sha256` (64 lowercase hex, recomputed from the shipped bytes), `kind`, `origin` (`in-house | commission | cc0-pack`), `author`, `license` from the allowlist (`LicenseRef-Project-Authored`, `LicenseRef-Commission-Assignment`, `LicenseRef-Synthesized`, `CC0-1.0`), `sourceUrl` (CC0 only), `receiptRef` (commission only), `sourceFile`, `date`, `modifications`, `attribution`, `reviewedBy`, and `status`. Include top-level `audioRecipes: []` (step 12 adds recipe IDs later), `conceptReferences: []` (no AI-shipped asset; concept entries only if used), and a `signOff` block with the owner, date, and `0.0.0` pre-release version that step 29 updates for a release.
 - `assets-src/franchise-terms.txt`: the banned-term source used by both the provenance and content scans (franchise name, character names, and lookalike markers).
 - `assets-src/receipts/`: created only if a commission or CC0 license snapshot is needed; never under `public/`.
@@ -53,28 +53,28 @@ Test `src/platform/content/assetProvenance.test.ts` (read-only; Node `fs` + `cry
 
 #### Success Criteria
 
-- [ ] Every art file is original, in one cut-paper style, and uses no licensed character, name, or lookalike
-- [ ] All 12 word image files exist with the fixed lexicon ID names and match the conventional path `/assets/words/<id>.svg` (asserted literally; lexicon cross-check happens in step 22)
-- [ ] PWA icons exist as valid 192/512/512-maskable/180 PNGs and are listed in the manifest
-- [ ] `assets-src/provenance.json` validates against the §5.1 schema and lists every bundled file exactly once with origin, author, license, date, checksum, retained source, and reviewer
-- [ ] Every SHA-256 matches the shipped bytes; a mutated file fails the test
-- [ ] No AI-generated shipped asset, no remote runtime asset, no audio file, and no licensed franchise term in asset filenames or SVG content (UI-string, game-manifest/content, and lexicon cross-scans are added in step 22)
-- [ ] Any Kenney CC0 entry is generic filler only and never a character; source URL, date, and license snapshot are recorded
-- [ ] Every `sourceFile` is retained; a missing source fails the test
-- [ ] The provenance test passes and the banned-term scan finds zero matches
+- [X] Every art file is original, in one cut-paper style, and uses no licensed character, name, or lookalike
+- [X] All 12 word image files exist with the fixed lexicon ID names and match the conventional path `/assets/words/<id>.svg` (asserted literally; lexicon cross-check happens in step 22)
+- [X] PWA icons exist as valid 192/512/512-maskable/180 PNGs and are listed in the manifest
+- [X] `assets-src/provenance.json` validates against the §5.1 schema and lists every bundled file exactly once with origin, author, license, date, checksum, retained source, and reviewer
+- [X] Every SHA-256 matches the shipped bytes; a mutated file fails the test
+- [X] No AI-generated shipped asset, no remote runtime asset, no audio file, and no licensed franchise term in asset filenames or SVG content (UI-string, game-manifest/content, and lexicon cross-scans are added in step 22)
+- [X] Any Kenney CC0 entry is generic filler only and never a character; source URL, date, and license snapshot are recorded
+- [X] Every `sourceFile` is retained; a missing source fails the test
+- [X] The provenance test passes and the banned-term scan finds zero matches
 
 #### Subtasks
 
-- [ ] Author the SVG icon master and generate the four PNG renditions with a committed script
-- [ ] Author the hub art pack in `public/assets/hub/`
-- [ ] Author the 12 word images in `public/assets/words/` using the lexicon ID names
-- [ ] Author the Volcano Lab art pack in `public/assets/games/volcano/`
-- [ ] Author the Teach Cog art pack in `public/assets/games/teach-cog/`
-- [ ] Write `assets-src/provenance.json` with one entry per shipped file, computed SHA-256, retained source, reviewer, and the `0.0.0` sign-off
-- [ ] Write `assets-src/franchise-terms.txt`
-- [ ] Write `src/platform/content/assetProvenance.test.ts` (schema, set equality, checksums, license allowlist, origin fields, AI/audio/remote exclusion, source retention, asset-only franchise scan, character names, PNG headers, sign-off; UI/manifest/lexicon scans deferred to step 22)
-- [ ] Prove the test fails on a mutated file, an unknown license, a missing source, and an unlisted file; restore
-- [ ] Run `npm test src/platform/content/assetProvenance.test.ts`
+- [X] Author the SVG icon master and generate the four PNG renditions with a committed script
+- [X] Author the hub art pack in `public/assets/hub/`
+- [X] Author the 12 word images in `public/assets/words/` using the lexicon ID names
+- [X] Author the Volcano Lab art pack in `public/assets/games/volcano/`
+- [X] Author the Teach Cog art pack in `public/assets/games/teach-cog/`
+- [X] Write `assets-src/provenance.json` with one entry per shipped file, computed SHA-256, retained source, reviewer, and the `0.0.0` sign-off
+- [X] Write `assets-src/franchise-terms.txt`
+- [X] Write `src/platform/content/assetProvenance.test.ts` (schema, set equality, checksums, license allowlist, origin fields, AI/audio/remote exclusion, source retention, asset-only franchise scan, character names, PNG headers, sign-off; UI/manifest/lexicon scans deferred to step 22)
+- [X] Prove the test fails on a mutated file, an unknown license, a missing source, and an unlisted file; restore
+- [X] Run `npm test src/platform/content/assetProvenance.test.ts`
 
 | Sub-task | Description | Agent | Can Parallel |
 |----------|-------------|-------|--------------|
@@ -101,3 +101,14 @@ Test `src/platform/content/assetProvenance.test.ts` (read-only; Node `fs` + `cry
 | Risk | A CC0 pack entry cannot be verified (source page or license snapshot missing) | High | Medium | Prefer in-house art; record the exact pack page, retrieval date, and a local license snapshot before listing |
 | Risk | Sign-off at `0.0.0` is mistaken for a release approval | Medium | Medium | The release step 29 requires a current sign-off matching the release version; the test rejects a missing block, the release checklist rejects a stale one |
 | Risk | The provenance test duplicates the network/architecture scans | Low | Medium | One provenance file only; the shared scans are imported helpers, not a second test |
+
+#### Implementation Notes
+
+- The step text fixes every hub filename except the room background; it ships as `public/assets/hub/clubhouse-room.svg`.
+- `public/icons/icon.svg` is published from the retained master `assets-src/icons/icon.svg`. The PNG renditions name that master as their `sourceFile`, so source retention checks for sources outside `public/` only when the source differs from the shipped file.
+- Maintenance commands live in `assets-src/README.md`: `node scripts/generate-icons.mjs` re-rasterizes the icons, and `node scripts/refresh-provenance.mjs` recomputes checksums after any asset edit.
+- The gate is split into `src/test/assetProvenanceSchema.ts` (Zod transcription of §5.1), `assetProvenancePolicy.ts` (per-origin, pack, concept, character, and sign-off rules), `assetProvenanceChecks.ts` (filesystem, checksum, and scan helpers), and `assetProvenanceFixtures.ts` (synthetic cases). `src/platform/content/assetProvenance.test.ts` remains the single provenance gate for step 22 to extend.
+- Scope kept to step 04: the lexicon image-set equality, UI-string scan, and game manifest/content scans are deferred to step 22; this test asserts the 12 fixed word filenames literally and scans assets only.
+- Failure proof performed and restored: appending a byte to `pip.svg`, setting an unknown license, pointing `sourceFile` at a missing file, and creating an unlisted `public/assets/words/extra.svg` each turned the gate red; the restored tree is green. The committed synthetic cases also prove duplicate/ghost/empty set-equality, mutated checksum, missing/undeployed source, per-origin field, AI origin, character-kind, CC0-character, audio file, remote SVG reference, and invalid sign-off failures.
+- The four PNG renditions are listed by the scaffold's VitePWA manifest; the built `dist/manifest.webmanifest` was checked and contains all four at the declared sizes.
+- Phase 1 review iteration 2 disposition: the flagged toy-filename deviation was not present in the delivered set — the six shipped toys are exactly the filenames above (red: `toy-circle-red`, `toy-star-red`, `toy-triangle-red`; blue: `toy-circle-blue`, `toy-square-blue`, `toy-hexagon-blue`; five shapes). The set is accepted as-is because the 3-red/3-blue split supports color sorting and the five shapes support shape sorting, satisfying BR-COG-2's "4–6 shape/color toys"; no assets were regenerated and the provenance/test record is unchanged.

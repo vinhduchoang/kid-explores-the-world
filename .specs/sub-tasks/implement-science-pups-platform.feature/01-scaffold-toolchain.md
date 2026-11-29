@@ -1,6 +1,6 @@
 # Step 01: Scaffold Toolchain
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -65,34 +65,34 @@ Add two smoke tests:
 
 #### Success Criteria
 
-- [ ] `npm ci` (or a clean `npm install`) resolves from the lockfile with no floating ranges
-- [ ] `npm run typecheck` passes
-- [ ] `npm run build` succeeds and emits `dist/`
-- [ ] `npm run lint` succeeds
-- [ ] `npm test` passes with the harness smoke test green
-- [ ] `npx playwright test --list` runs without config errors, and the four projects define disjoint `testMatch` sets (production specs only in `prod-*`, bridge specs only in `e2e-*`)
-- [ ] `npm run build` writes `dist/` and `npm run build:e2e` writes `dist-e2e/`; the two web servers cannot overwrite each other
-- [ ] `PW_PROD_PORT`, `PW_E2E_PORT`, `PW_DIST_PROD`, `PW_DIST_E2E` overrides change the server ports and output directories without editing the config
-- [ ] VitePWA config uses prompt mode and precaches a raised 6 MiB limit
-- [ ] Node version is checked (>=22.22.2 <23 or >=24.15 <25; Node 25 unsupported by jsdom 31/Vitest 5) and documented in `package.json` `engines`, `.nvmrc`, and `packageManager`
-- [ ] `scripts/check-node.mjs` fails Node 25 and accepts the declared range; the `preinstall` hook invokes it
-- [ ] All five build-stamp constants are defined and typed, and `readBuildStamp()` returns app version, git SHA, UTC build time, schema version, and environment
-- [ ] `.gitignore` covers `.idea/`, `dist-audit`, and local env files
-- [ ] `src/test/toolchain.test.ts` passes
+- [X] `npm ci` (or a clean `npm install`) resolves from the lockfile with no floating ranges
+- [X] `npm run typecheck` passes
+- [X] `npm run build` succeeds and emits `dist/`
+- [X] `npm run lint` succeeds
+- [X] `npm test` passes with the harness smoke test green
+- [X] `npx playwright test --list` runs without config errors, and the four projects define disjoint `testMatch` sets (production specs only in `prod-*`, bridge specs only in `e2e-*`). With no spec files yet (Phase 4 authors them) the bare command reports "No tests found"; temporary probe specs listed exactly four routed tests across the four projects, and `--pass-with-no-tests` exits 0. Disjoint routing is asserted by `src/test/playwrightLanes.test.ts`.
+- [X] `npm run build` writes `dist/` and `npm run build:e2e` writes `dist-e2e/`; the two web servers cannot overwrite each other
+- [X] `PW_PROD_PORT`, `PW_E2E_PORT`, `PW_DIST_PROD`, `PW_DIST_E2E` overrides change the server ports and output directories without editing the config
+- [X] VitePWA config uses prompt mode and precaches a raised 6 MiB limit
+- [X] Node version is checked (>=22.22.2 <23 or >=24.15 <25; Node 25 unsupported by jsdom 31/Vitest 5) and documented in `package.json` `engines`, `.nvmrc`, and `packageManager`
+- [X] `scripts/check-node.mjs` fails Node 25 and accepts the declared range; the `preinstall` hook invokes it
+- [X] All five build-stamp constants are defined and typed, and `readBuildStamp()` returns app version, git SHA, UTC build time, schema version, and environment
+- [X] `.gitignore` covers `.idea/`, `dist-audit`, and local env files
+- [X] `src/test/toolchain.test.ts` passes
 
 #### Subtasks
 
-- [ ] Scaffold the Vite react-ts project and pin all dependencies in `package.json` with `--save-exact`; generate `package-lock.json`
-- [ ] Add scripts, `.env.e2e`, `packageManager`, `engines`, and the `preinstall` Node check in `package.json`; add `.nvmrc` and `scripts/check-node.mjs`
-- [ ] Write `tsconfig.json` with strict TS 7 settings, explicit `types`, and bundler resolution
-- [ ] Write `vite.config.ts` with React, VitePWA prompt/precache/install configuration, and the five build-stamp defines
-- [ ] Write `src/platform/build/buildStamp.ts` and declare the injected constants in `src/vite-env.d.ts`
-- [ ] Write `vitest.config.ts` and `src/test/setup.ts` (jest-dom, fake-indexeddb, webcrypto, IDB reset)
-- [ ] Write `playwright.config.ts` with both web servers, env-overridable ports/outDirs, four projects with explicit `testMatch`, and 16:9/4:3 viewports
-- [ ] Write `index.html`, `src/main.tsx`, and the minimal `src/styles/global.css`
-- [ ] Update `.gitignore` (including `.idea/`) and the package metadata
-- [ ] Write `src/test/harness.smoke.test.ts` and `src/test/toolchain.test.ts`
-- [ ] Run `npm run typecheck`, `npm run build`, `npm run build:e2e`, `npm run lint`, `npm test`, and `npx playwright test --list`; verify per-project routing, the two output directories, and the emitted build stamp
+- [X] Scaffold the Vite react-ts project and pin all dependencies in `package.json` with `--save-exact`; generate `package-lock.json`
+- [X] Add scripts, `.env.e2e`, `packageManager`, `engines`, and the `preinstall` Node check in `package.json`; add `.nvmrc` and `scripts/check-node.mjs`
+- [X] Write `tsconfig.json` with strict TS 7 settings, explicit `types`, and bundler resolution
+- [X] Write `vite.config.ts` with React, VitePWA prompt/precache/install configuration, and the five build-stamp defines
+- [X] Write `src/platform/build/buildStamp.ts` and declare the injected constants in `src/vite-env.d.ts`
+- [X] Write `vitest.config.ts` and `src/test/setup.ts` (jest-dom, fake-indexeddb, webcrypto, IDB reset)
+- [X] Write `playwright.config.ts` with both web servers, env-overridable ports/outDirs, four projects with explicit `testMatch`, and 16:9/4:3 viewports
+- [X] Write `index.html`, `src/main.tsx`, and the minimal `src/styles/global.css`
+- [X] Update `.gitignore` (including `.idea/`) and the package metadata
+- [X] Write `src/test/harness.smoke.test.ts` and `src/test/toolchain.test.ts` (plus `src/test/playwrightLanes.test.ts`, split out to keep test files under 200 lines)
+- [X] Run `npm run typecheck`, `npm run build`, `npm run build:e2e`, `npm run lint`, `npm test`, and `npx playwright test --list`; verify per-project routing, the two output directories, and the emitted build stamp
 
 #### Blockers & Risks
 
@@ -111,3 +111,19 @@ Add two smoke tests:
 | Risk | Both Playwright web servers build into the same `dist/` and corrupt each other | High | High | Production builds to `dist/`, E2E to `dist-e2e`; `build:e2e` passes `--outDir`; never share an output dir |
 | Risk | Bridge-driven specs run against the production build and fail on missing `window.__sciencePups` | High | High | Four projects with explicit `testMatch`; bridge specs only in `e2e-*` projects |
 | Risk | Concurrent Phase 8 e2e lanes collide on ports 4173/4174 | High | Medium | `PW_PROD_PORT`/`PW_E2E_PORT`/output-dir env overrides; steps 23-25 are assigned disjoint values |
+
+## Implementation Notes
+
+Completed and verified: `npm ci`, `npm run typecheck`, `npm run lint`, `npm test` (3 files, 21 tests), `npm run build`, `npm run build:e2e`, and a real two-server Playwright run with both default and overridden `PW_*` values. `npx playwright install chromium` succeeded; production dependencies audit clean (0 vulnerabilities; 4 moderate dev-only advisories, matching the skill note).
+
+Discoveries and deviations:
+
+- **Vite 8 command lock.** Vite 8.4.0 locks one `vite build`/`vite preview` per project root + mode, ignoring `--port` and `--outDir`; the second server otherwise fails with "Found another Vite preview process for this project". The Playwright web-server commands append Vite's documented `--bypass-lock` flag (commented in `playwright.config.ts`) so the two intentional servers and the Phase 8 concurrent lanes can coexist. Verified by a real `--project=prod-16x9 --project=e2e-16x9` run and a run with `PW_PROD_PORT=4193 PW_E2E_PORT=4194 PW_DIST_PROD=dist-01test PW_DIST_E2E=dist-e2e-01test`.
+- **TypeScript `types`.** `tsconfig.json` lists `vite/client` and `vite-plugin-pwa/client` as required, plus `node` because the Vite/Vitest/Playwright configs and the Node-`fs` toolchain tests use Node APIs. `vitest/globals` is intentionally omitted; tests import `describe`/`it`/`expect` from `vitest`.
+- **Test file split.** Playwright lane assertions live in `src/test/playwrightLanes.test.ts` so no test file exceeds 200 lines; `src/test/toolchain.test.ts` keeps the Node/npm and build-stamp assertions.
+- **Bare `npx playwright test --list`.** Exits 1 with "No tests found" until Phase 4 authors the e2e specs (a Playwright CLI rule, not a config error). Temporary probe specs listed exactly four tests routed to the four projects and exited 0; `--list --pass-with-no-tests` exits 0; routing is permanently asserted by `playwrightLanes.test.ts`.
+- **Versioning.** `package.json` starts at `0.1.0` (semver, not the `0.0.0` placeholder step 29 rejects). `vite.config.ts` pins `STORAGE_SCHEMA_VERSION = 1` until the storage module exists; the value matches the platform storage schema and is documented as needing to stay in sync.
+- **Build stamp.** Verified through the real builds (temporary import, reverted) and through `vite.resolveConfig`: production → `environment: "production"`, e2e → `"e2e"`, development → `"development"`, with `appVersion 0.1.0`, the current short git SHA, UTC ISO build time, and `schemaVersion 1`.
+- **Schema-version guard (Phase 1 review iteration 1).** `src/test/toolchain.test.ts` now resolves the real `vite.config.ts` with Vite's public `resolveConfig` and asserts the `__SCHEMA_VERSION__` define equals the `SCHEMA_VERSION` imported from `src/platform/storage/defaults.ts`, so the config comment's claim is backed by a test. Verified non-vacuous by temporarily drifting the config constant to `2` (new test failed) and reverting (test passed).
+- **Lint gate (Phase 1 review iteration 3).** `package.json` `lint` is now `oxlint --deny-warnings` (flag confirmed in the installed oxlint 1.95.0 help), backed by a committed `.oxlintrc.json` that sets `categories.correctness` and `categories.suspicious` to `error`, `no-unused-vars` to `error`, and allows the five mandated build-stamp names in `no-underscore-dangle`. Failure proof: a temporary `src/lintGate.probe.ts` containing `debugger;` and an unused variable made `npm run lint` exit 1 with `eslint(no-debugger)` and `eslint(no-unused-vars)` errors; deleting the probe restored exit 0. Enabling `suspicious` surfaced 29 pre-existing findings, fixed lint-only: 20 `unicorn/no-array-sort` sites converted from `.sort()` to `.toSorted()` on locally created arrays (ES2023; design §14.10 supports current browsers only), and 3 `unicorn/consistent-function-scoping` helpers hoisted to module scope in two test files. `toolchain.test.ts` now pins the lint script/config and the test-time schema stamp.
+- **Test schema-version source (Phase 1 review iteration 3).** `vitest.config.ts` imports `SCHEMA_VERSION` from `src/platform/storage/defaults.ts` (explicit `.ts` extension for Vite's native config loader; `allowImportingTsExtensions` added to `tsconfig.json`) instead of hardcoding `JSON.stringify(1)`. The third unguarded copy is gone, and `toolchain.test.ts` asserts the injected test stamp equals `SCHEMA_VERSION`.

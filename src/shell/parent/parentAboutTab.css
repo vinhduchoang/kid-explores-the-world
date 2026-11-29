@@ -1,0 +1,58 @@
+/*
+ * The About tab surface and version rows (CK-18, CK-20, CK-57).
+ *
+ * The four settings tab surfaces live in parentTabs.css; the step-30 About
+ * section bodies live in about.css; the area chrome lives in parentArea.css.
+ * Every interactive control respects the 96 px target and all copy renders
+ * through the shared `BilingualText` pair.
+ */
+
+/* --- About tab --- */
+
+.about-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-tab__section {
+  padding: 16px 20px;
+  border: 3px solid var(--guide-accent);
+  border-radius: 24px;
+  background: rgb(247 243 232 / 6%);
+}
+
+.about-tab__section-heading .bilingual {
+  align-items: flex-start;
+}
+
+.about-tab__section-body {
+  margin-top: 8px;
+}
+
+.about-version {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+.about-version__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+}
+
+.about-version__label {
+  min-width: 160px;
+}
+
+.about-version__value {
+  margin: 0;
+  font-family: ui-monospace, 'Cascadia Mono', monospace;
+  font-size: 18px;
+  color: var(--guide-paper);
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,6 @@
 # Step 12: Audio Manager and Synthesized SFX
 
-**Task File:** `.specs/tasks/todo/implement-science-pups-platform.feature.md`
+**Task File:** `.specs/tasks/done/implement-science-pups-platform.feature.md`
 
 > The task file moves between `.specs/tasks/{draft,todo,in-progress,done}/` as work progresses; if it is not at this path, resolve it by its filename under `.specs/tasks/`.
 
@@ -51,24 +51,31 @@ Tests `src/platform/audio/AudioManager.test.ts` with an injected fake AudioConte
 
 #### Success Criteria
 
-- [ ] Splash-triggered `unlock()` resumes/creates the audio context once
-- [ ] Hub music loops by default and honors the parent music volume
-- [ ] Music ducks while narration speaks and restores afterward
-- [ ] Effects honor the parent effects volume
-- [ ] All music and effects are synthesized in code; no audio files or external URLs
-- [ ] Audio failure never crashes the shell
-- [ ] `AudioProvider` takes volumes as props and imports no store, preserving parallelism with steps 10/11
-- [ ] Every synthesized recipe is registered once in the provenance manifest and resolves to its source module
-- [ ] `npm test src/platform/audio/AudioManager.test.ts` passes
+- [X] Splash-triggered `unlock()` resumes/creates the audio context once
+- [X] Hub music loops by default and honors the parent music volume
+- [X] Music ducks while narration speaks and restores afterward
+- [X] Effects honor the parent effects volume
+- [X] All music and effects are synthesized in code; no audio files or external URLs
+- [X] Audio failure never crashes the shell
+- [X] `AudioProvider` takes volumes as props and imports no store, preserving parallelism with steps 10/11
+- [X] Every synthesized recipe is registered once in the provenance manifest and resolves to its source module
+- [X] `npm test src/platform/audio/AudioManager.test.ts` passes
 
 #### Subtasks
 
-- [ ] Implement `AudioManager.ts` with unlock, loop, volumes, ducking, and guarded context access
-- [ ] Implement the synthesized effect recipes in `sfx.ts`
-- [ ] Register every recipe ID in `assets-src/provenance.json` `audioRecipes[]`
-- [ ] Implement `AudioProvider.tsx` accepting `musicVolume`/`effectsVolume` as props and driving the hub/game music lifecycle; it MUST NOT import the settings or profile store (step 14's `AppProviders` wires the store into these props)
-- [ ] Write `AudioManager.test.ts` with a fake AudioContext
-- [ ] Run `npm run typecheck`, `npm test src/platform/audio/AudioManager.test.ts`, and the provenance test
+- [X] Implement `AudioManager.ts` with unlock, loop, volumes, ducking, and guarded context access
+- [X] Implement the synthesized effect recipes in `sfx.ts`
+- [X] Register every recipe ID in `assets-src/provenance.json` `audioRecipes[]`
+- [X] Implement `AudioProvider.tsx` accepting `musicVolume`/`effectsVolume` (plus the active `screen`, so hub entry starts the loop and any other screen stops it) and driving the hub/game music lifecycle; it MUST NOT import the settings or profile store (step 14's `AppProviders` wires the store into these props)
+- [X] Write `AudioManager.test.ts` with a fake AudioContext
+- [X] Run `npm run typecheck`, `npm test src/platform/audio/AudioManager.test.ts`, and the provenance test
+- [X] Add DEV-only `console.warn` evidence to every best-effort audio catch and pin it with `audioFailureLogging.test.ts` (phase 2 review fix, iteration 1)
+
+> **Implementation note:** To honor the 200-line module limit, the audio runtime is split into `AudioManager.ts` (context/buses/volumes/ducking/SFX), `HubMusicLoop.ts` (loop timer and note release), and `synth.ts` (recipe-to-node scheduling); `sfx.ts` stays pure recipe data. Provider behaviour and the recipe/provenance audits live in focused sibling test files (`AudioProvider.test.tsx`, `audioProvenance.test.ts`) alongside the required `AudioManager.test.ts`; every listed case is implemented and passing (44 audio/provenance tests across 4 files).
+>
+> `AudioProvider` takes one additional required prop, `screen: Screen`, because hub-entry/game-entry music transitions need the shell's active screen; step 14's `AppProviders` passes it from the shell store together with the two volume props.
+>
+> **Phase 2 review fix (iteration 1):** every best-effort `catch` in `AudioManager.ts` and `HubMusicLoop.ts` now emits a DEV-only `console.warn` carrying the caught error (`import.meta.env.DEV` guard), so production stays silent and every fallback is unchanged; the new `audioFailureLogging.test.ts` pins the development warning and the production silence for both the SFX and music-bar failure paths.
 
 #### Blockers & Risks
 
