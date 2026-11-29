@@ -166,6 +166,11 @@ Games:
 - [Volcano Lab](docs/game/volcano/design.md)
 - [Teach Cog](docs/game/teach-cog/design.md)
 
+Game ideas:
+
+- [Story Adventure catalogue](docs/features/game-ideas/design.md) — 100 story-driven mini-game ideas built with a Goal → Story → Mission chain
+- [Idea index](docs/features/game-ideas/idea-index.md) — all 100 goals and story hooks in one table
+
 ## Data and privacy
 
 Progress and settings stay in the browser's IndexedDB; the app makes no accounts, analytics, or app-level network calls. The parent area exports and imports JSON backups, shows local diagnostics, and requests persistent storage. The full privacy statement, including host request logs and the network-TTS caveat, is in design §14.9.

@@ -363,6 +363,10 @@ Games:
 - [Volcano Lab documentation](../../game/volcano/design.md)
 - [Teach Cog documentation](../../game/teach-cog/design.md)
 
+Product research:
+
+- [Story Adventure game catalogue](../game-ideas/design.md) — 100 story-driven mini-game ideas, the Goal → Story → Mission design chain, and the MapleStory-inspired model.
+
 Repository:
 
 - [First-run guide](../../../README.md)
