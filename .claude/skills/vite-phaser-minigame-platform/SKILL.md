@@ -1,9 +1,9 @@
 ---
 name: Vite Phaser Mini-Game Platform
 description: Build and ship extensible, offline-first mini-game platforms with Vite 8, React 19, TypeScript 7, Phaser 3.90, Zustand 5, Zod 4, idb-keyval, vite-plugin-pwa, static hosting, and asset provenance.
-topics: vite, react, typescript, phaser, extension-registry, pwa, offline, web-speech, indexeddb, vitest, playwright, deployment, vercel, cloudflare, github-pages, asset-provenance, licensing, cc0
+topics: vite, react, typescript, phaser, extension-registry, pwa, offline, web-speech, indexeddb, vitest, playwright, deployment, vercel, cloudflare, github-pages, asset-provenance, licensing, cc0, story-adventure, story-machine, game-save-versioning, shadow-projection, drag-detents, silhouette-tint
 created: 2026-11-27
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Vite Phaser Mini-Game Platform
@@ -45,8 +45,10 @@ Build spike verified 2026-11-27: `tsc --noEmit`/`vite build` pass; output is a 1
 ## Extension Platform Pattern
 
 ```
-src/platform/registry/discover.ts   # Vite glob adapter
-src/platform/registry/catalogue.ts  # pure validation/filtering (unit-testable)
+src/platform/registry/glob.ts           # single import.meta.glob owner (eager manifests, lazy modules)
+src/platform/registry/discovery.ts      # pure validation/filtering (unit-testable)
+src/platform/registry/manifestSchema.ts # zod schema used by discovery
+src/platform/registry/quarantine.ts     # rejected-game record with reason
 src/platform/contract/types.ts      # GameManifest, GameHost, GameModule
 src/games/<id>/manifest.ts          # pure data, default export
 src/games/<id>/index.ts             # default export { mount, unmount }
@@ -81,6 +83,23 @@ const manifestSchema = z.strictObject({
 - Manifests must be pure data: no side effects, no Phaser import, no throwing at module evaluation. `eager: true` creates static imports, so one throwing manifest can break app boot.
 - Enforce "games import only contract types" with an architecture test using `import.meta.glob('../../games/**/*.ts', { eager: true, query: '?raw', import: 'default' })`.
 
+### Adding a Post-v1 Game (hardcoded two-game assumptions)
+
+Discovery itself needs zero shell/hub/registry edits; but tests and docs hardcode the two launch games and must be updated when a third game ships (verified 2026-11-30):
+
+| Location | Change |
+|----------|--------|
+| `src/test/documentationBoundaryChecks.ts` `LAUNCH_GAME_SLUGS` | Add the slug; rename to a "documented games" name if cheap |
+| `src/platform/architectureBoundary.test.ts` `LAUNCH_GAME_FOLDERS` | Additive via `expect.arrayContaining` |
+| `src/platform/contentLint.integration.test.ts` | Add manifest + `GameContent`; update "both games" wording |
+| `src/platform/buildOutput.test.ts` | Lazy chunk set 2 → 3 + new entry |
+| `src/platform/playSurfaceAudit.test.ts` | Add scene to `CAMERA_SCENE_FILES`; "three play surfaces" wording |
+| `src/platform/content/lexicon.test.ts` | Word count 12 → 18 + new topic group (`src/platform/content/lexicon/<topic>.ts`) |
+| `e2e/support/kidFlow.ts` | **Keep** `LAUNCH_GAME_IDS` as the v1 pair; add a story seed enabling all three |
+| `src/test/gameImportChecks.ts` `GAME_ID_LITERALS` | Decide in plan phase whether the shell-smell scan should also cover the new ID |
+
+New-lexicon discipline: the game's own `content/words.ts` must **not** export `WordEntry` records (`centralization.test.ts`); it declares stable IDs only while the shared lexicon owns the entries (append-only ordering drives find-it distractors).
+
 ## Phaser 3 in React
 
 ```tsx
@@ -107,6 +126,44 @@ useLayoutEffect(() => {
 - React 19 StrictMode runs setup → cleanup → setup in development. Fully destroy the game in cleanup; do not use a ref guard. Keep one active Phaser game; destroy the hub when entering a mini-game (or pause it and verify memory). Scene `shutdown` must remove timers, tweens, input listeners, and references.
 - Scale: landscape-first base (1280×720 or 1024×768), `Scale.FIT` + `CENTER_BOTH`, themed letterbox. Assets: public files via `new URL('assets/...', document.baseURI)` or `import.meta.env.BASE_URL`; bundled files via `?url`.
 - React error boundaries do not catch event-handler, async, or Phaser-loop errors. Add a mount `try/catch`, `host.fail(error)`, and `window` `error`/`unhandledrejection` listeners while mounted; show "this game is napping" and keep the hub alive.
+
+## Story Adventure Pattern (game-local)
+
+The first post-v1 extension (Shadow Puppet Festival) proves the Story Adventure format *inside one game folder* — no platform Story API yet. The hard constraint that shapes everything: **a game may import only `phaser`, its own folder, and `src/platform/contract/*`** (`src/test/gameImportChecks.ts`; `architectureBoundary.test.ts` proves react/zustand/idb-keyval imports are flagged, dynamic imports too). Consequences:
+
+- **Story machine is pure, hand-rolled TS** (the Volcano Lab `logic.ts` precedent, extended): `state` + named beats per mission + `(state, input) => { state, effects }`, where effects are dispatched by the scene (`say`, `word`, `awardStar`, `save`). No zod, no zustand, no XState — all boundary-forbidden and unit-test-hostile. "Do not import Phaser or scenes in unit tests; extract rules into pure modules" applies here.
+- **All voice via the host; the game renders no text.** Dialogue cards are game-local art (portrait poses + pictogram bubble) with the spoken line from `host.guide.say`; the quest strip is three picture goals with stamps (tapping re-speaks via the guide). Word moments go through `host.guide.word(wordId)`, which runs the platform WordCard check and returns whether the card was collected.
+- **`replay()` clears run fields only**; badge/star state lives outside the machine so a replay never erases progress (same discipline as Volcano Lab star flags).
+
+### Game-local save & versioning (first game state) 
+
+No launch game persists game state (stars/words live in `profile:*`), so this is the template for future story games. Use `host.storage` (already namespaced `game:<id>:`; relative key `story`, no `:` in relative keys) with shape `{ v, mission, beat, lamp, placed, detents, missionsDone, badgeEarned, updatedAt }`:
+
+1. `v` equals `manifest.version`; a unit test asserts equality (bump both together).
+2. Save after every committed action; `await` the write; a failure logs in DEV and play continues (`log-before-swallowing.md`).
+3. A stored `v` **newer** than `manifest.version` → run without saving, log in DEV, leave the value intact (never overwrite/downgrade data a newer app wrote).
+4. A corrupt/unparseable value → start fresh and overwrite on the next save.
+5. A future bump adds an idempotent migration that writes the new version **last** — mirror `storage/migrations.ts` at game scale. Validation is a narrow hand-rolled structural guard (zod is boundary-forbidden inside games).
+6. Replay clears run fields but keeps `badgeEarned` and profile stars; a parent star reset clears stars only — document both.
+
+The E2E seam copies the `bindGameTestAdapter(host.test, getTarget)` pattern (mutate the shell-owned adapter record; restore loading answers on teardown) with a JSON-safe story snapshot (`mission`, `beat`, `placements`, `detents`, stamp flags).
+
+## Point-Source Shadow Projection & Drag Detents
+
+Straight-line light from one point lamp: shadow magnification `scale = (screen.x − lamp.x) / (puppet.x − lamp.x)`; `screenY = lamp.y + (puppet.y − lamp.y) × scale`; fixed per-puppet lane x offsets. Verified against the reference constants: lamp `(200, 360)`, screen x `720`, detents `360/460/600` → scales `3.25 / 2.0 / 1.3` (closer to lamp ⇒ bigger; matches Exploratorium/SciAm size rule). Pin in a pure unit test, not scene code:
+
+- monotonicity (each detent nearer the lamp yields a strictly larger shadow);
+- the exact detent scales and the lamp/screen constants;
+- shadow bounds fully inside the screen at every detent;
+- lane offsets per puppet; a guard for `puppet.x === lamp.x` (division by zero).
+
+**Silhouette rendering without extra SVGs** (tinted puppet texture): `setTint` multiplies the texture colors (alpha unchanged — a dark tint reads as the shadow while keeping the puppet's own shape detail), or the Tint component's fill mode (`setTintFill`/`tintFill`) for a flat silhouette color that keeps texture alpha. Verify exact overloads against the installed `phaser/types/phaser.d.ts` before pinning tests. Scale the shadow's display size by the projection factor through `artScale` so the 2× surface rule holds (`phaserSurface.ts`).
+
+**Drag + snap to depth detents** (continuous drag is banned by the brief; three snap detents per rail): install scene-level `Phaser.Input.Events.DRAG_START/DRAG/DRAG_END` once in `create`, remove on teardown (Teach Cog `dragInput.ts` precedent: one active object, `bringToTop`, non-active made non-interactive, custom hit areas sized in texture px = design px × `SURFACE_RENDER_SCALE`). Phaser drag is free-moving — snapping is custom: on `DRAG_END`, pick the nearest depth detent on the target rail and tween `x`/`y` to it; a wrong rail wobbles (short tween) and returns to the rack; a wrong detent is allowed and shows its own shadow size (teaches the rule, no fail). Guard with the guide's `dragTo` target for the ghost-hand demo.
+
+## Reduced Motion in Phaser Scenes
+
+Platform CSS collapses DOM animation under `prefers-reduced-motion`, but a Phaser canvas ignores the media query. Read `matchMedia('(prefers-reduced-motion: reduce)')` **once per mount** into a boolean the scene's effect branches check (Volcano Lab `scenes/motionPreference.ts` pattern; a failing probe returns `false` and never blocks play; each game keeps its own copy — the contract is frozen in these tasks). Under reduced motion: disable decorative motion only (lantern flicker, shadow sway, celebration sparkles), keep short fades, and never disable the functional feedback (shadow scaling still animates).
 
 ## Persistence, PIN, and Fallback
 
@@ -238,6 +295,7 @@ All verified 2026-11-27. The research scratchpads that held the full source list
 | Speech/PIN | https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis · https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey · https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html |
 | Deployment | https://vercel.com/docs/plans/hobby · https://vercel.com/docs/instant-rollback · https://developers.cloudflare.com/workers/static-assets/ · https://www.netlify.com/pricing/ · https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits · https://firebase.google.com/pricing |
 | Provenance | https://creativecommons.org/publicdomain/zero/1.0/ · https://kenney.nl/support · https://freesound.org/help/faq/ · https://www.copyright.gov/ai/ · https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf · https://spdx.org/licenses/ |
+| Science — light & shadows (verified 2026-11-30) | Exploratorium "Outdoor Shadows": https://www.exploratorium.edu/snacks/outdoor-shadows · Scientific American "Change the Size of a Shadow!": https://www.scientificamerican.com/article/change-the-size-of-a-shadow/ · NASA "Diagram of Umbra and Penumbra": https://www.nasa.gov/image-article/diagram-of-umbra-penumbra/ · Phaser 3 Tint component: https://docs.phaser.io/api-documentation/namespace/gameobjects-components-tint |
 
 ## Changelog
 
@@ -246,3 +304,4 @@ All verified 2026-11-27. The research scratchpads that held the full source list
 | 2026-11-27 | Initial creation for task: Implement Science Pups extensible kids mini-game platform |
 | 2026-11-27 | Added Deployment & Release and Asset Provenance; trimmed task-specific design gaps and redundant notes |
 | 2026-11-28 | Pinned scaffold + install flow; qualified host choice; corrected PWA oversize failure; cited both scratchpads; added Zustand/idb-keyval pitfalls |
+| 2026-11-30 | Added Story Adventure Pattern (game-local story machine, first-game save versioning), Point-Source Shadow Projection & Drag Detents, Reduced Motion in Phaser Scenes, light/shadow science sources, and the post-v1 two-game-assumption checklist; research for task: Implement Shadow Puppet Festival Story Adventure vertical slice |

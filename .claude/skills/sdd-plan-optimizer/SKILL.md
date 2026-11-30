@@ -260,7 +260,7 @@ Only with `--apply` and not `--report-only`.
 5. **Add a note under `## Build Sequence`:** the dependency graph is unchanged; review checkpoints
    are consolidated in the Phase Overview. Do not rewrite the Build Sequence's historical phase
    numbers.
-6. **Write the report** to `.specs/analysis/plan-optimization-<task-slug>.md` with:
+6. **Write the report** to a temporary file outside the repository (the OS temp directory), named `plan-optimization-<task-slug>.md`, with:
    - audit table and risk score,
    - old → new phase map,
    - reviewer-model decisions,

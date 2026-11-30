@@ -1,6 +1,7 @@
+# Temporary SDD artifacts (never committed; clean up when a task is planned or finished)
 .specs/scratchpad/
-.specs/analysis/*.md
-.specs/reports/*.md
+.specs/analysis/
+.specs/reports/
 
 # Dependencies and build output
 node_modules/

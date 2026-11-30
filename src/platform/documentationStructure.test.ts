@@ -124,7 +124,7 @@ const VIOLATION_CASES: ViolationCase[] = [
     label: 'a product document under .specs named like design.md',
     build: () => [
       ...buildValidDocumentation(),
-      { path: '.specs/analysis/design.md', text: '# Notes' },
+      { path: '.specs/notes/design.md', text: '# Notes' },
     ],
     code: 'product-doc-in-specs',
   },

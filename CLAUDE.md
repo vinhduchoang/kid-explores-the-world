@@ -14,7 +14,7 @@ Every feature owns a folder under `docs/features/<slug>/`, and all of its artifa
 
 Mini-game extensions own a folder under `docs/game/<slug>/` with the same four artifact types. Platform docs must never duplicate extension documentation; link to `docs/game/<slug>/` for game-specific detail.
 
-Business rules, use cases, and test cases must never live outside their feature or game folder. `.specs/` is temporary task management only (task files, analysis, scratchpad, reports, sub-tasks); never store design docs or product documentation there — link to `docs/features/<slug>/` or `docs/game/<slug>/` instead.
+Business rules, use cases, and test cases must never live outside their feature or game folder. `.specs/` is a temporary working area — nothing in it is durable. Tasks and sub-tasks are work orders: keep them while a task is active (draft/todo/in-progress), and once it is done and its decisions, playtest records, and acceptance criteria are captured in durable docs and tests, delete the task file and its sub-task folder. Scratchpads, analysis files, and reports are ephemeral and must never be committed. Durable artifacts (docs, skills, README, code) must not reference `.specs/` paths; cite the relevant skill or link to `docs/features/<slug>/` or `docs/game/<slug>/` instead. Git history retains deleted tasks when they were committed. Never store design docs or product documentation there.
 
 ## Delivery
 

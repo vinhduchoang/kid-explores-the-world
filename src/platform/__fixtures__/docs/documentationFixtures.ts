@@ -121,7 +121,7 @@ const repositoryDocuments = (): RepoTextFile[] => [
     ].join('\n'),
   },
   {
-    path: '.specs/tasks/implement-science-pups-platform.feature.md',
+    path: '.specs/tasks/plan.feature.md',
     text: '# Task\n\nTemporary task management; links to `docs/features/<slug>/`.',
   },
 ];
