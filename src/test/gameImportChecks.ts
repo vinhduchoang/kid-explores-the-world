@@ -19,8 +19,8 @@ export const GAMES_ROOT = 'src/games';
 export const CONTRACT_MODULE = 'src/platform/contract';
 export const PHASER_PACKAGE = 'phaser';
 
-/** The launch game IDs; the scan also catches a future hardcoded catalogue. */
-export const GAME_ID_LITERALS = ['volcano', 'teach-cog'];
+/** Every shipped game ID; the scan also catches a future hardcoded catalogue. */
+export const GAME_ID_LITERALS = ['shadow-puppet', 'teach-cog', 'volcano'];
 
 /** Test files and fixtures are excluded from every source-boundary scan. */
 export const isTestOrFixture = (path: string): boolean =>

@@ -9,10 +9,15 @@
 import type { WordEntry } from '../../contract';
 import { findDuplicateValues } from '../wordRules';
 import { AI_WORDS } from './ai';
+import { LIGHT_WORDS } from './light';
 import { SCIENCE_WORDS } from './science';
 
-/** Every authored launch word in stable order. Duplicates are preserved here. */
-export const WORD_ENTRIES: readonly WordEntry[] = [...SCIENCE_WORDS, ...AI_WORDS];
+/** Every authored word in stable order. Duplicates are preserved here. */
+export const WORD_ENTRIES: readonly WordEntry[] = [
+  ...SCIENCE_WORDS,
+  ...AI_WORDS,
+  ...LIGHT_WORDS,
+];
 
 /** Builds an ID lookup; the first authored entry for an ID wins. */
 const createWordLookup = (entries: readonly WordEntry[]): Readonly<Record<string, WordEntry>> => {

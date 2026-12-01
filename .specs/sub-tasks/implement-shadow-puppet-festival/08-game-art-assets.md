@@ -36,18 +36,26 @@ Original characters and art only — no licensed IP (Paw Patrol or otherwise), n
 
 #### Success Criteria
 
-- [ ] Exactly the 14 named files exist; puppets read as flat silhouette-friendly figures at 140 design px; lamp (160) and screen art are generic (reusable for #72/#73)
-- [ ] No franchise terms in filenames or SVG content; no remote references; no AI-generated output shipped (HR-15)
-- [ ] `assets-src/provenance.json` lists all 14 with correct sha256 (set equality holds: `shipped == listed`)
-- [ ] `npx vitest run src/platform/content/assetProvenance.test.ts` passes; full `npm test` stays green; `npm run lint` green
+- [X] Exactly the 14 named files exist; puppets read as flat silhouette-friendly figures at 140 design px; lamp (160) and screen art are generic (reusable for #72/#73)
+- [X] No franchise terms in filenames or SVG content; no remote references; no AI-generated output shipped (HR-15)
+- [X] `assets-src/provenance.json` lists all 14 with correct sha256 (set equality holds: `shipped == listed`)
+- [X] `npx vitest run src/platform/content/assetProvenance.test.ts` passes; full `npm test` stays green; `npm run lint` green
 
 #### Subtasks
 
-- [ ] Sketch the 14 SVGs following the existing in-house style (flat fills, rounded corners, thick friendly strokes where used, 1280×720-friendly coordinates)
-- [ ] Save all 14 to `public/assets/games/shadow-puppet/`
-- [ ] Add the 14 entries to `assets-src/provenance.json`
-- [ ] Run `node scripts/refresh-provenance.mjs` and confirm the refreshed count includes the new files
-- [ ] Run the provenance test and the franchise/originality audit section; fix any flags
+- [X] Sketch the 14 SVGs following the existing in-house style (flat fills, rounded corners, thick friendly strokes where used, 1280×720-friendly coordinates)
+- [X] Save all 14 to `public/assets/games/shadow-puppet/`
+- [X] Add the 14 entries to `assets-src/provenance.json`
+- [X] Run `node scripts/refresh-provenance.mjs` and confirm the refreshed count includes the new files
+- [X] Run the provenance test and the franchise/originality audit section; fix any flags
+
+#### Completion Notes
+
+- Shipped the 14 SVGs and their 14 provenance entries atomically; the first refresh reported `Refreshed 14 checksum(s) across 71 entries`.
+- Cross-step alignment: step 07 published `src/games/shadow-puppet/scenes/textures.ts` during this step with display sizes of its own. Phaser's SVG loader letterboxes an aspect mismatch (`preserveAspectRatio` meet), so four assets were re-authored to the consumer's exact aspect: `stage-backdrop` 780×720, `screen-side` 24×520, `screen-face` 500×520, `puppet-rack` 480×160. The other ten are exact-aspect or within 2% (portraits 256×320 vs 160×196; lantern 160×220 vs 96×128), where meet-scaling leaves no visible margin. A second refresh reported 4 checksums after these edits.
+- `assets-src/README.md` was checked: its layout table does not enumerate game folders, so no pointer edit was needed.
+- Moon puppet: the first sketch placed the face on the thin inner edge and a cheek dot poked outside the silhouette; the crescent band was thickened and the face moved onto it before registration.
+- Verification: provenance audit 24/24 pass; full `npm test` 142 files / 1306 tests pass; `npm run lint` exits 0 (a transient failure originated in step 07's `scenes/textures.test.ts`, which that step fixed; no source file was touched here).
 
 #### Blockers & Risks
 

@@ -28,10 +28,26 @@ test.beforeEach(async ({ page }) => {
   await stubSpeech(page);
 });
 
+/**
+ * The v1 pair plus the broken fixture these containment lanes enable.
+ *
+ * The lanes below prove toggle and opt-out behaviour, so they pin the v1 pair
+ * explicitly (ADR-4): discovery may later ship more games, but the station
+ * count these assertions observe must stay the pair under test. The "all
+ * games" case belongs to the Shadow Puppet Festival story seed.
+ */
+const OPT_OUT_LANE_GAMES = [...LAUNCH_GAME_IDS];
+
+/** The opt-out lane plus the E2E-only broken fixture. */
+const BROKEN_LANE_GAMES = ['fixtures-broken', ...LAUNCH_GAME_IDS];
+
 test('disabling Volcano Lab removes its station while Teach Cog stays playable', async ({
   page,
 }) => {
-  await seedProfileAndReload(page, { stars: { volcano: 2 } });
+  await seedProfileAndReload(page, {
+    enabledGameIds: OPT_OUT_LANE_GAMES,
+    stars: { volcano: 2 },
+  });
   await seedDefaultPinAndReload(page);
   await enterClubhouse(page);
 
@@ -58,7 +74,10 @@ test('disabling Volcano Lab removes its station while Teach Cog stays playable',
 });
 
 test('re-enabling Volcano Lab restores its two previously earned stars', async ({ page }) => {
-  await seedProfileAndReload(page, { stars: { volcano: 2 } });
+  await seedProfileAndReload(page, {
+    enabledGameIds: OPT_OUT_LANE_GAMES,
+    stars: { volcano: 2 },
+  });
   await seedDefaultPinAndReload(page);
   await enterClubhouse(page);
 
@@ -79,6 +98,7 @@ test('re-enabling Volcano Lab restores its two previously earned stars', async (
 });
 
 test('the broken fixture naps with a working home route and no hub damage', async ({ page }) => {
+  await seedProfileAndReload(page, { enabledGameIds: BROKEN_LANE_GAMES });
   await gotoHub(page);
   await waitForBridge(page);
   expect(await stationIds(page)).toContain('fixtures-broken');
@@ -101,6 +121,7 @@ test('the broken fixture naps with a working home route and no hub damage', asyn
 });
 
 test('the invalid fixture is quarantined while the valid stations render', async ({ page }) => {
+  await seedProfileAndReload(page, { enabledGameIds: BROKEN_LANE_GAMES });
   await gotoHub(page);
   await waitForBridge(page);
 

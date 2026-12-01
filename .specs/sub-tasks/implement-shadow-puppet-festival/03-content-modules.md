@@ -26,22 +26,34 @@ Follow `src/games/volcano/content/` (`index.ts` exports `VOLCANO_CONTENT`, `VOLC
 
 #### Success Criteria
 
-- [ ] Every line has non-empty `display` and `mother` (and `repeat` where present is non-empty) — mirrors contentLint's assertions
-- [ ] Every step's `lineId` resolves in lines and `targetId` in targets; `critical` flags cover exactly the four critical steps
-- [ ] `WORD_MOMENTS` maps exactly the six words to the brief's six actions, no duplicates
-- [ ] `SHADOW_WORD_IDS` equals the six brief IDs, no `WordEntry`-shaped records exported (centralization pitfall CK-13; `content/words.ts` exports only ID literals)
-- [ ] `TARGET_RECTS` values match the named sizes; every value ≥ 120 design px (the smallest named, detents/quest strip)
-- [ ] `content.test.ts` passes; `npx vitest run src/games/shadow-puppet/content.test.ts` green; `npm run typecheck` and `npm run lint` stay green
+- [X] Every line has non-empty `display` and `mother` (and `repeat` where present is non-empty) — mirrors contentLint's assertions
+- [X] Every step's `lineId` resolves in lines and `targetId` in targets; `critical` flags cover exactly the four critical steps
+- [X] `WORD_MOMENTS` maps exactly the six words to the brief's six actions, no duplicates
+- [X] `SHADOW_WORD_IDS` equals the six brief IDs, no `WordEntry`-shaped records exported (centralization pitfall CK-13; `content/words.ts` exports only ID literals)
+- [X] `TARGET_RECTS` values match the named sizes; every value ≥ 120 design px (the smallest named, detents/quest strip)
+- [X] `content.test.ts` passes; `npx vitest run src/games/shadow-puppet/content.test.ts` green; `npm run typecheck` and `npm run lint` stay green
 
 #### Subtasks
 
-- [ ] Create `src/games/shadow-puppet/content/words.ts` (ID literals only)
-- [ ] Create `src/games/shadow-puppet/content/targets.ts` (named rects)
-- [ ] Create `src/games/shadow-puppet/content/lines.ts` (all narration lines + `WORD_MOMENTS`)
-- [ ] Create `src/games/shadow-puppet/content/steps.ts` (guide steps + critical flags + `dragTo`)
-- [ ] Create `src/games/shadow-puppet/content/index.ts` (`SHADOW_CONTENT`, `SHADOW_LINES`, `SHADOW_STEPS`, `SHADOW_TARGETS`)
-- [ ] Write `src/games/shadow-puppet/content.test.ts` covering resolutions, critical flags, word-moment mapping, target sizes
-- [ ] Run the new test, then `npm run typecheck` and `npm run lint`
+- [X] Create `src/games/shadow-puppet/content/words.ts` (ID literals only)
+- [X] Create `src/games/shadow-puppet/content/targets.ts` (named rects)
+- [X] Create `src/games/shadow-puppet/content/lines.ts` (all narration lines + `WORD_MOMENTS`)
+- [X] Create `src/games/shadow-puppet/content/steps.ts` (guide steps + critical flags + `dragTo`)
+- [X] Create `src/games/shadow-puppet/content/index.ts` (`SHADOW_CONTENT`, `SHADOW_LINES`, `SHADOW_STEPS`, `SHADOW_TARGETS`)
+- [X] Write `src/games/shadow-puppet/content.test.ts` covering resolutions, critical flags, word-moment mapping, target sizes
+- [X] Run the new test, then `npm run typecheck` and `npm run lint`
+
+#### Implementation Notes
+
+- The expectation tables live in `src/games/shadow-puppet/__fixtures__/contentExpectations.ts` (the platform's `__fixtures__` convention) so `content.test.ts` stays under the 200-line file limit while keeping one readable case table per invariant.
+- `WORD_MOMENTS` is grouped by mission (`m1`/`m2`/`m3`, distribution 2/3/1) and each moment carries the brief's action as a `trigger`, so the story machine (step 06) consumes the mapping instead of re-encoding it.
+- Step content extends the platform's structural twin with `dragToId`; exactly four steps carry `critical: true` — `m1-lamp`, `m1-moon` (first shadow), `m3-moon-size` (authored first size match), `m3-bell`.
+- Target geometry handed to later steps: the stand is centred on the projection lamp point `(200, 360)`; the lamp waits on the floor directly below at `(200, 560)`; detent hint centres match `projection.GEOMETRY` (`x 360/460/600`, rails `y 320/360/400`); the quest strip is `360x120` — three 120 px picture goals, so the named 120 is each goal's size and the strip height.
+- Detent hint rects overlap slightly because the 120 px minimum is wider than the 100 px detent spacing; the functional snap uses nearest-centre (`projection.detentFor`), never the hint rects.
+- Verified against the real platform lint (temporary throwaway test, removed): `validateAll` with `WORD_ENTRIES` and a manifest-shaped record reports zero issues for the six key words, lines, and steps.
+- Cross-lane observation for the orchestrator: `npm test` currently has one failure outside this step — `src/platform/networkAudit.test.ts` flags the three source URLs in the parallel step 02 file `src/games/shadow-puppet/science.ts`. This step's own test/typecheck/lint are green.
+- Review iteration 1: removed the unused `MIN_INTERACTIVE_SIZE` and `isShadowTargetId` exports from `targets.ts` (no in-tree consumers; reintroduce them in the step that consumes them). The contractual exports `TARGET_RECTS` and `TARGET_IDS`, and the fixture's named-size and detent-centre assertions, are unchanged.
+- Review iteration (Phase 3 review, issue on this file): removed the second geometry copy. `targets.ts` now derives the stand rect from `GEOMETRY.lamp` and all nine detent-hint rects from `GEOMETRY.detents`/`GEOMETRY.rails` via `centredRect`/`detentHint`; the named sizes stay local constants (stand 180, hints 120). `contentExpectations.ts` now holds `DETENT_HINT_ANCHORS` (hint id, rail, detent) instead of copied coordinates, and `content.test.ts` cross-pins every hint centre to `GEOMETRY.detents`/`GEOMETRY.rails` plus the stand centre to `GEOMETRY.lamp`. Can-fail proof: perturbing one hint rail and the stand centre failed the two cross-pin tests (2 failed), then reverted to 19 passing. Also reduced the stale `(HR-10, CK-20)` citation to `(HR-10)`. The step-11 rack relocation (rack y 420, puppets y 430), every named size, and the declaration order are unchanged; the full game suite (23 files, 265 tests), typecheck, and lint are green.
 
 #### Blockers & Risks
 

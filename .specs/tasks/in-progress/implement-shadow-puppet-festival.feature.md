@@ -606,13 +606,13 @@ catch (error) {
 
 - [ ] Every `essential` checklist item answers YES; no pitfall item answers YES
 - [ ] All Regular Checks pass: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run build:e2e`, `npm run test:e2e`
-- [ ] Every test case in Test Cases to Cover is implemented; the can-fail proof is recorded
-- [ ] The three missions complete end-to-end with all six word moments firing at the specified actions; the full game-local shell loop works (dialogue cards, quest strip with stamps, tap-to-re-speak, picture recap on resume); the celebration awards the Shadow Maker badge and the third star (replay-safe within the cap)
-- [ ] The save/resume contract holds in every direction: committed-action saves, picture-recap resume, newer-version guard, corrupt-fresh, failed-write DEV log, replay keeps badge + stars, parent reset clears stars only (documented), backup exclusion (documented)
-- [ ] No-fail and accessibility hold: wrong rail/detent/bell paths, escalation with critical waits, all named targets ≥96 CSS px at the 1024×768 reference, reduced-motion split, text-free game UI, no audio, no network
-- [ ] The four game docs with BR-SHADOW-* / TC-SHADOW-* and the science model exist; platform docs and README are updated; documentation and provenance audits pass; owner sign-off is requested
+- [X] Every test case in Test Cases to Cover is implemented; the can-fail proof is recorded
+- [X] The three missions complete end-to-end with all six word moments firing at the specified actions; the full game-local shell loop works (dialogue cards, quest strip with stamps, tap-to-re-speak, picture recap on resume); the celebration awards the Shadow Maker badge and the third star (replay-safe within the cap)
+- [X] The save/resume contract holds in every direction: committed-action saves, picture-recap resume, newer-version guard, corrupt-fresh, failed-write DEV log, replay keeps badge + stars, parent reset clears stars only (documented), backup exclusion (documented)
+- [X] No-fail and accessibility hold: wrong rail/detent/bell paths, escalation with critical waits, all named targets ≥96 CSS px at the 1024×768 reference, reduced-motion split, text-free game UI, no audio, no network
+- [X] The four game docs with BR-SHADOW-* / TC-SHADOW-* and the science model exist; platform docs and README are updated; documentation and provenance audits pass; owner sign-off is requested
 - [ ] The playtest ran with all success signals recorded and the proceed / iterate / revise decision documented (4 of 5 authorizes starting #1; the front-on fallback applied or the deviation recorded)
-- [ ] Zero scope drift: no Volcano Lab / Teach Cog behavior change, no contract or platform-schema change, no platform Story APIs, no other ideas built
+- [X] Zero scope drift: no Volcano Lab / Teach Cog behavior change, no contract or platform-schema change, no platform Story APIs, no other ideas built
 
 ---
 
@@ -927,21 +927,21 @@ Step 16-playtest-record [sonnet, sdd:developer]
 
 | Step | Phase | Model | Agent | Depends on | Parallel with | Sub-Task File |
 |------|-------|-------|-------|------------|---------------|---------------|
-| `01-six-shared-words` | Phase 1 | sonnet | sdd:developer | None | `02-projection-science`, `03-content-modules`, `04-game-docs` | `.specs/sub-tasks/implement-shadow-puppet-festival/01-six-shared-words.md` |
-| `02-projection-science` | Phase 1 | sonnet | sdd:developer | None | `01-six-shared-words`, `03-content-modules`, `04-game-docs` | `.specs/sub-tasks/implement-shadow-puppet-festival/02-projection-science.md` |
-| `03-content-modules` | Phase 1 | sonnet | sdd:developer | None | `01-six-shared-words`, `02-projection-science`, `04-game-docs` | `.specs/sub-tasks/implement-shadow-puppet-festival/03-content-modules.md` |
-| `04-game-docs` | Phase 1 | sonnet | sdd:developer | None | `01-six-shared-words`, `02-projection-science`, `03-content-modules` | `.specs/sub-tasks/implement-shadow-puppet-festival/04-game-docs.md` |
-| `05-manifest-skeleton` | Phase 2 | sonnet | sdd:developer | `01-six-shared-words`, `03-content-modules` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/05-manifest-skeleton.md` |
-| `06-story-machine-save` | Phase 2 | sonnet | sdd:developer | `03-content-modules`, `05-manifest-skeleton` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/06-story-machine-save.md` |
-| `07-stage-visuals` | Phase 3 | sonnet | sdd:developer | `02-projection-science`, `03-content-modules`, `05-manifest-skeleton` | `08-game-art-assets` | `.specs/sub-tasks/implement-shadow-puppet-festival/07-stage-visuals.md` |
-| `08-game-art-assets` | Phase 3 | sonnet | sdd:developer | None | `07-stage-visuals` | `.specs/sub-tasks/implement-shadow-puppet-festival/08-game-art-assets.md` |
-| `09-interaction-layer` | Phase 3 | sonnet | sdd:developer | `02-projection-science`, `03-content-modules`, `06-story-machine-save` | `10-story-ui-layer` | `.specs/sub-tasks/implement-shadow-puppet-festival/09-interaction-layer.md` |
-| `10-story-ui-layer` | Phase 3 | sonnet | sdd:developer | `03-content-modules`, `06-story-machine-save`, `07-stage-visuals` | `09-interaction-layer` | `.specs/sub-tasks/implement-shadow-puppet-festival/10-story-ui-layer.md` |
-| `11-game-boot-integration` | Phase 3 | sonnet | sdd:developer | `05-manifest-skeleton`, `07-stage-visuals`, `09-interaction-layer`, `10-story-ui-layer`, `08-game-art-assets` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/11-game-boot-integration.md` |
-| `12-platform-test-integration` | Phase 4 | sonnet | sdd:developer | `03-content-modules`, `05-manifest-skeleton`, `11-game-boot-integration` | `13-platform-docs-readme`, `14-e2e-suite` | `.specs/sub-tasks/implement-shadow-puppet-festival/12-platform-test-integration.md` |
-| `13-platform-docs-readme` | Phase 4 | sonnet | sdd:tech-writer | `04-game-docs`, `11-game-boot-integration` | `12-platform-test-integration`, `14-e2e-suite` | `.specs/sub-tasks/implement-shadow-puppet-festival/13-platform-docs-readme.md` |
-| `14-e2e-suite` | Phase 4 | sonnet | sdd:developer | `11-game-boot-integration` | `12-platform-test-integration`, `13-platform-docs-readme` | `.specs/sub-tasks/implement-shadow-puppet-festival/14-e2e-suite.md` |
-| `15-full-gate-verification` | Phase 4 | sonnet | sdd:developer | `12-platform-test-integration`, `13-platform-docs-readme`, `14-e2e-suite` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/15-full-gate-verification.md` |
+| `01-six-shared-words` [DONE] | Phase 1 | sonnet | sdd:developer | None | `02-projection-science`, `03-content-modules`, `04-game-docs` | `.specs/sub-tasks/implement-shadow-puppet-festival/01-six-shared-words.md` |
+| `02-projection-science` [DONE] | Phase 1 | sonnet | sdd:developer | None | `01-six-shared-words`, `03-content-modules`, `04-game-docs` | `.specs/sub-tasks/implement-shadow-puppet-festival/02-projection-science.md` |
+| `03-content-modules` [DONE] | Phase 1 | sonnet | sdd:developer | None | `01-six-shared-words`, `02-projection-science`, `04-game-docs` | `.specs/sub-tasks/implement-shadow-puppet-festival/03-content-modules.md` |
+| `04-game-docs` [DONE] | Phase 1 | sonnet | sdd:developer | None | `01-six-shared-words`, `02-projection-science`, `03-content-modules` | `.specs/sub-tasks/implement-shadow-puppet-festival/04-game-docs.md` |
+| `05-manifest-skeleton` [DONE] | Phase 2 | sonnet | sdd:developer | `01-six-shared-words`, `03-content-modules` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/05-manifest-skeleton.md` |
+| `06-story-machine-save` [DONE] | Phase 2 | sonnet | sdd:developer | `03-content-modules`, `05-manifest-skeleton` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/06-story-machine-save.md` |
+| `07-stage-visuals` [DONE] | Phase 3 | sonnet | sdd:developer | `02-projection-science`, `03-content-modules`, `05-manifest-skeleton` | `08-game-art-assets` | `.specs/sub-tasks/implement-shadow-puppet-festival/07-stage-visuals.md` |
+| `08-game-art-assets` [DONE] | Phase 3 | sonnet | sdd:developer | None | `07-stage-visuals` | `.specs/sub-tasks/implement-shadow-puppet-festival/08-game-art-assets.md` |
+| `09-interaction-layer` [DONE] | Phase 3 | sonnet | sdd:developer | `02-projection-science`, `03-content-modules`, `06-story-machine-save` | `10-story-ui-layer` | `.specs/sub-tasks/implement-shadow-puppet-festival/09-interaction-layer.md` |
+| `10-story-ui-layer` [DONE] | Phase 3 | sonnet | sdd:developer | `03-content-modules`, `06-story-machine-save`, `07-stage-visuals` | `09-interaction-layer` | `.specs/sub-tasks/implement-shadow-puppet-festival/10-story-ui-layer.md` |
+| `11-game-boot-integration` [DONE] | Phase 3 | sonnet | sdd:developer | `05-manifest-skeleton`, `07-stage-visuals`, `09-interaction-layer`, `10-story-ui-layer`, `08-game-art-assets` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/11-game-boot-integration.md` |
+| `12-platform-test-integration` [DONE] | Phase 4 | sonnet | sdd:developer | `03-content-modules`, `05-manifest-skeleton`, `11-game-boot-integration` | `13-platform-docs-readme`, `14-e2e-suite` | `.specs/sub-tasks/implement-shadow-puppet-festival/12-platform-test-integration.md` |
+| `13-platform-docs-readme` [DONE] | Phase 4 | sonnet | sdd:tech-writer | `04-game-docs`, `11-game-boot-integration` | `12-platform-test-integration`, `14-e2e-suite` | `.specs/sub-tasks/implement-shadow-puppet-festival/13-platform-docs-readme.md` |
+| `14-e2e-suite` [DONE] | Phase 4 | sonnet | sdd:developer | `11-game-boot-integration` | `12-platform-test-integration`, `13-platform-docs-readme` | `.specs/sub-tasks/implement-shadow-puppet-festival/14-e2e-suite.md` |
+| `15-full-gate-verification` [DONE] | Phase 4 | sonnet | sdd:developer | `12-platform-test-integration`, `13-platform-docs-readme`, `14-e2e-suite` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/15-full-gate-verification.md` |
 | `16-playtest-record` | Phase 4 | sonnet | sdd:developer | `15-full-gate-verification` | None | `.specs/sub-tasks/implement-shadow-puppet-festival/16-playtest-record.md` |
 
 **Scheduling note:** Phase 1 dispatches all four steps together (width 4). Phase 2 is sequential (05 → 06). Phase 3 dispatches `{07, 08}` (width 2), then `{09, 10}` (width 2), then 11. Phase 4 dispatches `{12, 13, 14}` (peak width 3), then 15, then 16. Cross-phase parallelism does not occur: a phase is the review checkpoint, and the next phase starts only after its predecessor is reviewed.
@@ -958,7 +958,7 @@ Step 16-playtest-record [sonnet, sdd:developer]
 
 ### Phase Overview
 
-#### Phase 1: Words, Science, Content, Docs Foundation
+#### Phase 1: Words, Science, Content, Docs Foundation [REVIEWED]
 
 Steps: `01-six-shared-words`, `02-projection-science`, `03-content-modules`, `04-game-docs`
 Reviewer model: `opus`
@@ -973,7 +973,7 @@ Rubrics:
 - `Science Model Integrity (BR-25)`
 - `Game Documentation Fidelity & Traceability`
 
-#### Phase 2: State Spine (Manifest, Story Machine, Save)
+#### Phase 2: State Spine (Manifest, Story Machine, Save) [REVIEWED]
 
 Steps: `05-manifest-skeleton`, `06-story-machine-save`
 Reviewer model: `opus`

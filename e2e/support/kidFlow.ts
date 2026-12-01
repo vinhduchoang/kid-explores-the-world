@@ -20,8 +20,21 @@ import { seedProfileAndReload } from './storage';
 /** How long a game step may take to open, including entry effects. */
 export const STEP_TIMEOUT_MS = 20_000;
 
-/** The two real launch-game IDs; lanes that skip the E2E fixture seed these. */
+/**
+ * The two v1 launch-game IDs.
+ *
+ * Lanes that prove launch-time and opt-out behaviour seed these explicitly, so
+ * adding a post-v1 extension can never retarget them. The story seed below is
+ * the one lane that enables every shipped game.
+ */
 export const LAUNCH_GAME_IDS = ['volcano', 'teach-cog'] as const;
+
+/**
+ * Every game the post-v1 story seed enables: the v1 pair plus the Shadow Puppet
+ * Festival extension (HR-18). `shadow-puppet` is deliberately absent from
+ * `LAUNCH_GAME_IDS`; it stays a post-v1 game even after this seed.
+ */
+export const STORY_GAME_IDS = ['volcano', 'teach-cog', 'shadow-puppet'] as const;
 
 /** The visible guide cues, read from the overlay the provider rendered. */
 export type GuideSnapshot = {
@@ -56,8 +69,13 @@ export const waitForGuideLine = async (
     .toBe(display);
 };
 
-/** The accessible label of the open word card, or `null` when none is open. */
-const openWordCardLabel = async (page: Page): Promise<string | null> => {
+/**
+ * The accessible label of the open word card, or `null` when none is open.
+ *
+ * Exported so a game-specific support module can wait for one authored word
+ * card without restating how the card labels itself.
+ */
+export const openWordCardLabel = async (page: Page): Promise<string | null> => {
   const card = page.getByTestId('word-card');
   if (!(await card.isVisible())) {
     return null;
@@ -141,6 +159,19 @@ export const enterGame = async (page: Page, gameId: string): Promise<void> => {
 export const seedLaunchProfileAndReload = async (page: Page): Promise<void> => {
   await stubSpeech(page);
   await seedProfileAndReload(page, { enabledGameIds: [...LAUNCH_GAME_IDS] });
+};
+
+/**
+ * Seeds a profile with every story game enabled and installs the speech fake.
+ *
+ * This is the one seed that includes the post-v1 `shadow-puppet` extension, so
+ * the extension lanes can prove the third station while the launch lanes stay
+ * pinned to `LAUNCH_GAME_IDS`. The app reloads onto the splash screen; callers
+ * tap it through `gotoHub` once they are ready to enter the clubhouse.
+ */
+export const seedStoryProfileAndReload = async (page: Page): Promise<void> => {
+  await stubSpeech(page);
+  await seedProfileAndReload(page, { enabledGameIds: [...STORY_GAME_IDS] });
 };
 
 /**

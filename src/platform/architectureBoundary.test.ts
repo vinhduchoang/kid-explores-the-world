@@ -21,7 +21,8 @@ import { findGlobOwners, type SourceFile } from '../test/typescriptSource';
  * detector is proven against a synthetic violation.
  */
 
-const LAUNCH_GAME_FOLDERS = ['volcano', 'teach-cog'] as const;
+/** Every shipped game folder; `_`-prefixed folders are E2E fixtures. */
+const SHIPPED_GAME_FOLDERS = ['shadow-puppet', 'teach-cog', 'volcano'] as const;
 const KNOWN_FIXTURE_FOLDERS = ['_fixtures-broken', '_fixtures-invalid'] as const;
 const CATALOGUE_SCAN_DIRECTORIES = ['src/shell', 'src/hub', 'src/platform/registry'];
 const GLOB_OWNER = 'src/platform/registry/glob.ts';
@@ -63,8 +64,8 @@ const ownershipScanFiles = (files: readonly SourceFile[]): SourceFile[] =>
   files.filter((file) => !isTestOrFixture(file.path));
 
 describe('game import boundary', () => {
-  it('finds both launch games and the E2E fixture folders', () => {
-    expect(realGameFolders()).toEqual(expect.arrayContaining([...LAUNCH_GAME_FOLDERS]));
+  it('finds every shipped game and the E2E fixture folders', () => {
+    expect(realGameFolders()).toEqual(expect.arrayContaining([...SHIPPED_GAME_FOLDERS]));
     expect(gameFolders()).toEqual(expect.arrayContaining([...KNOWN_FIXTURE_FOLDERS]));
   });
 
@@ -136,10 +137,9 @@ describe('no hand-maintained game catalogue', () => {
   });
 
   it('flags a synthetic game-ID list and ignores a comment mention', () => {
-    expect(findGameIdLiterals("const GAMES = ['volcano', 'teach-cog'];")).toEqual([
-      'volcano',
-      'teach-cog',
-    ]);
+    expect(
+      findGameIdLiterals("const GAMES = ['shadow-puppet', 'volcano', 'teach-cog'];"),
+    ).toEqual(['shadow-puppet', 'teach-cog', 'volcano']);
     expect(findGameIdLiterals('// legacy volcano and teach-cog notes\nconst count = 0;')).toEqual(
       [],
     );

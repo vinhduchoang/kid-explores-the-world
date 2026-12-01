@@ -27,23 +27,35 @@ Follow `docs/game/volcano/` and `docs/game/teach-cog/` conventions. Game-scoped 
 
 #### Success Criteria
 
-- [ ] All four files exist with `BR-SHADOW-*` rules, Gherkin use cases, and `TC-SHADOW-*` cases; no platform BR/TC ID redefined (HR-13)
-- [ ] `design.md` carries the Goal → Story → Mission chain, the full BR-25 science spine with citations, and the word-moment table (HR-14 game-doc half)
-- [ ] The trace matrix links every test case to its business rule and use case with an explicit automated/manual channel (rubric contrast anchor)
-- [ ] The size rule reads nearer-the-lamp-bigger everywhere; no line claims the lamp "makes" a shadow (BR-25 / rubric `Science Model Integrity` direction)
-- [ ] Platform test-cases file links to the game folder instead of restating its cases
-- [ ] The documentation audit tests pass: `npm test` (boundary, definition, and structure checks) stays green; `npm run lint` green
+- [X] All four files exist with `BR-SHADOW-*` rules, Gherkin use cases, and `TC-SHADOW-*` cases; no platform BR/TC ID redefined (HR-13)
+- [X] `design.md` carries the Goal → Story → Mission chain, the full BR-25 science spine with citations, and the word-moment table (HR-14 game-doc half)
+- [X] The trace matrix links every test case to its business rule and use case with an explicit automated/manual channel (rubric contrast anchor)
+- [X] The size rule reads nearer-the-lamp-bigger everywhere; no line claims the lamp "makes" a shadow (BR-25 / rubric `Science Model Integrity` direction)
+- [X] Platform test-cases file links to the game folder instead of restating its cases
+- [X] The documentation audit tests pass: `npm test` (boundary, definition, and structure checks) stays green; `npm run lint` green
 
 #### Subtasks
 
-- [ ] Author `docs/game/shadow-puppet/design.md`
-- [ ] Author `docs/game/shadow-puppet/business-rules.md`
-- [ ] Author `docs/game/shadow-puppet/use-cases.md` (Gherkin)
-- [ ] Author `docs/game/shadow-puppet/test-cases.md` (trace matrix with channel column)
-- [ ] Update `src/test/documentationBoundaryChecks.ts` (rename + slug + scoped-ID patterns)
-- [ ] Update `src/test/documentationDefinitionChecks.ts` (game-ownership branch)
-- [ ] Add game links to `docs/features/science-pups-platform/test-cases.md`
-- [ ] Run `npm test` and fix any documentation-audit fallout within this step's scope
+- [X] Author `docs/game/shadow-puppet/design.md`
+- [X] Author `docs/game/shadow-puppet/business-rules.md`
+- [X] Author `docs/game/shadow-puppet/use-cases.md` (Gherkin)
+- [X] Author `docs/game/shadow-puppet/test-cases.md` (trace matrix with channel column)
+- [X] Update `src/test/documentationBoundaryChecks.ts` (rename + slug + scoped-ID patterns)
+- [X] Update `src/test/documentationDefinitionChecks.ts` (game-ownership branch)
+- [X] Add game links to `docs/features/science-pups-platform/test-cases.md`
+- [X] Run `npm test` and fix any documentation-audit fallout within this step's scope
+
+#### Implementation notes (discoveries and deviations)
+
+- The `LAUNCH_GAME_SLUGS` → `DOCUMENTED_GAME_SLUGS` rename also required the mechanical import/re-export update in `src/test/documentationStructureChecks.ts`, plus new shadow-puppet fixtures in `src/platform/__fixtures__/docs/documentationFixtures.ts` (the synthetic valid map must satisfy the new slug's artifact and traceability rules). Two new synthetic violation cases prove the new patterns can fail: a `BR-SHADOW-9` rule outside its game folder (`documentationStructure.test.ts`) and a `BR-SHADOW-9` game-scoped ID in platform text (`releaseReadiness.test.ts`). A real-tree test now asserts that shadow-puppet's four docs carry game rules, Gherkin, and test cases (HR-13 integration case).
+- The stale `LAUNCH_GAME_SLUGS` mention in `.claude/skills/vite-phaser-minigame-platform/SKILL.md`'s post-v1 checklist was updated to the renamed symbol (instruction files must not point at renamed symbols).
+- Final full `npm test` state: 1199 passed, 1 failed. The only failure is `src/platform/networkAudit.test.ts`, caused by the three source URLs stored as string values in `src/games/shadow-puppet/science.ts` (owned by parallel step `02-projection-science`, mid-flight during this step). It is not documentation-audit fallout; the boundary, definition, and structure audits (31 tests) are green. The owning step must move those URLs out of runtime data (comments or docs) or the phase gate stays red.
+- Documentation audit tests green: `npx vitest run src/platform/documentationStructure.test.ts src/platform/releaseReadiness.test.ts` → 31/31 passed; `npm run lint` and `npm run typecheck` clean.
+- Phase 1 review iteration 1 (Medium, waste): `design.md` claimed the audience lanes made "three shadows never overlap", which the pinned geometry contradicts (the mission-3 moon shadow is 455 px inside a 500 px panel, and all three target shadows overlap; lane centres are 70 px apart). The sentence now says the lanes separate shadow centres, not shadow widths, and that a wider near-lamp shadow can overlap its neighbour. No projection constant changed.
+- Phase 1 review iteration 1 (Low, spec_compliance): trace-matrix linkage is now enforced by the audit, not only authored. A new `src/test/documentationTraceChecks.ts` resolves every `TC-*` row in a trace-matrix inventory to a rule defined in the same game folder (`BR-SHADOW-*`) and a use case defined in the same folder's Gherkin (`Scenario: UC-SHADOW-*`); `documentationDefinitionChecks.ts` now extracts `Scenario: UC-*` definitions; `checkDocumentationStructure` composes the new rule and reports the new `orphaned-test-case` code. The synthetic game fixtures moved to `gameDocumentationFixtures.ts` (both fixture modules stay under 200 lines), and the shadow fixture carries the trace-matrix shape.
+- New focused suite `src/platform/documentationTraceLinkage.test.ts` (4 tests): the real shadow inventory resolves and declares the trace header; the composed audit reports an unknown business rule, an unknown use case, and a row naming no rule.
+- Can-fail proof for the new rule: temporarily rewrote `TC-SHADOW-01`'s rule cell to `BR-SHADOW-99`; both the focused real-tree test and the composed `documentationStructure` audit failed with `orphaned-test-case`, then the row was restored.
+- Post-fix verification: `npx vitest run src/platform/documentationStructure.test.ts src/platform/documentationTraceLinkage.test.ts src/platform/releaseReadiness.test.ts` → 35/35 passed; full `npm test` → 131 files, 1204/1204 passed; `npm run typecheck` clean; `npm run lint` clean (gate re-proven to fail on a planted unused variable).
 
 #### Blockers & Risks
 

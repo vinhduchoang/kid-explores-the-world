@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 
 import type { TeachPhase } from '../../src/games/teach-cog/logic';
 import type { TeachTestState } from '../../src/games/teach-cog/scenes/testAccess';
-import { completeStep, getGameState, getTargetRect } from './bridge';
+import { completeStep, getTargetRect, readGameState } from './bridge';
 import { skipOpenWordCard, STEP_TIMEOUT_MS } from './kidFlow';
 import { mouseTap, nextFrame } from './kidInput';
 import { dragWithMouse } from './pointerDrag';
@@ -24,13 +24,8 @@ const STEP_ATTEMPTS = 6;
 const RECORD_TIMEOUT_MS = 2_500;
 
 /** Reads the live Teach Cog snapshot, failing loudly when it is not mounted. */
-export const teachState = async (page: Page): Promise<TeachTestState> => {
-  const state = await getGameState(page, 'teach-cog');
-  if (state === null) {
-    throw new Error('Teach Cog is not mounted.');
-  }
-  return state as TeachTestState;
-};
+export const teachState = (page: Page): Promise<TeachTestState> =>
+  readGameState<TeachTestState>(page, 'teach-cog', 'Teach Cog');
 
 /** Waits until the lesson reaches one phase; false when it times out. */
 const waitForPhase = async (
@@ -95,6 +90,7 @@ export const dragTeachToy = async (
   page: Page,
   toyId: string,
   binId: string,
+  options: { startPoint?: { x: number; y: number } } = {},
 ): Promise<void> =>
   retryUntil(
     async () => {
@@ -102,7 +98,9 @@ export const dragTeachToy = async (
       await skipOpenWordCard(page);
       await nextFrame(page);
 
-      await dragWithMouse(page, await getTargetRect(page, toyId), await getTargetRect(page, binId));
+      await dragWithMouse(page, await getTargetRect(page, toyId), await getTargetRect(page, binId), {
+        startPoint: options.startPoint,
+      });
       return waitForExampleCount(page, before + 1, RECORD_TIMEOUT_MS);
     },
     {
@@ -171,10 +169,14 @@ export const completeTeachCorrection = async (page: Page): Promise<void> =>
  * scene's input pass for that frame can be missed. Retrying the same real tap
  * keeps the interaction honest while tolerating the reveal timing.
  */
-export const tapReplayStar = async (page: Page): Promise<void> =>
+export const tapReplayStar = async (
+  page: Page,
+  point?: { x: number; y: number },
+): Promise<void> =>
   retryUntil(
     async () => {
-      await mouseTap(page, await getTargetRect(page, 'replay'));
+      const rect = await getTargetRect(page, 'replay');
+      await mouseTap(page, rect, point);
       if (await waitForPhase(page, 'teach', RECORD_TIMEOUT_MS)) {
         return true;
       }

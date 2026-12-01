@@ -12,6 +12,7 @@ import {
   withoutText,
 } from './__fixtures__/docs/documentationFixtures';
 import {
+  DOCUMENTED_GAME_SLUGS,
   PLATFORM_DOC_DIRECTORY,
   checkDocumentationStructure,
   type DocumentationViolationCode,
@@ -121,6 +122,16 @@ const VIOLATION_CASES: ViolationCase[] = [
     code: 'missing-traceability-link',
   },
   {
+    label: 'a shadow-puppet rule outside its own game folder',
+    build: () =>
+      withAppendedText(
+        buildValidDocumentation(),
+        'docs/game/volcano/business-rules.md',
+        '- **BR-SHADOW-9 — Misplaced rule.** text',
+      ),
+    code: 'misplaced-game-id',
+  },
+  {
     label: 'a product document under .specs named like design.md',
     build: () => [
       ...buildValidDocumentation(),
@@ -156,6 +167,7 @@ describe('real documentation tree', () => {
         `${PLATFORM_DIRECTORY}/asset-provenance.md`,
         'docs/game/volcano/test-cases.md',
         'docs/game/teach-cog/test-cases.md',
+        'docs/game/shadow-puppet/test-cases.md',
         'README.md',
         'CLAUDE.md',
       ]),
@@ -167,6 +179,15 @@ describe('real documentation tree', () => {
     expect(
       readDocumentationTree().filter((file) => file.path.startsWith('.specs/')).length,
     ).toBeGreaterThan(0);
+  });
+
+  it('audits shadow-puppet as a documented game with rules, use cases, and test cases', () => {
+    const byPath = new Map(readDocumentationTree().map((file) => [file.path, file.text]));
+
+    expect(DOCUMENTED_GAME_SLUGS).toContain('shadow-puppet');
+    expect(byPath.get('docs/game/shadow-puppet/business-rules.md')).toMatch(/\*\*BR-SHADOW-\d+/);
+    expect(byPath.get('docs/game/shadow-puppet/use-cases.md')).toMatch(/^Feature:/m);
+    expect(byPath.get('docs/game/shadow-puppet/test-cases.md')).toMatch(/^\|\s*TC-SHADOW-\d+\s*\|/m);
   });
 });
 

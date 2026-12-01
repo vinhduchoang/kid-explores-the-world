@@ -77,9 +77,11 @@ describe('E2E fixture folders', () => {
     const { discoveredGames } = await import('./glob');
 
     expect(discoveredGames.games.map((game) => game.manifest.id)).toEqual([
+      'shadow-puppet',
       'teach-cog',
       'volcano',
     ]);
+    expect(discoveredGames.quarantined).toEqual([]);
   });
 
   it('mounts the broken fixture into a rejection while its manifest stays valid', async () => {

@@ -50,8 +50,8 @@ export const faqOfflineQuestion = bi(
   'Ứng dụng có chạy khi không có mạng không?',
 );
 export const faqOfflineAnswer = bi(
-  'Yes. After the first load, the clubhouse and both games work offline.',
-  'Có. Sau lần tải đầu tiên, nhà câu lạc bộ và cả hai trò chơi đều chạy ngoại tuyến.',
+  'Yes. After the first load, the clubhouse and every game work offline.',
+  'Có. Sau lần tải đầu tiên, nhà câu lạc bộ và mọi trò chơi đều chạy ngoại tuyến.',
 );
 
 export const pinRecoveryHeading = bi('PIN recovery', 'Khôi phục mã PIN');

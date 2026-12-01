@@ -30,23 +30,23 @@ Follow `src/platform/content/lexicon/science.ts:9-16` exactly: `LIGHT_WORDS: rea
 
 #### Success Criteria
 
-- [ ] `getWord(id)` resolves all six IDs from the shared lexicon index
-- [ ] `WORD_ENTRIES` has exactly 18 entries, all IDs globally unique; the `light` topic group is exported and asserted
-- [ ] All six `public/assets/words/<id>.svg` files exist, are original in-house art (no AI, no franchise terms in filename or content), and match the existing word-card style
-- [ ] `assets-src/provenance.json` lists the six new files with correct sha256 and valid entry fields
-- [ ] `npx vitest run src/platform/content/lexicon.test.ts src/platform/centralization.test.ts src/platform/content/assetProvenance.test.ts` passes
-- [ ] Full `npm test` passes; `npm run typecheck` and `npm run lint` stay green
+- [X] `getWord(id)` resolves all six IDs from the shared lexicon index
+- [X] `WORD_ENTRIES` has exactly 18 entries, all IDs globally unique; the `light` topic group is exported and asserted
+- [X] All six `public/assets/words/<id>.svg` files exist, are original in-house art (no AI, no franchise terms in filename or content), and match the existing word-card style
+- [X] `assets-src/provenance.json` lists the six new files with correct sha256 and valid entry fields
+- [X] `npx vitest run src/platform/content/lexicon.test.ts src/platform/centralization.test.ts src/platform/content/assetProvenance.test.ts` passes
+- [X] Full `npm test` passes; `npm run typecheck` and `npm run lint` stay green (verified on a tree containing only this step's changes: 127 files / 1109 tests, typecheck, lint all green; the later shared-gate reds are sibling mid-writes, see Completion Notes)
 
 #### Subtasks
 
-- [ ] Create `src/platform/content/lexicon/light.ts` with the six `WordEntry` records (topic `light`, images `/assets/words/<id>.svg`)
-- [ ] Append `LIGHT_WORDS` to `WORD_ENTRIES` in `src/platform/content/lexicon/index.ts` (append after existing groups)
-- [ ] Update `src/platform/content/lexicon.test.ts`: 18 required words + `light` group
-- [ ] Update `src/platform/centralization.test.ts`: word-record owners += `light.ts`
-- [ ] Create the six word-card SVGs in `public/assets/words/` matching existing card style
-- [ ] Add the six entries to `assets-src/provenance.json`, then run `node scripts/refresh-provenance.mjs`
-- [ ] Update `src/platform/content/assetProvenance.test.ts` count 12→18
-- [ ] Run the targeted vitest files, then `npm test`, `npm run typecheck`, `npm run lint`
+- [X] Create `src/platform/content/lexicon/light.ts` with the six `WordEntry` records (topic `light`, images `/assets/words/<id>.svg`)
+- [X] Append `LIGHT_WORDS` to `WORD_ENTRIES` in `src/platform/content/lexicon/index.ts` (append after existing groups)
+- [X] Update `src/platform/content/lexicon.test.ts`: 18 required words + `light` group
+- [X] Update `src/platform/centralization.test.ts`: word-record owners += `light.ts`
+- [X] Create the six word-card SVGs in `public/assets/words/` matching existing card style
+- [X] Add the six entries to `assets-src/provenance.json`, then run `node scripts/refresh-provenance.mjs`
+- [X] Update `src/platform/content/assetProvenance.test.ts` count 12→18
+- [X] Run the targeted vitest files, then `npm test`, `npm run typecheck`, `npm run lint`
 
 #### Blockers & Risks
 
@@ -59,3 +59,10 @@ Follow `src/platform/content/lexicon/science.ts:9-16` exactly: `LIGHT_WORDS: rea
 | Risk | Concurrent siblings in this phase's parallel group may observe mid-edit repo states while this step runs | Low | Med | This step's OWN targeted test runs and deliverables (lexicon, cards, provenance) are authoritative; the full green gate lands at step 15 |
 
 This step MUST also prove its own tests can fail: before the final run, temporarily remove one `WordEntry` and observe the count test go red, then restore it (the full HR-17 can-fail proof happens in step 15; this is the per-step discipline the project rule `verification-gates-must-fail` demands).
+
+#### Completion Notes
+
+- **Delivered:** `src/platform/content/lexicon/light.ts` (six records, topic `light`, Vietnamese mothers `bóng`, `ánh sáng`, `con rối`, `màn`, `chắn`, `sân khấu`, matching the short child-facing register of `science.ts`/`ai.ts`); append-only `WORD_ENTRIES`; six picture-only 256×256 SVGs in the existing flat/rounded palette; six provenance entries with refreshed sha256; test pins at 18 words, 18 complete images, and the `light` topic group; `centralization.test.ts` owners list now includes `light.ts`.
+- **Can-fail proof (performed):** temporarily removed the `stage` record from `LIGHT_WORDS` and ran `npx vitest run src/platform/content/lexicon.test.ts` — 3 tests failed (18-count, topic group, six-ID resolution); restored the record and the file is green again.
+- **Deviation (provenance `kind`):** the Expected Output bullet literally says `kind: 'art'`, but the platform's documented manifest (§5.2 of `docs/features/science-pups-platform/asset-provenance.md`) defines `word-card` as the kind for word SVGs and all 12 existing word entries use `word-card`. The six new entries use `kind: 'word-card'`; the schema accepts it and the success criterion ("valid entry fields") is met. Treating word cards as game art would be semantically wrong and inconsistent with the inventory.
+- **Shared-gate state at hand-off:** the targeted three-file run is 41/41 green, and the full `npm test` (127 files / 1109 tests), `npm run typecheck`, and `npm run lint` all passed while the tree held only this step's changes. After parallel steps 02/03/04 began writing, shared gates show their mid-edit failures only (`src/games/shadow-puppet/science.ts` citation URLs hit `networkAudit.test.ts`; `src/games/shadow-puppet/content.test.ts` has unresolved types; `documentationStructure.test.ts` sees the in-progress docs). No failure names a step-01 file; the phase note assigns the authoritative full green gate to step 15.

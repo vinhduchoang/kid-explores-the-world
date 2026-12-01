@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140">
+  <!-- Bé Thỏ the rabbit puppet: tall ears make the silhouette read at a glance -->
+  <rect x="66" y="112" width="8" height="28" rx="4" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <rect x="46" y="16" width="18" height="52" rx="9" fill="#fff4e0" stroke="#3b2a1f" stroke-width="6" transform="rotate(-10 55 42)"/>
+  <rect x="50" y="22" width="8" height="38" rx="4" fill="#f7b2c0" transform="rotate(-10 55 42)"/>
+  <rect x="76" y="16" width="18" height="52" rx="9" fill="#fff4e0" stroke="#3b2a1f" stroke-width="6" transform="rotate(10 85 42)"/>
+  <rect x="82" y="22" width="8" height="38" rx="4" fill="#f7b2c0" transform="rotate(10 85 42)"/>
+  <ellipse cx="70" cy="104" rx="26" ry="20" fill="#fff4e0" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="70" cy="70" r="32" fill="#fff4e0" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="54" cy="80" r="6" fill="#f7b2c0" opacity="0.85"/>
+  <circle cx="86" cy="80" r="6" fill="#f7b2c0" opacity="0.85"/>
+  <circle cx="60" cy="66" r="5" fill="#3b2a1f"/>
+  <circle cx="80" cy="66" r="5" fill="#3b2a1f"/>
+  <path d="M67 78 L73 78 L70 83 Z" fill="#f7b2c0" stroke="#3b2a1f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 83 L70 88 Q66 92 62 90" fill="none" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 83 L70 88 Q74 92 78 90" fill="none" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M58 78 L40 74" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 83 L40 85" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M82 78 L100 74" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M82 83 L100 85" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/>
+</svg>

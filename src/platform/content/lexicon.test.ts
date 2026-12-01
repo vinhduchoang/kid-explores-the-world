@@ -12,6 +12,7 @@ import {
   WORD_BANK,
   WORD_ENTRIES,
 } from './lexicon/index';
+import { LIGHT_WORDS } from './lexicon/light';
 import { SCIENCE_WORDS } from './lexicon/science';
 
 // `npm test` and `npx vitest` both run from the package root.
@@ -30,12 +31,18 @@ const REQUIRED_WORD_IDS = [
   'sort',
   'color',
   'toy',
+  'shadow',
+  'light',
+  'puppet',
+  'screen',
+  'block',
+  'stage',
 ];
 
 describe('launch word bank', () => {
-  it('holds the 12 required launch words with unique IDs', () => {
-    expect(WORD_ENTRIES).toHaveLength(12);
-    expect(new Set(WORD_ENTRIES.map((entry) => entry.id)).size).toBe(12);
+  it('holds the 18 required words with unique IDs', () => {
+    expect(WORD_ENTRIES).toHaveLength(18);
+    expect(new Set(WORD_ENTRIES.map((entry) => entry.id)).size).toBe(18);
     expect(WORD_ENTRIES.map((entry) => entry.id).toSorted()).toEqual([...REQUIRED_WORD_IDS].toSorted());
   });
 
@@ -64,14 +71,17 @@ describe('launch word bank', () => {
     expect(missingImages).toEqual([]);
   });
 
-  it('groups six science words and six AI words by topic', () => {
+  it('groups six science, six AI, and six light words by topic', () => {
     const scienceIds = ['magma', 'hot', 'volcano', 'lava', 'boom', 'rock'];
     const aiIds = ['robot', 'learn', 'shape', 'sort', 'color', 'toy'];
+    const lightIds = ['shadow', 'light', 'puppet', 'screen', 'block', 'stage'];
 
     expect(SCIENCE_WORDS.map((entry) => entry.id)).toEqual(scienceIds);
     expect(AI_WORDS.map((entry) => entry.id)).toEqual(aiIds);
+    expect(LIGHT_WORDS.map((entry) => entry.id)).toEqual(lightIds);
     expect(getWordsByTopic('science').map((entry) => entry.id)).toEqual(scienceIds);
     expect(getWordsByTopic('ai').map((entry) => entry.id)).toEqual(aiIds);
+    expect(getWordsByTopic('light').map((entry) => entry.id)).toEqual(lightIds);
     expect(getWordsByTopic('space')).toEqual([]);
   });
 
@@ -82,6 +92,12 @@ describe('launch word bank', () => {
     }
 
     expect(getWord('unknown')).toBeUndefined();
+  });
+
+  it('resolves the six shadow-puppet words from the shared index', () => {
+    for (const id of ['shadow', 'light', 'puppet', 'screen', 'block', 'stage']) {
+      expect(getWord(id)?.topic, id).toBe('light');
+    }
   });
 
   it('rejects duplicate IDs when building a word bank', () => {

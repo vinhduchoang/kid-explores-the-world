@@ -89,7 +89,7 @@ Discovery itself needs zero shell/hub/registry edits; but tests and docs hardcod
 
 | Location | Change |
 |----------|--------|
-| `src/test/documentationBoundaryChecks.ts` `LAUNCH_GAME_SLUGS` | Add the slug; rename to a "documented games" name if cheap |
+| `src/test/documentationBoundaryChecks.ts` `DOCUMENTED_GAME_SLUGS` | Add the slug (renamed from `LAUNCH_GAME_SLUGS` when the post-v1 prototype was documented) |
 | `src/platform/architectureBoundary.test.ts` `LAUNCH_GAME_FOLDERS` | Additive via `expect.arrayContaining` |
 | `src/platform/contentLint.integration.test.ts` | Add manifest + `GameContent`; update "both games" wording |
 | `src/platform/buildOutput.test.ts` | Lazy chunk set 2 → 3 + new entry |
@@ -159,7 +159,7 @@ Straight-line light from one point lamp: shadow magnification `scale = (screen.x
 
 **Silhouette rendering without extra SVGs** (tinted puppet texture): `setTint` multiplies the texture colors (alpha unchanged — a dark tint reads as the shadow while keeping the puppet's own shape detail), or the Tint component's fill mode (`setTintFill`/`tintFill`) for a flat silhouette color that keeps texture alpha. Verify exact overloads against the installed `phaser/types/phaser.d.ts` before pinning tests. Scale the shadow's display size by the projection factor through `artScale` so the 2× surface rule holds (`phaserSurface.ts`).
 
-**Drag + snap to depth detents** (continuous drag is banned by the brief; three snap detents per rail): install scene-level `Phaser.Input.Events.DRAG_START/DRAG/DRAG_END` once in `create`, remove on teardown (Teach Cog `dragInput.ts` precedent: one active object, `bringToTop`, non-active made non-interactive, custom hit areas sized in texture px = design px × `SURFACE_RENDER_SCALE`). Phaser drag is free-moving — snapping is custom: on `DRAG_END`, pick the nearest depth detent on the target rail and tween `x`/`y` to it; a wrong rail wobbles (short tween) and returns to the rack; a wrong detent is allowed and shows its own shadow size (teaches the rule, no fail). Guard with the guide's `dragTo` target for the ghost-hand demo.
+**Drag + snap to depth detents** (continuous drag is banned by the brief; three snap detents per rail): install scene-level `Phaser.Input.Events.DRAG_START/DRAG/DRAG_END` once in `create`, remove on teardown (Teach Cog `dragInput.ts` precedent: one active object, `bringToTop`, non-active made non-interactive, custom hit areas sized in texture px = design px × `SURFACE_RENDER_SCALE` and anchored at the frame top-left `(0, 0)` — Phaser adds `displayOriginX/Y` before the hit-area callback, so a rectangle centred at `(-w/2, -h/2)` covers only the top-left quadrant; use the contract's `frameHitRect` owner rather than restating the policy per surface). Phaser drag is free-moving — snapping is custom: on `DRAG_END`, pick the nearest depth detent on the target rail and tween `x`/`y` to it; a wrong rail wobbles (short tween) and returns to the rack; a wrong detent is allowed and shows its own shadow size (teaches the rule, no fail). Guard with the guide's `dragTo` target for the ghost-hand demo.
 
 ## Reduced Motion in Phaser Scenes
 

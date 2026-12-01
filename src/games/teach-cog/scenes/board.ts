@@ -9,7 +9,7 @@
 
 import Phaser from 'phaser';
 
-import { renderSurfaceSize, type GameHost } from '../../../platform/contract';
+import { frameHitRect, renderSurfaceSize, type GameHost } from '../../../platform/contract';
 import type { BinId } from '../classifier';
 import {
   BIN_TARGET_IDS,
@@ -127,7 +127,7 @@ const createReplayButton = (scene: Phaser.Scene): Phaser.GameObjects.Container =
   button.add([ring, arrow]);
   button.setSize(target.width, target.height);
   button.setInteractive(
-    new Phaser.Geom.Rectangle(-target.width / 2, -target.height / 2, target.width, target.height),
+    frameHitRect(target.width, target.height),
     Phaser.Geom.Rectangle.Contains,
   );
   button.setVisible(false);

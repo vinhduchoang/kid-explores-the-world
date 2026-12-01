@@ -33,9 +33,12 @@ export const enableTouchEmulation = async (page: Page): Promise<CDPSession> => {
   return session;
 };
 
-/** Taps one rect with the mouse. */
-export const mouseTap = async (page: Page, rect: TargetRect): Promise<void> => {
-  const point = centreOf(rect);
+/** Taps one rect with the mouse, or one point inside it. */
+export const mouseTap = async (
+  page: Page,
+  rect: TargetRect,
+  point: { x: number; y: number } = centreOf(rect),
+): Promise<void> => {
   await page.mouse.click(point.x, point.y);
 };
 

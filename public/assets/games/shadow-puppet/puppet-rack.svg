@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <!-- The puppet rack: one rail with three pegs above a low shelf -->
+  <ellipse cx="240" cy="150" rx="212" ry="8" fill="#e3c99b" opacity="0.8"/>
+  <rect x="16" y="24" width="20" height="98" rx="10" fill="#8a5a44" stroke="#3b2a1f" stroke-width="7"/>
+  <rect x="444" y="24" width="20" height="98" rx="10" fill="#8a5a44" stroke="#3b2a1f" stroke-width="7"/>
+  <rect x="4" y="116" width="472" height="24" rx="12" fill="#b98a5f" stroke="#3b2a1f" stroke-width="7"/>
+  <rect x="8" y="16" width="464" height="20" rx="10" fill="#b98a5f" stroke="#3b2a1f" stroke-width="7"/>
+  <rect x="72" y="34" width="16" height="24" rx="8" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="232" y="34" width="16" height="24" rx="8" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="392" y="34" width="16" height="24" rx="8" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="80" cy="62" r="8" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="240" cy="62" r="8" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="400" cy="62" r="8" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <path d="M240 2 L243 9 L251 10 L245 15 L247 23 L240 19 L233 23 L235 15 L229 10 L237 9 Z" fill="#ffd166" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+</svg>

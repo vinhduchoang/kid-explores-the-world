@@ -9,22 +9,20 @@
 
 import Phaser from 'phaser';
 
-import { SURFACE_RENDER_SCALE } from '../../../platform/contract';
+import { SURFACE_RENDER_SCALE, frameHitRect } from '../../../platform/contract';
 
 /**
  * A custom hit area is measured in texture pixels, not design pixels.
  *
  * 180 design px still renders at 144 CSS px on the 4:3 reference viewport;
  * with a 2x texture the same area is 360 texture px. A default (frame-based)
- * hit area needs no such conversion.
+ * hit area needs no such conversion. The custom rectangle anchors at the
+ * frame top-left (0, 0) through the contract's `frameHitRect`: Phaser adds
+ * the display origin before the callback, so a centred rectangle would cover
+ * only the top-left quadrant.
  */
 const TOY_HIT_WIDTH = 180 * SURFACE_RENDER_SCALE;
-const TOY_HIT_AREA = new Phaser.Geom.Rectangle(
-  -TOY_HIT_WIDTH / 2,
-  -TOY_HIT_WIDTH / 2,
-  TOY_HIT_WIDTH,
-  TOY_HIT_WIDTH,
-);
+const TOY_HIT_AREA = frameHitRect(TOY_HIT_WIDTH, TOY_HIT_WIDTH);
 
 /** Called when the child releases a dragged toy. */
 export type DragDropHandler = (

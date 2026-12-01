@@ -9,7 +9,7 @@
  */
 
 import {
-  LAUNCH_GAME_SLUGS,
+  DOCUMENTED_GAME_SLUGS,
   PLATFORM_DOC_DIRECTORY,
   documentationViolation,
   relativeMarkdownLinks,
@@ -48,10 +48,17 @@ const TEST_DEFINITION = /^\|\s*(TC-[A-Z0-9]+-\d+)\s*\|/gm;
 /** A Gherkin feature definition (the use-case identity). */
 const FEATURE_DEFINITION = /^\s*Feature:\s*(.+?)\s*$/gm;
 
-/** One rule, Gherkin feature, or test-case definition and its document. */
-export type Definition = { id: string; path: string; kind: 'rule' | 'feature' | 'test' };
+/** A Gherkin scenario that names its game use case: `Scenario: UC-SHADOW-01 — ...`. */
+const USE_CASE_DEFINITION = /^\s*Scenario:\s*(UC-[A-Z0-9-]+)\b/gm;
 
-/** Every BR, Gherkin feature, and TC definition in one Markdown document. */
+/** One rule, Gherkin feature/use case, or test-case definition and its document. */
+export type Definition = {
+  id: string;
+  path: string;
+  kind: 'rule' | 'feature' | 'use-case' | 'test';
+};
+
+/** Every BR, Gherkin feature/use case, and TC definition in one Markdown document. */
 export const definitionsIn = (file: RepoTextFile): Definition[] => [
   ...Array.from(file.text.matchAll(RULE_DEFINITION), (match) => ({
     id: match[1],
@@ -67,6 +74,11 @@ export const definitionsIn = (file: RepoTextFile): Definition[] => [
     id: `Feature:${match[1]}`,
     path: file.path,
     kind: 'feature' as const,
+  })),
+  ...Array.from(file.text.matchAll(USE_CASE_DEFINITION), (match) => ({
+    id: match[1],
+    path: file.path,
+    kind: 'use-case' as const,
   })),
 ];
 
@@ -110,14 +122,17 @@ const duplicateDefinitionViolations = (definitions: Definition[]): Documentation
   });
 };
 
-/** BR-VOL-* and BR-COG-* definitions may only appear in their owning game folder. */
+/** Each game rule prefix and the one folder allowed to define it. */
+const GAME_RULE_OWNERS = [
+  { prefix: 'BR-VOL-', owner: 'docs/game/volcano/' },
+  { prefix: 'BR-COG-', owner: 'docs/game/teach-cog/' },
+  { prefix: 'BR-SHADOW-', owner: 'docs/game/shadow-puppet/' },
+] as const;
+
+/** BR-VOL-*, BR-COG-*, and BR-SHADOW-* definitions may only appear in their owning game folder. */
 const gameOwnershipViolations = (definitions: Definition[]): DocumentationViolation[] =>
   definitions.flatMap((definition) => {
-    const owner = definition.id.startsWith('BR-VOL-')
-      ? 'docs/game/volcano/'
-      : definition.id.startsWith('BR-COG-')
-        ? 'docs/game/teach-cog/'
-        : undefined;
+    const owner = GAME_RULE_OWNERS.find(({ prefix }) => definition.id.startsWith(prefix))?.owner;
     return owner === undefined || definition.path.startsWith(owner)
       ? []
       : [
@@ -139,10 +154,10 @@ const movedIdViolations = (definitions: Definition[]): DocumentationViolation[] 
       : [documentationViolation('missing-moved-id', owner, `${id} must be defined once in ${owner}`)];
   });
 
-/** The platform inventory links to both game test-case inventories. */
+/** The platform inventory links to every documented game's test-case inventory. */
 const traceabilityViolations = (byPath: ReadonlyMap<string, string>): DocumentationViolation[] => {
   const links = relativeMarkdownLinks(byPath.get(PLATFORM_TEST_CASES) ?? '');
-  return LAUNCH_GAME_SLUGS.flatMap((slug) => {
+  return DOCUMENTED_GAME_SLUGS.flatMap((slug) => {
     const target = `../../game/${slug}/test-cases.md`;
     return links.includes(target)
       ? []

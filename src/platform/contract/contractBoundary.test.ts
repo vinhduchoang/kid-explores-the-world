@@ -118,6 +118,7 @@ describe('contract source boundary', () => {
       'artScale',
       'createSurfacePolicy',
       'destroyPhaserGame',
+      'frameHitRect',
       'gameRectToViewport',
       'renderSurfaceSize',
       'resolveRect',

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Round cream badge, matching the other game icons -->
+  <circle cx="128" cy="128" r="106" fill="#fff4e0" stroke="#3b2a1f" stroke-width="8"/>
+  <!-- Scalloped festival valance over the little stage -->
+  <path d="M70 50 L186 50 L186 68 Q171.5 84 157 68 Q142.5 84 128 68 Q113.5 84 99 68 Q84.5 84 70 68 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Paper screen with two puppet silhouettes -->
+  <rect x="56" y="76" width="144" height="92" rx="10" fill="#ffd166" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M138 92 Q170 100 168 126 Q166 146 144 152 Q156 136 154 122 Q152 104 138 92 Z" fill="#3b2a1f"/>
+  <path d="M82 138 Q88 126 100 130 Q94 134 93 140 Q100 138 106 144 Q94 148 82 138 Z" fill="#3b2a1f"/>
+  <path d="M176 92 L179 100 L187 101 L181 106 L183 114 L176 109 L169 114 L171 106 L165 101 L173 100 Z" fill="#3b2a1f"/>
+  <!-- The stage lamp on its stand -->
+  <path d="M116 170 L108 160" fill="none" stroke="#f7b32b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 166 L128 156" fill="none" stroke="#f7b32b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M140 170 L148 160" fill="none" stroke="#f7b32b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="184" r="18" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="128" cy="184" r="9" fill="#ffd166" stroke="#3b2a1f" stroke-width="4"/>
+  <rect x="122" y="200" width="12" height="14" rx="6" fill="#8f887c" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="98" y="210" width="60" height="14" rx="7" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6"/>
+</svg>

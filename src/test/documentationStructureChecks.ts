@@ -4,16 +4,16 @@
  * It is a pure function over already-read Markdown plus an existence predicate,
  * so the real-tree audit and the synthetic violation fixtures run the same
  * rules: platform artifact presence, platform-doc purity, unique BR/feature/TC
- * definitions, game-scoped ownership, link resolution, moved-ID traceability,
- * `.specs/` purity, and the `CLAUDE.md` scope rule.
+ * definitions, game-scoped ownership, moved-ID and trace-matrix linkage, link
+ * resolution, `.specs/` purity, and the `CLAUDE.md` scope rule.
  */
 
 import { posix } from 'node:path';
 
 import {
+  DOCUMENTED_GAME_SLUGS,
   GAME_DOC_ARTIFACTS,
   GAME_PLAY_HEADING,
-  LAUNCH_GAME_SLUGS,
   MISPLACED_PLATFORM_ID,
   PLATFORM_DOC_ARTIFACTS,
   PLATFORM_DOC_DIRECTORY,
@@ -22,13 +22,14 @@ import {
   type DocumentationViolation,
 } from './documentationBoundaryChecks';
 import { findDefinitionViolations } from './documentationDefinitionChecks';
+import { findTraceLinkageViolations } from './documentationTraceChecks';
 import type { RepoTextFile } from './repoFile';
 
 export type {
   DocumentationViolation,
   DocumentationViolationCode,
 } from './documentationBoundaryChecks';
-export { LAUNCH_GAME_SLUGS, PLATFORM_DOC_DIRECTORY } from './documentationBoundaryChecks';
+export { DOCUMENTED_GAME_SLUGS, PLATFORM_DOC_DIRECTORY } from './documentationBoundaryChecks';
 export { MOVED_TEST_IDS } from './documentationDefinitionChecks';
 
 const CLAUDE_FILE = 'CLAUDE.md';
@@ -57,9 +58,9 @@ const platformArtifactViolations = (byPath: ReadonlyMap<string, string>): Docume
       ),
   );
 
-/** Missing files in either launch game's four-artifact set. */
+/** Missing files in each documented game's four-artifact set. */
 const gameArtifactViolations = (byPath: ReadonlyMap<string, string>): DocumentationViolation[] =>
-  LAUNCH_GAME_SLUGS.flatMap((slug) =>
+  DOCUMENTED_GAME_SLUGS.flatMap((slug) =>
     GAME_DOC_ARTIFACTS.filter((artifact) => !byPath.has(`docs/game/${slug}/${artifact}`)).map(
       (artifact) =>
         documentationViolation(
@@ -150,6 +151,7 @@ export const checkDocumentationStructure = ({
     ...gameArtifactViolations(byPath),
     ...platformPurityViolations(byPath),
     ...findDefinitionViolations(files, byPath),
+    ...findTraceLinkageViolations(files),
     ...linkViolations(files, fileExists),
     ...specsPurityViolations(files),
     ...claudeScopeViolations(byPath),

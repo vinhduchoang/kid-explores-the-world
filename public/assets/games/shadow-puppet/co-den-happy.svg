@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" width="256" height="320">
+  <!-- Cô Đèn, happy pose: the same portrait with a joyful face -->
+  <path d="M28 320 Q34 252 88 238 L168 238 Q222 252 228 320 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="112" y="196" width="32" height="44" rx="12" fill="#f6c89f" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="100" y="222" width="56" height="26" rx="12" fill="#1e7a70" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="66" cy="140" r="12" fill="#f6c89f" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="190" cy="140" r="12" fill="#f6c89f" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="128" cy="54" r="22" fill="#3b2a1f"/>
+  <path d="M112 46 L146 58" fill="none" stroke="#f7b32b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="112" cy="46" r="4" fill="#f7b32b"/>
+  <circle cx="128" cy="132" r="64" fill="#f6c89f" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M64 132 Q60 68 128 62 Q196 68 192 132 Q176 92 128 88 Q80 92 64 132 Z" fill="#3b2a1f"/>
+  <path d="M64 132 Q60 158 72 180 Q66 152 70 130 Z" fill="#3b2a1f"/>
+  <path d="M192 132 Q196 158 184 180 Q190 152 186 130 Z" fill="#3b2a1f"/>
+  <path d="M92 112 Q102 106 112 112" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M144 112 Q154 106 164 112" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M92 132 Q102 120 112 132" fill="none" stroke="#3b2a1f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M144 132 Q154 120 164 132" fill="none" stroke="#3b2a1f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="84" cy="152" r="10" fill="#f2a488" opacity="0.8"/>
+  <circle cx="172" cy="152" r="10" fill="#f2a488" opacity="0.8"/>
+  <path d="M108 166 Q128 190 148 166 Q140 182 128 182 Q116 182 108 166 Z" fill="#3b2a1f"/>
+  <path d="M198 74 L201 82 L209 85 L201 88 L198 96 L195 88 L187 85 L195 82 Z" fill="#f7b32b"/>
+  <rect x="120" y="250" width="16" height="6" rx="3" fill="#f7b32b" stroke="#3b2a1f" stroke-width="3"/>
+  <rect x="118" y="256" width="20" height="22" rx="8" fill="#f2704d" stroke="#3b2a1f" stroke-width="3"/>
+  <rect x="125" y="278" width="6" height="8" rx="3" fill="#f7b32b" stroke="#3b2a1f" stroke-width="3"/>
+</svg>

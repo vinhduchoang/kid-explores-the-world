@@ -18,3 +18,4 @@ playwright-report/
 
 # JetBrains project metadata
 .idea/
+.specs/scratchpad/

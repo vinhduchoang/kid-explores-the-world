@@ -40,6 +40,24 @@ export const renderSurfaceSize = (baseWidth: number, baseHeight: number): Surfac
  */
 export const artScale = (designScale: number): number => designScale / SURFACE_RENDER_SCALE;
 
+/** A custom hit rectangle in Phaser's normalised frame space. */
+export type FrameHitRect = { x: number; y: number; width: number; height: number };
+
+/**
+ * A custom hit rectangle matching an object's drawn frame.
+ *
+ * Phaser adds the object's displayOrigin to the pointer before calling a
+ * custom hit-area callback, so hit space runs from the frame's top-left
+ * (0, 0). A rectangle centred at (-width/2, -height/2) covers only the
+ * object's top-left quadrant; touch points then miss the visual.
+ */
+export const frameHitRect = (width: number, height: number): FrameHitRect => ({
+  x: 0,
+  y: 0,
+  width,
+  height,
+});
+
 /**
  * Converts a design-space camera shake intensity. Phaser's shake offset grows
  * with camera width and zoom, so the 2x surface needs half the design value.

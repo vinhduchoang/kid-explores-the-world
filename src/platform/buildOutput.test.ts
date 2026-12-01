@@ -1,18 +1,24 @@
 // @vitest-environment node
 
-import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { build } from 'vite';
 
+import {
+  buildAuditOutput,
+  listAuditFiles,
+  readAuditFile,
+  readViteManifest,
+  removeAuditOutput,
+  AUDIT_DIR,
+} from '../test/buildAuditOutput';
 import {
   ENTRY_MANIFEST_KEY,
   findFixtureReferences,
   findPrecacheUrls,
   gameEntryKeys,
   staticImportClosure,
-  type ViteManifest,
 } from '../test/buildOutputChecks';
 import { DEPLOYMENT_ORIGIN_PATTERN, isRootOriginPath } from '../test/deploymentChecks';
 import { pwaOptions } from './pwa/pwaOptions';
@@ -20,40 +26,16 @@ import { pwaOptions } from './pwa/pwaOptions';
 /**
  * Production build-output audit (CK-32, CK-50, CK-52; design §12, §14.4).
  *
- * Builds a private `dist-audit/` through Vite's JS API instead of reading the
- * shared `dist/`: CI runs `npm test` before `npm run build`, and the preview and
- * E2E servers may hold `dist/`. The manifest is emitted for this audit only, so
- * the production config still ships exactly the CI artifact.
+ * `buildAuditOutput` builds the private `dist-audit/` and reads its emitted
+ * manifest and Workbox service worker; this file asserts the shipped artifact.
  */
 
 const repoRoot = process.cwd();
-const auditDir = join(repoRoot, 'dist-audit');
 
 /** Vite appends an 8-character content hash before the JS/CSS extension. */
 const CONTENT_HASHED_ASSET = /-[A-Za-z0-9_-]{8}\.(?:js|css)$/;
 const TEXT_OUTPUT = /\.(?:html|js|css|json|webmanifest|svg|txt)$/;
 const MANIFEST_FILENAME = pwaOptions.manifestFilename ?? 'manifest.webmanifest';
-
-/** Reads one audit-output-relative file as UTF-8. */
-const readAuditFile = (relativePath: string): string =>
-  readFileSync(join(auditDir, relativePath), 'utf8');
-
-/** Reads the emitted Vite module manifest. */
-const readViteManifest = (): ViteManifest =>
-  JSON.parse(readAuditFile('.vite/manifest.json')) as ViteManifest;
-
-/** Lists files under the audit output (or a subdirectory) with POSIX separators. */
-const listAuditFiles = (relativeDirectory = ''): string[] => {
-  const absoluteDirectory =
-    relativeDirectory === '' ? auditDir : join(auditDir, relativeDirectory);
-  if (!existsSync(absoluteDirectory)) return [];
-
-  return readdirSync(absoluteDirectory, { withFileTypes: true }).flatMap((entry) => {
-    const relativePath =
-      relativeDirectory === '' ? entry.name : `${relativeDirectory}/${entry.name}`;
-    return entry.isDirectory() ? listAuditFiles(relativePath) : [relativePath];
-  });
-};
 
 type WebAppManifest = {
   start_url?: string;
@@ -61,41 +43,15 @@ type WebAppManifest = {
   icons?: { src?: string }[];
 };
 
-beforeAll(async () => {
-  rmSync(auditDir, { recursive: true, force: true });
-  // Vitest runs with NODE_ENV=test; Workbox's generateSW then emits its raw
-  // runtime without the injected precache manifest. Reproduce the production
-  // environment for the build so the worker under audit is the shipped one.
-  const previousNodeEnv = process.env.NODE_ENV;
-  process.env.NODE_ENV = 'production';
-  try {
-    await build({
-      root: repoRoot,
-      configFile: join(repoRoot, 'vite.config.ts'),
-      mode: 'production',
-      logLevel: 'warn',
-      // `manifest` is audit-only input; the production build does not ship it.
-      build: { outDir: 'dist-audit', emptyOutDir: true, manifest: true },
-    });
-  } finally {
-    if (previousNodeEnv === undefined) {
-      delete process.env.NODE_ENV;
-    } else {
-      process.env.NODE_ENV = previousNodeEnv;
-    }
-  }
-}, 240_000);
+beforeAll(buildAuditOutput, 240_000);
 
-afterAll(() => {
-  // Keep the private audit directory out of the repository and CI workspace.
-  rmSync(auditDir, { recursive: true, force: true });
-});
+afterAll(removeAuditOutput);
 
 describe('production build output', () => {
   it('copies the committed _headers policy into the output directory', () => {
     const committed = readFileSync(join(repoRoot, 'public/_headers'), 'utf8');
 
-    expect(existsSync(join(auditDir, '_headers'))).toBe(true);
+    expect(existsSync(join(AUDIT_DIR, '_headers'))).toBe(true);
     expect(readAuditFile('_headers')).toBe(committed);
   });
 
@@ -109,7 +65,7 @@ describe('production build output', () => {
   });
 
   it('emits the web app manifest with the configured filename and root start URL', () => {
-    expect(existsSync(join(auditDir, MANIFEST_FILENAME))).toBe(true);
+    expect(existsSync(join(AUDIT_DIR, MANIFEST_FILENAME))).toBe(true);
     const manifest = JSON.parse(readAuditFile(MANIFEST_FILENAME)) as WebAppManifest;
 
     expect(manifest.start_url).toBe('/');
@@ -150,17 +106,21 @@ describe('production build output', () => {
 });
 
 describe('lazy game chunks, fixtures, and precache', () => {
-  it('emits one lazy chunk per launch game and keeps both out of the eager graph', () => {
+  it('emits one lazy chunk per discovered game and keeps them out of the eager graph', () => {
     const manifest = readViteManifest();
     const entry = manifest[ENTRY_MANIFEST_KEY];
     const gameKeys = gameEntryKeys(manifest);
     const eagerGraph = staticImportClosure(manifest, ENTRY_MANIFEST_KEY);
 
     expect(gameKeys).toEqual(
-      expect.arrayContaining(['src/games/teach-cog/index.ts', 'src/games/volcano/index.ts']),
+      expect.arrayContaining([
+        'src/games/teach-cog/index.ts',
+        'src/games/shadow-puppet/index.ts',
+        'src/games/volcano/index.ts',
+      ]),
     );
     expect(entry.dynamicImports).toEqual(expect.arrayContaining(gameKeys));
-    expect(new Set(gameKeys.map((key) => manifest[key].file)).size).toBe(2);
+    expect(new Set(gameKeys.map((key) => manifest[key].file)).size).toBe(3);
     expect(eagerGraph.filter((key) => key.startsWith('src/games/'))).toEqual([]);
   });
 
@@ -181,7 +141,7 @@ describe('lazy game chunks, fixtures, and precache', () => {
     expect(bridgeFiles).toEqual([]);
   });
 
-  it('precaches both game chunks, the shell entry chunk, and the entry document', () => {
+  it('precaches every game chunk, the shell entry chunk, and the entry document', () => {
     const manifest = readViteManifest();
     const precacheUrls = findPrecacheUrls(readAuditFile('sw.js'));
 

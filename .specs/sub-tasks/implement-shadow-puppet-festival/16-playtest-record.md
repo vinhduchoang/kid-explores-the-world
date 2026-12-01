@@ -29,22 +29,65 @@ This step is partly owner/human-run: the agent prepares the script, runs what it
 
 #### Success Criteria
 
-- [ ] The playtest script was executed per the task (both sessions) — or, if the owner could not run it in this window, the record states exactly what ran, what is blocked, and the pending owner steps (HR-19 never faked)
-- [ ] Every success signal has an observed value or an explicit "not recorded / pending" mark; a 4/5 or the iterate/revise path is documented as the decision with the weak area named
-- [ ] The front-on fallback was applied (with its tests re-run: `npm test` + the kid spec) OR the deviation was recorded with rationale (D6)
-- [ ] Star/save semantics verified in the record: parent reset clears stars only (save + badge remain) and the platform JSON backup excludes game state — both already documented (steps 04/13) and now confirmed against the built app
-- [ ] The owner sign-off request is on record with the exact provenance entries needing review
-- [ ] After any fallback code change: `npm run lint`, `npm test` green again
+- [X] The playtest script was executed per the task (both sessions) — or, if the owner could not run it in this window, the record states exactly what ran, what is blocked, and the pending owner steps (HR-19 never faked)
+  - Owner-unavailable branch: no session ran (no record exists in the repository or this session); the design doc states NOT RUN, what is blocked (owner/child availability), and the exact pending owner steps and observation fields.
+- [X] Every success signal has an observed value or an explicit "not recorded / pending" mark; a 4/5 or the iterate/revise path is documented as the decision with the weak area named
+  - All five signals carry "Not recorded — pending"; the decision is recorded as pending because no score exists. No score, weak area, timing, quote, or decision was fabricated.
+- [X] The front-on fallback was applied (with its tests re-run: `npm test` + the kid spec) OR the deviation was recorded with rationale (D6)
+  - Deviation recorded: not triggered — D6 makes the front-on view the playtest fallback, and no Session 1 evidence exists. No product code changed.
+- [X] Star/save semantics verified in the record: parent reset clears stars only (save + badge remain) and the platform JSON backup excludes game state — both already documented (steps 04/13) and now confirmed against the built app
+  - Confirmed against the built app's real code paths and automated checks (not a manual device run); the manual TC-SHADOW-53 observation remains pending with the playtest.
+- [X] The owner sign-off request is on record with the exact provenance entries needing review
+  - Filed in this step's report and listed under Implementation Notes below; the provenance `signOff` record is unchanged.
+- [X] After any fallback code change: `npm run lint`, `npm test` green again
+  - N/A: no fallback code change. The docs-only edit was re-verified anyway — `npm run lint` clean and `npm test` 154 files / 1423 tests passed.
 
 #### Subtasks
 
-- [ ] Assemble the playtest kit (verified build from step 15, script, paper record sheet)
+- [X] Assemble the playtest kit (verified build from step 15, script, paper record sheet)
+  - Kit recorded in the design doc: the green full-gate build, the session script, and the printable observation/record template.
 - [ ] Run/coordinate Session 1 and record the signals
+  - PENDING OWNER ACTION — no child session has occurred; no value recorded.
 - [ ] Run/coordinate Session 2 (real lamp + screen + toy) and record the transfer observation
+  - PENDING OWNER ACTION — no child session has occurred; no value recorded.
 - [ ] Score the 4/5 gate and write the decision into the design doc's playtest section
-- [ ] If the split view failed: implement the front-on fallback (game-local) + re-run tests; else record the deviation note
-- [ ] Verify and note the parent-reset and backup-exclusion behaviors against the built app
-- [ ] File the owner sign-off request and surface the request in the step report
+  - PENDING OWNER ACTION — cannot score without observed session values; the decision rules are in place and the decision is marked pending.
+- [X] If the split view failed: implement the front-on fallback (game-local) + re-run tests; else record the deviation note
+  - Deviation note recorded (not triggered); no fallback code applied.
+- [X] Verify and note the parent-reset and backup-exclusion behaviors against the built app
+  - Verified via the real profile-store/backup code paths and their tests; manual device observation stays pending.
+- [X] File the owner sign-off request and surface the request in the step report
+  - Request filed with the exact 20 entries in the implementation notes below and in the hand-back report.
+
+#### Implementation Notes
+
+- **Playtest state: NOT RUN — pending owner/child availability.** No session record exists in the repository or in this step's session context, so no value was transcribed and nothing was fabricated. `docs/game/shadow-puppet/design.md` §Playtest record now records: the NOT RUN status (2026-12-01), the prepared kit, the Session 1 and Session 2 observation templates (time to first action, help events, mission times, word cards skipped, affect, replay request, retell; and the real-world toy placement + size-change observation), all five success signals marked "Not recorded — pending", the decision table with the decision itself pending, and the front-on fallback deviation record.
+- **What the owner must do to close HR-19:** run Session 1 (tablet landscape, sound on, Vietnamese voice installed, offline; observer does not point) and Session 2 (next day; real lamp/phone flashlight, paper screen or wall, toy), then fill the observed columns and write the score, decision, and weak area in the playtest record. The record stays pending until then; paper notes only, no analytics.
+- **Front-on fallback: not applied.** D6 makes the front-on view the playtest fallback, and no Session 1 evidence exists, so applying it would be unjustified. The deviation is recorded in the design doc; no product code, test, or contract changed. The fallback re-verification rule (`npm run lint`, `npm test`, kid spec) is therefore not triggered.
+- **Star/save semantics confirmed against the built app (not a manual device run):** `resetStars` writes only the `profile:*` `stars` key (`src/platform/storage/profileMutations.ts:153-158`), leaving the `game:shadow-puppet:story` save and the badge intact; the backup document carries settings and profile only (`src/platform/storage/backup.ts:32-41`) and `backup.test.ts` asserts the export contains no `game:` state. Pinned by `profileStore.test.ts` (IndexedDB-backed store), `backup.test.ts`, and `docsReflection.test.ts`. The manual TC-SHADOW-53 parent-reset observation remains pending with the playtest.
+- **Observed verification runs (2026-12-01):** `npx vitest run src/games/shadow-puppet/docsReflection.test.ts src/platform/storage/backup.test.ts src/platform/storage/profileStore.test.ts src/platform/content/assetProvenance.test.ts` → 4 files / 45 tests passed; documentation audits (`documentationStructure`, `documentationTraceLinkage`, `releaseReadiness`, plus `docsReflection`) → 39 tests passed; `npm run lint` → clean; `npm test` → 154 files / 1423 tests passed. The E2E suite was not re-run because this step changed documentation only.
+- **Scope:** only `docs/game/shadow-puppet/design.md` (playtest record) and this sub-task file changed. No product code, no tests, no other docs. The recorded `motionPreference`/viewport deviation copies were not touched (accepted debt under D3/R15).
+- **Owner sign-off request (HR-15) — filed via the step report; the `signOff` record is unchanged.** The owner must review the 20 new in-house entries in `assets-src/provenance.json` and record a new `signOff` (the current record is `{"reviewedBy":"Science Pups owner","reviewedAt":"2026-11-29","releaseVersion":"0.2.0"}`, which predates these assets). All 20 are `origin: in-house`, `license: LicenseRef-Project-Authored`, author "Science Pups project"; the provenance test passes. Only the owner grants sign-off. Exact entries:
+  - `public/assets/games/shadow-puppet/badge-shadow-maker.svg`
+  - `public/assets/games/shadow-puppet/bell.svg`
+  - `public/assets/games/shadow-puppet/co-den-happy.svg`
+  - `public/assets/games/shadow-puppet/co-den-worried.svg`
+  - `public/assets/games/shadow-puppet/icon.svg`
+  - `public/assets/games/shadow-puppet/lamp.svg`
+  - `public/assets/games/shadow-puppet/lantern.svg`
+  - `public/assets/games/shadow-puppet/puppet-bird.svg`
+  - `public/assets/games/shadow-puppet/puppet-moon.svg`
+  - `public/assets/games/shadow-puppet/puppet-rabbit.svg`
+  - `public/assets/games/shadow-puppet/puppet-rack.svg`
+  - `public/assets/games/shadow-puppet/screen-face.svg`
+  - `public/assets/games/shadow-puppet/screen-side.svg`
+  - `public/assets/games/shadow-puppet/stage-backdrop.svg`
+  - `public/assets/words/block.svg`
+  - `public/assets/words/light.svg`
+  - `public/assets/words/puppet.svg`
+  - `public/assets/words/screen.svg`
+  - `public/assets/words/shadow.svg`
+  - `public/assets/words/stage.svg`
 
 #### Blockers & Risks
 

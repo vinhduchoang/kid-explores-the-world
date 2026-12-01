@@ -26,20 +26,28 @@ const FRAME_PACING: Record<DragFramePacing, { betweenMoves: number; afterRelease
   'game-loop': { betweenMoves: 1, afterRelease: 2 },
 };
 
+/** Optional press point and pacing for one mouse drag. */
+export type DragWithMouseOptions = {
+  framePacing?: DragFramePacing;
+  /** Press this viewport point instead of the rect centre (hit-area regressions). */
+  startPoint?: { x: number; y: number };
+};
+
 /**
  * Drags the pointer from one viewport rect's centre to another's.
  *
  * The caller picks the pacing because only it knows whether the scene reads
  * pointer moves on its own game loop; the press, stepped path, and release are
- * always identical.
+ * always identical. A caller may override the press point to press inside an
+ * object without using its centre.
  */
 export const dragWithMouse = async (
   page: Page,
   from: TargetRect,
   to: TargetRect,
-  { framePacing = 'immediate' }: { framePacing?: DragFramePacing } = {},
+  { framePacing = 'immediate', startPoint }: DragWithMouseOptions = {},
 ): Promise<void> => {
-  const start = centreOf(from);
+  const start = startPoint ?? centreOf(from);
   const pacing = FRAME_PACING[framePacing];
 
   await page.mouse.move(start.x, start.y);

@@ -24,19 +24,28 @@
 
 #### Success Criteria
 
-- [ ] contentLint validates the new manifest + `GameContent` with zero issues; the six-to-eight band and >10 distinct-word union include shadow-puppet's six
-- [ ] wordGardenCoverage passes with the third manifest integrated and wording updated
-- [ ] The new discovery integration test passes — the catalogue facts hold against the real folder: id equals the folder name, a matching loader, resolvable target words, schema-valid manifest (HR-1 integration case)
-- [ ] No stale "both/two games" wording remains anywhere in `src/**` where the third game now counts (CK-17 half applied to src)
-- [ ] `npm run lint`, `npm run typecheck`, and full `npm test` pass
+- [X] contentLint validates the new manifest + `GameContent` with zero issues; the six-to-eight band and >10 distinct-word union include shadow-puppet's six
+- [X] wordGardenCoverage passes with the third manifest integrated and wording updated
+- [X] The new discovery integration test passes — the catalogue facts hold against the real folder: id equals the folder name, a matching loader, resolvable target words, schema-valid manifest (HR-1 integration case)
+- [X] No stale "both/two games" wording remains anywhere in `src/**` where the third game now counts (CK-17 half applied to src)
+- [X] `npm run lint`, `npm run typecheck`, and full `npm test` pass
 
 #### Subtasks
 
-- [ ] Update `src/platform/contentLint.integration.test.ts` (manifest + content + wording)
-- [ ] Update `src/platform/content/wordGardenCoverage.test.ts` (manifest + wording)
-- [ ] Create `src/games/shadow-puppet/discovery.integration.test.ts` (real manifest + loader + schema; the HR-1 integration case)
-- [ ] Grep-sweep `src/` for stale two-game wording; fix within `src/**`; note any e2e/docs findings for steps 13/14
-- [ ] Run the full `npm test`, plus `npm run typecheck` and `npm run lint`
+- [X] Update `src/platform/contentLint.integration.test.ts` (manifest + content + wording)
+- [X] Update `src/platform/content/wordGardenCoverage.test.ts` (manifest + wording)
+- [X] Create `src/games/shadow-puppet/discovery.integration.test.ts` (real manifest + loader + schema; the HR-1 integration case)
+- [X] Grep-sweep `src/` for stale two-game wording; fix within `src/**`; note any e2e/docs findings for steps 13/14
+- [X] Run the full `npm test`, plus `npm run typecheck` and `npm run lint`
+
+#### Implementation Notes
+
+- `manifestSchema.ts` exposes `parseManifest` (the `safeParse` wrapper) rather than the raw Zod schema; the discovery test uses that public registry seam, so the strict schema is still exercised end-to-end.
+- The real loader imports Phaser, whose module evaluation probes a 2D canvas jsdom cannot provide. The integration test mocks only the `phaser` module surface used at import time (`Scene` base class, `Geom.Rectangle`) and still loads the real game module and its real `mount`/`unmount` exports.
+- The sweep also added `shadow-puppet`'s manifest and three content files to `FRANCHISE_SCAN_SOURCES` (a hardcoded two-game scan surface) and made the parent offline FAQ game-count-agnostic ("every game", both languages). Remaining "both/two games" occurrences are still-true scoped statements: the historical policy-extraction note in `phaserSurface.ts`, synthetic two-game fixtures (`GamesTab`, `syntheticCatalogue`, `HubStationLayout`), the v1 release smoke item, generic "a word shared by two games" docs, and the recorded `motionPreference.ts` deviation (D3/R15, left untouched).
+- Outside `src/**`, the read-only grep found: `e2e/kid/hub.spec.ts:155` and `e2e/operations/offline.spec.ts:31` use "both games" while iterating `LAUNCH_GAME_IDS` (still true for those v1-pair flows; step 14 owns that tree), and v1-pair doc statements (platform design §14.6 post-deploy smoke, teach-cog design "two launch games yield 12", game-ideas historical note) that remain accurate and belong to step 13. Neither tree was edited.
+- Verification: `npm run lint` clean, `npm run typecheck` clean, `npm test` 154 files / 1423 tests green, and `npm run build` emits the three lazy game chunks (volcano, teach-cog, shadow-puppet).
+- **Review iteration 1 fix (file-size cap):** `assetProvenance.test.ts` was 205 lines (over the 200-line cap). It is now split by concern: schema + set integrity stay in `assetProvenance.test.ts` (123 lines); originality + deployment exclusions moved to `src/platform/content/assetProvenanceOriginality.test.ts` (90 lines); the shared committed-manifest/shipped-bytes state lives once in `src/test/assetProvenanceContext.ts` (44 lines). All 24 test titles (verbose-reporter diff) and all 48 `expect(` assertions are preserved; the provenance, franchise, and remote-reference assertions are unchanged. `src/test/playwrightLanes.test.ts` also gained the two matcher names the parallel e2e track added to `playwright.config.ts` (`shadowPuppetSafety.spec.ts`, `shadowPuppetUsability.spec.ts`) so the lane pin stays exact; the `shadowPuppet.spec.ts` entry in that list came from the e2e track's uncommitted change. Verification after the split: `npm run typecheck` clean, `npm run lint` clean, `npm test` 155 files / 1423 tests green.
 
 #### Blockers & Risks
 

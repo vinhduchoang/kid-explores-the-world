@@ -1,6 +1,6 @@
 # Science Pups
 
-Web/PWA clubhouse game for a 4-year-old, built as an extensible, offline-first mini-game platform. One clubhouse, two launch games (Volcano Lab and Teach Cog), original characters and art, local-only progress, and parent-confirmed updates.
+Web/PWA clubhouse game for a 4-year-old, built as an extensible, offline-first mini-game platform. One clubhouse, two launch games (Volcano Lab and Teach Cog), original characters and art, local-only progress, and parent-confirmed updates. Beyond the launch pair, the post-v1 [Shadow Puppet Festival](docs/game/shadow-puppet/design.md) Story Adventure prototype proves the story format; it is playtest-gated.
 
 Product design and delivery rules live in [`docs/features/science-pups-platform/design.md`](docs/features/science-pups-platform/design.md). Repository conventions live in [`CLAUDE.md`](CLAUDE.md).
 
@@ -44,7 +44,7 @@ npm run preview
 Open `http://localhost:4173`.
 
 1. Load the app once, then reload so the service worker controls the page.
-2. In DevTools, set the network to offline and reload. The clubhouse and both games must load.
+2. In DevTools, set the network to offline and reload. The clubhouse and the enabled games must load.
 3. To exercise an update, publish a second build to the same preview origin. The parent area should offer the update; confirm it and verify the reload and the new build stamp.
 
 The dev server is not a valid offline or update test because it does not serve the production service worker.
@@ -110,7 +110,7 @@ Every release follows this order. Each step is a gate: do not start the next one
 
 - The production URL loads over HTTPS and the clubhouse opens.
 - The service worker is active with scope `/`.
-- With the browser offline, a reload still opens the clubhouse and both games.
+- With the browser offline, a reload still opens the clubhouse and the enabled games.
 - The app is installable and `/manifest.webmanifest` is served as `application/manifest+json`.
 - The 3-second gear hold plus the PIN gate opens the parent area; a failed attempt leaves the child in the clubhouse.
 - Both games open from the hub and are playable.
@@ -165,6 +165,7 @@ Games:
 
 - [Volcano Lab](docs/game/volcano/design.md)
 - [Teach Cog](docs/game/teach-cog/design.md)
+- [Shadow Puppet Festival](docs/game/shadow-puppet/design.md) — post-v1 Story Adventure prototype (playtest-gated)
 
 Game ideas:
 

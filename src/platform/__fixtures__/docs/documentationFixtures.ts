@@ -9,6 +9,7 @@
 
 import { PLATFORM_DOC_DIRECTORY } from '../../../test/documentationBoundaryChecks';
 import type { RepoTextFile } from '../../../test/repoFile';
+import { buildGameDocumentation } from './gameDocumentationFixtures';
 
 const PLATFORM_DIRECTORY = PLATFORM_DOC_DIRECTORY;
 
@@ -47,7 +48,7 @@ const platformDocuments = (): RepoTextFile[] => [
     path: `${PLATFORM_DIRECTORY}/test-cases.md`,
     text: [
       '# Science Pups — Test Cases',
-      'Game cases: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md).',
+      'Game cases: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md), [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md).',
       '| ID | Area | Expected |',
       '|----|------|----------|',
       '| TC-EXT-01 | Registry | A valid folder is discovered |',
@@ -59,41 +60,6 @@ const platformDocuments = (): RepoTextFile[] => [
       '# Science Pups — Asset Provenance',
       '- [Design](design.md)',
       '- [Business rules](business-rules.md)',
-    ].join('\n'),
-  },
-];
-
-/** One game document set, parameterised by its slug, IDs, and rules prefix. */
-const gameDocuments = (slug: string, title: string, rulePrefix: string, testIds: string[]): RepoTextFile[] => [
-  {
-    path: `docs/game/${slug}/design.md`,
-    text: [
-      `# ${title} — Game Design`,
-      '## Stage flow',
-      '1. The game stages its own play here.',
-      `- [Platform design](../../features/science-pups-platform/design.md)`,
-    ].join('\n'),
-  },
-  {
-    path: `docs/game/${slug}/business-rules.md`,
-    text: [
-      `# ${title} — Business Rules`,
-      `- **${rulePrefix}-1 — Rule one.** Game rule text.`,
-      `- **${rulePrefix}-2 — Rule two.** Game rule text.`,
-    ].join('\n'),
-  },
-  {
-    path: `docs/game/${slug}/use-cases.md`,
-    text: [`# ${title} — Use Cases (Gherkin)`, `Feature: ${title}`].join('\n'),
-  },
-  {
-    path: `docs/game/${slug}/test-cases.md`,
-    text: [
-      `# ${title} — Test Cases`,
-      `- [Platform test cases](../../features/science-pups-platform/test-cases.md)`,
-      '| ID | Area | Expected |',
-      '|----|------|----------|',
-      ...testIds.map((id) => `| ${id} | Game | The game completes |`),
     ].join('\n'),
   },
 ];
@@ -129,8 +95,7 @@ const repositoryDocuments = (): RepoTextFile[] => [
 /** A complete valid map: every artifact, ID, and link the checker requires. */
 export const buildValidDocumentation = (): RepoTextFile[] => [
   ...platformDocuments(),
-  ...gameDocuments('volcano', 'Volcano Lab', 'BR-VOL', ['TC-GAM-01', 'TC-MAN-03']),
-  ...gameDocuments('teach-cog', 'Teach Cog', 'BR-COG', ['TC-GAM-02']),
+  ...buildGameDocumentation(),
   ...repositoryDocuments(),
 ];
 

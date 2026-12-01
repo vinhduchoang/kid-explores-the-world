@@ -9,7 +9,7 @@
 
 import { posix } from 'node:path';
 
-/** Every launch game must own all four artifacts in its documentation folder. */
+/** Every documented game must own all four artifacts in its documentation folder. */
 export const GAME_DOC_ARTIFACTS = [
   'design.md',
   'business-rules.md',
@@ -23,8 +23,12 @@ export const PLATFORM_DOC_ARTIFACTS = [...GAME_DOC_ARTIFACTS, 'asset-provenance.
 /** The platform documentation folder, the only home for platform-only docs. */
 export const PLATFORM_DOC_DIRECTORY = 'docs/features/science-pups-platform';
 
-/** The launch game slugs, each owning a `docs/game/<slug>/` folder. */
-export const LAUNCH_GAME_SLUGS = ['volcano', 'teach-cog'] as const;
+/**
+ * The documented game slugs, each owning a `docs/game/<slug>/` folder.
+ * `shadow-puppet` is the post-v1 Story Adventure prototype; it is documented
+ * and audited even though it is not part of the v1 launch pair.
+ */
+export const DOCUMENTED_GAME_SLUGS = ['volcano', 'teach-cog', 'shadow-puppet'] as const;
 
 /** Stable codes the documentation-structure checker reports. */
 export type DocumentationViolationCode =
@@ -37,6 +41,7 @@ export type DocumentationViolationCode =
   | 'broken-link'
   | 'missing-moved-id'
   | 'missing-traceability-link'
+  | 'orphaned-test-case'
   | 'product-doc-in-specs'
   | 'missing-scope-rule';
 
@@ -74,14 +79,17 @@ export const brokenRelativeLinks = (
   );
 
 /** Game-scoped rule and test IDs that must only be defined in a game folder. */
-export const GAME_SCOPED_ID = /\b(?:BR-VOL-\d+|BR-COG-\d+|TC-GAM-\d+|TC-MAN-\d+)\b/;
+export const GAME_SCOPED_ID =
+  /\b(?:BR-VOL-\d+|BR-COG-\d+|BR-SHADOW-\d+|TC-GAM-\d+|TC-MAN-\d+|TC-SHADOW-\d+)\b/;
 
 /**
  * Moved or game-owned IDs that may never appear in the platform documents.
  * Only `TC-MAN-03` moved; `TC-MAN-01`, `TC-MAN-02`, and `TC-MAN-04` stay in the
- * platform inventory.
+ * platform inventory. The game-owned `BR-SHADOW-*` rules belong only to
+ * `docs/game/shadow-puppet/`.
  */
-export const MISPLACED_PLATFORM_ID = /\b(?:BR-VOL-\d+|BR-COG-\d+|TC-GAM-\d+|TC-MAN-03)\b/;
+export const MISPLACED_PLATFORM_ID =
+  /\b(?:BR-VOL-\d+|BR-COG-\d+|BR-SHADOW-\d+|TC-GAM-\d+|TC-MAN-03)\b/;
 
 /** A rule, use-case, or test ID used as a definition (table row, list item, heading). */
 const DEFINED_PLATFORM_ID = /^(?:#{1,6}\s+|\|\s*|[-*]\s*)(?:BR-\d+|UC-[A-Z0-9-]+|TC-[A-Z0-9-]+)\b/im;

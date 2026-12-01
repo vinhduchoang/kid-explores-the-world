@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140">
+  <!-- Mr. Moon puppet: a crescent silhouette with a sleepy face on a rod -->
+  <rect x="74" y="118" width="8" height="22" rx="4" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M78 14 C118 20 134 58 122 96 C114 120 96 130 78 130 C90 112 92 84 88 60 C86 38 82 24 78 14 Z" fill="#ffd166" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M100 68 Q106 62 112 68" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M102 88 Q110 94 118 88" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="118" cy="78" r="5" fill="#f7b32b"/>
+</svg>

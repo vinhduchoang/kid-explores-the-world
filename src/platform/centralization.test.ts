@@ -45,6 +45,7 @@ describe('one owner per shared concern', () => {
     ]);
     expect(findWordRecordOwners(sourceFiles)).toEqual([
       'src/platform/content/lexicon/ai.ts',
+      'src/platform/content/lexicon/light.ts',
       'src/platform/content/lexicon/science.ts',
     ]);
   });
@@ -77,7 +78,11 @@ describe('one owner per shared concern', () => {
 
 describe('games reuse the shared word bank', () => {
   it('declares target IDs through the manifest and no word records of its own', () => {
-    for (const path of ['src/games/volcano/manifest.ts', 'src/games/teach-cog/manifest.ts']) {
+    for (const path of [
+      'src/games/volcano/manifest.ts',
+      'src/games/teach-cog/manifest.ts',
+      'src/games/shadow-puppet/manifest.ts',
+    ]) {
       expect(readRepoFile(path)).toContain('targetWordIds');
     }
     expect(findWordRecordOwners(sourceFiles).filter((path) => path.startsWith('src/games/'))).toEqual(

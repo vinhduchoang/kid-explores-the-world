@@ -13,8 +13,10 @@ import {
   waitForBridge,
 } from '../fixtures';
 import { LAUNCH_GAME_IDS } from '../support/kidFlow';
+import { mouseTap } from '../support/kidInput';
 import { hubStationRects } from '../support/kidTouchTargets';
-import { returnHome, stationIds } from '../support/navigation';
+import { hubStationViewportRects, returnHome, stationIds } from '../support/navigation';
+import { pointInRect } from '../support/pointerGeometry';
 
 /**
  * Clubhouse hub end to end (step 24; CK-24).
@@ -90,6 +92,24 @@ test('the hub shows three pups and one animated station per enabled game', async
   for (const station of await hubStationRects(page, stations)) {
     await expectStationAnimates(page, station.label, station.rect);
   }
+});
+
+test('a station opens from a press in its bottom-right quadrant', async ({ page }) => {
+  await stubSpeech(page);
+  await seedProfileAndReload(page, { enabledGameIds: [...LAUNCH_GAME_IDS] });
+  await gotoHub(page);
+  await waitForBridge(page);
+
+  const [station] = await hubStationViewportRects(page, await stationIds(page));
+  if (station === undefined) {
+    throw new Error('The hub exposed no station.');
+  }
+  await mouseTap(page, station.rect, pointInRect(station.rect, 0.8, 0.8));
+
+  await expect(page.locator(`.game-screen[data-game-id="${station.gameId}"]`)).toHaveAttribute(
+    'data-game-status',
+    'mounted',
+  );
 });
 
 test('disabling a game removes its station and the remaining layout rearranges', async ({

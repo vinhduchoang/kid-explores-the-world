@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 720" width="780" height="720">
+  <!-- Plum backstage wall with a soft inset panel -->
+  <rect width="780" height="720" fill="#5b4152"/>
+  <rect x="24" y="24" width="732" height="672" rx="28" fill="#64485a"/>
+
+  <!-- Left proscenium drape, folds drawn as curved seams -->
+  <path d="M24 80 L118 80 Q132 200 118 320 Q104 440 118 560 L24 560 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M58 96 Q66 220 56 344 Q48 460 58 546" fill="none" stroke="#d9503f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M92 92 Q98 214 90 336 Q84 456 92 548" fill="none" stroke="#d9503f" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Scalloped festival valance across the top -->
+  <path d="M24 24 L756 24 L756 62 Q710.25 90 664.5 62 Q618.75 90 573 62 Q527.25 90 481.5 62 Q435.75 90 390 62 Q344.25 90 298.5 62 Q252.75 90 207 62 Q161.25 90 115.5 62 Q69.75 90 24 62 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Warm wooden stage floor with planks -->
+  <rect x="0" y="560" width="780" height="160" fill="#8a5a44"/>
+  <rect x="0" y="548" width="780" height="20" fill="#6f4433" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M0 616 L780 616" fill="none" stroke="#774b38" stroke-width="5"/>
+  <path d="M0 672 L780 672" fill="none" stroke="#774b38" stroke-width="5"/>
+  <path d="M120 616 L120 720" fill="none" stroke="#774b38" stroke-width="4"/>
+  <path d="M260 672 L260 720" fill="none" stroke="#774b38" stroke-width="4"/>
+  <path d="M400 616 L400 720" fill="none" stroke="#774b38" stroke-width="4"/>
+  <path d="M540 672 L540 720" fill="none" stroke="#774b38" stroke-width="4"/>
+  <path d="M680 616 L680 720" fill="none" stroke="#774b38" stroke-width="4"/>
+
+  <!-- Gold theatre stars on the wall -->
+  <path d="M300 150 L305 164 L320 165 L309 174 L313 188 L300 180 L287 188 L291 174 L280 165 L295 164 Z" fill="#f7b32b"/>
+  <path d="M452 196 L456 206 L467 207 L459 214 L462 224 L452 218 L442 224 L445 214 L437 207 L448 206 Z" fill="#f7b32b"/>
+  <path d="M246 320 L250 330 L261 331 L253 338 L256 348 L246 342 L236 348 L239 338 L231 331 L242 330 Z" fill="#f7b32b"/>
+</svg>

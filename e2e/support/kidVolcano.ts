@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 
 import { PRESSURE_STEP } from '../../src/games/volcano/content/steps';
 import type { VolcanoTestSnapshot } from '../../src/games/volcano/testAdapter';
-import { completeStep, getGameState } from './bridge';
+import { completeStep, readGameState } from './bridge';
 import { openSeededGame, skipOpenWordCard, STEP_TIMEOUT_MS } from './kidFlow';
 import { waitForPageValue } from './pollUntil';
 
@@ -18,13 +18,8 @@ import { waitForPageValue } from './pollUntil';
 const MAX_BLOCKING_WORD_CARDS = 8;
 
 /** Reads the live Volcano snapshot, failing loudly when it is not mounted. */
-export const volcanoState = async (page: Page): Promise<VolcanoTestSnapshot> => {
-  const state = await getGameState(page, 'volcano');
-  if (state === null) {
-    throw new Error('Volcano Lab is not mounted.');
-  }
-  return state as VolcanoTestSnapshot;
-};
+export const volcanoState = (page: Page): Promise<VolcanoTestSnapshot> =>
+  readGameState<VolcanoTestSnapshot>(page, 'volcano', 'Volcano Lab');
 
 /** Boots a fresh Volcano play on the clubhouse and waits for the scene to play. */
 export const openVolcanoLab = async (page: Page): Promise<void> => {

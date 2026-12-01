@@ -34,10 +34,16 @@ const findUpdateAllocations = (source: string): string[] =>
     ALLOCATION_PATTERNS.filter((pattern) => pattern.test(body)).map((pattern) => pattern.source),
   );
 
-/** The three play surfaces that must keep the 2× camera over the design view. */
-const CAMERA_SCENE_FILES = [
+/**
+ * The four play surfaces: three game scenes plus the clubhouse.
+ *
+ * Each applies the shared 2× camera over the design view and builds its objects
+ * in `create()`; the per-frame scan covers every game scene folder regardless.
+ */
+const PLAY_SURFACE_SCENES = [
   'src/games/volcano/scenes/VolcanoScene.ts',
   'src/games/teach-cog/scenes/TeachScene.ts',
+  'src/games/shadow-puppet/scenes/FestivalScene.ts',
   'src/hub/ClubhouseScene.ts',
 ] as const;
 
@@ -48,24 +54,14 @@ describe('per-frame allocation audit', () => {
   it('scans every game scene folder and the clubhouse scene', () => {
     const files = sceneFiles();
 
-    expect(files).toEqual(
-      expect.arrayContaining([
-        'src/games/volcano/scenes/VolcanoScene.ts',
-        'src/games/teach-cog/scenes/TeachScene.ts',
-        'src/hub/ClubhouseScene.ts',
-      ]),
-    );
+    expect(files).toEqual(expect.arrayContaining([...PLAY_SURFACE_SCENES]));
   });
 
   it.each(sceneFiles())('%s allocates no scene object inside update()', (path) => {
     expect(findUpdateAllocations(readRepoFile(path))).toEqual([]);
   });
 
-  it.each([
-    'src/games/volcano/scenes/VolcanoScene.ts',
-    'src/games/teach-cog/scenes/TeachScene.ts',
-    'src/hub/ClubhouseScene.ts',
-  ])('%s builds its objects in create()', (path) => {
+  it.each(PLAY_SURFACE_SCENES)('%s builds its objects in create()', (path) => {
     expect(methodBodies(stripSourceComments(readRepoFile(path)), 'create').length).toBeGreaterThan(
       0,
     );
@@ -94,7 +90,7 @@ describe('per-frame allocation audit', () => {
 });
 
 describe('play-surface camera audit', () => {
-  it.each(CAMERA_SCENE_FILES)('%s applies the shared 2x surface camera', (path) => {
+  it.each(PLAY_SURFACE_SCENES)('%s applies the shared 2x surface camera', (path) => {
     expect(stripSourceComments(readRepoFile(path))).toMatch(APPLIES_SURFACE_CAMERA);
   });
 

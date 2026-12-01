@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 
 import {
   applySurfaceCamera,
+  frameHitRect,
   renderSurfaceSize,
   type GameManifest,
 } from '../platform/contract';
@@ -156,12 +157,7 @@ export class ClubhouseScene extends Phaser.Scene {
       container.add([glow, base, art]);
       container.setSize(station.width, station.height);
       container.setInteractive(
-        new Phaser.Geom.Rectangle(
-          -station.width / 2,
-          -station.height / 2,
-          station.width,
-          station.height,
-        ),
+        frameHitRect(station.width, station.height),
         Phaser.Geom.Rectangle.Contains,
       );
       container.on(Phaser.Input.Events.POINTER_DOWN, () =>

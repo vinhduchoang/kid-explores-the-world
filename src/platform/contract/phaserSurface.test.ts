@@ -5,6 +5,7 @@ import {
   applySurfaceCamera,
   artScale,
   createSurfacePolicy,
+  frameHitRect,
   renderSurfaceSize,
   surfaceShakeIntensity,
 } from './phaserSurface';
@@ -19,6 +20,11 @@ describe('surface render scale', () => {
     expect(artScale(1)).toBe(0.5);
     expect(artScale(0.35)).toBe(0.175);
     expect(surfaceShakeIntensity(0.012)).toBe(0.006);
+  });
+
+  it('anchors a custom hit rectangle at the frame top-left', () => {
+    expect(frameHitRect(280, 280)).toEqual({ x: 0, y: 0, width: 280, height: 280 });
+    expect(frameHitRect(160, 140)).toEqual({ x: 0, y: 0, width: 160, height: 140 });
   });
 
   it('zooms and centres the camera so the visible world is the design surface', () => {

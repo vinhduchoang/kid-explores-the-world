@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <!-- The show-start bell: a gold hand bell hanging from a red ribbon -->
+  <path d="M80 2 L80 24" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="80" cy="24" r="8" fill="none" stroke="#3b2a1f" stroke-width="4"/>
+  <rect x="52" y="30" width="24" height="14" rx="7" fill="#f2704d" stroke="#3b2a1f" stroke-width="4" transform="rotate(-18 64 37)"/>
+  <rect x="84" y="30" width="24" height="14" rx="7" fill="#f2704d" stroke="#3b2a1f" stroke-width="4" transform="rotate(18 96 37)"/>
+  <path d="M42 98 Q42 44 80 42 Q118 44 118 98 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M62 62 Q56 74 58 88" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  <rect x="34" y="94" width="92" height="18" rx="9" fill="#ffd166" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M80 112 L80 122" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="80" cy="128" r="10" fill="#f7b32b" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M130 54 L140 46" fill="none" stroke="#f7b32b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132 70 L144 70" fill="none" stroke="#f7b32b" stroke-width="5" stroke-linecap="round"/>
+</svg>

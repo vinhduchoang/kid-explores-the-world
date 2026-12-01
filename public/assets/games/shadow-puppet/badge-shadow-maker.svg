@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Shadow Maker badge: teal ribbon tails behind a gold rosette -->
+  <path d="M100 176 L80 240 L108 228 L120 250 L128 180 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M156 176 L176 240 L148 228 L136 250 L128 180 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="216" cy="112" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="204" cy="156" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="172" cy="188" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="128" cy="200" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="84" cy="188" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="52" cy="156" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="40" cy="112" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="52" cy="68" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="84" cy="36" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="128" cy="24" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="172" cy="36" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="204" cy="68" r="18" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="128" cy="112" r="88" fill="#f7b32b" stroke="#3b2a1f" stroke-width="8"/>
+  <circle cx="128" cy="112" r="66" fill="#fff4e0" stroke="#3b2a1f" stroke-width="6"/>
+  <!-- A miniature shadow play: paper screen, crescent moon, sparrow, lamp -->
+  <rect x="90" y="72" width="76" height="58" rx="8" fill="#ffd166" stroke="#3b2a1f" stroke-width="5"/>
+  <path d="M124 80 Q142 84 140 100 Q138 112 126 116 Q134 106 132 96 Q130 86 124 80 Z" fill="#3b2a1f"/>
+  <path d="M100 112 Q105 104 112 108 Q108 111 107 115 Q112 113 116 117 Q107 120 100 112 Z" fill="#3b2a1f"/>
+  <path d="M116 141 L108 132" fill="none" stroke="#f7b32b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 138 L128 128" fill="none" stroke="#f7b32b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M140 141 L148 132" fill="none" stroke="#f7b32b" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="128" cy="152" r="12" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="128" cy="152" r="5" fill="#ffd166" stroke="#3b2a1f" stroke-width="3"/>
+</svg>

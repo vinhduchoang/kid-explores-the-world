@@ -1,6 +1,6 @@
 # Science Pups — Test Cases
 
-Maps to platform business rules: [`business-rules.md`](business-rules.md) and platform use cases: [`use-cases.md`](use-cases.md). Game-specific cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md).
+Maps to platform business rules: [`business-rules.md`](business-rules.md) and platform use cases: [`use-cases.md`](use-cases.md). Game-specific cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md) and [Teach Cog](../../game/teach-cog/test-cases.md) for the v1 launch pair, and [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md) for the post-v1 Story Adventure prototype.
 
 ## Unit tests (Vitest)
 
@@ -34,20 +34,21 @@ Maps to platform business rules: [`business-rules.md`](business-rules.md) and pl
 | TC-EXT-07 | Extensions | A deliberately broken extension is tapped | "Game is napping" screen; home returns; hub unaffected | BR-3 |
 | TC-UI-01 | Rendering | Open a play surface at 16:9 and 4:3 | The canvas backing store is `surfaceRenderSize(1280, 720)` = 2560×1440 while the CSS box keeps the stage's aspect ratio | Design §5, §11 |
 | TC-UI-02 | Hub | Enable 1–3 games whose manifests declare distinct hosts | Each station sits directly above its host pup; a missing host, a duplicate host, or 4–6 enabled games falls back to the even station row | Design §5 |
+| TC-UI-04 | Hub | Press a station at its bottom-right quadrant (80% right, 80% down) | The matching game screen mounts | BR-6 |
 | TC-PAR-01 | Parent gate | Gear press under 3 s, wrong PIN, direct URL, or browser back | Parent area stays closed; a reload returns to the splash screen | BR-15 |
 | TC-PAR-02 | Parent gate | 3 s hold + correct PIN | Parent area opens | BR-15 |
 | TC-PAR-03 | Settings | Language dropdowns change | All screens re-render with the new pair | BR-10 |
 | TC-PER-03 | Persistence | Earn a volcano star, reload | Star is still shown | BR-19 |
-| TC-RES-03 | Offline | Install online, then go offline and launch | Shell, hub, and both games load | BR-18 |
+| TC-RES-03 | Offline | Install online, then go offline and launch | Shell, hub, and the enabled games load | BR-18 |
 | TC-RES-04 | Offline | A PWA update becomes available mid-play | Update waits for parent confirmation | BR-18 |
 
-Game-specific end-to-end cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md) and [Teach Cog](../../game/teach-cog/test-cases.md).
+Game-specific end-to-end cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md), and [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md).
 
 ## Manual checks
 
 | ID | Area | Check | Expected | Ref |
 |----|------|-------|----------|-----|
-| TC-MAN-01 | Kid usability | 4-year-old plays both games unaided | No dead ends; 96 px targets; landscape and portrait work | BR-6, BR-7 |
+| TC-MAN-01 | Kid usability | 4-year-old plays both launch games unaided | No dead ends; 96 px targets; landscape and portrait work | BR-6, BR-7 |
 | TC-MAN-02 | Audio/voice | iOS Safari and Android Chrome | Vietnamese and English voices behave or degrade gracefully | BR-12 |
 | TC-MAN-04 | Parent flow | First-run PIN setup and recovery | First run sets and confirms the PIN; recovery is clear-site-data with a data-loss warning and there is no reset screen; the kid cannot bypass the gate | BR-15, BR-24 |
 
@@ -75,7 +76,7 @@ Game-specific end-to-end cases live with each game: [Volcano Lab](../../game/vol
 |----|------|----------|----------|-----|
 | TC-DEP-01 | Headers and caching | `curl -I` `/sw.js`, `/index.html`, a hashed asset, and `/manifest.webmanifest` on production | SW and index no-cache; hashed asset immutable; manifest MIME correct; `nosniff` present; HTTPS only | BR-21 |
 | TC-DEP-03 | Origin isolation | Open preview and production in separate browser profiles; do not install the preview | Separate origins, service workers, and IndexedDB; preview data never appears in production | BR-21 |
-| TC-REL-02 | Release smoke | Run the post-deploy checklist on the production URL | Load, SW scope `/`, offline reload, install, PIN, both games, and parent-confirmed update all pass | BR-22 |
+| TC-REL-02 | Release smoke | Run the post-deploy checklist on the production URL | Load, SW scope `/`, offline reload, install, PIN, both launch games, and parent-confirmed update all pass | BR-22 |
 | TC-REL-03 | Rollback | Deploy older code over data written by a newer schema | No migration, overwrite, or deletion; parent-visible newer-schema warning; recovery by newer build or JSON backup | BR-22 |
 | TC-OPS-02 | Storage durability | Deny persistence and simulate quota pressure | Parent warning shown; play continues; backup path explained | BR-24 |
 

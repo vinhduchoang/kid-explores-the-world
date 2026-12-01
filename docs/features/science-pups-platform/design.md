@@ -39,6 +39,8 @@ In scope:
 
 Out of scope: runtime extension installs/registry, multiple kid profiles, accounts/cloud sync, co-op/multiplayer, real AI/LLM, recorded voice packs, authoring tools, additional mini-games, speech-mode picker, per-voice pickers.
 
+**V1 scope note.** The two launch games above remain the v1 scope. The post-v1 [Shadow Puppet Festival](../../game/shadow-puppet/design.md) Story Adventure prototype also ships, outside the v1 launch scope, to prove the story format; it adds no platform Story API (§10.1).
+
 ## 4. Architecture
 
 ### 4.1 Stack
@@ -240,7 +242,7 @@ A game declares a step with `guide.prompt({ id, target, action, dragTo, line, wo
 
 ### 6.2 Word moments and the word bank
 
-- Each game declares 6–8 target words (`targetWordIds`); the two launch games together yield 12 distinct collectible English words, meeting the ≥10 Word Garden target.
+- Each game declares 6–8 target words (`targetWordIds`); the two launch games together yield 12 distinct collectible English words, and the post-v1 [Shadow Puppet Festival](../../game/shadow-puppet/design.md) prototype adds six more in the shared `light` topic. The shared lexicon holds 18 distinct word IDs across the documented games, meeting the ≥10 Word Garden target.
 - A word card shows one picture, the display word large, and the mother word small; tapping the card plays both pronunciations.
 - A 2–3 picture "find it!" choice check follows. A wrong choice leaves the card available with no fail state (BR-7).
 - Exposures are recorded as `heard`, `tapped`, and `found` event records. The Word Garden is a projection derived from `found` exposures, so a card appears only after the find-it success; a word ID shared across games accumulates into one card and one exposure history.
@@ -304,19 +306,28 @@ A game declares a step with `guide.prompt({ id, target, action, dragTo, line, wo
 
 ## 10. Launch mini-games
 
-V1 ships two launch mini-games. Gameplay details, including each game's target-word list, live with each game under `docs/game/<slug>/`; this document covers only platform concerns and the catalogue.
+V1 ships two launch mini-games. Gameplay details, including each game's target-word list, live with each game under `docs/game/<slug>/`; this document covers only platform concerns and the catalogue. The post-v1 Story Adventure prototype is recorded in §10.1.
 
 | Game | Extension folder | Game documentation |
 |------|------------------|--------------------|
 | Volcano Lab (flagship) | `src/games/volcano/` | [`docs/game/volcano/`](../../game/volcano/design.md) |
 | Teach Cog | `src/games/teach-cog/` | [`docs/game/teach-cog/`](../../game/teach-cog/design.md) |
 
-Each game folder contains `design.md`, `business-rules.md`, `use-cases.md`, and `test-cases.md`. Both games follow the extension contract in §4.3; star awards follow the platform rule in BR-20.
+Each game folder contains `design.md`, `business-rules.md`, `use-cases.md`, and `test-cases.md`. Both launch games follow the extension contract in §4.3; star awards follow the platform rule in BR-20.
+
+### 10.1 Story Adventure prototype
+
+Beyond the v1 launch pair, the platform carries one post-v1 Story Adventure prototype: [Shadow Puppet Festival](../../game/shadow-puppet/design.md). It proves the planned Goal → Story → Mission format end-to-end inside a single game folder and stays outside the v1 launch scope.
+
+- **Game-local shell.** The prototype owns its story shell in its own folder: a data-driven story machine (named beats and typed effects), dialogue presentation, the quest strip, the Big Fix and celebration, and the picture recap on resume. No platform Story, Dialogue, Quest, Tool Belt, Assembly, Big Fix, Celebration, or Badge API exists yet; the game-local proof comes before any extraction.
+- **Deferred extraction seams.** If the format clears the child playtest gate, a later task can extract the story machine, the dialogue/quest/celebration presentation, and the game-local badge into platform APIs without re-authoring the beats. Keeping the seams in the game folder is the accepted game-local-shell decision.
+- **Detail lives with the game.** Missions, science model, word moments, save design, and test cases are documented in [the game documentation](../../game/shadow-puppet/design.md); this section records only the prototype's platform status and integration.
+- **Decision note (ADR-5) — first-boot seeding asymmetry.** The first-boot seed auto-enables every valid discovered game ID (§9), so a fresh profile sees the prototype station immediately. A profile seeded before the prototype was added keeps the v1 pair until the parent enables the game in the Games tab. The asymmetry is intended post-v1 onboarding, accepted with no code change; it is not a discovery or migration defect.
 
 ## 11. Resilience, offline, and performance
 
 - Per-game error boundary plus mount try/catch; invalid extensions quarantined; asset, TTS, and storage failures degrade gracefully with both texts still visible.
-- The service worker precaches the shell, hub, and both games; the app is fully playable offline after the first load.
+- The service worker precaches the shell, hub, and all three games; the app is fully playable offline after the first load.
 - PWA updates are offered only in the parent area and applied only after parent confirmation, never mid-play. The running version and update state are visible in the About tab (§8, §14.8).
 - Performance baselines are measured, not assumed (CK-58): cold start under 3 seconds on a mid-range tablet and 60 fps on play surfaces at the reference viewport. The Playwright performance spec records both measurements.
 - High-DPI rendering: `Scale.FIT` only CSS-stretches a fixed bitmap, so every play surface draws into a 2560×1440 backing store at a 2× camera zoom; textures are rasterized at 2× and effects convert absolute scales with `artScale`. Camera shake intensity is halved with `surfaceShakeIntensity` because Phaser scales shake by camera width and zoom, and no shake runs while a guide cue is active — the DOM overlay resolves cues from sprite bounds, so a shaking camera would slide the art out from under a cue. A 4K/Retina desktop may still be slightly soft; a dynamic device-pixel render scale is a V2 enhancement, not a design-resolution change.
@@ -339,11 +350,11 @@ Manual:
 - Kid-test on tablet landscape and portrait.
 - iOS Safari and Android Chrome voice availability.
 - No dead ends; audio levels are comfortable.
-- Game-specific manual checks live with each game: [Volcano Lab](../../game/volcano/test-cases.md); [Teach Cog](../../game/teach-cog/test-cases.md) defines none.
+- Game-specific manual checks live with each game: [Volcano Lab](../../game/volcano/test-cases.md); [Teach Cog](../../game/teach-cog/test-cases.md) defines none; [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md) holds the post-v1 prototype's manual cases.
 
 Success criteria:
 
-- The kid plays both games unaided after setup, without reading.
+- The kid plays both launch games unaided after setup, without reading.
 - Parent toggles cause zero cross-game breakage.
 - At least 10 English words are heard in helper mode and collected in the Word Garden.
 - Full offline play after install.
@@ -362,6 +373,7 @@ Games:
 
 - [Volcano Lab documentation](../../game/volcano/design.md)
 - [Teach Cog documentation](../../game/teach-cog/design.md)
+- [Shadow Puppet Festival documentation](../../game/shadow-puppet/design.md) — post-v1 Story Adventure prototype
 
 Product research:
 

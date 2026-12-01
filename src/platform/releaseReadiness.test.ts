@@ -160,6 +160,9 @@ describe('documentation boundary', () => {
     expect(findBoundaryViolations('| BR-VOL-9 | wrong scope |')).toContain(
       'game-scoped rule or test ID',
     );
+    expect(findBoundaryViolations('| BR-SHADOW-9 | wrong scope |')).toContain(
+      'game-scoped rule or test ID',
+    );
     expect(findBoundaryViolations('| BR-7 | second definition |')).toContain(
       'platform rule/use-case/test definition',
     );

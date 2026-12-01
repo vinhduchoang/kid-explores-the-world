@@ -22,6 +22,16 @@ export const centreOf = (rect: TargetRect): ViewportPoint => ({
   y: rect.y + rect.height / 2,
 });
 
+/** A point inside a rect at the given fractions of its width and height. */
+export const pointInRect = (
+  rect: TargetRect,
+  xRatio: number,
+  yRatio: number,
+): ViewportPoint => ({
+  x: rect.x + rect.width * xRatio,
+  y: rect.y + rect.height * yRatio,
+});
+
 /** Pointer moves per drag; several samples so Phaser sees motion, not a jump. */
 const DRAG_STEPS = 12;
 

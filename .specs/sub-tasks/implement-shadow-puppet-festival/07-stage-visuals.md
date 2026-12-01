@@ -25,21 +25,36 @@ Follow `src/games/volcano/scenes/{textures,art,motionPreference}.ts`. The split 
 
 #### Success Criteria
 
-- [ ] All 13 scene texture keys resolve against the SVG file names shipped by step 08 (`/assets/games/shadow-puppet/<name>.svg`)
-- [ ] `createFestivalArt` matches the pinned geometry — lamp start (200, 360) floor position, rails at 320/360/400, screen boundary at x=720 cutaway / 780 audience, target sizes from `TARGET_RECTS` (lamp 160, stand 180, puppets 140, rack slots 160, bell 160)
-- [ ] Shadows are tinted puppet textures scaled through `artScale` from the `projection.ts` factor (no silhouette SVGs — D8); scaling is recomputed only on committed changes
-- [ ] Reduced motion disables ONLY decorative motion (flicker, sway); the probe failure path returns false and never throws
-- [ ] No object allocation in any `update()` body (the audit test `playSurfaceAudit` scans this folder automatically)
-- [ ] `motionPreference.test.ts` passes; `npm run typecheck` and `npm run lint` green; full `npm test` stays green
+- [X] All 13 scene texture keys resolve against the SVG file names shipped by step 08 (`/assets/games/shadow-puppet/<name>.svg`)
+- [X] `createFestivalArt` matches the pinned geometry — lamp start (200, 360) floor position, rails at 320/360/400, screen boundary at x=720 cutaway / 780 audience, target sizes from `TARGET_RECTS` (lamp 160, stand 180, puppets 140, rack slots 160, bell 160)
+- [X] Shadows are tinted puppet textures scaled through `artScale` from the `projection.ts` factor (no silhouette SVGs — D8); scaling is recomputed only on committed changes
+- [X] Reduced motion disables ONLY decorative motion (flicker, sway); the probe failure path returns false and never throws
+- [X] No object allocation in any `update()` body (the audit test `playSurfaceAudit` scans this folder automatically)
+- [X] `motionPreference.test.ts` passes; `npm run typecheck` and `npm run lint` green; full `npm test` stays green
 
 #### Subtasks
 
-- [ ] Create `src/games/shadow-puppet/scenes/textures.ts` (spec table + loader)
-- [ ] Create `src/games/shadow-puppet/scenes/art.ts` (one-time assembly)
-- [ ] Create `src/games/shadow-puppet/scenes/projectionShadows.ts` (tint + artScale + lanes + committed-change updates)
-- [ ] Create `src/games/shadow-puppet/scenes/motionPreference.ts` + `motionPreference.test.ts`
-- [ ] Verify Phaser tint overloads in `node_modules/phaser/types/phaser.d.ts`; record which overload is used in a code comment
-- [ ] Run the new test, `npm run typecheck`, `npm run lint`
+- [X] Create `src/games/shadow-puppet/scenes/textures.ts` (spec table + loader)
+- [X] Create `src/games/shadow-puppet/scenes/art.ts` (one-time assembly)
+- [X] Create `src/games/shadow-puppet/scenes/projectionShadows.ts` (tint + artScale + lanes + committed-change updates)
+- [X] Create `src/games/shadow-puppet/scenes/motionPreference.ts` + `motionPreference.test.ts`
+- [X] Verify Phaser tint overloads in `node_modules/phaser/types/phaser.d.ts`; record which overload is used in a code comment
+- [X] Run the new test, `npm run typecheck`, `npm run lint`
+
+#### Discoveries & Deviations
+
+- **Static stage split out.** `art.ts` exceeded the 200-line file limit, so the scenery half (backdrop, screen side/face + glow, beam, rails, stand, rack) lives in `scenes/stageSet.ts`. `createFestivalArt` remains the one assembly entry point in `art.ts`, and every object is still created once per mount.
+- **The stand has no shipped SVG.** The 14-file asset contract has no `stand.svg`, so the stand is drawn in `stageSet.ts` as stage furniture (a 180 px foot and a post up to the lamp's light point). It is scenery, not a target sprite: the guide resolves the static `TARGET_RECTS.stand` rect, matching the volcano fallback pattern.
+- **Lamp-start wording.** The art places the lamp on its floor target (`TARGET_RECTS.lamp` centre, 200×560). The pinned projection point `GEOMETRY.lamp` (200, 360) is the stand's light point the lamp moves to after Mission 1's drag; both values are read from the existing `projection.ts` / `content/targets.ts` owners with no restated literals.
+- **Texture sizes matched to the authored SVGs.** The portraits (viewBox 256×320) are listed as 160×200 and the lantern (160×220) as 96×132 so the 2× rasterization keeps the art's aspect ratio; every other spec matches its authored viewBox exactly.
+- **Extra unit test.** `scenes/textures.test.ts` pins the 13-key/file-name contract and the 2× loader, because the texture table is the contract shared with the parallel asset step (the sub-task's top risk). It imports no Phaser.
+- **Lantern flicker authored (phase-review iteration 1).** The brief's motion list names the lantern flicker but no code authored it. `scenes/lanternFlicker.ts` now owns the pure plan (one short, subtle alpha yoyo per lantern, staggered delays, empty plan under reduced motion) plus the starter that hands one tween config per lantern to Phaser's tween manager — no `update()` loop and no Phaser import, so the gating is unit-tested with a fake host (`lanternFlicker.test.ts`, 5 cases; the can-fail proof inverted the gating → 2 red → reverted). `createFestivalArt` gained `FestivalArtOptions.reducedMotion` and starts the flicker at assembly. The boot wiring is step 11's one line: `createStoryUi` must call `createFestivalArt(scene, { reducedMotion })` — it already holds the mount's probe answer, so `FestivalScene.ts` needs no change.
+
+- **Unused seam surface removed (phase-review iteration 3).** `FestivalArt.rails` was exported but never read; the field and its now-dead `StageSet.rails` source were dropped, and `createRails` no longer returns the bars it draws. The rails and detent beads are still created once per mount as scenery in `stageSet.ts`, so staging is unchanged; no test title changed and the game suite (271), full suite (1416), typecheck, and lint stay green.
+
+- **Deviation comment generalized (Phase 4 review iteration 2).** The recorded-deviation comment in `scenes/motionPreference.ts` said "both games should import the single owner", which pinned the count even though more games can carry a probe copy. It now says "every game that copies the probe should import the single owner", keeping the D3/R15 rationale and the future contract-seam extraction plan intact. Comment-only change: no code, behaviour, test, or accepted-debt copy was altered; typecheck and lint stay green.
+
+- **Scene scaling wiring pinned (Phase 4 review iteration 3).** Only the pure `shadowRect` was unit-tested, and `applyProjectionToSprite` accepted a Phaser `Image`, so a scene regression that still repositioned but stopped resizing would have passed. The transform computation now lives in the Phaser-free `shadowProjectionPlan`, and `applyProjectionToSprite` takes a structural `ShadowSpriteHost` (`setPosition` + `setScale`) — the `lanternFlicker.ts` technique. New `scenes/projectionShadows.test.ts` (no Phaser import; 54 cases) drives a recording sprite through all 27 puppet × rail × detent placements, which contains every detent × rail placement: "positions the $puppet shadow at the pure shadowRect centre for $rail/$detent" (27 cases) and "scales the $puppet shadow through artScale for $rail/$detent" (27 cases). Rendering stays byte-for-byte identical (same expressions and call order). Can-fail proof: neutralising `setScale` to `1` turned 18 scaling cases red (the middle detent's art scale is legitimately 1) while the position cases stayed green; then reverted. Game suite 330, full suite 1477, typecheck and lint green.
 
 #### Blockers & Risks
 

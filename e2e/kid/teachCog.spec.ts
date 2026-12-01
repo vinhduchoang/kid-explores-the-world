@@ -3,7 +3,14 @@ import { expect, test, type Page } from '@playwright/test';
 import { TEACH_LINES } from '../../src/games/teach-cog/content/lines';
 import { TEACH_TOYS } from '../../src/games/teach-cog/content/steps';
 import type { TeachTestState } from '../../src/games/teach-cog/scenes/testAccess';
-import { completeStep, gotoHub, seedProfileAndReload, stubSpeech } from '../fixtures';
+import {
+  completeStep,
+  getTargetRect,
+  gotoHub,
+  seedProfileAndReload,
+  stubSpeech,
+} from '../fixtures';
+import { pointInRect } from '../support/pointerGeometry';
 import {
   enterGame,
   openSeededGame,
@@ -87,6 +94,21 @@ test('teach: dragging four toys into two bins records four examples', async ({ p
   await waitForTeachPhase(page, 'guess');
 });
 
+test('teach: an off-centre toy grab still records the example', async ({ page }) => {
+  await openTeachCog(page);
+  await waitForGuideLine(page, TEACH_LINES['teach-red'].display);
+
+  const toy = TEACH_TOYS[0];
+  const rect = await getTargetRect(page, toy.id);
+  await dragTeachToy(page, toy.id, binTargetOf(toy), {
+    startPoint: pointInRect(rect, 0.8, 0.5),
+  });
+
+  await expect
+    .poll(async () => (await teachState(page)).exampleCount, { timeout: 10_000 })
+    .toBe(1);
+});
+
 test('guess: the designed wrong prediction is deterministic across two plays', async ({
   page,
 }) => {
@@ -145,7 +167,8 @@ test('correction: one more drag teaches Cog, celebrates, and completes the game'
       { timeout: STEP_TIMEOUT_MS },
     )
     .toBe(true);
-  await tapReplayStar(page);
+  const replay = await getTargetRect(page, 'replay');
+  await tapReplayStar(page, pointInRect(replay, 0.8, 0.5));
   expect((await teachState(page)).phase).toBe('teach');
   expect((await teachState(page)).exampleCount).toBe(0);
 });

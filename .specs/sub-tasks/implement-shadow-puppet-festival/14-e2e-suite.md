@@ -22,21 +22,69 @@
 
 #### Success Criteria
 
-- [ ] `npm run build:e2e` succeeds
-- [ ] `npx playwright test e2e/kid/shadowPuppet.spec.ts e2e/platform/extensions.spec.ts` passes on every viewport project (run the projects script-level) — the third station shows for the story-seeded profile with the designed even-row fallback for the duplicate Cog host (HR-1)
-- [ ] The existing kid volcano/teach-cog specs still pass unchanged (zero edits to them — HR-18)
-- [ ] `shadow-puppet` is NOT in `LAUNCH_GAME_IDS`; the story seed enables all three (HR-18)
-- [ ] The spec waits exclusively on bridge signals/guide snapshots/word-card helpers — no fixed sleeps (CK-18)
-- [ ] `npm run lint` green
+- [X] `npm run build:e2e` succeeds
+- [X] `npx playwright test e2e/kid/shadowPuppet.spec.ts e2e/platform/extensions.spec.ts` passes on every viewport project (run the projects script-level) — the third station shows for the story-seeded profile with the designed even-row fallback for the duplicate Cog host (HR-1)
+- [X] The existing kid volcano/teach-cog specs still pass unchanged (zero edits to them — HR-18)
+- [X] `shadow-puppet` is NOT in `LAUNCH_GAME_IDS`; the story seed enables all three (HR-18)
+- [X] The spec waits exclusively on bridge signals/guide snapshots/word-card helpers — no fixed sleeps (CK-18)
+- [X] `npm run lint` green
 
 #### Subtasks
 
-- [ ] Add the story seed to `e2e/support/kidFlow.ts` (keep `LAUNCH_GAME_IDS`)
-- [ ] Pin `e2e/platform/extensions.spec.ts` lanes to the v1 pair (ADR-4)
-- [ ] Create `e2e/support/kidShadowPuppet.ts` (seed, drags, snapshots, target rects, reduced motion)
-- [ ] Create `e2e/kid/shadowPuppet.spec.ts` (full loop + no-fail + targets + reduced motion + failure route)
-- [ ] Run `npm run build:e2e` then the targeted Playwright run; iterate until green
-- [ ] Run the existing `e2e/kid/volcano.spec.ts` + `teachCog.spec.ts` + `failure.spec.ts` to prove no regression
+- [X] Add the story seed to `e2e/support/kidFlow.ts` (keep `LAUNCH_GAME_IDS`)
+- [X] Pin `e2e/platform/extensions.spec.ts` lanes to the v1 pair (ADR-4)
+- [X] Create `e2e/support/kidShadowPuppet.ts` (seed, drags, snapshots, target rects, reduced motion)
+- [X] Create `e2e/kid/shadowPuppet.spec.ts` (full loop + no-fail + targets + reduced motion + failure route)
+- [X] Run `npm run build:e2e` then the targeted Playwright run; iterate until green
+- [X] Run the existing `e2e/kid/volcano.spec.ts` + `teachCog.spec.ts` + `failure.spec.ts` to prove no regression
+
+#### Implementation Notes
+
+- **Playwright lane registration (discovered need):** `playwright.config.ts` now lists
+  `shadowPuppet.spec.ts` in `e2eSpecs`. Without it, `npm run test:e2e` would never
+  include the new spec; the config file is part of the E2E suite, and no sibling
+  step owns it.
+- **Evidence (final tree):** `npm run build:e2e` green; targeted run
+  `npx playwright test e2e/kid/shadowPuppet.spec.ts e2e/platform/extensions.spec.ts`
+  → 28/28 passed on `e2e-16x9` + `e2e-4x3`; `npm run lint` and `npm run typecheck`
+  green; HR-12 e2e half `offline.spec.ts` + `network.spec.ts` → 6/6 passed on the
+  production projects.
+- **Existing-suite regression check:** `volcano.spec.ts` alone → 12/12 at default
+  workers; the trio `volcano.spec.ts + teachCog.spec.ts + failure.spec.ts` → 26/26 at
+  `--workers=2` (the worker count CI's 4-vCPU runner resolves to). At the local
+  12-core default of 6 workers the untouched volcano eruption-flow tests can exceed
+  their 20 s bridge wait: Phaser's clock-dependent eruption settle falls behind wall
+  time while six software-WebGL scenes share the machine (diagnosed from the bridge
+  snapshot: stage stuck at `eruption`, `starred.eruption:false`, RAF alive). No
+  product, spec, or helper change was made for it; it is a local CPU-oversubscription
+  artifact and is reported to the orchestrator as such.
+- **Word Garden evidence:** the `light` card is answered through its shipped
+  find-it check (`word-choice-light`), and the story lane asserts the profile
+  holds exactly one `found` exposure (`light`). The other five cards are still
+  skipped via the child-facing helper, so they keep their skip-clean coverage
+  and record only `heard`; all six cards still record a `heard` exposure.
+- **Phase 4 review iteration 1 (e2e lane):** one shared
+  `readGameState<T>(page, gameId, label)` in `e2e/support/bridge.ts` now owns the
+  not-mounted guard; `volcanoState`, `teachState`, and `festivalState` delegate
+  with unchanged names and messages (the volcano and teach-cog specs are
+  byte-identical). The 386-line spec split into `shadowPuppet.spec.ts`
+  (story/hub/resume), `shadowPuppetSafety.spec.ts` (no-fail + mount failure),
+  and `shadowPuppetUsability.spec.ts` (targets + reduced motion); save/rect/
+  canvas helpers moved to `kidShadowPuppetEvidence.ts`, multi-step flows to
+  `kidShadowPuppetScenarios.ts`. Guide-line waits accept the authored 6 s
+  repeat variant (`waitForFestivalGuideLine`) so a loaded lane cannot flake on
+  the guide's own escalation, and the two new spec basenames are registered in
+  `playwright.config.ts`. Every e2e file is ≤200 lines.
+- **Iteration-1 evidence:** `npm run build:e2e` green; targeted run
+  (`shadowPuppet.spec.ts`, `shadowPuppetSafety.spec.ts`,
+  `shadowPuppetUsability.spec.ts`, `extensions.spec.ts`) → 28/28 passed at
+  `--workers=2`; volcano + teach-cog + failure trio → 26/26 passed at
+  `--workers=2`; `npm run lint` and `npm run typecheck` green.
+- **Reduced motion:** the canvas-stillness probe is the observable for the disabled
+  lantern flicker/shadow sway; after the badge settles, the celebration's sparkle
+  burst is the only continuing animation, so a still canvas there pins the
+  reduced-motion celebration branch while the detent slide still re-projects the
+  shadow (audience-screen capture changes).
 
 #### Blockers & Risks
 

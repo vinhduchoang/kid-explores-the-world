@@ -24,19 +24,23 @@ This step MUST run after step 01 (the ordering risk: discovery quarantines a man
 
 #### Success Criteria
 
-- [ ] Manifest is pure data: static inspection shows no Phaser/DOM/browser-API usage, no effects, nothing that can throw at module evaluation (HR-3)
-- [ ] `id === 'shadow-puppet'`, `version: 1`, `hostPup: 'cog'`, valid non-empty icon path, exactly six unique `targetWordIds` that all resolve via `getWord()` (HR-3, HR-4 manifest half)
-- [ ] `sceneConfig.ts` compiles standalone (no scene import), uses the shared `createSurfacePolicy` — no copied Phaser scale policy (reuse rule)
-- [ ] `sceneConfig.test.ts` passes; `npx vitest run src/games/shadow-puppet/sceneConfig.test.ts` green
-- [ ] `npm run typecheck`, `npm run lint` pass; the existing registry tests stay green
+- [X] Manifest is pure data: static inspection shows no Phaser/DOM/browser-API usage, no effects, nothing that can throw at module evaluation (HR-3)
+- [X] `id === 'shadow-puppet'`, `version: 1`, `hostPup: 'cog'`, valid non-empty icon path, exactly six unique `targetWordIds` that all resolve via `getWord()` (HR-3, HR-4 manifest half)
+- [X] `sceneConfig.ts` compiles standalone (no scene import), uses the shared `createSurfacePolicy` — no copied Phaser scale policy (reuse rule)
+- [X] `sceneConfig.test.ts` passes; `npx vitest run src/games/shadow-puppet/sceneConfig.test.ts` green
+- [X] `npm run typecheck`, `npm run lint` pass; the existing registry tests stay green
 
 #### Subtasks
 
-- [ ] Create `src/games/shadow-puppet/manifest.ts` (pure data, per the volcano template)
-- [ ] Create `src/games/shadow-puppet/designSurface.ts` (1280×720 constants)
-- [ ] Create `src/games/shadow-puppet/sceneConfig.ts` with the `(parent, scene)` parameterized factory
-- [ ] Create `src/games/shadow-puppet/sceneConfig.test.ts`
-- [ ] Run the new test plus `npm run typecheck` and `npm run lint`
+- [X] Create `src/games/shadow-puppet/manifest.ts` (pure data, per the volcano template)
+- [X] Create `src/games/shadow-puppet/designSurface.ts` (1280×720 constants)
+- [X] Create `src/games/shadow-puppet/sceneConfig.ts` with the `(parent, scene)` parameterized factory
+- [X] Create `src/games/shadow-puppet/sceneConfig.test.ts`
+- [X] Run the new test plus `npm run typecheck` and `npm run lint`
+
+**Implementation note:** `src/games/shadow-puppet/manifest.test.ts` was added beyond the Expected Output list. The task's Test Strategy assigns HR-3 two unit cases (pinned fields plus a static purity scan, and a strict registry-schema pass) and no other step owns a pure-manifest test; the file pins both and mirrors the volcano content-test manifest block plus the existing static-source-audit idiom. Verification also ran the full `npm test` (133 files, 1217 tests) and `npm run build`, both green; the lint gate was proven able to fail with a planted `no-unused-vars`/`no-debugger` violation before reverting.
+
+**Deviation note:** `sceneConfig.ts` exports `FESTIVAL_BACKGROUND` (`#1b1128`) for the night colour behind the stage backdrop, mirroring volcano's background constant; the step did not name it.
 
 #### Blockers & Risks
 

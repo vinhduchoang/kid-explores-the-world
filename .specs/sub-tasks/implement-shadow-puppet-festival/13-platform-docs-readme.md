@@ -25,21 +25,21 @@
 
 #### Success Criteria
 
-- [ ] Platform design carries the §3 note, the §6.2 18-word count, the new §10.1 subsection with the ADR-5 decision note, and the §13 link — all LINKING to `docs/game/shadow-puppet/`, not restating game rules (HR-14 platform half)
-- [ ] README notes shadow-puppet as the post-v1 prototype with a link, while its launch-game claim remains the accurate v1 pair
-- [ ] `npm test` stays green (no documentation-audit violations — the audits check platform-vs-game doc boundaries); `npm run lint` green
-- [ ] No `BR-SHADOW-*`/`TC-SHADOW-*` ID appears in platform docs (the boundary check from step 04 enforces this)
+- [x] Platform design carries the §3 note, the §6.2 18-word count, the new §10.1 subsection with the ADR-5 decision note, and the §13 link — all LINKING to `docs/game/shadow-puppet/`, not restating game rules (HR-14 platform half)
+- [x] README notes shadow-puppet as the post-v1 prototype with a link, while its launch-game claim remains the accurate v1 pair
+- [x] `npm test` stays green (no documentation-audit violations — the audits check platform-vs-game doc boundaries); `npm run lint` green
+- [x] No `BR-SHADOW-*`/`TC-SHADOW-*` ID appears in platform docs (the boundary check from step 04 enforces this)
 
 #### Subtasks
 
-- [ ] Read `docs/features/science-pups-platform/design.md` §3, §6.2, §10, §11, §13 in context before editing
-- [ ] Add the §3 v1 scope note
-- [ ] Update §6.2 count and the word-bank table reference (18 words, six `light`)
-- [ ] Write the new §10.1 Story Adventure prototype subsection with the ADR-5 decision note + game link
-- [ ] Fix any §11 play-surface wording that says three where four now count
-- [ ] Add the §13 link
-- [ ] Update `README.md` (post-v1 prototype note + link; keep the v1 pair claim)
-- [ ] Run `npm test` and `npm run lint`
+- [x] Read `docs/features/science-pups-platform/design.md` §3, §6.2, §10, §11, §13 in context before editing
+- [x] Add the §3 v1 scope note
+- [x] Update §6.2 count and the word-bank table reference (18 words, six `light`)
+- [x] Write the new §10.1 Story Adventure prototype subsection with the ADR-5 decision note + game link
+- [x] Fix any §11 play-surface wording that says three where four now count
+- [x] Add the §13 link
+- [x] Update `README.md` (post-v1 prototype note + link; keep the v1 pair claim)
+- [x] Run `npm test` and `npm run lint`
 
 #### Blockers & Risks
 
@@ -51,3 +51,9 @@
 | Risk | Word-count edits miss a second occurrence (e.g. a table plus prose) | Low | Low | Grep §6.2 for "12" and "word" before/after; update every occurrence in that section |
 
 The ADR-5 note is REQUIRED by the architecture (accepted decision, no code change) — it documents the first-boot seed asymmetry the owner accepted.
+
+#### Implementation notes (discoveries and deviations)
+
+- Phase 4 review iteration 3 (Medium, doc fidelity): TC-SHADOW-21 in `docs/game/shadow-puppet/test-cases.md` named an automated "Scene audit" that no test backed. Step 07 added `src/games/shadow-puppet/scenes/projectionShadows.test.ts`; the row now names its two assertion families — "positions the <puppet> shadow at the pure shadowRect centre for <rail>/<detent>" (27 cases) and "scales the <puppet> shadow through artScale for <rail>/<detent>" (27 cases) — and its channel cites the file. BR-SHADOW-01 / UC-SHADOW-01 are unchanged, and the trace-linkage audit stays green.
+- The README provenance-command and release-smoke wording were left untouched; they remain recorded follow-ups outside this fix.
+- Post-fix verification: `npx vitest run src/platform/documentationStructure.test.ts src/platform/documentationTraceLinkage.test.ts src/games/shadow-puppet/docsReflection.test.ts` → 23/23 passed; full `npm test` → 156 files, 1477/1477 passed; `npm run typecheck` clean; `npm run lint` clean.

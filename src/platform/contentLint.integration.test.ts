@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { SHADOW_CONTENT, SHADOW_LINES } from '../games/shadow-puppet/content';
+import shadowManifest from '../games/shadow-puppet/manifest';
 import teachManifest from '../games/teach-cog/manifest';
 import { TEACH_LINES } from '../games/teach-cog/content/lines';
 import { CORRECTION_STEP, TEACH_STEPS } from '../games/teach-cog/content/steps';
@@ -13,10 +15,11 @@ import { findDuplicateValues } from './content/wordRules';
 /**
  * Real-content lint integration (CK-10, CK-16, CK-35; BR-13, BR-14).
  *
- * Loads both launch games' authored content and manifests exactly as the build
- * does, then runs the same aggregate validator dev boot uses. The checks below
- * add the cross-game facts the validator cannot see: the six-to-eight band per
- * game, the ten-word union, and globally unique word, line, and step IDs.
+ * Loads every shipped game's authored content and manifests exactly as the
+ * build does, then runs the same aggregate validator dev boot uses. The checks
+ * below add the cross-game facts the validator cannot see: the six-to-eight
+ * band per game, the ten-word minimum union, and globally unique word, line,
+ * and step IDs.
  */
 
 /** Teach Cog's content in the shared validator shape. */
@@ -27,12 +30,16 @@ const TEACH_COG_CONTENT: GameContent = {
   targetIds: Object.keys(TEACH_TARGETS),
 };
 
-const CONTENTS: readonly GameContent[] = [VOLCANO_CONTENT, TEACH_COG_CONTENT];
-const MANIFESTS = [volcanoManifest, teachManifest] as const;
+const CONTENTS: readonly GameContent[] = [
+  VOLCANO_CONTENT,
+  TEACH_COG_CONTENT,
+  SHADOW_CONTENT,
+];
+const MANIFESTS = [volcanoManifest, teachManifest, shadowManifest] as const;
 const LEXICON_IDS = new Set(WORD_ENTRIES.map((entry) => entry.id));
 
 describe('real game content passes the shared lint', () => {
-  it('reports zero issues across both games', () => {
+  it('reports zero issues across all three games', () => {
     expect(
       validateAll({
         manifests: [...MANIFESTS],
@@ -97,10 +104,12 @@ describe('bilingual lines and resolvable references', () => {
     }
   });
 
-  it('loads both authored line records, not empty stand-ins', () => {
+  it('loads every authored line record, not empty stand-ins', () => {
     expect(Object.keys(VOLCANO_LINES).length).toBeGreaterThan(0);
     expect(Object.keys(TEACH_LINES).length).toBeGreaterThan(0);
+    expect(Object.keys(SHADOW_LINES).length).toBeGreaterThan(0);
     expect(VOLCANO_CONTENT.gameId).toBe('volcano');
     expect(TEACH_COG_CONTENT.gameId).toBe('teach-cog');
+    expect(SHADOW_CONTENT.gameId).toBe('shadow-puppet');
   });
 });

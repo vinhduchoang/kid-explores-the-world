@@ -33,3 +33,23 @@ export const completeStep = async (page: Page, id: string): Promise<boolean> =>
 /** Reads the JSON snapshot a game publishes through its stable adapter record. */
 export const getGameState = async (page: Page, gameId: string): Promise<unknown> =>
   page.evaluate((id) => window.__sciencePups?.getGameState(id) ?? null, gameId);
+
+/**
+ * Reads one game's bridge snapshot and fails loudly when it is not mounted.
+ *
+ * `getGameState` stays `null` until a game binds its adapter, so each game's
+ * typed state reader differed only in its game ID, snapshot type, and display
+ * name. This owner keeps that null guard in one place; `label` names the game
+ * in the failure (`"Volcano Lab is not mounted."`).
+ */
+export const readGameState = async <T>(
+  page: Page,
+  gameId: string,
+  label: string,
+): Promise<T> => {
+  const state = await getGameState(page, gameId);
+  if (state === null) {
+    throw new Error(`${label} is not mounted.`);
+  }
+  return state as T;
+};

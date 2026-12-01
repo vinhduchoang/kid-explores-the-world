@@ -28,22 +28,24 @@ The machine must match the rubric's `Story Shell Seam Quality` score_4 contrast:
 
 #### Success Criteria
 
-- [ ] `advance` is a pure `(state, event) => { state, effects }`; the module imports no Phaser/DOM (HR-20 machine half; CK-15)
-- [ ] The six word moments fire at exactly the brief's actions: M1 `light` (lampPlaced), `shadow` (first shadow); M2 `puppet` (first puppetLeftRack), `block` (rabbit enters beam), `screen` (bird's shadow lands); M3 `stage` (show begins)
-- [ ] `awardStar(mission)` fires once per completed mission (cap 3) and `save` follows every committed action
-- [ ] `wrongDrop` / premature bell events leave state and effects unchanged
-- [ ] Replay resets `missionsDone` + placements, keeps `badgeEarned`; `restoreState` round-trips a saved beat exactly (HR-8)
-- [ ] All HR-6/HR-7 save-guard tests pass: exact shape, await, newer-`v` no-overwrite, corrupt-fresh, DEV log on failure, `manifest.version === save.v`
-- [ ] `npx vitest run src/games/shadow-puppet/storyMachine.test.ts src/games/shadow-puppet/storySave.test.ts` green; `npm run typecheck` and `npm run lint` green
+- [X] `advance` is a pure `(state, event) => { state, effects }`; the module imports no Phaser/DOM (HR-20 machine half; CK-15)
+- [X] The six word moments fire at exactly the brief's actions: M1 `light` (lampPlaced), `shadow` (first shadow); M2 `puppet` (first puppetLeftRack), `block` (rabbit enters beam), `screen` (bird's shadow lands); M3 `stage` (show begins)
+- [X] `awardStar(mission)` fires once per completed mission (cap 3) and `save` follows every committed action
+- [X] `wrongDrop` / premature bell events leave state and effects unchanged
+- [X] Replay resets `missionsDone` + placements, keeps `badgeEarned`; `restoreState` round-trips a saved beat exactly (HR-8)
+- [X] All HR-6/HR-7 save-guard tests pass: exact shape, await, newer-`v` no-overwrite, corrupt-fresh, DEV log on failure, `manifest.version === save.v`
+- [X] `npx vitest run src/games/shadow-puppet/storyMachine.test.ts src/games/shadow-puppet/storySave.test.ts` green; `npm run typecheck` and `npm run lint` green
 
 #### Subtasks
 
-- [ ] Create `src/games/shadow-puppet/storyMachine.ts` (state, beats, `advance`, `replay`, `restoreState`, `placementFor`) referencing content line/word IDs
-- [ ] Create `src/games/shadow-puppet/storySave.ts` (shape, `parseStorySave`, `toSave`, `commit`, version guards, clone-detached snapshots)
-- [ ] Write `src/games/shadow-puppet/storyMachine.test.ts` (table-driven beats, guards, word moments, replay, restore)
-- [ ] Write `src/games/shadow-puppet/storySave.test.ts` (guards + shape + equality test against `manifest.version`)
-- [ ] Prove the guards can fail: temporarily neutralize the newer-version guard → red → revert (`verification-gates-must-fail`)
-- [ ] Run both test files, `npm run typecheck`, `npm run lint`
+- [X] Create `src/games/shadow-puppet/storyMachine.ts` (state, beats, `advance`, `replay`, `restoreState`, `placementFor`) referencing content line/word IDs
+- [X] Create `src/games/shadow-puppet/storySave.ts` (shape, `parseStorySave`, `toSave`, `commit`, version guards, clone-detached snapshots)
+- [X] Write `src/games/shadow-puppet/storyMachine.test.ts` (table-driven beats, guards, word moments, replay, restore)
+- [X] Write `src/games/shadow-puppet/storySave.test.ts` (guards + shape + equality test against `manifest.version`)
+- [X] Prove the guards can fail: temporarily neutralize the newer-version guard → red → revert (`verification-gates-must-fail`)
+- [X] Run both test files, `npm run typecheck`, `npm run lint`
+
+**Implementation note:** `storyMachine.ts` is the public seam (state, `advance`, `replay`, `restoreState`, `placementFor`, and the event/effect/beat re-exports). To keep every file under the 200-line rule, its pure siblings are `storyBeats.ts` (named beat tables), `storyEffects.ts` (event/effect unions + word-moment bridge), `storyState.ts` (run state, home-rail rule, replay), `storyPlacement.ts` (missions 1–2 transitions) and `storySizes.ts` (mission 3, the show, replay). The save schema lives in `storySaveSchema.ts` (types + structural guard) and is re-exported by `storySave.ts` (load/commit/version guards). The same rule split the two named test files into focused siblings — `storyMachineMissions.test.ts`, `storyMachineReplay.test.ts`, `storyMachineRules.test.ts`, `storySaveLoad.test.ts`, `storySaveCommit.test.ts` — sharing `__fixtures__/storyFixtures.ts` and `__fixtures__/storySaveFixtures.ts`; every case and title is preserved. The named command above runs the core 41 cases; the full story suite is 76 cases across 7 files (all green). Can-fail proof: neutralizing the newer-version comparison (`version + 1`) turned `storySaveCommit.test.ts` red (1 failed / 6 passed); the guard was reverted and the suite is green. `npm test` (140 files / 1293 tests), `npm run typecheck`, `npm run lint`, and `npm run build` all pass. The runtime `wordsSpoken` bookkeeping is deliberately outside the pinned save shape; `restoreState` derives it from saved progress so a resumed run never re-opens an already-earned word card except in the narrow window where a rack exit happened without a later save.
 
 #### Blockers & Risks
 
