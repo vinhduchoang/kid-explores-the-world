@@ -1,6 +1,7 @@
 # Shadow Puppet Festival — Game Design
 
 - Status: Prototype (post-v1 Story Adventure vertical slice, 2026-11-30)
+- Verification: automated gate green; owner tested and accepted the built prototype 2026-12-07; child sessions deferred as optional validation
 - Game ID: `shadow-puppet`
 - Host: Cog the inventor (`hostPup: cog`)
 - Platform documentation: [platform design](../../features/science-pups-platform/design.md)
@@ -176,50 +177,54 @@ type StorySave = {
 
 ## Playtest record
 
-Status: **NOT RUN — recorded as pending on 2026-12-01.** The verified full-gate build is ready, but no child session has taken place yet, so no observed value exists and no decision is made. Signals are paper notes only; the game has no analytics. The owner runs the two sessions below and fills the observed columns; an unrun session is never recorded as passed, and no value or quote may be invented.
+Status: **Owner-accepted on 2026-12-07; child sessions deferred.** The automated full gate is green and the owner tested the built prototype, reported it "good now," and accepted it. The D16 child-playtest gate is waived by the owner; Sessions 1 and 2 remain optional validation, not a blocker. No child signal is recorded as passed: the tables below stay unobserved unless the sessions run, and no value or quote may be invented.
 
-**Prepared kit:** the green full-gate build from the final verification step (typecheck, lint, unit/integration/static audits, production build, E2E build, and the E2E suite all passing), the script below, and the printable observation template below for paper notes.
+**Prepared kit:** the green full-gate build from the final verification step (typecheck, lint, unit/integration/static audits, production build, E2E build, and the E2E suite all passing), the owner's functional self-test of 2026-12-01, the owner's acceptance of 2026-12-07, the script below, and the printable observation template below for paper notes.
 
 ### Owner review — 2026-12-01
 
 The owner's review of the built prototype reported two defects: drag/tap touch points did not line up with the objects, and the final stage drew stray pictures over the audience screen while the bell refused a composition the child had made. Both traced to code — the custom hit areas were anchored as if Phaser's hit space were origin-centred, the resume recap's pictures were never hidden with its gate, the mission-3 ghost targets drew under the live shadows, and the mission-3 sequencer checked each puppet once with one generic prompt. The fixes and their traced tests are listed as TC-SHADOW-39 through TC-SHADOW-45 and TC-SHADOW-57. This is a code review, not a child session: the sessions below stay pending, and no score, quote, or success signal is recorded from it.
 
-### Session 1 — device (pending)
+### Owner functional self-test — 2026-12-01
+
+The owner played the built prototype after the fixes above and reported it "good now." This verifies that the game is functionally playable and that the reported pointer/tap and final-stage defects are resolved. It is the evidence for the owner's acceptance decision below. It does not score the five child success signals; Sessions 1 and 2 remain optional validation.
+
+### Session 1 — device (deferred — optional validation)
 
 Tablet in landscape, sound on, a Vietnamese voice installed, offline. The parent opens the clubhouse and hands over the tablet; the observer does not point.
 
 | Field | What the observer records | Observed |
 |-------|---------------------------|----------|
-| Time to first action | seconds from hand-over to the child's first touch | Pending |
-| Help events | count, what prompted each, and guide escalations per mission | Pending |
-| Mission times | minutes for mission 1 / mission 2 / mission 3 | Pending |
-| Word cards skipped | which of the six cards the child dismissed without the check | Pending |
-| Dialogue card read (TC-SHADOW-56) | do the portrait and pictogram bubble show the problem without reading, and does the pose and picture match the spoken line? | Pending |
-| Ghost and gold legibility (TC-SHADOW-57) | in mission 3, do the three ghost targets stay readable over the live shadows, including under a near-lamp shadow, and does a matched target read gold? | Pending |
-| Affect | distress / boredom / delight, with the moment it changed | Pending |
-| Replay request | yes or no, and the words used | Pending |
-| Retell | which of lamp / puppet / screen / block / size the child named | Pending |
+| Time to first action | seconds from hand-over to the child's first touch | Not run — deferred |
+| Help events | count, what prompted each, and guide escalations per mission | Not run — deferred |
+| Mission times | minutes for mission 1 / mission 2 / mission 3 | Not run — deferred |
+| Word cards skipped | which of the six cards the child dismissed without the check | Not run — deferred |
+| Dialogue card read (TC-SHADOW-56) | do the portrait and pictogram bubble show the problem without reading, and does the pose and picture match the spoken line? | Not run — deferred |
+| Ghost and gold legibility (TC-SHADOW-57) | in mission 3, do the three ghost targets stay readable over the live shadows, including under a near-lamp shadow, and does a matched target read gold? | Not run — deferred |
+| Affect | distress / boredom / delight, with the moment it changed | Not run — deferred |
+| Replay request | yes or no, and the words used | Not run — deferred |
+| Retell | which of lamp / puppet / screen / block / size the child named | Not run — deferred |
 
-### Session 2 — real world (pending, next day)
+### Session 2 — real world (deferred — optional validation)
 
 A real lamp or phone flashlight, a paper screen or wall, and a toy. Ask the child to make a shadow and to make it bigger; the observer does not demonstrate.
 
 | Field | What the observer records | Observed |
 |-------|---------------------------|----------|
-| Object placement | does the toy go between the light and the surface? | Pending |
-| Size change | does the child move the toy closer to the light to make the shadow bigger? | Pending |
+| Object placement | does the toy go between the light and the surface? | Not run — deferred |
+| Size change | does the child move the toy closer to the light to make the shadow bigger? | Not run — deferred |
 
 ### Success signals — 4 of 5 authorizes #1 Volcano Rescue
 
 | # | Success signal | Target | Scored in | Observed |
 |---|----------------|--------|-----------|----------|
-| 1 | Completes unaided | ≤12 min | Session 1 | Not recorded — pending |
-| 2 | Retells the chain | at least two of lamp / puppet / screen / block / size | Session 1 | Not recorded — pending |
-| 3 | Wants more | asks to replay or shows a real shadow | Session 1 (replay), Session 2 (real shadow) | Not recorded — pending |
-| 4 | Uses target words | at least three of shadow / light / puppet / screen / block / stage | Session 1 | Not recorded — pending |
-| 5 | Affect | no distress or boredom; ≤2 escalations per mission | Session 1 | Not recorded — pending |
+| 1 | Completes unaided | ≤12 min | Session 1 | Not recorded — deferred |
+| 2 | Retells the chain | at least two of lamp / puppet / screen / block / size | Session 1 | Not recorded — deferred |
+| 3 | Wants more | asks to replay or shows a real shadow | Session 1 (replay), Session 2 (real shadow) | Not recorded — deferred |
+| 4 | Uses target words | at least three of shadow / light / puppet / screen / block / stage | Session 1 | Not recorded — deferred |
+| 5 | Affect | no distress or boredom; ≤2 escalations per mission | Session 1 | Not recorded — deferred |
 
-### Decision (D16) — pending
+### Decision (D16) — owner-accepted
 
 | Score | Decision |
 |-------|----------|
@@ -227,15 +232,15 @@ A real lamp or phone flashlight, a paper screen or wall, and a toy. Ask the chil
 | 3 of 5 | Iterate the weak area and re-test. |
 | Fewer than 3 | Revise the format or interaction before building more games. |
 
-Decision: **pending.** The weak area cannot be named and no score can be recorded until both sessions are run. The owner writes the score, the decision, and the weak area here after the sessions; paper notes only, no analytics.
+Decision: **owner-accepted on 2026-12-07.** The owner tested the built prototype and accepted it as good, waiving the two child sessions as a gate and authorizing M2, #1 Volcano Rescue. The score table above remains the definition used if the sessions are ever run; no score is claimed. Sessions 1 and 2 remain optional validation.
 
 ### Front-on fallback (D6) — not triggered
 
-The approved fallback is a game-local front-on stage view with the same projection rules. It applies only if Session 1 shows the split cutaway + audience view does not read. No session has run, so there is no split-view failure evidence: the shipped split view is unchanged and no fallback code was applied. Deviation record: the fallback condition stays untested until Session 1; if the split view fails to read, the fallback is the next change (game-local view logic only), followed by `npm run lint`, `npm test`, and the kid spec.
+The approved fallback is a game-local front-on stage view with the same projection rules. It applies only if the split cutaway + audience view does not read. The owner's acceptance test did not report a split-view failure, so the shipped split view stands and no fallback code was applied. If the split view fails to read in a later optional session, the fallback is the next change (game-local view logic only), followed by `npm run lint`, `npm test`, and the kid spec.
 
 ### Star and save semantics confirmed against the built app
 
-The manual playtest, including the TC-SHADOW-53 parent-reset observation, is pending; the two boundaries the game promises were checked on 2026-12-01 against the built app's code paths and automated checks (not a manual device run):
+The TC-SHADOW-53 parent-reset observation remains optional manual validation; the owner accepted the build on 2026-12-07. The two boundaries the game promises were checked on 2026-12-01 against the built app's code paths and automated checks (not a manual device run):
 
 - **Parent reset clears the game's stars only** — the platform `resetStars` mutation writes the `profile:*` `stars` key and nothing else (`src/platform/storage/profileMutations.ts:153-158`), so the `story` save and the Shadow Maker badge under `game:shadow-puppet:*` remain. `src/platform/storage/profileStore.test.ts` ("resets stars without losing word history over IndexedDB") passes against the IndexedDB-backed store.
 - **Platform JSON backup excludes game state** — the backup document carries settings and profile only (`src/platform/storage/backup.ts:32-41`); `src/platform/storage/backup.test.ts` asserts the exported document contains no `game:` state. `src/games/shadow-puppet/docsReflection.test.ts` pins the promise in these docs.

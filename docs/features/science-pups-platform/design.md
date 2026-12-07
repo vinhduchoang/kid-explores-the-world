@@ -320,7 +320,7 @@ Each game folder contains `design.md`, `business-rules.md`, `use-cases.md`, and 
 Beyond the v1 launch pair, the platform carries one post-v1 Story Adventure prototype: [Shadow Puppet Festival](../../game/shadow-puppet/design.md). It proves the planned Goal → Story → Mission format end-to-end inside a single game folder and stays outside the v1 launch scope.
 
 - **Game-local shell.** The prototype owns its story shell in its own folder: a data-driven story machine (named beats and typed effects), dialogue presentation, the quest strip, the Big Fix and celebration, and the picture recap on resume. No platform Story, Dialogue, Quest, Tool Belt, Assembly, Big Fix, Celebration, or Badge API exists yet; the game-local proof comes before any extraction.
-- **Deferred extraction seams.** If the format clears the child playtest gate, a later task can extract the story machine, the dialogue/quest/celebration presentation, and the game-local badge into platform APIs without re-authoring the beats. Keeping the seams in the game folder is the accepted game-local-shell decision.
+- **Deferred extraction seams.** If the format proves out in owner acceptance (with optional child sessions), a later task can extract the story machine, the dialogue/quest/celebration presentation, and the game-local badge into platform APIs without re-authoring the beats. Keeping the seams in the game folder is the accepted game-local-shell decision.
 - **Detail lives with the game.** Missions, science model, word moments, save design, and test cases are documented in [the game documentation](../../game/shadow-puppet/design.md); this section records only the prototype's platform status and integration.
 - **Decision note (ADR-5) — first-boot seeding asymmetry.** The first-boot seed auto-enables every valid discovered game ID (§9), so a fresh profile sees the prototype station immediately. A profile seeded before the prototype was added keeps the v1 pair until the parent enables the game in the Games tab. The asymmetry is intended post-v1 onboarding, accepted with no code change; it is not a discovery or migration defect.
 
@@ -364,6 +364,7 @@ Success criteria:
 
 Platform:
 
+- [Milestones](milestones.md) — delivery status, current gate, and next slate
 - [Business rules](business-rules.md)
 - [Use cases (Gherkin)](use-cases.md)
 - [Test cases](test-cases.md)

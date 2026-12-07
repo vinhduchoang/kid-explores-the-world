@@ -508,7 +508,7 @@ These are the recommended first slate after the platform foundation. They are ch
 | **3. Sky and machines** | 32, 51, 81, 91 | Space, animals, chemistry, and engineering; test the shared kit across visual styles |
 | **4. Catalogue** | The remaining 90 | Choose by child request, parent preference, and production reuse; do not build all at once |
 
-The waves are a recommendation, not a commitment. The child's reaction to the Wave 1 prototypes should decide what comes next.
+The waves are a recommendation, not a commitment. The child's reaction to the Wave 1 prototypes should decide what comes next. Delivery status and the current gate live in [Milestones](../science-pups-platform/milestones.md).
 
 ## 8. Shared world frame and characters
 

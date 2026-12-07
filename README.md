@@ -1,8 +1,8 @@
 # Science Pups
 
-Web/PWA clubhouse game for a 4-year-old, built as an extensible, offline-first mini-game platform. One clubhouse, two launch games (Volcano Lab and Teach Cog), original characters and art, local-only progress, and parent-confirmed updates. Beyond the launch pair, the post-v1 [Shadow Puppet Festival](docs/game/shadow-puppet/design.md) Story Adventure prototype proves the story format; it is playtest-gated.
+Web/PWA clubhouse game for a 4-year-old, built as an extensible, offline-first mini-game platform. One clubhouse, two launch games (Volcano Lab and Teach Cog), original characters and art, local-only progress, and parent-confirmed updates. Beyond the launch pair, the post-v1 [Shadow Puppet Festival](docs/game/shadow-puppet/design.md) Story Adventure prototype proves the story format; it is owner-accepted, with child sessions as optional validation.
 
-Product design and delivery rules live in [`docs/features/science-pups-platform/design.md`](docs/features/science-pups-platform/design.md). Repository conventions live in [`CLAUDE.md`](CLAUDE.md).
+Delivery status and the current milestone live in [Milestones](docs/features/science-pups-platform/milestones.md). Product design and delivery rules live in [`docs/features/science-pups-platform/design.md`](docs/features/science-pups-platform/design.md). Repository conventions live in [`CLAUDE.md`](CLAUDE.md).
 
 ## Prerequisites
 
@@ -156,6 +156,7 @@ Default routes: in-house original SVG for characters, clubhouse, stations, word 
 Platform:
 
 - [Design](docs/features/science-pups-platform/design.md)
+- [Milestones](docs/features/science-pups-platform/milestones.md) — delivery status, current gate, and next slate
 - [Business rules](docs/features/science-pups-platform/business-rules.md)
 - [Use cases](docs/features/science-pups-platform/use-cases.md)
 - [Test cases](docs/features/science-pups-platform/test-cases.md)
@@ -165,7 +166,7 @@ Games:
 
 - [Volcano Lab](docs/game/volcano/design.md)
 - [Teach Cog](docs/game/teach-cog/design.md)
-- [Shadow Puppet Festival](docs/game/shadow-puppet/design.md) — post-v1 Story Adventure prototype (playtest-gated)
+- [Shadow Puppet Festival](docs/game/shadow-puppet/design.md) — post-v1 Story Adventure prototype (owner-accepted; child sessions optional)
 
 Game ideas:
 
