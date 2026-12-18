@@ -1,6 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import playwrightConfig from '../../playwright.config';
+import { readRepoFile } from './repoFile';
+
+/**
+ * The story seed's source is read, not imported: `kidFlow.ts` registers the
+ * browser speech fake through a file-URL path and cannot load in the unit
+ * runner. The scan pins the one declaration the seed lane reads.
+ */
+const storySeedIds = (): string => {
+  const source = readRepoFile('e2e/support/kidFlow.ts');
+  return /export const STORY_GAME_IDS = \[([\s\S]*?)\] as const;/.exec(source)?.[1] ?? '';
+};
 
 type TestMatch = string | RegExp | Array<string | RegExp> | undefined;
 
@@ -42,6 +53,9 @@ const E2E_MATCHERS = matchersFor([
   'shadowPuppet.spec.ts',
   'shadowPuppetSafety.spec.ts',
   'shadowPuppetUsability.spec.ts',
+  'volcanoRescue.spec.ts',
+  'volcanoRescueSafety.spec.ts',
+  'volcanoRescueUsability.spec.ts',
   'usability.spec.ts',
   'failure.spec.ts',
   'hub.spec.ts',
@@ -51,6 +65,15 @@ const E2E_MATCHERS = matchersFor([
 ]);
 
 describe('Playwright lanes', () => {
+  it('enables every shipped story game in the seeded story lane', () => {
+    // The story seed is the one lane that ships the post-v1 games; pinning the
+    // whole list keeps a fifth game from being enabled by accident.
+    const seed = storySeedIds();
+    for (const gameId of ['volcano', 'teach-cog', 'shadow-puppet', 'volcano-rescue']) {
+      expect(seed, gameId).toContain(`'${gameId}'`);
+    }
+  });
+
   it('defines exactly the four required projects', () => {
     expect(playwrightConfig.projects?.map((project) => project.name)).toEqual([
       'prod-16x9',

@@ -129,6 +129,8 @@ useLayoutEffect(() => {
 
 ## Story Adventure Pattern (game-local)
 
+> For the Tier 3 "Expedition" format (three chapters/zones, NPC quest chain, assembly, Big Fix, celebration, Volcano Rescue blueprint, verified lava-cooling science), see the companion skill `story-adventure-tier3`. This section covers the platform mechanics every story game shares.
+
 The first post-v1 extension (Shadow Puppet Festival) proves the Story Adventure format *inside one game folder* — no platform Story API yet. The hard constraint that shapes everything: **a game may import only `phaser`, its own folder, and `src/platform/contract/*`** (`src/test/gameImportChecks.ts`; `architectureBoundary.test.ts` proves react/zustand/idb-keyval imports are flagged, dynamic imports too). Consequences:
 
 - **Story machine is pure, hand-rolled TS** (the Volcano Lab `logic.ts` precedent, extended): `state` + named beats per mission + `(state, input) => { state, effects }`, where effects are dispatched by the scene (`say`, `word`, `awardStar`, `save`). No zod, no zustand, no XState — all boundary-forbidden and unit-test-hostile. "Do not import Phaser or scenes in unit tests; extract rules into pure modules" applies here.
@@ -163,7 +165,7 @@ Straight-line light from one point lamp: shadow magnification `scale = (screen.x
 
 ## Reduced Motion in Phaser Scenes
 
-Platform CSS collapses DOM animation under `prefers-reduced-motion`, but a Phaser canvas ignores the media query. Read `matchMedia('(prefers-reduced-motion: reduce)')` **once per mount** into a boolean the scene's effect branches check (Volcano Lab `scenes/motionPreference.ts` pattern; a failing probe returns `false` and never blocks play; each game keeps its own copy — the contract is frozen in these tasks). Under reduced motion: disable decorative motion only (lantern flicker, shadow sway, celebration sparkles), keep short fades, and never disable the functional feedback (shadow scaling still animates).
+Platform CSS collapses DOM animation under `prefers-reduced-motion`, but a Phaser canvas ignores the media query. Read the shared contract's `readReducedMotion()` **once per mount** into a boolean the scene's effect branches check (the contract's `motionPreference.ts` is the single owner; a failing probe returns `false` and never blocks play). Under reduced motion: disable decorative motion only (lantern flicker, shadow sway, celebration sparkles), keep short fades, and never disable the functional feedback (shadow scaling still animates).
 
 ## Persistence, PIN, and Fallback
 
@@ -305,3 +307,4 @@ All verified 2026-11-27. The research scratchpads that held the full source list
 | 2026-11-27 | Added Deployment & Release and Asset Provenance; trimmed task-specific design gaps and redundant notes |
 | 2026-11-28 | Pinned scaffold + install flow; qualified host choice; corrected PWA oversize failure; cited both scratchpads; added Zustand/idb-keyval pitfalls |
 | 2026-11-30 | Added Story Adventure Pattern (game-local story machine, first-game save versioning), Point-Source Shadow Projection & Drag Detents, Reduced Motion in Phaser Scenes, light/shadow science sources, and the post-v1 two-game-assumption checklist; research for task: Implement Shadow Puppet Festival Story Adventure vertical slice |
+| 2026-12-07 | Cross-linked the new `story-adventure-tier3` skill from the Story Adventure section; research for task: Implement M2 Volcano Rescue Tier 3 Story Adventure |

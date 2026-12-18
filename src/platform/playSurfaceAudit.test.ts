@@ -35,13 +35,14 @@ const findUpdateAllocations = (source: string): string[] =>
   );
 
 /**
- * The four play surfaces: three game scenes plus the clubhouse.
+ * The five play surfaces: four game scenes plus the clubhouse.
  *
  * Each applies the shared 2× camera over the design view and builds its objects
  * in `create()`; the per-frame scan covers every game scene folder regardless.
  */
 const PLAY_SURFACE_SCENES = [
   'src/games/volcano/scenes/VolcanoScene.ts',
+  'src/games/volcano-rescue/scenes/RescueScene.ts',
   'src/games/teach-cog/scenes/TeachScene.ts',
   'src/games/shadow-puppet/scenes/FestivalScene.ts',
   'src/hub/ClubhouseScene.ts',

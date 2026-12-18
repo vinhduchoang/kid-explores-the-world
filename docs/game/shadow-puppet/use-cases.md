@@ -86,6 +86,8 @@ Feature: Shadow Puppet Festival
     Given the game is open
     Then Cô Đèn's portrait and pictogram bubble show the problem
     And every line is spoken through the guide, with no rendered game text
+    When the line ends
+    Then the card hides
     When the child taps the quest strip
     Then the current goal is spoken again
     And the stamps show the completed missions

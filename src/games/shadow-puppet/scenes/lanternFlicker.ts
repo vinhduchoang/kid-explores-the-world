@@ -7,9 +7,9 @@
  * the starter only hands Phaser's tween manager one config per lantern, so no
  * `update()` loop exists and nothing is allocated during play.
  *
- * The host is a structural slice of a Phaser scene — the same technique as
- * `motionPreference.ts` — so the reduced-motion gating can be proven with a
- * plain fake instead of a Phaser instance.
+ * The host is a structural slice of a Phaser scene — the same technique as the
+ * contract's `motionPreference.ts` — so the reduced-motion gating can be
+ * proven with a plain fake instead of a Phaser instance.
  *
  * Verified against the installed phaser@3.90.0: `TweenManager.add` accepts a
  * `TweenBuilderConfig`, and `builders/GetValueOp` resolves the `{ from, to }`

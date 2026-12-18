@@ -29,6 +29,8 @@ export type ShadowKitOptions = {
   reducedMotion: boolean;
   /** A line is about to be spoken; the dialogue card presents it (no text). */
   onSay?: (lineId: ShadowLineId) => void;
+  /** The line settled; the dialogue card may leave the stage. */
+  onSayEnd?: (lineId: ShadowLineId) => void;
   /** The celebration trigger the boot step wires to the UI layer. */
   onCelebrate?: () => void;
 };

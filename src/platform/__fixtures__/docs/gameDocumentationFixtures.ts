@@ -87,7 +87,7 @@ const gameDocuments = ({
   },
 ];
 
-/** The three synthetic games: the v1 pair and the post-v1 Story Adventure. */
+/** The four synthetic games: the v1 pair and both post-v1 Story Adventures. */
 export const buildGameDocumentation = (): RepoTextFile[] => [
   ...gameDocuments({
     slug: 'volcano',
@@ -107,5 +107,12 @@ export const buildGameDocumentation = (): RepoTextFile[] => [
     rulePrefix: 'BR-SHADOW',
     testIds: ['TC-SHADOW-01'],
     useCasePrefix: 'UC-SHADOW',
+  }),
+  ...gameDocuments({
+    slug: 'volcano-rescue',
+    title: 'Volcano Rescue',
+    rulePrefix: 'BR-RESCUE',
+    testIds: ['TC-RESCUE-01'],
+    useCasePrefix: 'UC-RESCUE',
   }),
 ];

@@ -1,9 +1,10 @@
 /**
  * Dispatches one story-machine effect list through the host ports.
  *
- * This is the story kit's pure half: the kit supplies the ports, this module
- * owns the order and the no-fail policy. It imports no Phaser, so the save and
- * word discipline are unit-tested without a canvas (CK-14):
+ * The loop, the cancellation skip, and the no-fail policy live once in the
+ * contract seam (`runStoryEffectList`, CK-24); this module supplies only the
+ * game's typed effect vocabulary and ports, so the save and word discipline
+ * are unit-tested without a canvas (CK-14):
  *
  * - `say` and `word` are presentation: skipped once the mount is cancelled;
  * - `awardStar`, `save`, and `celebrate` are consequences of a committed
@@ -12,6 +13,7 @@
  *   machine emits at most one per committing transition, never per input tick.
  */
 
+import { runStoryEffectList } from '../../platform/contract';
 import type { ShadowLineId } from './content/lines';
 import type { ShadowWordId } from './content/words';
 import type { StoryEffect } from './storyEffects';
@@ -28,7 +30,7 @@ export type StoryEffectPorts = {
 };
 
 /**
- * Runs every effect in order.
+ * Runs every effect in order through the shared seam.
  *
  * The word port's boolean only reports whether the child found the picture; a
  * skipped card still advances play, so it never blocks the next effect.
@@ -39,29 +41,16 @@ export const runStoryEffects = async (
   effects: readonly StoryEffect[],
   ports: StoryEffectPorts,
 ): Promise<void> => {
-  for (const effect of effects) {
-    switch (effect.type) {
-      case 'say':
-        if (!ports.isCancelled()) await ports.say(effect.lineId);
-        break;
-      case 'word':
-        if (!ports.isCancelled()) await ports.word(effect.wordId);
-        break;
-      case 'awardStar':
-        ports.awardStar(effect.mission);
-        break;
-      case 'save':
-        await ports.save();
-        break;
-      case 'celebrate':
-        if (!ports.isCancelled()) ports.celebrate();
-        break;
-      default: {
-        // Compile-time exhaustiveness: a new machine effect type must be
-        // handled here, or TypeScript rejects this assignment.
-        const unhandled: never = effect;
-        void unhandled;
-      }
-    }
-  }
+  await runStoryEffectList(effects, {
+    say: async (effect) => {
+      await ports.say(effect.lineId);
+    },
+    word: async (effect) => ports.word(effect.wordId),
+    awardStar: (effect) => {
+      ports.awardStar(effect.mission);
+    },
+    save: () => ports.save(),
+    celebrate: () => ports.celebrate(),
+    isCancelled: () => ports.isCancelled(),
+  });
 };

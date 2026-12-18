@@ -31,6 +31,7 @@ Maps to game rules: [business-rules.md](business-rules.md), game use cases: [use
 | TC-SHADOW-41 | BR-SHADOW-16 | UC-SHADOW-17 | Paint order: `ART_DEPTH.ghostOutlines` is above `SHADOW_LAYER_DEPTH` and below the cutaway portraits, and `art.ts` wires the ghost sprites to `ART_DEPTH.ghostOutlines`; the gold-on-shadow legibility itself is manual (TC-SHADOW-57) | automated |
 | TC-SHADOW-42 | BR-SHADOW-10 | UC-SHADOW-18 | `firstUnmatchedPuppet` returns the first placed off-target puppet in story order (moon, bird, rabbit) and ignores unplaced puppets; `bellTooSoonLineFor` selects the moon/bird/rabbit lines and falls back to `bellTooSoon` | automated |
 | TC-SHADOW-45 | BR-SHADOW-17 | UC-SHADOW-18 | The three mission-3 size steps use the distinct `m3MoonSizePrompt` / `m3BirdSizePrompt` / `m3RabbitSizePrompt` lines, every new line has complete bilingual display/mother/repeat text, and `dialogueLooks` covers each new line with its puppet picture | automated |
+| TC-SHADOW-58 | BR-SHADOW-03 | UC-SHADOW-10 | The dialogue card hides when its line settles, and a superseded line never hides a newer line's card | automated — `src/platform/contract/storyPorts.test.ts` and `src/games/shadow-puppet/sceneAudit.test.ts` |
 
 ## End-to-end tests (Playwright)
 

@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  GAME_ID_LITERALS,
   GAMES_ROOT,
   findForbiddenImports,
   findGameIdLiterals,
@@ -22,7 +23,7 @@ import { findGlobOwners, type SourceFile } from '../test/typescriptSource';
  */
 
 /** Every shipped game folder; `_`-prefixed folders are E2E fixtures. */
-const SHIPPED_GAME_FOLDERS = ['shadow-puppet', 'teach-cog', 'volcano'] as const;
+const SHIPPED_GAME_FOLDERS = ['shadow-puppet', 'teach-cog', 'volcano', 'volcano-rescue'] as const;
 const KNOWN_FIXTURE_FOLDERS = ['_fixtures-broken', '_fixtures-invalid'] as const;
 const CATALOGUE_SCAN_DIRECTORIES = ['src/shell', 'src/hub', 'src/platform/registry'];
 const GLOB_OWNER = 'src/platform/registry/glob.ts';
@@ -136,10 +137,16 @@ describe('no hand-maintained game catalogue', () => {
     expect(catalogueFiles.flatMap(catalogueSmells)).toEqual([]);
   });
 
+  it('lists every shipped game ID so the catalogue scan covers each game', () => {
+    expect(GAME_ID_LITERALS).toEqual(expect.arrayContaining([...SHIPPED_GAME_FOLDERS]));
+  });
+
   it('flags a synthetic game-ID list and ignores a comment mention', () => {
     expect(
-      findGameIdLiterals("const GAMES = ['shadow-puppet', 'volcano', 'teach-cog'];"),
-    ).toEqual(['shadow-puppet', 'teach-cog', 'volcano']);
+      findGameIdLiterals(
+        "const GAMES = ['shadow-puppet', 'volcano', 'teach-cog', 'volcano-rescue'];",
+      ),
+    ).toEqual(['shadow-puppet', 'teach-cog', 'volcano', 'volcano-rescue']);
     expect(findGameIdLiterals('// legacy volcano and teach-cog notes\nconst count = 0;')).toEqual(
       [],
     );

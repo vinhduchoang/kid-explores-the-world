@@ -117,10 +117,11 @@ describe('lazy game chunks, fixtures, and precache', () => {
         'src/games/teach-cog/index.ts',
         'src/games/shadow-puppet/index.ts',
         'src/games/volcano/index.ts',
+        'src/games/volcano-rescue/index.ts',
       ]),
     );
     expect(entry.dynamicImports).toEqual(expect.arrayContaining(gameKeys));
-    expect(new Set(gameKeys.map((key) => manifest[key].file)).size).toBe(3);
+    expect(new Set(gameKeys.map((key) => manifest[key].file)).size).toBe(4);
     expect(eagerGraph.filter((key) => key.startsWith('src/games/'))).toEqual([]);
   });
 

@@ -25,14 +25,14 @@
 
 import Phaser from 'phaser';
 
-import type { GameHost, GuideStep } from '../../../platform/contract';
-import { routeToHost } from '../mountGuard';
+import { routeToHost, type GameHost, type GuideStep } from '../../../platform/contract';
 import { loadStorySave, type StorySave } from '../storySave';
 import type { Celebration } from './celebration';
 import { requireStep } from './missionSteps';
 import { runFestivalMissions } from './missionStages';
 import type { ResumeRecap } from './resumeRecap';
 import type { ShadowStoryKit } from './storyKit';
+import { logDev } from './storyPorts';
 
 /** Everything one mounted loop needs from the scene and the UI layers. */
 export type StoryLoopOptions = {
@@ -59,14 +59,12 @@ type RecapGate = {
 const launch = (options: StoryLoopOptions, task: Promise<void>): void => {
   void task.catch((error: unknown) => {
     if (!options.isCancelled()) {
-      routeToHost(options.host, error);
+      routeToHost(options.host, 'shadow-puppet', error);
       return;
     }
     // The mount is gone, so there is no napping screen left to show; keep
     // the trace in development (`log-before-swallowing`).
-    if (import.meta.env.DEV) {
-      console.warn('[shadow-puppet] a cancelled story task failed.', error);
-    }
+    logDev('a cancelled story task failed.', error);
   });
 };
 

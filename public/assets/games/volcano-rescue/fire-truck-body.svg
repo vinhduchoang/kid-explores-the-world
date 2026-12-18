@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340">
+  <!-- Soft ground shadow under the chassis -->
+  <ellipse cx="280" cy="312" rx="228" ry="20" fill="#e3c99b" opacity="0.7"/>
+  <!-- Long red body with a cream stripe; the wheel mounts stay empty for the wheels part -->
+  <rect x="42" y="118" width="300" height="132" rx="18" fill="#d9503f" stroke="#3b2a1f" stroke-width="8"/>
+  <path d="M340 120 L500 120 Q528 120 528 152 L528 250 L340 250 Z" fill="#d9503f" stroke="#3b2a1f" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="54" y="192" width="276" height="26" fill="#fff4e0"/>
+  <rect x="352" y="192" width="166" height="26" fill="#fff4e0"/>
+  <!-- Cab windows and roof lamp -->
+  <rect x="366" y="140" width="88" height="46" rx="10" fill="#bfe3f2" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="466" y="140" width="46" height="46" rx="10" fill="#bfe3f2" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="430" y="104" width="40" height="16" rx="8" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Headlight and bumper -->
+  <circle cx="512" cy="222" r="13" fill="#ffd166" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="352" y="250" width="184" height="18" rx="9" fill="#b9b3a8" stroke="#3b2a1f" stroke-width="6"/>
+  <!-- Roof ladder on the rear box -->
+  <path d="M78 104 L318 104 M78 84 L318 84" fill="none" stroke="#f7b32b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M110 86 L110 102 M150 86 L150 102 M190 86 L190 102 M230 86 L230 102 M270 86 L270 102" fill="none" stroke="#f7b32b" stroke-width="8" stroke-linecap="round"/>
+  <!-- Empty wheel mounts: dark wells with gold hubs, ready for the wheels part -->
+  <circle cx="136" cy="252" r="38" fill="#241f1a"/>
+  <circle cx="136" cy="252" r="14" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="420" cy="252" r="38" fill="#241f1a"/>
+  <circle cx="420" cy="252" r="14" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Small service hatch on the rear box -->
+  <rect x="96" y="136" width="54" height="40" rx="8" fill="#b23c2f" stroke="#3b2a1f" stroke-width="5"/>
+</svg>

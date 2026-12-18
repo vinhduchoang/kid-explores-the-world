@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="232" rx="64" ry="8" fill="#e3c99b" opacity="0.8"/>
+  <!-- Warm brown tunic with a red sash -->
+  <path d="M40 240 Q46 176 100 168 Q154 176 160 240 Z" fill="#8a5a44" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M82 172 L100 196 L118 172 Q100 184 82 172 Z" fill="#fff4e0" stroke="#3b2a1f" stroke-width="4"/>
+  <rect x="52" y="218" width="96" height="16" rx="8" fill="#d9503f" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- Head with white side hair -->
+  <circle cx="100" cy="110" r="52" fill="#f6c89f" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M50 108 Q46 78 68 72 Q58 92 62 110 Z" fill="#f5f0e6" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M150 108 Q154 78 132 72 Q142 92 138 110 Z" fill="#f5f0e6" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- Full white beard and moustache -->
+  <path d="M58 128 Q64 190 100 202 Q136 190 142 128 Q124 158 100 158 Q76 158 58 128 Z" fill="#f5f0e6" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M82 132 Q100 144 118 132" fill="none" stroke="#f5f0e6" stroke-width="9" stroke-linecap="round"/>
+  <!-- Kind eyes, brows, and nose -->
+  <circle cx="80" cy="108" r="5" fill="#3b2a1f"/>
+  <circle cx="120" cy="108" r="5" fill="#3b2a1f"/>
+  <circle cx="81" cy="106" r="1.8" fill="#fffdf7"/>
+  <circle cx="121" cy="106" r="1.8" fill="#fffdf7"/>
+  <path d="M68 94 Q80 88 92 94 M108 94 Q120 88 132 94" fill="none" stroke="#f5f0e6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M94 118 Q100 126 106 118" fill="none" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+  <!-- Conical straw hat -->
+  <ellipse cx="100" cy="66" rx="80" ry="15" fill="#e3c99b" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M100 6 L158 58 Q100 78 42 58 Z" fill="#e3c99b" stroke="#3b2a1f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M76 54 Q100 62 124 54 M64 62 Q100 72 136 62" fill="none" stroke="#c9a86f" stroke-width="4" stroke-linecap="round"/>
+</svg>

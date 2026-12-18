@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Warm festival-afternoon sky over Lang Nui -->
+  <rect width="1280" height="720" fill="#ffe9c9"/>
+  <circle cx="1040" cy="112" r="56" fill="#ffd166"/>
+  <circle cx="1040" cy="112" r="78" fill="#ffd166" opacity="0.35"/>
+
+  <!-- Distant green ridge behind the village -->
+  <path d="M0 470 Q180 366 380 438 Q560 502 720 446 L720 560 L0 560 Z" fill="#b5c99a"/>
+
+  <!-- Nui Lua on the right: brown slope, ember cap, gentle steam -->
+  <path d="M690 560 L850 218 L930 156 L1010 218 L1170 560 Z" fill="#8a5a44"/>
+  <path d="M876 240 Q930 198 984 240 Q960 274 930 274 Q900 274 876 240 Z" fill="#ff7a3c"/>
+  <circle cx="906" cy="132" r="20" fill="#d7d1c4" opacity="0.85"/>
+  <circle cx="946" cy="106" r="15" fill="#d7d1c4" opacity="0.8"/>
+
+  <!-- Terraced gardens stepping up the left hill -->
+  <path d="M0 500 Q120 466 260 498 Q380 526 500 498 L500 560 L0 560 Z" fill="#7fb069"/>
+  <path d="M0 528 Q130 498 270 528 Q400 552 520 526 L520 572 L0 572 Z" fill="#4f7a4a"/>
+  <path d="M60 512 L60 566 M130 502 L130 566 M200 500 L200 566 M270 504 L270 566 M340 512 L340 566" fill="none" stroke="#e3c99b" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- The village ground band -->
+  <path d="M0 560 Q160 540 320 560 Q480 582 640 560 Q800 540 960 560 Q1120 582 1280 560 L1280 720 L0 720 Z" fill="#e3c99b"/>
+
+  <!-- Stilt house one: coral roof, cream walls, teal window -->
+  <rect x="176" y="470" width="16" height="110" fill="#8a5a44" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="300" y="470" width="16" height="110" fill="#8a5a44" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="160" y="404" width="176" height="76" rx="8" fill="#fff4e0" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M148 410 L248 326 L348 410 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="196" y="432" width="38" height="34" rx="6" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="266" y="432" width="38" height="34" rx="6" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="160" y="480" width="176" height="12" rx="6" fill="#8a5a44"/>
+
+  <!-- Stilt house two: taller, gold roof and festival lantern -->
+  <rect x="424" y="486" width="14" height="96" fill="#8a5a44" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="556" y="486" width="14" height="96" fill="#8a5a44" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="410" y="420" width="176" height="72" rx="8" fill="#fff4e0" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M398 426 L498 340 L598 426 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="446" y="446" width="34" height="32" rx="6" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="516" y="446" width="34" height="32" rx="6" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="410" cy="414" r="13" fill="#f2704d" stroke="#3b2a1f" stroke-width="5"/>
+
+  <!-- Stilt house three: small, peeking behind the stall -->
+  <rect x="700" y="498" width="12" height="84" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="824" y="498" width="12" height="84" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="690" y="440" width="156" height="64" rx="8" fill="#fff4e0" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M680 446 L768 372 L856 446 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="744" y="462" width="30" height="28" rx="6" fill="#f2704d" stroke="#3b2a1f" stroke-width="5"/>
+
+  <!-- Festival banner line with triangular flags -->
+  <path d="M96 212 Q360 276 660 208" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M150 226 L164 266 L178 224 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M250 244 L264 284 L278 242 Z" fill="#ffd166" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M350 254 L364 294 L378 252 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M450 256 L464 296 L478 254 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M550 242 L564 282 L578 240 Z" fill="#ffd166" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Co Lan's bread stall: striped awning over a wooden counter -->
+  <rect x="960" y="486" width="12" height="96" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="1140" y="486" width="12" height="96" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="950" y="500" width="214" height="54" rx="8" fill="#b9854f" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="950" y="500" width="214" height="12" fill="#fff4e0" opacity="0.6"/>
+  <path d="M938 426 L1057 386 L1176 426 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M962 420 L962 476 M1006 410 L1006 476 M1057 404 L1057 476 M1108 410 L1108 476 M1152 420 L1152 476" fill="none" stroke="#fff4e0" stroke-width="8"/>
+
+  <!-- Foreground grass tufts and a warm path -->
+  <path d="M0 640 Q200 618 420 644 Q660 672 900 640 Q1080 618 1280 646 L1280 720 L0 720 Z" fill="#d9b98c"/>
+  <path d="M120 690 L128 668 M128 690 L136 668 M200 700 L208 678 M208 700 L216 678 M420 686 L428 664 M428 686 L436 664 M900 692 L908 670 M908 692 L916 670 M1100 686 L1108 664 M1108 686 L1116 664" fill="none" stroke="#4f7a4a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="300" cy="676" r="7" fill="#f2704d"/>
+  <circle cx="332" cy="690" r="6" fill="#f7b32b"/>
+  <circle cx="760" cy="682" r="7" fill="#f2704d"/>
+  <circle cx="1040" cy="676" r="6" fill="#f7b32b"/>
+</svg>

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import shadowManifest from '../../games/shadow-puppet/manifest';
 import teachCogManifest from '../../games/teach-cog/manifest';
 import volcanoManifest from '../../games/volcano/manifest';
+import rescueManifest from '../../games/volcano-rescue/manifest';
 import type { GameManifest } from '../contract';
 import { makeManifest } from './__fixtures__/contentFixtures';
 import { WORD_BANK } from './lexicon';
@@ -49,22 +50,25 @@ describe('word garden coverage (CK-16)', () => {
     expect(WORD_GARDEN_TARGET).toBe(10);
   });
 
-  it('yields eighteen distinct collectible words from the three shipped manifests', () => {
+  it('yields twenty-three distinct collectible words from the four shipped manifests', () => {
     const wordIds = distinctCollectibleWordIds([
       volcanoManifest,
       teachCogManifest,
       shadowManifest,
+      rescueManifest,
     ]);
 
     expect(volcanoManifest.targetWordIds).toHaveLength(6);
     expect(teachCogManifest.targetWordIds).toHaveLength(6);
     expect(shadowManifest.targetWordIds).toHaveLength(6);
+    expect(rescueManifest.targetWordIds).toHaveLength(6);
     expect(wordIds).toEqual([
-      'block', 'boom', 'color', 'hot', 'lava', 'learn',
-      'light', 'magma', 'puppet', 'robot', 'rock', 'screen',
-      'shadow', 'shape', 'sort', 'stage', 'toy', 'volcano',
+      'block', 'boom', 'color', 'cool', 'hose', 'hot',
+      'lava', 'learn', 'light', 'magma', 'pump', 'puppet',
+      'robot', 'rock', 'screen', 'shadow', 'shape', 'sort',
+      'stage', 'steam', 'toy', 'volcano', 'wheel',
     ]);
-    expect(wordIds).toHaveLength(18);
+    expect(wordIds).toHaveLength(23);
     expect(meetsWordGardenTarget(wordIds.length)).toBe(true);
     for (const wordId of wordIds) {
       expect(WORD_BANK[wordId], wordId).toBeDefined();

@@ -74,6 +74,7 @@ export const createKitLayers = (core: KitCore): KitLayers => {
     getState: () => core.story,
     isCancelled: () => isKitCancelled(core),
     onSay: core.options.onSay,
+    onSayEnd: core.options.onSayEnd,
     onCelebrate: core.options.onCelebrate,
   });
 

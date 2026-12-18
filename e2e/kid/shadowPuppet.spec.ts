@@ -41,7 +41,7 @@ import { returnHome, stationIds } from '../support/navigation';
 
 test.describe.configure({ timeout: 180_000 });
 
-test('the third station opens the festival from the even-row fallback', async ({ page }) => {
+test('the festival opens from the four-game even-row fallback', async ({ page }) => {
   // Post-v1: the festival is in the story seed, never in the v1 launch pair.
   expect([...STORY_GAME_IDS] as string[]).toContain('shadow-puppet');
   expect([...LAUNCH_GAME_IDS] as string[]).not.toContain('shadow-puppet');
@@ -51,10 +51,13 @@ test('the third station opens the festival from the even-row fallback', async ({
   await waitForBridge(page);
 
   const hub = page.getByTestId('hub-screen');
-  await expect(hub).toHaveAttribute('data-hub-stations', 'shadow-puppet teach-cog volcano');
-  // Shadow Puppet and Teach Cog both host Cog. That duplicate is exactly what
-  // keeps the hub on its designed even station row (HR-1).
-  await expect(hub).toHaveAttribute('data-hub-station-hosts', 'cog cog pip');
+  await expect(hub).toHaveAttribute(
+    'data-hub-stations',
+    'shadow-puppet teach-cog volcano volcano-rescue',
+  );
+  // Four enabled games (Cog twice, Pip twice) is the more-than-three case the
+  // hub resolves to its designed even station row, so no station overlaps.
+  await expect(hub).toHaveAttribute('data-hub-station-hosts', 'cog cog pip pip');
 
   const rects = await hubStationRects(page, await stationIds(page));
   expect(new Set(rects.map((station) => Math.round(station.rect.y))).size).toBe(1);

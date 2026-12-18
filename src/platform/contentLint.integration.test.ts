@@ -8,6 +8,8 @@ import { CORRECTION_STEP, TEACH_STEPS } from '../games/teach-cog/content/steps';
 import { TEACH_TARGETS } from '../games/teach-cog/content/targets';
 import { VOLCANO_CONTENT, VOLCANO_LINES } from '../games/volcano/content';
 import volcanoManifest from '../games/volcano/manifest';
+import { RESCUE_CONTENT, RESCUE_LINES } from '../games/volcano-rescue/content';
+import rescueManifest from '../games/volcano-rescue/manifest';
 import { findDuplicateWordIds, getWord, WORD_ENTRIES } from './content/lexicon';
 import { validateAll, type GameContent } from './content/validateContent';
 import { findDuplicateValues } from './content/wordRules';
@@ -34,12 +36,18 @@ const CONTENTS: readonly GameContent[] = [
   VOLCANO_CONTENT,
   TEACH_COG_CONTENT,
   SHADOW_CONTENT,
+  RESCUE_CONTENT,
 ];
-const MANIFESTS = [volcanoManifest, teachManifest, shadowManifest] as const;
+const MANIFESTS = [
+  volcanoManifest,
+  teachManifest,
+  shadowManifest,
+  rescueManifest,
+] as const;
 const LEXICON_IDS = new Set(WORD_ENTRIES.map((entry) => entry.id));
 
 describe('real game content passes the shared lint', () => {
-  it('reports zero issues across all three games', () => {
+  it('reports zero issues across all four games', () => {
     expect(
       validateAll({
         manifests: [...MANIFESTS],
@@ -108,8 +116,10 @@ describe('bilingual lines and resolvable references', () => {
     expect(Object.keys(VOLCANO_LINES).length).toBeGreaterThan(0);
     expect(Object.keys(TEACH_LINES).length).toBeGreaterThan(0);
     expect(Object.keys(SHADOW_LINES).length).toBeGreaterThan(0);
+    expect(Object.keys(RESCUE_LINES).length).toBeGreaterThan(0);
     expect(VOLCANO_CONTENT.gameId).toBe('volcano');
     expect(TEACH_COG_CONTENT.gameId).toBe('teach-cog');
     expect(SHADOW_CONTENT.gameId).toBe('shadow-puppet');
+    expect(RESCUE_CONTENT.gameId).toBe('volcano-rescue');
   });
 });

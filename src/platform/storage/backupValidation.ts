@@ -1,4 +1,4 @@
-import type { LanguageCode, WordExposure } from '../contract/index';
+import { isPlainRecord, type LanguageCode, type WordExposure } from '../contract/index';
 import { BACKUP_FORMAT, BACKUP_FORMAT_VERSION, type BackupFile } from './backup';
 
 /**
@@ -20,8 +20,8 @@ export type BackupValidation =
   | { ok: true; backup: BackupFile }
   | { ok: false; issues: BackupIssue[] };
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
+/** The plain-object rule has one owner in the contract's save guard. */
+const isRecord = isPlainRecord;
 
 const isLanguageCode = (value: unknown): value is LanguageCode =>
   value === 'en' || value === 'vi';

@@ -6,16 +6,15 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  STORY_ADVENTURES,
   buildValidDocumentation,
-  withAppendedText,
-  withoutFile,
-  withoutText,
+  checkFixtures,
 } from './__fixtures__/docs/documentationFixtures';
+import { VIOLATION_CASES } from './__fixtures__/docs/documentationViolationFixtures';
 import {
   DOCUMENTED_GAME_SLUGS,
   PLATFORM_DOC_DIRECTORY,
   checkDocumentationStructure,
-  type DocumentationViolationCode,
 } from '../test/documentationStructureChecks';
 import { listRepoFiles, readRepoFile, type RepoTextFile } from '../test/repoFile';
 
@@ -42,117 +41,51 @@ const readDocumentationTree = (): RepoTextFile[] => {
   return paths.map((path) => ({ path, text: readRepoFile(path) }));
 };
 
+/**
+ * The documentation map, read once per module — the committed files cannot
+ * change mid-run, so every test and case shares this map instead of
+ * re-scanning the repository for each (a missing `.specs/` reads as no task
+ * notes, never an error).
+ */
+const DOCUMENTATION_TREE: RepoTextFile[] = readDocumentationTree();
+
+const DOCUMENTATION_BY_PATH: ReadonlyMap<string, string> = new Map(
+  DOCUMENTATION_TREE.map((file) => [file.path, file.text]),
+);
+
 /** Runs the real-tree checker with repository existence for link resolution. */
 const checkRealTree = (): ReturnType<typeof checkDocumentationStructure> =>
   checkDocumentationStructure({
-    files: readDocumentationTree(),
+    files: DOCUMENTATION_TREE,
     fileExists: (path) => existsSync(join(process.cwd(), path)),
-  });
-
-/** Runs the checker over a synthetic map; only its own documents exist. */
-const checkFixtures = (files: RepoTextFile[]): ReturnType<typeof checkDocumentationStructure> =>
-  checkDocumentationStructure({
-    files,
-    fileExists: (path) => files.some((file) => file.path === path),
   });
 
 const codes = (violations: ReturnType<typeof checkDocumentationStructure>): string[] =>
   violations.map((violation) => violation.code);
 
-type ViolationCase = {
-  label: string;
-  build: () => RepoTextFile[];
-  code: DocumentationViolationCode;
+/** Asserts one documented game carries its own rule, use-case, and test IDs. */
+const expectDocumentedGame = (slug: string, idPrefix: string): void => {
+  expect(DOCUMENTED_GAME_SLUGS).toContain(slug);
+  expect(DOCUMENTATION_BY_PATH.get(`docs/game/${slug}/business-rules.md`)).toMatch(
+    new RegExp(`\\*\\*BR-${idPrefix}-\\d+`),
+  );
+  expect(DOCUMENTATION_BY_PATH.get(`docs/game/${slug}/use-cases.md`)).toMatch(/^Feature:/m);
+  expect(DOCUMENTATION_BY_PATH.get(`docs/game/${slug}/test-cases.md`)).toMatch(
+    new RegExp(`^\\|\\s*TC-${idPrefix}-\\d+\\s*\\|`, 'm'),
+  );
 };
 
-const VIOLATION_CASES: ViolationCase[] = [
-  {
-    label: 'a game folder missing business-rules.md',
-    build: () => withoutFile(buildValidDocumentation(), 'docs/game/volcano/business-rules.md'),
-    code: 'missing-game-artifact',
-  },
-  {
-    label: 'a platform design that reintroduces Stage flow',
-    build: () =>
-      withAppendedText(
-        buildValidDocumentation(),
-        `${PLATFORM_DIRECTORY}/design.md`,
-        '## Stage flow',
-      ),
-    code: 'gameplay-heading',
-  },
-  {
-    label: 'a platform rule redefined a second time',
-    build: () =>
-      withAppendedText(
-        buildValidDocumentation(),
-        `${PLATFORM_DIRECTORY}/use-cases.md`,
-        '- **BR-7 — Duplicate rule.** text',
-      ),
-    code: 'duplicate-definition',
-  },
-  {
-    label: 'a relative link with no target',
-    build: () =>
-      withAppendedText(
-        buildValidDocumentation(),
-        `${PLATFORM_DIRECTORY}/design.md`,
-        '[Missing](missing.md)',
-      ),
-    code: 'broken-link',
-  },
-  {
-    label: 'a moved test ID lost from its owning game',
-    build: () =>
-      withoutText(
-        buildValidDocumentation(),
-        'docs/game/volcano/test-cases.md',
-        '| TC-GAM-01 | Game | The game completes |',
-      ),
-    code: 'missing-moved-id',
-  },
-  {
-    label: 'an inventory that lost its link to a game inventory',
-    build: () =>
-      withoutText(
-        buildValidDocumentation(),
-        `${PLATFORM_DIRECTORY}/test-cases.md`,
-        '[Teach Cog](../../game/teach-cog/test-cases.md)',
-      ),
-    code: 'missing-traceability-link',
-  },
-  {
-    label: 'a shadow-puppet rule outside its own game folder',
-    build: () =>
-      withAppendedText(
-        buildValidDocumentation(),
-        'docs/game/volcano/business-rules.md',
-        '- **BR-SHADOW-9 — Misplaced rule.** text',
-      ),
-    code: 'misplaced-game-id',
-  },
-  {
-    label: 'a product document under .specs named like design.md',
-    build: () => [
-      ...buildValidDocumentation(),
-      { path: '.specs/notes/design.md', text: '# Notes' },
-    ],
-    code: 'product-doc-in-specs',
-  },
-  {
-    label: 'a product-document title under .specs',
-    build: () => [
-      ...buildValidDocumentation(),
-      { path: '.specs/tasks/notes.md', text: '# Science Pups — Platform Design' },
-    ],
-    code: 'product-doc-in-specs',
-  },
-  {
-    label: 'a CLAUDE.md that lost the game documentation scope',
-    build: () => withoutText(buildValidDocumentation(), 'CLAUDE.md', '`docs/game/<slug>/`'),
-    code: 'missing-scope-rule',
-  },
-];
+/** One decision-note body, from its bold heading to the next block. */
+const decisionNote = (design: string, heading: string): string => {
+  const start = design.indexOf(heading);
+  if (start === -1) {
+    return '';
+  }
+
+  const rest = design.slice(start + heading.length);
+  const nextBlock = rest.search(/\n\n|\n- \*\*/);
+  return nextBlock === -1 ? rest : rest.slice(0, nextBlock);
+};
 
 describe('real documentation tree', () => {
   it('passes artifact, purity, ID, link, moved-ID, and .specs checks', () => {
@@ -160,7 +93,7 @@ describe('real documentation tree', () => {
   });
 
   it('reads both scopes, the platform provenance file, and the task notes', () => {
-    const paths = readDocumentationTree().map((file) => file.path);
+    const paths = DOCUMENTATION_TREE.map((file) => file.path);
 
     expect(paths).toEqual(
       expect.arrayContaining([
@@ -168,6 +101,7 @@ describe('real documentation tree', () => {
         'docs/game/volcano/test-cases.md',
         'docs/game/teach-cog/test-cases.md',
         'docs/game/shadow-puppet/test-cases.md',
+        'docs/game/volcano-rescue/test-cases.md',
         'README.md',
         'CLAUDE.md',
       ]),
@@ -175,19 +109,35 @@ describe('real documentation tree', () => {
   });
 
   it('does not treat task notes under .specs as product documents', () => {
+    // The purity check must pass whether or not a clean checkout carries task
+    // notes: what matters is that nothing under .specs/ reads as a product
+    // document, never that the temporary directory is populated. The
+    // synthetic cases in the fixtures prove a product-named or product-titled
+    // `.specs` note is flagged, so the detector is exercised in any checkout.
     expect(codes(checkRealTree())).not.toContain('product-doc-in-specs');
-    expect(
-      readDocumentationTree().filter((file) => file.path.startsWith('.specs/')).length,
-    ).toBeGreaterThan(0);
   });
 
-  it('audits shadow-puppet as a documented game with rules, use cases, and test cases', () => {
-    const byPath = new Map(readDocumentationTree().map((file) => [file.path, file.text]));
+  it.each(STORY_ADVENTURES)(
+    'audits $slug as a documented game with rules, use cases, and test cases',
+    ({ slug, idPrefix }) => {
+      expectDocumentedGame(slug, idPrefix);
+    },
+  );
+});
 
-    expect(DOCUMENTED_GAME_SLUGS).toContain('shadow-puppet');
-    expect(byPath.get('docs/game/shadow-puppet/business-rules.md')).toMatch(/\*\*BR-SHADOW-\d+/);
-    expect(byPath.get('docs/game/shadow-puppet/use-cases.md')).toMatch(/^Feature:/m);
-    expect(byPath.get('docs/game/shadow-puppet/test-cases.md')).toMatch(/^\|\s*TC-SHADOW-\d+\s*\|/m);
+describe('accepted platform decisions', () => {
+  it('records the fourth-game hub fallback as the accepted decision (CK-21)', () => {
+    const design =
+      DOCUMENTATION_TREE.find(
+        (file) => file.path === `${PLATFORM_DIRECTORY}/design.md`,
+      )?.text ?? '';
+    const note = decisionNote(design, '**Decision note — fourth-game hub layout fallback.**');
+
+    expect(note).toMatch(/fourth enabled game/);
+    expect(note).toMatch(/duplicate host/);
+    expect(note).toMatch(/even station row/);
+    expect(note).toMatch(/accepted/);
+    expect(note).toContain('src/hub/HubStationLayout.ts');
   });
 });
 

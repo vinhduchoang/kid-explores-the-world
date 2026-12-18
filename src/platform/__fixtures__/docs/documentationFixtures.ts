@@ -8,10 +8,30 @@
  */
 
 import { PLATFORM_DOC_DIRECTORY } from '../../../test/documentationBoundaryChecks';
+import { checkDocumentationStructure } from '../../../test/documentationStructureChecks';
 import type { RepoTextFile } from '../../../test/repoFile';
 import { buildGameDocumentation } from './gameDocumentationFixtures';
 
 const PLATFORM_DIRECTORY = PLATFORM_DOC_DIRECTORY;
+
+/**
+ * The post-v1 Story Adventures both doc audits enumerate, with the ID prefix
+ * each owns and the path of its test-case inventory (CK-24 — one list, two
+ * consumers).
+ */
+export const STORY_ADVENTURES = [
+  { slug: 'shadow-puppet', idPrefix: 'SHADOW', path: 'docs/game/shadow-puppet/test-cases.md' },
+  { slug: 'volcano-rescue', idPrefix: 'RESCUE', path: 'docs/game/volcano-rescue/test-cases.md' },
+] as const;
+
+/** Runs the structure checker over a synthetic map; only its own documents exist. */
+export const checkFixtures = (
+  files: RepoTextFile[],
+): ReturnType<typeof checkDocumentationStructure> =>
+  checkDocumentationStructure({
+    files,
+    fileExists: (path) => files.some((file) => file.path === path),
+  });
 
 /** Generates the BR-1..BR-25 definitions the platform rules file must own. */
 const platformRules = (): string =>
@@ -48,7 +68,7 @@ const platformDocuments = (): RepoTextFile[] => [
     path: `${PLATFORM_DIRECTORY}/test-cases.md`,
     text: [
       '# Science Pups — Test Cases',
-      'Game cases: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md), [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md).',
+      'Game cases: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md), [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md), [Volcano Rescue](../../game/volcano-rescue/test-cases.md).',
       '| ID | Area | Expected |',
       '|----|------|----------|',
       '| TC-EXT-01 | Registry | A valid folder is discovered |',

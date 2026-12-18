@@ -1,14 +1,19 @@
 /**
  * The host ports the story kit dispatches its effects through.
  *
- * Presentation failures (a line the voice engine cannot speak, a card that
- * cannot open) are swallowed with a development log so play continues and the
+ * The shared say/word/save/celebrate pipeline lives once in the contract seam
+ * (`createHostStoryPorts`, CK-24); this module supplies only the game-specific
+ * halves: the line table, the award-star cap, the save serialization, and the
+ * DEV logger pre-bound to this game's tag. Presentation failures (a line the
+ * voice engine cannot speak, a card that cannot open, a celebration that
+ * cannot run) are swallowed with a development log so play continues and the
  * `save` effect behind them still runs — the project's log-before-swallowing
  * rule. The save port is the only path to storage, and it always writes the
  * current committed state.
  */
 
 import type { GameHost } from '../../../platform/contract';
+import { createDevLogger, createHostStoryPorts } from '../../../platform/contract';
 import { SHADOW_LINES, type ShadowLineId } from '../content/lines';
 import type { StoryEffectPorts } from '../storyEffectDispatch';
 import { commit, toSave, type StorySaveSource } from '../storySave';
@@ -17,11 +22,7 @@ import { commit, toSave, type StorySaveSource } from '../storySave';
 const STAR_CAP = 3;
 
 /** A swallowed presentation error still leaves a development trace. */
-export const logDev = (message: string, error: unknown): void => {
-  if (import.meta.env.DEV) {
-    console.warn(`[shadow-puppet] ${message}`, error);
-  }
-};
+export const logDev = createDevLogger('shadow-puppet');
 
 /** Everything the port set needs from one mount. */
 export type StoryPortsOptions = {
@@ -31,6 +32,8 @@ export type StoryPortsOptions = {
   isCancelled(): boolean;
   /** A line is about to be spoken; the dialogue card presents it (no text). */
   onSay?: (lineId: ShadowLineId) => void;
+  /** The line settled; the dialogue card may leave the stage. */
+  onSayEnd?: (lineId: ShadowLineId) => void;
   onCelebrate?: () => void;
 };
 
@@ -40,46 +43,25 @@ export type StoryPorts = {
   say(lineId: ShadowLineId): Promise<void>;
 };
 
-/** Builds the effect ports for one kit. */
+/** Builds the effect ports for one kit through the shared seam. */
 export const createStoryPorts = ({
   host,
   getState,
   isCancelled,
   onSay,
+  onSayEnd,
   onCelebrate,
-}: StoryPortsOptions): StoryPorts => {
-  const say = async (lineId: ShadowLineId): Promise<void> => {
-    try {
-      onSay?.(lineId);
-    } catch (error) {
-      // A broken card must never cost the line or the save behind it.
-      logDev('the dialogue card could not show; the line still plays.', error);
-    }
-    try {
-      await host.guide.say(SHADOW_LINES[lineId]);
-    } catch (error) {
-      logDev('a line could not be spoken; guidance continues.', error);
-    }
-  };
-
-  const ports: StoryEffectPorts = {
-    say: (lineId) => say(lineId),
-    word: async (wordId) => {
-      try {
-        return await host.guide.word(wordId);
-      } catch (error) {
-        // A card that cannot open never blocks the rest of the commit.
-        logDev('a word card could not open; play continues.', error);
-        return false;
-      }
-    },
-    awardStar: () => host.progress.awardStar(STAR_CAP),
+}: StoryPortsOptions): StoryPorts =>
+  createHostStoryPorts<ShadowLineId>({
+    host,
+    lines: SHADOW_LINES,
+    log: logDev,
+    isCancelled,
+    onSay,
+    onSayEnd,
+    onCelebrate,
     save: async () => {
       await commit(host.storage, toSave(getState()));
     },
-    celebrate: () => onCelebrate?.(),
-    isCancelled,
-  };
-
-  return { ports, say };
-};
+    awardStar: () => host.progress.awardStar(STAR_CAP),
+  });

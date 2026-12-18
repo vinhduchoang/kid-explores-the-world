@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" width="360" height="560">
+  <!-- Ground shadow at the tower base -->
+  <ellipse cx="180" cy="536" rx="132" ry="16" fill="#e3c99b" opacity="0.8"/>
+  <!-- Four slanted legs with cross braces -->
+  <path d="M92 254 L58 528" fill="none" stroke="#8a5a44" stroke-width="16" stroke-linecap="round"/>
+  <path d="M268 254 L302 528" fill="none" stroke="#8a5a44" stroke-width="16" stroke-linecap="round"/>
+  <path d="M118 254 L92 528" fill="none" stroke="#8a5a44" stroke-width="12" stroke-linecap="round"/>
+  <path d="M242 254 L268 528" fill="none" stroke="#8a5a44" stroke-width="12" stroke-linecap="round"/>
+  <path d="M76 380 L288 380 M64 452 L296 452" fill="none" stroke="#8a5a44" stroke-width="8" stroke-linecap="round"/>
+  <path d="M92 316 L268 372 M268 316 L92 372" fill="none" stroke="#8a5a44" stroke-width="7" stroke-linecap="round"/>
+  <!-- Round water tank with teal straps -->
+  <rect x="60" y="66" width="240" height="190" rx="34" fill="#d7d1c4" stroke="#3b2a1f" stroke-width="8"/>
+  <rect x="60" y="112" width="240" height="16" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="3"/>
+  <rect x="60" y="196" width="240" height="16" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="3"/>
+  <!-- Rounded roof and finial -->
+  <path d="M52 70 Q180 4 308 70 Q180 100 52 70 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="180" cy="30" r="10" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Walkway platform -->
+  <rect x="44" y="252" width="272" height="16" rx="8" fill="#8a5a44" stroke="#3b2a1f" stroke-width="6"/>
+  <!-- Water-level window -->
+  <circle cx="180" cy="160" r="24" fill="#bfe3f2" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M166 168 Q180 158 194 168" fill="none" stroke="#6ec5e9" stroke-width="6" stroke-linecap="round"/>
+  <!-- Ladder down the right side -->
+  <path d="M294 268 L294 528 M326 268 L326 528" fill="none" stroke="#8a5a44" stroke-width="8" stroke-linecap="round"/>
+  <path d="M294 300 L326 300 M294 340 L326 340 M294 380 L326 380 M294 420 L326 420 M294 460 L326 460 M294 500 L326 500" fill="none" stroke="#8a5a44" stroke-width="6" stroke-linecap="round"/>
+  <!-- Spigot where the hose connects -->
+  <path d="M280 226 L320 226 L320 250" fill="none" stroke="#f7b32b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320" cy="238" r="11" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Ground grass tufts -->
+  <path d="M76 540 L84 518 M84 540 L92 518 M276 544 L284 522 M284 544 L292 522" fill="none" stroke="#4f7a4a" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -242,7 +242,7 @@ A game declares a step with `guide.prompt({ id, target, action, dragTo, line, wo
 
 ### 6.2 Word moments and the word bank
 
-- Each game declares 6–8 target words (`targetWordIds`); the two launch games together yield 12 distinct collectible English words, and the post-v1 [Shadow Puppet Festival](../../game/shadow-puppet/design.md) prototype adds six more in the shared `light` topic. The shared lexicon holds 18 distinct word IDs across the documented games, meeting the ≥10 Word Garden target.
+- Each game declares 6–8 target words (`targetWordIds`); the two launch games together yield 12 distinct collectible English words, the post-v1 [Shadow Puppet Festival](../../game/shadow-puppet/design.md) prototype adds six more in the shared `light` topic, and the post-v1 [Volcano Rescue](../../game/volcano-rescue/design.md) Story Adventure adds five more in the shared `rescue` topic while reusing one launch word. The shared lexicon holds 23 distinct word IDs across the documented games, meeting the ≥10 Word Garden target.
 - A word card shows one picture, the display word large, and the mother word small; tapping the card plays both pronunciations.
 - A 2–3 picture "find it!" choice check follows. A wrong choice leaves the card available with no fail state (BR-7).
 - Exposures are recorded as `heard`, `tapped`, and `found` event records. The Word Garden is a projection derived from `found` exposures, so a card appears only after the find-it success; a word ID shared across games accumulates into one card and one exposure history.
@@ -315,19 +315,20 @@ V1 ships two launch mini-games. Gameplay details, including each game's target-w
 
 Each game folder contains `design.md`, `business-rules.md`, `use-cases.md`, and `test-cases.md`. Both launch games follow the extension contract in §4.3; star awards follow the platform rule in BR-20.
 
-### 10.1 Story Adventure prototype
+### 10.1 Story Adventure games
 
-Beyond the v1 launch pair, the platform carries one post-v1 Story Adventure prototype: [Shadow Puppet Festival](../../game/shadow-puppet/design.md). It proves the planned Goal → Story → Mission format end-to-end inside a single game folder and stays outside the v1 launch scope.
+Beyond the v1 launch pair, the platform carries two post-v1 Story Adventures: [Shadow Puppet Festival](../../game/shadow-puppet/design.md), the prototype that proves the planned Goal → Story → Mission format end-to-end inside a single game folder, and [Volcano Rescue](../../game/volcano-rescue/design.md), the Tier 3 reference game built on the same game-local shell. Both stay outside the v1 launch scope.
 
-- **Game-local shell.** The prototype owns its story shell in its own folder: a data-driven story machine (named beats and typed effects), dialogue presentation, the quest strip, the Big Fix and celebration, and the picture recap on resume. No platform Story, Dialogue, Quest, Tool Belt, Assembly, Big Fix, Celebration, or Badge API exists yet; the game-local proof comes before any extraction.
+- **Game-local shell.** Each Story Adventure owns its shell in its own folder: a data-driven story machine (named beats and typed effects), dialogue presentation, the quest strip, the Big Fix and celebration, and the picture recap on resume. No platform Story, Dialogue, Quest, Tool Belt, Assembly, Big Fix, Celebration, or Badge API exists yet; the game-local proof comes before any extraction.
 - **Deferred extraction seams.** If the format proves out in owner acceptance (with optional child sessions), a later task can extract the story machine, the dialogue/quest/celebration presentation, and the game-local badge into platform APIs without re-authoring the beats. Keeping the seams in the game folder is the accepted game-local-shell decision.
-- **Detail lives with the game.** Missions, science model, word moments, save design, and test cases are documented in [the game documentation](../../game/shadow-puppet/design.md); this section records only the prototype's platform status and integration.
-- **Decision note (ADR-5) — first-boot seeding asymmetry.** The first-boot seed auto-enables every valid discovered game ID (§9), so a fresh profile sees the prototype station immediately. A profile seeded before the prototype was added keeps the v1 pair until the parent enables the game in the Games tab. The asymmetry is intended post-v1 onboarding, accepted with no code change; it is not a discovery or migration defect.
+- **Detail lives with the game.** Missions, science model, word moments, save design, and test cases are documented in each game's folder ([Shadow Puppet Festival](../../game/shadow-puppet/design.md), [Volcano Rescue](../../game/volcano-rescue/design.md)); this section records only each game's platform status and integration.
+- **Decision note (ADR-5) — first-boot seeding asymmetry.** The first-boot seed auto-enables every valid discovered game ID (§9), so a fresh profile sees the discovered stations immediately. A profile seeded before a Story Adventure was added keeps the v1 pair until the parent enables the game in the Games tab. The asymmetry is intended post-v1 onboarding, accepted with no code change; it is not a discovery or migration defect.
+- **Decision note — fourth-game hub layout fallback.** The aligned station-over-host layout requires one to three enabled games with distinct declared hosts. A fourth enabled game, a duplicate host, or a missing host falls back to the even station row, which already supports the platform's full 0–6 range with 96 px+ station targets and no overlap (`src/hub/HubStationLayout.ts`). Adding the fourth documented game is accepted against that existing fallback: no hub change is needed, and TC-UI-02 keeps the behavior pinned.
 
 ## 11. Resilience, offline, and performance
 
 - Per-game error boundary plus mount try/catch; invalid extensions quarantined; asset, TTS, and storage failures degrade gracefully with both texts still visible.
-- The service worker precaches the shell, hub, and all three games; the app is fully playable offline after the first load.
+- The service worker precaches the shell, hub, and all four games; the app is fully playable offline after the first load.
 - PWA updates are offered only in the parent area and applied only after parent confirmation, never mid-play. The running version and update state are visible in the About tab (§8, §14.8).
 - Performance baselines are measured, not assumed (CK-58): cold start under 3 seconds on a mid-range tablet and 60 fps on play surfaces at the reference viewport. The Playwright performance spec records both measurements.
 - High-DPI rendering: `Scale.FIT` only CSS-stretches a fixed bitmap, so every play surface draws into a 2560×1440 backing store at a 2× camera zoom; textures are rasterized at 2× and effects convert absolute scales with `artScale`. Camera shake intensity is halved with `surfaceShakeIntensity` because Phaser scales shake by camera width and zoom, and no shake runs while a guide cue is active — the DOM overlay resolves cues from sprite bounds, so a shaking camera would slide the art out from under a cue. A 4K/Retina desktop may still be slightly soft; a dynamic device-pixel render scale is a V2 enhancement, not a design-resolution change.
@@ -375,6 +376,7 @@ Games:
 - [Volcano Lab documentation](../../game/volcano/design.md)
 - [Teach Cog documentation](../../game/teach-cog/design.md)
 - [Shadow Puppet Festival documentation](../../game/shadow-puppet/design.md) — post-v1 Story Adventure prototype
+- [Volcano Rescue documentation](../../game/volcano-rescue/design.md) — post-v1 Tier 3 Story Adventure reference
 
 Product research:
 
@@ -465,7 +467,7 @@ Release checklist:
 3. Run the full gate: `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run build:e2e`, `npm run test:e2e`.
 4. Verify the build stamp in the artifact: version, git SHA, build time, schema version.
 5. Deploy to production and record the deployment or version ID.
-6. Run post-deploy smoke: load over HTTPS, service worker active with scope `/`, offline reload, installability and manifest, PIN gate, both games, parent-confirmed update prompt.
+6. Run post-deploy smoke: load over HTTPS, service worker active with scope `/`, offline reload, installability and manifest, PIN gate, every station launches, parent-confirmed update prompt.
 7. Keep the previous production version available for rollback; tag and publish release notes.
 8. Record the rollback decision: previous version retained, and whether the release changed the schema (which requires a backup and the forward-fix rule in §14.7).
 

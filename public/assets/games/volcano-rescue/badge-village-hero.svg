@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <!-- Teal ribbon tails behind the gold rosette -->
+  <path d="M88 148 L70 204 L94 194 L104 212 L114 150 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M132 148 L150 204 L126 194 L116 212 L106 150 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Gold scalloped rosette -->
+  <circle cx="110" cy="96" r="76" fill="#f7b32b" stroke="#3b2a1f" stroke-width="8"/>
+  <circle cx="186" cy="96" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="176" cy="134" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="148" cy="162" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="110" cy="172" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="72" cy="162" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="44" cy="134" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="34" cy="96" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="44" cy="58" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="72" cy="30" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="110" cy="20" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="148" cy="30" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="176" cy="58" r="15" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="110" cy="96" r="57" fill="#fff4e0" stroke="#3b2a1f" stroke-width="6"/>
+  <!-- A little volcano with a green hillside, the village the hero saved -->
+  <path d="M72 134 L96 76 L124 76 L148 134 Z" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M92 86 Q110 72 128 86 Q118 100 110 100 Q102 100 92 86 Z" fill="#ff7a3c" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 134 Q110 118 156 134" fill="none" stroke="#7fb069" stroke-width="8" stroke-linecap="round"/>
+  <!-- Hero star -->
+  <path d="M110 44 L114 54 L125 55 L117 62 L119 73 L110 67 L101 73 L103 62 L95 55 L106 54 Z" fill="#fff4e0" stroke="#3b2a1f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

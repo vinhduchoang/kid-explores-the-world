@@ -10,6 +10,7 @@ import type { WordEntry } from '../../contract';
 import { findDuplicateValues } from '../wordRules';
 import { AI_WORDS } from './ai';
 import { LIGHT_WORDS } from './light';
+import { RESCUE_WORDS } from './rescue';
 import { SCIENCE_WORDS } from './science';
 
 /** Every authored word in stable order. Duplicates are preserved here. */
@@ -17,6 +18,7 @@ export const WORD_ENTRIES: readonly WordEntry[] = [
   ...SCIENCE_WORDS,
   ...AI_WORDS,
   ...LIGHT_WORDS,
+  ...RESCUE_WORDS,
 ];
 
 /** Builds an ID lookup; the first authored entry for an ID wins. */

@@ -11,8 +11,13 @@
 
 import Phaser from 'phaser';
 
-import { destroyPhaserGame, type GameHost, type GameModule } from '../../platform/contract';
-import { guardMount, installMountFailureGuard } from './mountGuard';
+import {
+  destroyPhaserGame,
+  guardMount,
+  installMountFailureGuard,
+  type GameHost,
+  type GameModule,
+} from '../../platform/contract';
 import { createFestivalGameConfig } from './sceneConfig';
 import { FestivalScene, type FestivalLiveScene } from './scenes/FestivalScene';
 import { bindGameTestAdapter } from './testAdapter';
@@ -38,12 +43,14 @@ const mount = async (host: GameHost): Promise<void> => {
   const scene = new FestivalScene({ host, live });
   // A construction throw routes to the host's napping screen; there is then
   // nothing mounted to register or tear down.
-  const game = guardMount(host, () => new Phaser.Game(createFestivalGameConfig(host.root, scene)));
+  const game = guardMount(host, 'shadow-puppet', () =>
+    new Phaser.Game(createFestivalGameConfig(host.root, scene)),
+  );
   if (game === null) {
     return;
   }
 
-  const releaseFailureListeners = installMountFailureGuard(host);
+  const releaseFailureListeners = installMountFailureGuard('shadow-puppet', host);
   try {
     const unbindTest = bindGameTestAdapter(host.test, () => live.current);
     active = { game, host, scene, unbindTest, releaseFailureListeners };

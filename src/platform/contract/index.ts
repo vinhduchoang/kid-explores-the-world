@@ -28,6 +28,8 @@ export type {
 
 export { gameRectToViewport, resolveRect, type FitOptions } from './geometry';
 
+export { fitArtInBox, type ArtSize, type PictureBox } from './pictureFit';
+
 export { destroyPhaserGame, type DestroyablePhaserGame } from './phaserLifecycle';
 
 export {
@@ -44,3 +46,58 @@ export {
   type SurfaceScaleConstants,
   type SurfaceSize,
 } from './phaserSurface';
+
+export {
+  guardMount,
+  installMountFailureGuard,
+  routeToHost,
+  type FailureEventSource,
+  type FailureEventType,
+  type FailureHost,
+} from './gameMountGuard';
+
+export { createDemoGate, type DemoCompletion, type DemoGate } from './storyDemoGate';
+
+export {
+  REDUCED_MOTION_QUERY,
+  readReducedMotion,
+  type MotionPreferenceSource,
+} from './motionPreference';
+
+export {
+  hasExactKeys,
+  isPlainRecord,
+  parseEntryMap,
+  parseUniqueArray,
+} from './saveGuard';
+
+export {
+  createStorySaveStore,
+  type StoryCommitOutcome,
+  type StorySaveLoad,
+  type StorySaveStore,
+  type StorySaveStoreOptions,
+  type VersionedSave,
+} from './storySaveStore';
+
+export { createDevLogger, type DevLog } from './devLogger';
+
+export {
+  runStoryEffectList,
+  type StoryEffectHandlers,
+  type StoryEffectRecord,
+} from './storyEffectRunner';
+
+export {
+  createHostStoryPorts,
+  type HostStoryPorts,
+  type StoryPortsPolicy,
+} from './storyPorts';
+
+export {
+  GOAL_CELL,
+  GOAL_STAMP,
+  createQuestStamp,
+  type QuestStampControls,
+  type QuestStampOptions,
+} from './questStamp';

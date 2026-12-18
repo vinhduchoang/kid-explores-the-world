@@ -33,26 +33,29 @@ fast `--skip-reviews` run followed by one whole-diff review.
 
 Use this skill:
 
-- Immediately after `/sdd:plan-task` creates a task in `.specs/tasks/todo/`, before
-  `/sdd:implement-task`.
+- Immediately after `/sdd:plan-task` creates a task in the SDD working area's `tasks/todo/` queue,
+  before `/sdd:implement-task`.
 - On an existing `todo/` task whose plan was written by hand, when it has 5+ phases or every
   reviewer is `opus`.
 - When a plan says phases overlap but `sdd:implement-task` would serialize them.
 
 Do **not** use it:
 
-- On a task in `.specs/tasks/in-progress/` or `.specs/tasks/done/`.
+- On a task already in the working area's `tasks/in-progress/` or `tasks/done/` queue.
 - On a task whose Phase Overview already carries `[DONE]` or `[REVIEWED]` markers. Report and exit.
 - To change scope, acceptance criteria, dependencies, step order, or sub-task files. This skill only
   changes review checkpoints and adds ownership/strategy sections.
 - To lower the quality bar. It never removes a criterion and never recommends `--skip-reviews` for
   security, migration, public-API, or shared-kernel work.
 
+The SDD working area is the repo's gitignored, ephemeral working directory that holds `tasks/`,
+`sub-tasks/`, `analysis/`, `reports/`, and `scratchpad/`. It is never a durable reference target.
+
 ## Inputs and flags
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
-| `task-file` | required | Planned task under `.specs/tasks/todo/` |
+| `task-file` | required | Planned task in the working area's `tasks/todo/` queue |
 | `--apply` | `false` | Write the changes. Without it the skill is a dry run that prints the proposal and the report. |
 | `--max-phases N` | `4` | Target review checkpoints. Allowed 3-6. Never fewer than 3 unless the task has fewer phases. |
 | `--aggressive` | `false` | Lower the guarded/fast threshold by 1, never below the hard safety floor. |
@@ -63,13 +66,15 @@ Do **not** use it:
 
 ### Step 1: Preconditions
 
-1. Resolve the task path. It must exist under `.specs/tasks/todo/` unless `--report-only` is set.
+1. Resolve the task path. It must live in the working area's `tasks/todo/` queue unless
+   `--report-only` is set.
 2. Read the task file. Stop if any of these are true:
    - The task is in `in-progress/` or `done/`.
    - The file contains `[DONE]` or `[REVIEWED]` inside the Implementation Process.
    - There is no `### Phase Overview`.
-3. Resolve the sub-task directory: `.specs/sub-tasks/<task-file-basename-without-extension>/`.
-   If it is missing, report the task as unplanned and exit.
+3. Resolve the sub-task directory beside the queue: the working area's
+   `sub-tasks/<task-file-basename-without-extension>/`. If it is missing, report the task as
+   unplanned and exit.
 
 ### Step 2: Audit
 

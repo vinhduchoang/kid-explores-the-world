@@ -66,6 +66,11 @@ export const FRANCHISE_SCAN_SOURCES = [
   'src/games/shadow-puppet/content/lines.ts',
   'src/games/shadow-puppet/content/steps.ts',
   'src/games/shadow-puppet/content/targets.ts',
+  'src/games/volcano-rescue/content/words.ts',
+  'src/games/volcano-rescue/content/lines.ts',
+  'src/games/volcano-rescue/content/steps.ts',
+  'src/games/volcano-rescue/content/targets.ts',
+  'src/games/volcano-rescue/manifest.ts',
 ] as const;
 
 /** Reads the UI-string, manifest, and game-content surfaces for the scan. */

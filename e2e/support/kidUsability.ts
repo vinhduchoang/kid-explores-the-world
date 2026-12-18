@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
+import { REDUCED_MOTION_QUERY } from '../../src/platform/contract/motionPreference';
 import type { TargetRect } from '../../src/platform/contract/types';
 import { getTargetRect, waitForBridge } from '../fixtures';
 import { canvasViewportRect } from './canvasViewport';
@@ -37,6 +38,21 @@ export const TEACH_CONTROLS = [
 export const openClubhouse = async (page: Page): Promise<void> => {
   await tapSplashToHub(page);
   await waitForBridge(page);
+};
+
+/**
+ * Emulates the OS reduced-motion preference and confirms the page sees it.
+ *
+ * A game reads the media query once per mount, so this must run before the
+ * game mounts for a reduced-motion lane to exercise the real branch.
+ */
+export const emulateReducedMotion = async (page: Page): Promise<void> => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect
+    .poll(() =>
+      page.evaluate((query) => window.matchMedia(query).matches, REDUCED_MOTION_QUERY),
+    )
+    .toBe(true);
 };
 
 /** Measures the volcano game canvas and fails when it has no box. */

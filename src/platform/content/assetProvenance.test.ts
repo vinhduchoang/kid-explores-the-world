@@ -87,8 +87,8 @@ describe('provenance set equality and integrity', () => {
 
   it('matches every lexicon word ID to one listed, shipped /assets/words/<id>.svg', () => {
     expect(findWordImageIssues(WORD_ENTRIES, shippedPaths, listedPaths)).toEqual([]);
-    expect(WORD_ENTRIES).toHaveLength(18);
-    expect(new Set(WORD_ENTRIES.map((word) => word.id)).size).toBe(18);
+    expect(WORD_ENTRIES).toHaveLength(23);
+    expect(new Set(WORD_ENTRIES.map((word) => word.id)).size).toBe(23);
 
     const ghost = [{ id: 'ghost', image: '/assets/words/ghost.svg' }];
     expect(findWordImageIssues(ghost, shippedPaths, listedPaths)).not.toEqual([]);

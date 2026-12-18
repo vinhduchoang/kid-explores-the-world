@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- Ground shadow under the pump -->
+  <ellipse cx="120" cy="224" rx="82" ry="10" fill="#e3c99b" opacity="0.8"/>
+  <!-- Base plinth -->
+  <rect x="58" y="192" width="124" height="24" rx="9" fill="#8f887c" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="76" cy="204" r="4" fill="#3b2a1f"/>
+  <circle cx="164" cy="204" r="4" fill="#3b2a1f"/>
+  <!-- Pump body and teal band -->
+  <rect x="98" y="92" width="44" height="104" rx="12" fill="#b9b3a8" stroke="#3b2a1f" stroke-width="7"/>
+  <rect x="94" y="126" width="52" height="12" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="3"/>
+  <!-- Pivot and long hand lever -->
+  <circle cx="120" cy="96" r="11" fill="#3b2a1f"/>
+  <path d="M120 96 L196 42" fill="none" stroke="#3b2a1f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M120 96 L196 42" fill="none" stroke="#d9503f" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="200" cy="38" r="13" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Spout with a falling water drop -->
+  <path d="M98 156 L52 156 L52 174" fill="none" stroke="#2a9d8f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 190 Q62 204 56 212 Q48 218 42 210 Q38 202 52 190 Z" fill="#6ec5e9" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- Little pressure gauge -->
+  <circle cx="120" cy="72" r="10" fill="#fff4e0" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M120 72 L125 66" fill="none" stroke="#d9503f" stroke-width="3" stroke-linecap="round"/>
+</svg>

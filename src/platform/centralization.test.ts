@@ -46,6 +46,7 @@ describe('one owner per shared concern', () => {
     expect(findWordRecordOwners(sourceFiles)).toEqual([
       'src/platform/content/lexicon/ai.ts',
       'src/platform/content/lexicon/light.ts',
+      'src/platform/content/lexicon/rescue.ts',
       'src/platform/content/lexicon/science.ts',
     ]);
   });
@@ -82,6 +83,7 @@ describe('games reuse the shared word bank', () => {
       'src/games/volcano/manifest.ts',
       'src/games/teach-cog/manifest.ts',
       'src/games/shadow-puppet/manifest.ts',
+      'src/games/volcano-rescue/manifest.ts',
     ]) {
       expect(readRepoFile(path)).toContain('targetWordIds');
     }

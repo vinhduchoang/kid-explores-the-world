@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <!-- A friendly branch for the bird family -->
+  <path d="M10 112 Q60 98 118 110 Q148 116 172 104" fill="none" stroke="#8a5a44" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="44" cy="96" rx="13" ry="7" fill="#7fb069" stroke="#3b2a1f" stroke-width="4" transform="rotate(-20 44 96)"/>
+  <ellipse cx="150" cy="102" rx="13" ry="7" fill="#7fb069" stroke="#3b2a1f" stroke-width="4" transform="rotate(20 150 102)"/>
+  <!-- Grown bird -->
+  <ellipse cx="68" cy="72" rx="26" ry="24" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="88" cy="48" r="16" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M102 46 L116 52 L102 58 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="92" cy="44" r="3.5" fill="#3b2a1f"/>
+  <ellipse cx="62" cy="76" rx="13" ry="10" fill="#1e7a70"/>
+  <path d="M48 88 L40 96 M76 88 L84 96" fill="none" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+  <!-- Two chicks waiting on the branch -->
+  <circle cx="120" cy="92" r="14" fill="#ffd166" stroke="#3b2a1f" stroke-width="5"/>
+  <path d="M132 90 L142 95 L132 100 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="124" cy="88" r="3" fill="#3b2a1f"/>
+  <path d="M116 104 L112 110 M126 104 L130 110" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="148" cy="96" r="11" fill="#ffd166" stroke="#3b2a1f" stroke-width="5"/>
+  <path d="M158 94 L167 98 L158 102 Z" fill="#f2704d" stroke="#3b2a1f" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="151" cy="92" r="2.5" fill="#3b2a1f"/>
+  <path d="M144 106 L141 110 M152 106 L155 110" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/>
+</svg>

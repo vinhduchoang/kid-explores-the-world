@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="232" rx="64" ry="8" fill="#e3c99b" opacity="0.8"/>
+  <!-- Mole body in teal overalls -->
+  <path d="M52 240 Q56 176 100 166 Q144 176 148 240 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M80 176 Q100 166 120 176 L120 196 Q100 204 80 196 Z" fill="#1e7a70" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="84" cy="182" r="4" fill="#f7b32b"/>
+  <circle cx="116" cy="182" r="4" fill="#f7b32b"/>
+  <!-- Round mole head -->
+  <circle cx="100" cy="106" r="56" fill="#7d6a5a" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="46" cy="118" r="11" fill="#7d6a5a" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="154" cy="118" r="11" fill="#7d6a5a" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Muzzle and pink nose -->
+  <ellipse cx="100" cy="130" rx="32" ry="24" fill="#c9b39a"/>
+  <ellipse cx="100" cy="121" rx="12" ry="9" fill="#f2a488" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- Worried eyes, brows, and a small frown -->
+  <circle cx="78" cy="98" r="6" fill="#3b2a1f"/>
+  <circle cx="122" cy="98" r="6" fill="#3b2a1f"/>
+  <circle cx="79" cy="96" r="2" fill="#fffdf7"/>
+  <circle cx="123" cy="96" r="2" fill="#fffdf7"/>
+  <path d="M66 86 Q78 80 90 86 M110 86 Q122 80 134 86" fill="none" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M88 148 Q100 140 112 148" fill="none" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+  <!-- Miner hard hat with its little lamp -->
+  <path d="M46 92 A54 54 0 0 1 154 92 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="40" y="88" width="120" height="14" rx="7" fill="#f7b32b" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="100" cy="46" r="8" fill="#fff4e0" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- Clasped apologetic paws -->
+  <ellipse cx="86" cy="192" rx="16" ry="12" fill="#c9b39a" stroke="#3b2a1f" stroke-width="5"/>
+  <ellipse cx="114" cy="192" rx="16" ry="12" fill="#c9b39a" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- A small sorry sweat drop -->
+  <path d="M150 68 Q160 82 154 90 Q146 96 140 88 Q136 80 150 68 Z" fill="#6ec5e9" stroke="#3b2a1f" stroke-width="4"/>
+</svg>

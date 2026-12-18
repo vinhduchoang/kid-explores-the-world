@@ -3,10 +3,19 @@
  *
  * The save shape is fixed by the brief (BR-SHADOW-06) and a game may not
  * import zod, so validation is a narrow explicit guard: every pinned field,
- * every allowed key and value, and no extra keys. A valid record is returned as
- * a detached copy (`immutable-snapshots`); anything else reads as undefined so
- * the caller starts fresh.
+ * every allowed key and value, and no extra keys. The shape and collection
+ * primitives are the contract seam's `saveGuard`; the field predicates below
+ * are game-specific. A valid record is returned as a detached copy
+ * (`immutable-snapshots`); anything else reads as undefined so the caller
+ * starts fresh.
  */
+
+import {
+  hasExactKeys,
+  isPlainRecord,
+  parseEntryMap,
+  parseUniqueArray,
+} from '../../platform/contract';
 
 import {
   DETENT_IDS,
@@ -58,9 +67,12 @@ const STORY_SAVE_KEYS = [
   'v',
 ] as const;
 
-/** A plain object, the only container a stored record may use. */
-export const isStoryRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
+/**
+ * A plain object, the only container a stored record may use.
+ *
+ * The game keeps the name; the guard is the contract seam's `isPlainRecord`.
+ */
+export const isStoryRecord = isPlainRecord;
 
 const isMission = (value: unknown): value is StoryMission =>
   MISSION_IDS.includes(value as StoryMission);
@@ -74,44 +86,6 @@ const isRail = (value: unknown): value is RailId => RAIL_IDS.includes(value as R
 
 const isDetent = (value: unknown): value is DetentId => DETENT_IDS.includes(value as DetentId);
 
-/** Exact-key check: a v1 record carries every pinned field and nothing else. */
-const hasExactKeys = (value: Record<string, unknown>): boolean => {
-  const keys = Object.keys(value).toSorted();
-  return (
-    keys.length === STORY_SAVE_KEYS.length &&
-    keys.every((key, index) => key === STORY_SAVE_KEYS[index])
-  );
-};
-
-/** Every placed puppet must name a known puppet and a known rail. */
-const parsePlaced = (value: unknown): Partial<Record<PuppetId, RailId>> | undefined => {
-  if (!isStoryRecord(value)) return undefined;
-  const placed: Partial<Record<PuppetId, RailId>> = {};
-  for (const [puppet, rail] of Object.entries(value)) {
-    if (!isPuppet(puppet) || !isRail(rail)) return undefined;
-    placed[puppet] = rail;
-  }
-  return placed;
-};
-
-/** Every detent must name a known puppet and one of the three depths. */
-const parseDetents = (value: unknown): Partial<Record<PuppetId, DetentId>> | undefined => {
-  if (!isStoryRecord(value)) return undefined;
-  const detents: Partial<Record<PuppetId, DetentId>> = {};
-  for (const [puppet, detent] of Object.entries(value)) {
-    if (!isPuppet(puppet) || !isDetent(detent)) return undefined;
-    detents[puppet] = detent;
-  }
-  return detents;
-};
-
-/** Completed missions are unique known mission numbers. */
-const parseMissionsDone = (value: unknown): StoryMission[] | undefined => {
-  if (!Array.isArray(value) || !value.every(isMission)) return undefined;
-  const missions = [...value] as StoryMission[];
-  return new Set(missions).size === missions.length ? missions : undefined;
-};
-
 /**
  * The narrow structural guard for a stored v1 record.
  *
@@ -119,7 +93,7 @@ const parseMissionsDone = (value: unknown): StoryMission[] | undefined => {
  * so the caller starts fresh; a valid record comes back as a detached copy.
  */
 export const parseStorySave = (value: unknown): StorySave | undefined => {
-  if (!isStoryRecord(value) || !hasExactKeys(value) || value.v !== STORY_SAVE_VERSION) {
+  if (!isStoryRecord(value) || !hasExactKeys(value, STORY_SAVE_KEYS) || value.v !== STORY_SAVE_VERSION) {
     return undefined;
   }
   const { mission, beat, lamp, badgeEarned, updatedAt } = value;
@@ -134,9 +108,9 @@ export const parseStorySave = (value: unknown): StorySave | undefined => {
   ) {
     return undefined;
   }
-  const placed = parsePlaced(value.placed);
-  const detents = parseDetents(value.detents);
-  const missionsDone = parseMissionsDone(value.missionsDone);
+  const placed = parseEntryMap(value.placed, isPuppet, isRail);
+  const detents = parseEntryMap(value.detents, isPuppet, isDetent);
+  const missionsDone = parseUniqueArray(value.missionsDone, isMission);
   if (placed === undefined || detents === undefined || missionsDone === undefined) {
     return undefined;
   }

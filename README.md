@@ -167,6 +167,7 @@ Games:
 - [Volcano Lab](docs/game/volcano/design.md)
 - [Teach Cog](docs/game/teach-cog/design.md)
 - [Shadow Puppet Festival](docs/game/shadow-puppet/design.md) — post-v1 Story Adventure prototype (owner-accepted; child sessions optional)
+- [Volcano Rescue](docs/game/volcano-rescue/design.md) — post-v1 Tier 3 Story Adventure reference
 
 Game ideas:
 

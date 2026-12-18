@@ -93,6 +93,15 @@ describe('festival play-surface structure', () => {
     expect(code(SCENE_FILE)).toMatch(/\bguardMount\s*\(\s*this\.options\.host\b/);
   });
 
+  it('hides the dialogue card when its line settles', () => {
+    expect(code(`${SCENE_ROOT}/storyUi.ts`)).toMatch(
+      /onSayEnd:\s*\(\)\s*=>\s*dialogue\.hide\(\)/,
+    );
+    expect(code(`${SCENE_ROOT}/storyKitState.ts`)).toMatch(
+      /onSayEnd:\s*core\.options\.onSayEnd/,
+    );
+  });
+
   it('flags a scene that declares an allocating update loop', () => {
     const allocating = 'class Demo {\n  update() {\n    this.add.image(0, 0, "lamp");\n  }\n}';
 

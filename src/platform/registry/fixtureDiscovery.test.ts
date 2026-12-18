@@ -80,6 +80,7 @@ describe('E2E fixture folders', () => {
       'shadow-puppet',
       'teach-cog',
       'volcano',
+      'volcano-rescue',
     ]);
     expect(discoveredGames.quarantined).toEqual([]);
   });

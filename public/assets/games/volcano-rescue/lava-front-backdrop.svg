@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Dark volcanic night sky with an ember horizon -->
+  <rect width="1280" height="720" fill="#2b2233"/>
+  <ellipse cx="760" cy="430" rx="520" ry="180" fill="#d9503f" opacity="0.28"/>
+  <ellipse cx="760" cy="430" rx="340" ry="110" fill="#ff7a3c" opacity="0.3"/>
+
+  <!-- The jagged mountain, glowing fissure running down the slope -->
+  <path d="M0 520 L180 360 L320 440 L520 230 L700 340 L860 200 L1040 380 L1180 320 L1280 430 L1280 560 L0 560 Z" fill="#1f1a26"/>
+  <path d="M700 340 L742 470 L712 540 L760 610 L724 700 L800 700 L846 600 L818 520 L846 438 L820 360 Z" fill="#ff7a3c" opacity="0.9"/>
+  <path d="M714 360 L748 470 L722 536 L766 606 L734 688 L792 688 L830 598 L804 520 L832 442 L808 372 Z" fill="#ffc145"/>
+  <circle cx="700" cy="300" r="26" fill="#d9503f" opacity="0.55"/>
+  <circle cx="860" cy="250" r="20" fill="#d9503f" opacity="0.45"/>
+
+  <!-- The black lava-front slope between the mountain and the wall -->
+  <path d="M0 560 Q240 520 480 548 Q720 578 960 548 Q1120 526 1280 552 L1280 720 L0 720 Z" fill="#241f2a"/>
+  <circle cx="300" cy="470" r="5" fill="#ff7a3c"/>
+  <circle cx="420" cy="420" r="4" fill="#ff7a3c"/>
+  <circle cx="980" cy="480" r="5" fill="#ff7a3c"/>
+  <circle cx="1100" cy="440" r="4" fill="#ff7a3c"/>
+
+  <!-- The rock spray wall: stacked boulders across the play foreground -->
+  <path d="M0 660 Q90 610 190 650 Q290 690 380 646 Q470 604 570 650 Q670 696 770 650 Q870 606 970 652 Q1070 694 1160 648 Q1220 620 1280 646 L1280 720 L0 720 Z" fill="#6f6259"/>
+  <path d="M0 660 Q90 610 190 650 Q290 690 380 646 Q470 604 570 650 Q670 696 770 650 Q870 606 970 652 Q1070 694 1160 648 Q1220 620 1280 646" fill="none" stroke="#3b2a1f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M120 668 Q140 640 180 646 Q210 650 220 674" fill="none" stroke="#8f887c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M500 664 Q520 632 560 640 Q590 646 604 672" fill="none" stroke="#8f887c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M900 668 Q920 634 960 642 Q992 648 1004 674" fill="none" stroke="#8f887c" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="330" cy="690" r="8" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="760" cy="698" r="7" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="1110" cy="690" r="8" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+</svg>

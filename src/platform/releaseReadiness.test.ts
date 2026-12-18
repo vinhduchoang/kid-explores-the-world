@@ -143,7 +143,9 @@ describe('documentation boundary', () => {
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name);
 
-    expect(slugs).toEqual(expect.arrayContaining(['volcano', 'teach-cog']));
+    expect(slugs).toEqual(
+      expect.arrayContaining(['shadow-puppet', 'teach-cog', 'volcano', 'volcano-rescue']),
+    );
     for (const slug of slugs) {
       for (const artifact of GAME_DOC_ARTIFACTS) {
         expect(existsSync(join(gameDocs, slug, artifact)), `${slug}/${artifact}`).toBe(true);
@@ -161,6 +163,9 @@ describe('documentation boundary', () => {
       'game-scoped rule or test ID',
     );
     expect(findBoundaryViolations('| BR-SHADOW-9 | wrong scope |')).toContain(
+      'game-scoped rule or test ID',
+    );
+    expect(findBoundaryViolations('| BR-RESCUE-9 | wrong scope |')).toContain(
       'game-scoped rule or test ID',
     );
     expect(findBoundaryViolations('| BR-7 | second definition |')).toContain(

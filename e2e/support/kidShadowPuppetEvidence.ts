@@ -3,14 +3,15 @@ import { expect, type Page } from '@playwright/test';
 import { TARGET_IDS } from '../../src/games/shadow-puppet/content/targets';
 import { FESTIVAL_HEIGHT, FESTIVAL_WIDTH } from '../../src/games/shadow-puppet/designSurface';
 import { GEOMETRY } from '../../src/games/shadow-puppet/projection';
-import { REDUCED_MOTION_QUERY } from '../../src/games/shadow-puppet/scenes/motionPreference';
 import { STORY_SAVE_KEY, type StorySave } from '../../src/games/shadow-puppet/storySave';
-import { gameRectToViewport } from '../../src/platform/contract/geometry';
 import { gameStoragePrefix } from '../../src/platform/storage/namespace';
-import { canvasViewportRect } from './canvasViewport';
+import { captureDesignRegion } from './designRegionCapture';
 import { readIndexedDbValue } from './indexedDb';
 import { STEP_TIMEOUT_MS } from './kidFlow';
 import { bridgeTargetRects, expectRectsMeetTouchTarget } from './kidTouchTargets';
+
+/** Re-exported so the festival lanes keep one reduced-motion owner. */
+export { emulateReducedMotion } from './kidUsability';
 
 /**
  * The persisted, rect, and rendered observables the festival spec asserts on.
@@ -41,21 +42,6 @@ export const expectFestivalTargetsMeetTouchTarget = async (page: Page): Promise<
   );
 };
 
-/**
- * Emulates the OS reduced-motion preference and confirms the page sees it.
- *
- * The scene reads the media query once per mount, so this must run before the
- * festival mounts for the reduced-motion lane to exercise the real branch.
- */
-export const emulateReducedMotion = async (page: Page): Promise<void> => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect
-    .poll(() =>
-      page.evaluate((query) => window.matchMedia(query).matches, REDUCED_MOTION_QUERY),
-    )
-    .toBe(true);
-};
-
 /** The festival's Phaser canvas. */
 const festivalCanvas = (page: Page) => page.locator(CANVAS_SELECTOR);
 
@@ -84,26 +70,19 @@ export const expectFestivalCanvasStill = async (page: Page, message: string): Pr
 
 /** Screenshots the audience paper screen, where the shadows are projected. */
 export const captureAudienceScreen = async (page: Page): Promise<Buffer> => {
-  const canvasRect = await canvasViewportRect(festivalCanvas(page), GAME_ID);
   const { bounds } = GEOMETRY.screen;
-  const rect = gameRectToViewport(
+  return captureDesignRegion(
+    page,
+    festivalCanvas(page),
+    GAME_ID,
     {
       x: bounds.left,
       y: bounds.top,
       width: bounds.right - bounds.left,
       height: bounds.bottom - bounds.top,
     },
-    { baseWidth: FESTIVAL_WIDTH, baseHeight: FESTIVAL_HEIGHT, canvasRect },
+    { baseWidth: FESTIVAL_WIDTH, baseHeight: FESTIVAL_HEIGHT },
   );
-
-  return page.screenshot({
-    clip: {
-      x: Math.floor(rect.x),
-      y: Math.floor(rect.y),
-      width: Math.ceil(rect.width),
-      height: Math.ceil(rect.height),
-    },
-  });
 };
 
 /** Polls until the audience screen differs from an earlier capture. */

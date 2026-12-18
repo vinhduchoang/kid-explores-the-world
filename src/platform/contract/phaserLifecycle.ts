@@ -24,6 +24,11 @@ export interface DestroyablePhaserGame {
   };
 }
 
+import { createDevLogger } from './devLogger';
+
+/** A teardown failure's development trace, tagged for the contract seam. */
+const logDev = createDevLogger('contract');
+
 /**
  * Upper bound for waiting on the `destroy` event.
  *
@@ -64,11 +69,7 @@ export const destroyPhaserGame = (
     };
 
     fallbackTimer = setTimeout(() => {
-      if (import.meta.env.DEV) {
-        console.warn(
-          '[contract] Phaser did not emit destroy; continuing after the fallback timeout.',
-        );
-      }
+      logDev('Phaser did not emit destroy; continuing after the fallback timeout.');
       settle();
     }, DESTROY_FALLBACK_MS);
 
@@ -78,12 +79,7 @@ export const destroyPhaserGame = (
     } catch (error) {
       // A game that never booted has nothing left to release; the exit path
       // must still complete so the player can return to the hub.
-      if (import.meta.env.DEV) {
-        console.warn(
-          '[contract] Phaser game teardown threw; treating the game as torn down.',
-          error,
-        );
-      }
+      logDev('Phaser game teardown threw; treating the game as torn down.', error);
       settle();
     }
   });

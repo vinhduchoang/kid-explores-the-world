@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360">
+  <!-- The lava band: dark crust edge, hot body, bright core -->
+  <path d="M0 82 Q64 52 128 76 Q192 100 256 72 Q320 44 384 70 Q448 96 512 68 Q576 40 640 66 Q704 92 768 64 Q832 36 896 62 Q960 88 1024 60 Q1088 32 1152 58 Q1216 84 1280 58 L1280 360 L0 360 Z" fill="#3b2a1f"/>
+  <path d="M0 96 Q64 66 128 90 Q192 114 256 86 Q320 58 384 84 Q448 110 512 82 Q576 54 640 80 Q704 106 768 78 Q832 50 896 76 Q960 102 1024 74 Q1088 46 1152 72 Q1216 98 1280 72 L1280 360 L0 360 Z" fill="#d9503f"/>
+  <path d="M0 126 Q64 98 128 122 Q192 146 256 118 Q320 90 384 116 Q448 142 512 114 Q576 86 640 112 Q704 138 768 110 Q832 82 896 108 Q960 134 1024 106 Q1088 78 1152 104 Q1216 130 1280 104 L1280 360 L0 360 Z" fill="#ff7a3c"/>
+  <path d="M0 178 Q64 154 128 176 Q192 198 256 174 Q320 150 384 172 Q448 194 512 170 Q576 146 640 168 Q704 190 768 166 Q832 142 896 164 Q960 186 1024 162 Q1088 138 1152 160 Q1216 182 1280 158 L1280 360 L0 360 Z" fill="#ffc145"/>
+  <!-- Bubbles rising through the hot surface -->
+  <circle cx="170" cy="210" r="14" fill="#ffd166" stroke="#d9503f" stroke-width="5"/>
+  <circle cx="170" cy="208" r="5" fill="#fff3c4"/>
+  <circle cx="430" cy="238" r="16" fill="#ffd166" stroke="#d9503f" stroke-width="5"/>
+  <circle cx="430" cy="236" r="6" fill="#fff3c4"/>
+  <circle cx="700" cy="204" r="13" fill="#ffd166" stroke="#d9503f" stroke-width="5"/>
+  <circle cx="700" cy="202" r="5" fill="#fff3c4"/>
+  <circle cx="980" cy="244" r="15" fill="#ffd166" stroke="#d9503f" stroke-width="5"/>
+  <circle cx="980" cy="242" r="5" fill="#fff3c4"/>
+  <circle cx="1170" cy="206" r="12" fill="#ffd166" stroke="#d9503f" stroke-width="5"/>
+  <!-- Cooled crust chunks floating near the leading edge -->
+  <path d="M300 92 Q320 74 342 90 Q330 108 306 104 Z" fill="#6f6259" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M860 86 Q880 68 902 84 Q890 102 866 98 Z" fill="#6f6259" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M1120 100 Q1140 82 1162 98 Q1150 116 1126 112 Z" fill="#6f6259" stroke="#3b2a1f" stroke-width="4"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="420" height="240">
+  <!-- Soft ground shadow under the cart -->
+  <ellipse cx="210" cy="216" rx="140" ry="16" fill="#e3c99b" opacity="0.8"/>
+  <!-- Wooden cart bed with plank lines -->
+  <rect x="92" y="92" width="248" height="70" rx="14" fill="#b9854f" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M128 96 L128 158 M172 96 L172 158 M216 96 L216 158 M260 96 L260 158 M304 96 L304 158" fill="none" stroke="#8a5a44" stroke-width="5" stroke-linecap="round"/>
+  <rect x="92" y="92" width="248" height="16" rx="8" fill="#d9a86b"/>
+  <!-- Side rail so the ride reads as a cart -->
+  <path d="M100 92 L100 62 L200 62 M340 92 L340 62 L240 62" fill="none" stroke="#8a5a44" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pull handle reaching down to the left -->
+  <path d="M92 112 L28 88" fill="none" stroke="#8a5a44" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="24" cy="86" r="11" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Two spoked wheels -->
+  <circle cx="160" cy="170" r="44" fill="#3b2a1f"/>
+  <circle cx="160" cy="170" r="30" fill="#8a5a44" stroke="#fff4e0" stroke-width="5"/>
+  <circle cx="160" cy="170" r="10" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M160 142 L160 198 M132 170 L188 170 M140 150 L180 190 M180 150 L140 190" fill="none" stroke="#fff4e0" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="300" cy="170" r="44" fill="#3b2a1f"/>
+  <circle cx="300" cy="170" r="30" fill="#8a5a44" stroke="#fff4e0" stroke-width="5"/>
+  <circle cx="300" cy="170" r="10" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M300 142 L300 198 M272 170 L328 170 M280 150 L320 190 M320 150 L280 190" fill="none" stroke="#fff4e0" stroke-width="4" stroke-linecap="round"/>
+  <!-- A little festival lantern on the rail -->
+  <circle cx="200" cy="52" r="12" fill="#f2704d" stroke="#3b2a1f" stroke-width="5"/>
+  <path d="M200 40 L200 32" fill="none" stroke="#3b2a1f" stroke-width="4" stroke-linecap="round"/>
+</svg>

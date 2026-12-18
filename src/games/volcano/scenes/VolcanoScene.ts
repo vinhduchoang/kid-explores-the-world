@@ -10,7 +10,12 @@
 
 import Phaser from 'phaser';
 
-import { applySurfaceCamera, type GameHost, type TargetRect } from '../../../platform/contract';
+import {
+  applySurfaceCamera,
+  readReducedMotion,
+  type GameHost,
+  type TargetRect,
+} from '../../../platform/contract';
 import { isVolcanoTargetId } from '../content/targets';
 import { VOLCANO_HEIGHT, VOLCANO_WIDTH } from '../designSurface';
 import { canErupt, createVolcanoState } from '../logic';
@@ -19,7 +24,6 @@ import { startAmbientVisuals } from './ambientVisuals';
 import { createVolcanoArt } from './art';
 import { runCoolDownStage } from './CoolDownStage';
 import { runEruptionStage } from './EruptionStage';
-import { prefersReducedMotion } from './motionPreference';
 import { runPressureStage } from './PressureStage';
 import { createStageKit, type VolcanoStageKit } from './stageKit';
 import { loadVolcanoTextures } from './textures';
@@ -103,7 +107,7 @@ export class VolcanoScene extends Phaser.Scene {
       host: this.options.host,
       art,
       isCancelled: () => this.cancelled,
-      reducedMotion: prefersReducedMotion(),
+      reducedMotion: readReducedMotion(),
     });
     startAmbientVisuals(this.kit);
 

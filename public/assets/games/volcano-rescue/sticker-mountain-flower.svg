@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <!-- Scalloped die-cut sticker edge -->
+  <circle cx="156" cy="90" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="147" cy="123" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="123" cy="147" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="90" cy="156" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="57" cy="147" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="33" cy="123" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="24" cy="90" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="33" cy="57" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="57" cy="33" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="90" cy="24" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="123" cy="33" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <circle cx="147" cy="57" r="14" fill="#fffdf7" stroke="#3b2a1f" stroke-width="3"/>
+  <!-- Sticker face: the reused mountain-flower art sits in the calm centre -->
+  <circle cx="90" cy="90" r="68" fill="#fffdf7" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="90" cy="90" r="54" fill="#fff4e0" stroke="#f7b32b" stroke-width="6"/>
+  <!-- Small leaf sprigs and sparkles on the frame -->
+  <ellipse cx="54" cy="140" rx="11" ry="6" fill="#7fb069" stroke="#3b2a1f" stroke-width="4" transform="rotate(-30 54 140)"/>
+  <ellipse cx="126" cy="140" rx="11" ry="6" fill="#7fb069" stroke="#3b2a1f" stroke-width="4" transform="rotate(30 126 140)"/>
+  <path d="M44 52 L47 60 L55 63 L47 66 L44 74 L41 66 L33 63 L41 60 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M136 52 L139 60 L147 63 L139 66 L136 74 L133 66 L125 63 L133 60 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="2" stroke-linejoin="round"/>
+</svg>

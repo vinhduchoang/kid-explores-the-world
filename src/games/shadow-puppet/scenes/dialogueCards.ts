@@ -13,11 +13,11 @@
 
 import Phaser from 'phaser';
 
+import { fitArtInBox } from '../../../platform/contract';
 import type { ShadowLineId } from '../content/lines';
 import type { FestivalArt } from './art';
 import { lookFor } from './dialogueLooks';
-import { fitPicture } from './fitPicture';
-import type { FestivalTextureKey } from './textures';
+import { FESTIVAL_TEXTURES, type FestivalTextureKey } from './textures';
 
 /** Story-UI paint order: above the cast (depth 9) and beside the quest strip. */
 const BUBBLE_DEPTH = 10;
@@ -101,7 +101,7 @@ const applyPicture = (
   picture: Phaser.GameObjects.Image,
   texture: FestivalTextureKey,
 ): void => {
-  const size = fitPicture(texture, PICTURE_BOX);
+  const size = fitArtInBox(FESTIVAL_TEXTURES[texture], PICTURE_BOX);
   picture.setTexture(texture).setDisplaySize(size.width, size.height);
 };
 

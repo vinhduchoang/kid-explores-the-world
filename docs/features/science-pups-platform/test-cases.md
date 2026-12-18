@@ -1,6 +1,6 @@
 # Science Pups — Test Cases
 
-Maps to platform business rules: [`business-rules.md`](business-rules.md) and platform use cases: [`use-cases.md`](use-cases.md). Game-specific cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md) and [Teach Cog](../../game/teach-cog/test-cases.md) for the v1 launch pair, and [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md) for the post-v1 Story Adventure prototype.
+Maps to platform business rules: [`business-rules.md`](business-rules.md) and platform use cases: [`use-cases.md`](use-cases.md). Game-specific cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md) and [Teach Cog](../../game/teach-cog/test-cases.md) for the v1 launch pair, and [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md) and [Volcano Rescue](../../game/volcano-rescue/test-cases.md) for the post-v1 Story Adventures.
 
 ## Unit tests (Vitest)
 
@@ -42,7 +42,7 @@ Maps to platform business rules: [`business-rules.md`](business-rules.md) and pl
 | TC-RES-03 | Offline | Install online, then go offline and launch | Shell, hub, and the enabled games load | BR-18 |
 | TC-RES-04 | Offline | A PWA update becomes available mid-play | Update waits for parent confirmation | BR-18 |
 
-Game-specific end-to-end cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md), and [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md).
+Game-specific end-to-end cases live with each game: [Volcano Lab](../../game/volcano/test-cases.md), [Teach Cog](../../game/teach-cog/test-cases.md), [Shadow Puppet Festival](../../game/shadow-puppet/test-cases.md), and [Volcano Rescue](../../game/volcano-rescue/test-cases.md).
 
 ## Manual checks
 

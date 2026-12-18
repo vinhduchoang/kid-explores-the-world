@@ -14,15 +14,19 @@
 
 import Phaser from 'phaser';
 
-import { applySurfaceCamera, type GameHost, type TargetRect } from '../../../platform/contract';
+import {
+  applySurfaceCamera,
+  guardMount,
+  readReducedMotion,
+  type GameHost,
+  type TargetRect,
+} from '../../../platform/contract';
 import { isShadowTargetId } from '../content/targets';
 import { FESTIVAL_HEIGHT, FESTIVAL_WIDTH } from '../designSurface';
-import { guardMount } from '../mountGuard';
 import { stampsFor } from '../questState';
 import { createStoryState } from '../storyMachine';
 import type { FestivalTestSnapshot } from '../testAdapter';
 import type { Celebration } from './celebration';
-import { prefersReducedMotion } from './motionPreference';
 import type { ResumeRecap } from './resumeRecap';
 import type { ShadowStoryKit } from './storyKit';
 import { startStoryLoop, type StoryLoop } from './storyLoop';
@@ -64,7 +68,7 @@ export class FestivalScene extends Phaser.Scene {
   create(): void {
     // A throw while building the stage or the story UI must reach the host's
     // napping screen, not become an uncaught scene error (CK-19).
-    guardMount(this.options.host, () => this.start());
+    guardMount(this.options.host, 'shadow-puppet', () => this.start());
   }
 
   /** Stops the async story before the host cancels its guide steps. */
@@ -111,7 +115,7 @@ export class FestivalScene extends Phaser.Scene {
 
     // The OS motion preference is read once per mount; a failing probe is
     // false and never blocks play.
-    const reducedMotion = prefersReducedMotion();
+    const reducedMotion = readReducedMotion();
     const ui = createStoryUi({
       scene: this,
       host: this.options.host,

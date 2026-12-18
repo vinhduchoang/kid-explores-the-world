@@ -14,7 +14,7 @@
 
 import Phaser from 'phaser';
 
-import { createDemoGate, type DemoGate } from '../demoGate';
+import { createDemoGate, type DemoGate } from '../../../platform/contract';
 import {
   dropDecision,
   returnPoint,

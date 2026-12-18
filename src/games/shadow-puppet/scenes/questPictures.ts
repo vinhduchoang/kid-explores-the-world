@@ -8,36 +8,33 @@
  *
  * A goal picture is art with no letters: the child reads progress from the
  * picture and from the seal's shape, never from text or from colour alone.
+ *
+ * The seal policy — size constants, the pop/fade decision, and the stamped/
+ * visible bookkeeping — is single-owned in `src/platform/contract/questStamp.ts`.
+ * The Phaser-bound drawing below is the one deliberate game-local duplicate of
+ * Volcano Rescue's `questPictures.ts`: games may not import one another and
+ * the contract cannot host a framework. This is the recorded ADR-1 exception
+ * named in the Volcano Rescue design doc, section
+ * "Game-local shell — the recorded ADR-1 exception".
  */
 
 import Phaser from 'phaser';
 
+import { createQuestStamp, fitArtInBox, GOAL_CELL, GOAL_STAMP } from '../../../platform/contract';
 import type { QuestPicture } from '../questState';
-import { fitPicture } from './fitPicture';
-import type { FestivalTextureKey } from './textures';
+import { FESTIVAL_TEXTURES, type FestivalTextureKey } from './textures';
 
 /** The named 120 px picture-goal size shared by the strip and the recap (HR-10). */
-export const GOAL_CELL_SIZE = 120;
+export const GOAL_CELL_SIZE = GOAL_CELL.size;
 
 /** The largest picture that fits one goal cell, in design pixels. */
-const PICTURE_BOX = { width: 76, height: 60 } as const;
+const PICTURE_BOX = GOAL_CELL.pictureBox;
 
 /**
  * The picture is lifted slightly so a stamped seal covers its corner, not its
  * middle: the child must still be able to read what the goal was.
  */
-const PICTURE_LIFT = 6;
-
-/** The seal sits at the cell's bottom-right corner, inside the 120 px cell. */
-const STAMP_RADIUS = 20;
-const STAMP_INSET = 24;
-const STAMP_GOLD = 0xf7b32b;
-const STAMP_INK = 0x3b2a1f;
-const STAMP_STROKE = 3;
-const STAMP_CHECK_WIDTH = 5;
-const STAMP_POP_FROM = 0.55;
-const STAMP_POP_MS = 260;
-const STAMP_FADE_MS = 200;
+const PICTURE_LIFT = GOAL_CELL.pictureLift;
 
 /** The shipped texture that draws each semantic goal picture. */
 const PICTURE_TEXTURES: Readonly<Record<QuestPicture, FestivalTextureKey>> = {
@@ -74,40 +71,49 @@ const createStamp = (
   y: number,
 ): Phaser.GameObjects.Container => {
   const disc = scene.add
-    .circle(0, 0, STAMP_RADIUS, STAMP_GOLD)
-    .setStrokeStyle(STAMP_STROKE, STAMP_INK, 1);
+    .circle(0, 0, GOAL_STAMP.radius, GOAL_STAMP.gold)
+    .setStrokeStyle(GOAL_STAMP.stroke, GOAL_STAMP.ink, 1);
   const check = scene.add.graphics();
-  check.lineStyle(STAMP_CHECK_WIDTH, STAMP_INK, 1);
+  check.lineStyle(GOAL_STAMP.checkWidth, GOAL_STAMP.ink, 1);
   check.beginPath();
-  check.moveTo(-8, 0);
-  check.lineTo(-2, 7);
-  check.lineTo(9, -8);
+  const [first, ...rest] = GOAL_STAMP.checkPath;
+  check.moveTo(first.x, first.y);
+  for (const point of rest) {
+    check.lineTo(point.x, point.y);
+  }
   check.strokePath();
 
   return scene.add.container(x, y, [disc, check]).setVisible(false);
 };
 
-/** Pops the seal into place; reduced motion replaces the pop with a fade. */
-const showStamp = (
+/** Reveals the seal: a pop, or only a fade under reduced motion. */
+const revealStamp = (
   scene: Phaser.Scene,
   stamp: Phaser.GameObjects.Container,
-  reducedMotion: boolean,
-): void => {
-  scene.tweens.killTweensOf(stamp);
-  stamp.setVisible(true);
-  if (reducedMotion) {
+): ((pop: boolean) => void) => {
+  const tweens = scene.tweens;
+  return (pop): void => {
+    tweens.killTweensOf(stamp);
+    stamp.setVisible(true);
+    if (pop) {
+      stamp.setAlpha(1).setScale(GOAL_STAMP.popFrom);
+      tweens.add({
+        targets: stamp,
+        scaleX: 1,
+        scaleY: 1,
+        duration: GOAL_STAMP.popMs,
+        ease: 'Back.easeOut',
+      });
+      return;
+    }
     stamp.setAlpha(0).setScale(1);
-    scene.tweens.add({ targets: stamp, alpha: 1, duration: STAMP_FADE_MS, ease: 'Quad.easeOut' });
-    return;
-  }
-  stamp.setAlpha(1).setScale(STAMP_POP_FROM);
-  scene.tweens.add({
-    targets: stamp,
-    scaleX: 1,
-    scaleY: 1,
-    duration: STAMP_POP_MS,
-    ease: 'Back.easeOut',
-  });
+    tweens.add({
+      targets: stamp,
+      alpha: 1,
+      duration: GOAL_STAMP.fadeMs,
+      ease: 'Quad.easeOut',
+    });
+  };
 };
 
 /** Hides an unearned seal, stopping any pop or fade still running. */
@@ -128,7 +134,7 @@ export const createGoalPicture = (
   options: GoalPictureOptions,
 ): GoalPicture => {
   const texture = PICTURE_TEXTURES[picture];
-  const size = fitPicture(texture, PICTURE_BOX);
+  const size = fitArtInBox(FESTIVAL_TEXTURES[texture], PICTURE_BOX);
   const pictureImage = scene.add
     .image(options.x, options.y - PICTURE_LIFT, texture)
     .setDisplaySize(size.width, size.height)
@@ -136,37 +142,15 @@ export const createGoalPicture = (
 
   const stamp = createStamp(
     scene,
-    options.x + GOAL_CELL_SIZE / 2 - STAMP_INSET,
-    options.y + GOAL_CELL_SIZE / 2 - STAMP_INSET,
+    options.x + GOAL_CELL_SIZE / 2 - GOAL_STAMP.inset,
+    options.y + GOAL_CELL_SIZE / 2 - GOAL_STAMP.inset,
   ).setDepth(options.depth + 1);
 
-  let stamped = false;
-  let visible = true;
-
-  const applyStamp = (): void => {
-    if (visible && stamped) {
-      showStamp(scene, stamp, options.reducedMotion);
-      return;
-    }
-    hideStamp(scene, stamp);
-  };
-
-  return {
-    setStamped: (next) => {
-      if (next === stamped) {
-        return;
-      }
-      stamped = next;
-      applyStamp();
-    },
-    setVisible: (next) => {
-      if (next === visible) {
-        return;
-      }
-      visible = next;
-      pictureImage.setVisible(next);
-      applyStamp();
-    },
-    isVisible: () => pictureImage.visible,
-  };
+  return createQuestStamp({
+    reducedMotion: options.reducedMotion,
+    show: revealStamp(scene, stamp),
+    hide: () => hideStamp(scene, stamp),
+    setPictureVisible: (visible) => pictureImage.setVisible(visible),
+    isPictureVisible: () => pictureImage.visible,
+  });
 };

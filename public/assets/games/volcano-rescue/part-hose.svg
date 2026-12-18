@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 140" width="260" height="140">
+  <!-- Coiled fire hose -->
+  <circle cx="78" cy="70" r="44" fill="none" stroke="#3b2a1f" stroke-width="28"/>
+  <circle cx="78" cy="70" r="44" fill="none" stroke="#d9503f" stroke-width="18"/>
+  <circle cx="78" cy="70" r="18" fill="none" stroke="#3b2a1f" stroke-width="16"/>
+  <circle cx="78" cy="70" r="18" fill="none" stroke="#ff7a3c" stroke-width="8"/>
+  <!-- Coupling from the coil to the nozzle -->
+  <rect x="118" y="56" width="26" height="28" rx="6" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Brass nozzle with a red grip ring -->
+  <path d="M144 62 L214 54 Q226 53 226 66 L226 74 Q226 87 214 86 L144 78 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="158" y="52" width="16" height="36" rx="6" fill="#f2704d" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="208" y="56" width="10" height="28" rx="4" fill="#8a5a44" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- A small water drop at the tip -->
+  <path d="M240 56 Q250 70 244 78 Q236 84 230 76 Q226 68 240 56 Z" fill="#6ec5e9" stroke="#3b2a1f" stroke-width="4"/>
+</svg>

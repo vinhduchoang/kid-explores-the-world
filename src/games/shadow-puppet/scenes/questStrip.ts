@@ -18,6 +18,7 @@ import type { ShadowLineId } from '../content/lines';
 import { TARGET_RECTS, type ShadowTargetId } from '../content/targets';
 import { currentGoal, QUEST_GOALS, stampsFor, type QuestView } from '../questState';
 import { createGoalPicture, GOAL_CELL_SIZE, type GoalPicture } from './questPictures';
+import { logDev } from './storyPorts';
 
 /** Story-UI paint order: above the cast (depth 9), below the celebration and recap. */
 const PANEL_DEPTH = 10;
@@ -140,9 +141,7 @@ export const createQuestStrip = (options: QuestStripOptions): QuestStrip => {
     const lineId = currentGoal(options.getState()).lineId;
     void options.speak(lineId).catch((error: unknown) => {
       // A lost goal line must never cost the child the game (BR-SHADOW-13).
-      if (import.meta.env.DEV) {
-        console.warn('[shadow-puppet] the quest goal line could not be spoken.', error);
-      }
+      logDev('the quest goal line could not be spoken.', error);
     });
   };
   createTapZone(scene, speakCurrentGoal);

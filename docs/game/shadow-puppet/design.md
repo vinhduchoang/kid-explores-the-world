@@ -108,7 +108,7 @@ Distribution: mission 1 = 2, mission 2 = 3, mission 3 = 1.
 - Each rail has three depth detents drawn as notches: near-lamp, middle, and near-screen.
 - Mission 3 adds ghost outlines on the audience screen; the targets are Mr. Moon at the near-lamp detent (biggest), Bé Sẻ at the middle detent (medium), and Bé Thỏ at the near-screen detent (smallest), and a matching detent fills its outline gold.
 - The ghost targets draw above the live shadows, so an oversized wrong shadow cannot hide them; a match fills gold above its shadow. Each size step speaks its own puppet, size, and direction.
-- No rendered text anywhere: Cô Đèn's lines are spoken through the guide, and her dialogue card shows a portrait plus a pictogram bubble.
+- No rendered text anywhere: Cô Đèn's lines are spoken through the guide, and her dialogue card shows a portrait plus a pictogram bubble. The card is visible only while its line is spoken; it hides when the line settles, and a superseded line never hides a newer line's card.
 - Portrait orientation letterboxes; portrait is not a supported play orientation (platform [BR-6](../../features/science-pups-platform/business-rules.md)).
 
 ## Projection geometry

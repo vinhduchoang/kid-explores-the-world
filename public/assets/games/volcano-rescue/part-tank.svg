@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- Ground shadow under the tank -->
+  <ellipse cx="150" cy="180" rx="118" ry="12" fill="#e3c99b" opacity="0.8"/>
+  <!-- Rounded water tank body with two teal straps -->
+  <rect x="26" y="54" width="248" height="104" rx="44" fill="#d7d1c4" stroke="#3b2a1f" stroke-width="8"/>
+  <rect x="88" y="54" width="22" height="104" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="4"/>
+  <rect x="190" y="54" width="22" height="104" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- Filler cap and handle -->
+  <rect x="130" y="34" width="40" height="24" rx="9" fill="#8f887c" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M138 34 Q150 22 162 34" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <!-- Round water-level window -->
+  <circle cx="150" cy="106" r="20" fill="#bfe3f2" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M138 112 Q150 104 162 112" fill="none" stroke="#6ec5e9" stroke-width="5" stroke-linecap="round"/>
+  <!-- Outlet pipe on the right -->
+  <rect x="270" y="96" width="20" height="26" rx="6" fill="#8f887c" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="290" cy="109" r="9" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+</svg>

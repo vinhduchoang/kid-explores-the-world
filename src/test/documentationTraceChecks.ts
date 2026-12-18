@@ -1,12 +1,14 @@
 /**
  * Trace-matrix linkage rules behind the documentation-structure checker
- * (rubric `Game Documentation Fidelity & Traceability`).
+ * (CK-20 trace-matrix half).
  *
  * A game test-case inventory that declares the trace-matrix header must link
  * every row to a business rule defined in its own game folder and a use case
  * defined in its own use-cases document. Checking that TC rows exist is not
  * enough: a later rule or use-case edit could orphan a row without any ID
- * disappearing from the inventory.
+ * disappearing from the inventory. The parallel automated-channel reader
+ * (`findAutomatedRows`) extracts the suite paths each `automated` row names,
+ * so the audit tests can hold every channel claim to a real file.
  */
 
 import {
@@ -30,6 +32,12 @@ const USE_CASE_REFERENCE = /\bUC-[A-Z0-9-]+/g;
 
 /** One test-case row and the two cells that must resolve. */
 type TraceRow = { id: string; businessRule: string; useCase: string };
+
+/** One test-case row with its channel cell. */
+type ChannelRow = { id: string; channel: string };
+
+/** One automated row and the suite paths its channel cell names. */
+export type AutomatedRow = { id: string; suites: string[] };
 
 /** The cells of one `|`-delimited Markdown table line. */
 const tableCells = (line: string): string[] =>
@@ -92,6 +100,48 @@ const definitionIds = (
       .filter((definition) => definition.path.startsWith(gameFolder) && definition.kind === kind)
       .map((definition) => definition.id),
   );
+
+/** The header cell that identifies a game's channel column. */
+const CHANNEL_HEADER = 'channel';
+
+/** A suite path a channel cell names, for either lane family. */
+const SUITE_PATH = /`([^`]+\.(?:integration\.)?(?:test|spec)\.ts)`/g;
+
+/** The rows of one document's channel-bearing tables. */
+const channelRows = (text: string): ChannelRow[] =>
+  tableBlocks(text).flatMap((block) => {
+    const header = tableCells(block[0]);
+    const channelColumn = columnOf(header, CHANNEL_HEADER);
+    if (channelColumn < 0) {
+      return [];
+    }
+
+    return block
+      .slice(2)
+      .map(tableCells)
+      .filter((cells) => TEST_CASE_ID.test(cells[0] ?? ''))
+      .map((cells) => ({ id: cells[0], channel: cells[channelColumn] ?? '' }));
+  });
+
+/** True when the channel cell marks the row as automated. */
+const isAutomated = (channel: string): boolean =>
+  channel.toLowerCase().startsWith('automated');
+
+/** The suite paths one channel cell names. */
+const namedSuites = (channel: string): string[] =>
+  Array.from(channel.matchAll(SUITE_PATH), (match) => match[1]);
+
+/**
+ * Every automated row of one game inventory with the suite paths it names.
+ *
+ * A row that names no suite still yields an entry with an empty `suites`
+ * list, so an audit can tell "names no assertion" apart from "names a
+ * missing one".
+ */
+export const findAutomatedRows = (text: string): AutomatedRow[] =>
+  channelRows(text)
+    .filter((row) => isAutomated(row.channel))
+    .map((row) => ({ id: row.id, suites: namedSuites(row.channel) }));
 
 /** One violation per missing reference; an empty cell counts as missing. */
 const missingReferences = (

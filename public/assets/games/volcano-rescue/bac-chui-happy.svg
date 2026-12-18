@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="232" rx="64" ry="8" fill="#e3c99b" opacity="0.8"/>
+  <!-- Mole body in teal overalls -->
+  <path d="M52 240 Q56 176 100 166 Q144 176 148 240 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M80 176 Q100 166 120 176 L120 196 Q100 204 80 196 Z" fill="#1e7a70" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="84" cy="182" r="4" fill="#f7b32b"/>
+  <circle cx="116" cy="182" r="4" fill="#f7b32b"/>
+  <!-- Round mole head -->
+  <circle cx="100" cy="106" r="56" fill="#7d6a5a" stroke="#3b2a1f" stroke-width="7"/>
+  <circle cx="46" cy="118" r="11" fill="#7d6a5a" stroke="#3b2a1f" stroke-width="5"/>
+  <circle cx="154" cy="118" r="11" fill="#7d6a5a" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Muzzle, pink nose, rosy cheeks -->
+  <ellipse cx="100" cy="130" rx="32" ry="24" fill="#c9b39a"/>
+  <ellipse cx="100" cy="121" rx="12" ry="9" fill="#f2a488" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="66" cy="122" r="8" fill="#f2a488" opacity="0.75"/>
+  <circle cx="134" cy="122" r="8" fill="#f2a488" opacity="0.75"/>
+  <!-- Happy closed eyes and a big smile -->
+  <path d="M68 100 Q78 88 88 100 M112 100 Q122 88 132 100" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 144 Q100 162 116 144" fill="none" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/>
+  <!-- Miner hard hat with its little lamp -->
+  <path d="M46 92 A54 54 0 0 1 154 92 Z" fill="#f7b32b" stroke="#3b2a1f" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="40" y="88" width="120" height="14" rx="7" fill="#f7b32b" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="100" cy="46" r="8" fill="#fff4e0" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- One arm raised in a wave -->
+  <path d="M136 192 Q150 183 149 173" fill="none" stroke="#3b2a1f" stroke-width="16" stroke-linecap="round"/>
+  <path d="M136 192 Q150 183 149 173" fill="none" stroke="#2a9d8f" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="150" cy="170" rx="15" ry="12" fill="#c9b39a" stroke="#3b2a1f" stroke-width="5" transform="rotate(-25 150 170)"/>
+  <!-- The other paw holds a tiny green sprout for replanting -->
+  <ellipse cx="92" cy="194" rx="16" ry="12" fill="#c9b39a" stroke="#3b2a1f" stroke-width="5"/>
+  <path d="M94 186 Q98 168 96 158" fill="none" stroke="#4f7a4a" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="86" cy="160" rx="10" ry="6" fill="#7fb069" stroke="#3b2a1f" stroke-width="4" transform="rotate(-25 86 160)"/>
+  <ellipse cx="106" cy="154" rx="10" ry="6" fill="#7fb069" stroke="#3b2a1f" stroke-width="4" transform="rotate(25 106 154)"/>
+</svg>

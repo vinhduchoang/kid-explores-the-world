@@ -30,11 +30,17 @@ export const STEP_TIMEOUT_MS = 20_000;
 export const LAUNCH_GAME_IDS = ['volcano', 'teach-cog'] as const;
 
 /**
- * Every game the post-v1 story seed enables: the v1 pair plus the Shadow Puppet
- * Festival extension (HR-18). `shadow-puppet` is deliberately absent from
- * `LAUNCH_GAME_IDS`; it stays a post-v1 game even after this seed.
+ * Every game the story seed enables: the v1 pair plus the two post-v1 Story
+ * Adventures, Shadow Puppet Festival (HR-18) and Volcano Rescue. Both post-v1
+ * IDs are deliberately absent from `LAUNCH_GAME_IDS`; they stay story-lane
+ * games even after this seed.
  */
-export const STORY_GAME_IDS = ['volcano', 'teach-cog', 'shadow-puppet'] as const;
+export const STORY_GAME_IDS = [
+  'volcano',
+  'teach-cog',
+  'shadow-puppet',
+  'volcano-rescue',
+] as const;
 
 /** The visible guide cues, read from the overlay the provider rendered. */
 export type GuideSnapshot = {

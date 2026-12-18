@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" width="280" height="200">
+  <!-- Ground shadow -->
+  <ellipse cx="140" cy="188" rx="110" ry="12" fill="#e3c99b" opacity="0.8"/>
+  <!-- Cart bed with plank lines and a rock chunk riding along -->
+  <rect x="42" y="110" width="196" height="42" rx="10" fill="#b9854f" stroke="#3b2a1f" stroke-width="6"/>
+  <path d="M76 114 L76 148 M120 114 L120 148 M164 114 L164 148 M208 114 L208 148" fill="none" stroke="#8a5a44" stroke-width="5" stroke-linecap="round"/>
+  <path d="M198 104 L216 88 L236 96 L240 112 L214 118 Z" fill="#8f887c" stroke="#3b2a1f" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Two cart wheels -->
+  <circle cx="88" cy="162" r="26" fill="#3b2a1f"/>
+  <circle cx="88" cy="162" r="15" fill="#8a5a44" stroke="#fff4e0" stroke-width="4"/>
+  <circle cx="88" cy="162" r="6" fill="#f7b32b"/>
+  <circle cx="196" cy="162" r="26" fill="#3b2a1f"/>
+  <circle cx="196" cy="162" r="15" fill="#8a5a44" stroke="#fff4e0" stroke-width="4"/>
+  <circle cx="196" cy="162" r="6" fill="#f7b32b"/>
+  <!-- Teal motor box with a lever -->
+  <rect x="64" y="66" width="66" height="48" rx="9" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="6"/>
+  <rect x="76" y="78" width="26" height="20" rx="5" fill="#1e7a70" stroke="#3b2a1f" stroke-width="4"/>
+  <path d="M88 66 L76 40" fill="none" stroke="#3b2a1f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="74" cy="36" r="8" fill="#f7b32b" stroke="#3b2a1f" stroke-width="4"/>
+  <!-- The horizontal drill cone with spiral flutes -->
+  <path d="M128 74 L248 96 Q258 104 248 112 L128 122 Z" fill="#b9b3a8" stroke="#3b2a1f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M146 78 L156 118 M174 82 L182 116 M202 86 L208 114 M228 92 L232 110" fill="none" stroke="#8f887c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M248 96 Q258 104 248 112" fill="none" stroke="#8f887c" stroke-width="4"/>
+  <!-- Puff of drill dust -->
+  <circle cx="126" cy="54" r="10" fill="#d7d1c4" opacity="0.85"/>
+  <circle cx="108" cy="44" r="7" fill="#d7d1c4" opacity="0.7"/>
+</svg>

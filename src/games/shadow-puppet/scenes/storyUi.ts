@@ -59,6 +59,7 @@ export const createStoryUi = (options: StoryUiOptions): StoryUi => {
     isCancelled: options.isCancelled,
     reducedMotion,
     onSay: (lineId) => dialogue.show(lineId),
+    onSayEnd: () => dialogue.hide(),
     onCelebrate: () => celebrationRef.current?.showBadge(),
   });
   const celebration = createCelebration({

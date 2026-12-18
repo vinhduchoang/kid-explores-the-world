@@ -1,4 +1,8 @@
+import { createDevLogger } from './devLogger';
 import type { TargetRect } from './types';
+
+/** A broken target resolver's development trace, tagged for the contract seam. */
+const logDev = createDevLogger('contract');
 
 /**
  * Phaser `Scale.FIT` letterbox geometry, in pure arithmetic.
@@ -55,9 +59,7 @@ export const resolveRect = (target: TargetRect | (() => TargetRect)): TargetRect
     const resolved: unknown = typeof target === 'function' ? target() : target;
     return isTargetRect(resolved) ? resolved : emptyRect();
   } catch (error) {
-    if (import.meta.env.DEV) {
-      console.warn('[contract] Target resolver threw; using an empty rect.', error);
-    }
+    logDev('Target resolver threw; using an empty rect.', error);
     return emptyRect();
   }
 };

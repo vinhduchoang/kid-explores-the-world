@@ -82,7 +82,7 @@ export const definitionsIn = (file: RepoTextFile): Definition[] => [
   })),
 ];
 
-/** BR-1..BR-24 must be present exactly once each, in order, with no gaps. */
+/** BR-1..BR-25 must be present exactly once each, in order, with no gaps. */
 const platformRuleViolations = (byPath: ReadonlyMap<string, string>): DocumentationViolation[] => {
   const text = byPath.get(PLATFORM_BUSINESS_RULES) ?? '';
   const numbers = Array.from(text.matchAll(RULE_DEFINITION), (match) =>
@@ -127,9 +127,10 @@ const GAME_RULE_OWNERS = [
   { prefix: 'BR-VOL-', owner: 'docs/game/volcano/' },
   { prefix: 'BR-COG-', owner: 'docs/game/teach-cog/' },
   { prefix: 'BR-SHADOW-', owner: 'docs/game/shadow-puppet/' },
+  { prefix: 'BR-RESCUE-', owner: 'docs/game/volcano-rescue/' },
 ] as const;
 
-/** BR-VOL-*, BR-COG-*, and BR-SHADOW-* definitions may only appear in their owning game folder. */
+/** Game-owned rule definitions may only appear in their owning game folder. */
 const gameOwnershipViolations = (definitions: Definition[]): DocumentationViolation[] =>
   definitions.flatMap((definition) => {
     const owner = GAME_RULE_OWNERS.find(({ prefix }) => definition.id.startsWith(prefix))?.owner;

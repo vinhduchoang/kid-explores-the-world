@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Dusty workshop sky -->
+  <rect width="1280" height="720" fill="#efe6d6"/>
+  <path d="M0 440 Q200 360 400 430 Q600 498 820 420 Q1040 344 1280 430 L1280 560 L0 560 Z" fill="#c7bda9"/>
+
+  <!-- The repair workshop: gable roof, wide open bay door -->
+  <rect x="80" y="300" width="500" height="260" fill="#b9854f" stroke="#3b2a1f" stroke-width="8"/>
+  <path d="M60 312 L330 180 L600 312 Z" fill="#2a9d8f" stroke="#3b2a1f" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="150" y="380" width="170" height="180" rx="8" fill="#3b2a1f"/>
+  <rect x="168" y="398" width="134" height="162" rx="6" fill="#6f6259"/>
+  <path d="M168 462 L302 462 M168 512 L302 512" fill="none" stroke="#8f887c" stroke-width="6"/>
+  <rect x="390" y="360" width="140" height="100" rx="8" fill="#fff4e0" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M390 410 L530 410 M460 360 L460 460" fill="none" stroke="#3b2a1f" stroke-width="5"/>
+  <!-- Pegboard with tool outlines, no text -->
+  <rect x="380" y="500" width="160" height="60" rx="8" fill="#8a5a44" stroke="#3b2a1f" stroke-width="6"/>
+  <circle cx="410" cy="522" r="4" fill="#3b2a1f"/>
+  <circle cx="470" cy="522" r="4" fill="#3b2a1f"/>
+  <circle cx="510" cy="522" r="4" fill="#3b2a1f"/>
+
+  <!-- The crooked little shed on the right -->
+  <rect x="920" y="380" width="220" height="180" fill="#a97b52" stroke="#3b2a1f" stroke-width="8"/>
+  <path d="M900 392 L1030 312 L1160 392 Z" fill="#d9503f" stroke="#3b2a1f" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="990" y="430" width="76" height="130" rx="6" fill="#3b2a1f"/>
+  <rect x="1002" y="442" width="52" height="118" rx="4" fill="#6f6259"/>
+  <rect x="930" y="420" width="42" height="40" rx="6" fill="#bfe3f2" stroke="#3b2a1f" stroke-width="5"/>
+
+  <!-- Part rack waiting for the truck pieces -->
+  <rect x="680" y="300" width="14" height="260" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="840" y="300" width="14" height="260" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="672" y="332" width="190" height="16" rx="8" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <rect x="672" y="420" width="190" height="16" rx="8" fill="#8a5a44" stroke="#3b2a1f" stroke-width="5"/>
+  <path d="M700 348 L700 372 M760 348 L760 372 M820 348 L820 372" fill="none" stroke="#3b2a1f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="710" cy="356" r="10" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="770" cy="356" r="10" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+
+  <!-- Stone ground with cracks, bolts, and a barrel -->
+  <path d="M0 560 Q220 540 440 560 Q660 580 880 560 Q1100 540 1280 560 L1280 720 L0 720 Z" fill="#b9b3a8"/>
+  <path d="M180 620 L240 646 L300 630 M520 600 L580 626 L640 606 M900 640 L960 616 L1020 642" fill="none" stroke="#8f887c" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="360" cy="680" r="8" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="700" cy="688" r="7" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <circle cx="1140" cy="676" r="8" fill="#8f887c" stroke="#3b2a1f" stroke-width="4"/>
+  <rect x="60" y="566" width="64" height="76" rx="12" fill="#b9854f" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M60 590 L124 590 M60 618 L124 618" fill="none" stroke="#8a5a44" stroke-width="6"/>
+  <rect x="760" y="576" width="58" height="64" rx="10" fill="#b9854f" stroke="#3b2a1f" stroke-width="7"/>
+  <path d="M760 598 L818 598" fill="none" stroke="#8a5a44" stroke-width="6"/>
+</svg>
