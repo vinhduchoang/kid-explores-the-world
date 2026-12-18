@@ -1,0 +1,50 @@
+---
+id: ART-AUDIO-DIRECTION
+title: "Art & Audio Direction"
+status: draft
+version: 1
+owner: art
+last_updated: 2026-12-18
+---
+
+# Art & Audio Direction
+
+## Art direction
+
+- **Bright, warm, positive, detailed, readable:** storybook/paper-cut/vector feel; rounded shapes; clear silhouettes; expressive friendly faces; rich but not noisy backgrounds.
+- **Safe spooky:** purple/orange/teal festival palette with warm lantern glow; cute pumpkins, friendly ghosts/bats/witches; never horror, gore, sharp threatening teeth, dark isolation, or realistic occult imagery.
+- **Readability for 4–6:** strong contrast for interactables; large icons; minimal text; visual demonstration for every instruction; background detail subordinate to interactive objects.
+- **2D/2.5D MVP pipeline:** frame-based/cutout sprites + sprite atlas + tween; Godot `AnimationPlayer`/`AnimatedSprite2D`; avoid Spine ($379) and official-Rust-runtime gaps in MVP.
+- **Asset provenance:** **CC0/free placeholders first, upgrade later**; every asset recorded in license ledger (`source`, `license`, `author`, `modified`, `credit`). No unlicensed AI art; AI-assisted assets only with explicit approval + provenance.
+
+## Visual specs (initial, validate in spike)
+
+- Base logical resolution and orientation: web/PWA tablet-first; safe areas; responsive scaling; test desktop/tablet/mobile viewport.
+- Interactive target visual size ≥2 cm × 2 cm equivalent at target devices; hit area ≥ visual.
+- Palettes: color-blind safe; never rely on color alone (shape/icon/pattern/audio).
+- Animations: short, gentle, optional reduce-motion; no flashing >3/sec; no sudden zoom/shake.
+- Asset formats: Godot-friendly PNG/WebP/SVG (as appropriate), sprite atlases; compressed/lazy-loaded for web.
+- Naming: `category_subject_variant_state` (e.g., `obj_pumpkin_idle_01`); stable IDs linked in `assets.md`.
+
+## Audio direction
+
+- Warm, playful, calm festival music; loops gentle; no sudden loud stings or horror drones.
+- **Voice-over is primary instruction channel** for pre-readers: clear, slow Vietnamese; captions always available; independent voice/music/SFX volume; mute option; no essential info by sound alone.
+- SFX: soft, recognizable cause-effect (water splash, gentle chime, wooden clack); avoid startling volumes; normalize levels; test on device speakers.
+- Vietnamese TTS/voice: Google Cloud TTS free tier for MVP (40 vi-VN voices; check quality/license); recorded parent/educator/volunteer voices optional; ElevenLabs Starter only if licensed and approved; XTTS-v2 non-commercial (not allowed).
+- Voice/subtitle manifest: line ID, text, audio file, duration, speaker, language, license/source.
+
+## Accessibility
+
+- Captions for all speech; optional text; voice-over for all instructions; reduce motion/flashes mode; high contrast; color-blind patterns; large targets; keyboard/gamepad for parent menus; pause/undo/restart.
+
+## Asset licensing rules
+
+- Prefer **CC0** (Kenney etc.); **CC-BY** needs exact credit + license; **OFL** fonts include license text and no standalone resale; avoid NC/ND/SA unless approved; Freesound filter CC0/CC-BY; OpenGameArt/itch.io check per-asset license.
+- Maintain `CREDITS`/license ledger; verify no paid asset sneaks into $0 MVP; placeholders are marked as temporary.
+
+## Review gates
+
+- Art direction/readability review with ECE/child-safety.
+- Audio loudness/scare review; voice pronunciation review by Vietnamese speaker.
+- Visual regression baselines approved deliberately; asset/license audit before release.

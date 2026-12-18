@@ -1,0 +1,186 @@
+---
+id: DOC-WOW
+title: "Way of Working — Spec-Driven Development + TDD"
+status: approved
+version: 1
+owner: project
+last_updated: 2026-12-18
+---
+
+# Way of Working
+
+## 1. Principles
+
+1. Every feature/module has the **specs it needs** — not every spec type is required for every feature.
+2. **Specs/documents are the single source of truth.** Specs come first; code follows.
+3. When a feature changes, **update the spec and all related gates** (unit, integration, E2E, visual, content checks, human gates) in the same change set.
+4. Specs serve **two audiences**: humans and AI coding agents.
+
+Supporting rules: docs-as-code; TDD/ATDD; one fact has one authoritative home; link instead of copy; no hidden requirements in code or tests; no spec drift.
+
+## 2. Spec taxonomy
+
+### A. Project-level (created once, shared)
+
+| Spec | Contents |
+|---|---|
+| `DOC-WOW` Way of Working | This document: rules, lifecycle, traceability |
+| `PRODUCT-BRIEF` | Vision, audience, age bands, pillars, constraints, success criteria |
+| `GAME-DESIGN` | Core loop, modes, progression, difficulty, parent co-play, MVP module map |
+| `CONTENT-BIBLE` | World, characters, narrative canon, tone, safe-spooky, cultural rules |
+| `ART-AUDIO-DIRECTION` | Art style, palette, animation, audio, voice, asset naming/licensing |
+| `ARCH-OVERVIEW` + ADRs | Architecture, boundaries, significant decisions |
+| `GLOSSARY` | Shared domain/spec vocabulary |
+| `COMPLIANCE-BASELINE` | Child safety/privacy/legal baseline and gates |
+| `VERIFY-HARNESS` | Verification layers, `verify` contract, artifacts, flake policy |
+| `SPEC-INDEX` | Feature index + requirement → acceptance → test traceability |
+
+### B. Mandatory for every feature/module
+
+| Spec | Required contents |
+|---|---|
+| `spec.md` | Outcome, scope, non-goals, FR/NFR IDs, user flows, edge cases, UX/accessibility/safety, acceptance criteria, verification matrix, open questions, changelog |
+| Verification mapping | Every `AC-xxx` maps to unit/integration/E2E/visual/perf test or human gate |
+| Asset/license entries | Assets used, source/license/credit, VO/subtitle manifest if any |
+| Changelog/version | Behavior change, reason, affected tests/gates |
+
+### C. Trigger-based (only when applicable)
+
+| Spec | Trigger |
+|---|---|
+| `content.md` Learning/Content Spec | Any educational/cultural module: objectives, misconceptions, anchor cases, sources, simplifications, culture, reviewers |
+| `design.md` Technical Design Spec | New mechanism/subsystem, simulation model, data model, save/load, performance/determinism concern |
+| Schema Spec | New content type, dialogue graph, material table, anchor cases, save schema |
+| `ux.md` UX/UI & Accessibility Spec | New screen/interaction pattern/accessibility-critical flow |
+| `narrative.md` Narrative/Dialogue Spec | Dialogue, characters, branching story, voice script |
+| `privacy-safety.md` | PII, online, external links, audio recording, sensitive cultural/religious content |
+| ADR | Significant architectural decision that is costly to reverse or affects multiple features |
+| Playtest/Release Checklist | Before beta/release |
+
+**Default minimal set per feature:** `spec.md` (with verification matrix) + asset/license entries if applicable + index/changelog update. Add trigger-based specs only when triggered.
+
+## 3. Folder layout and naming
+
+```text
+docs/
+  way-of-working.md
+  glossary.md
+  product-brief.md
+  game-design.md
+  compliance-baseline.md
+  architecture/
+    overview.md
+    adr/ADR-0001-....md
+  content/
+    content-bible.md
+    art-audio-direction.md
+  testing/
+    verification-harness.md
+  specs/
+    index.md
+    features/FEAT-001-<slug>/
+      spec.md
+      content.md        # optional trigger
+      design.md         # optional trigger
+      ux.md             # optional trigger
+      narrative.md      # optional trigger
+      privacy-safety.md # optional trigger
+      assets.md         # optional trigger
+      changelog.md      # optional per feature
+    schemas/            # JSON schemas for data/content
+  templates/
+    feature-spec.md
+    content-spec.md
+    design-spec.md
+    adr.md
+    verification-spec.md
+```
+
+Naming: stable IDs use uppercase prefixes (`FEAT-`, `FR-`, `NFR-`, `AC-`, `UT-`, `IT-`, `E2E-`, `VIS-`, `PERF-`, `MAN-`, `ADR-`, `SCHEMA-`, `ASSET-`). Never renumber IDs; deprecate/supersede instead.
+
+## 4. Frontmatter and templates
+
+Every spec has YAML frontmatter:
+
+```yaml
+---
+id: FEAT-001
+title: "..."
+type: module            # feature | module | system | content
+status: draft           # draft | review | approved | implementing | verified | deprecated
+owner: product
+age_bands: [4-5, 6-7]
+version: 1
+requirements: [FR-001, NFR-001]
+acceptance: [AC-001]
+tests: [UT-..., E2E-..., MAN-...]
+reviewers: [science, ece, child-safety]
+related: [ADR-0001, SCHEMA-001]
+last_updated: 2026-12-18
+---
+```
+
+Templates live in `docs/templates/`. Normative keywords: **MUST / MUST NOT / SHOULD / SHOULD NOT / MAY**. Requirements must describe observable behavior, not implementation wishes.
+
+## 5. Lifecycle and approval
+
+`Draft → In Review → Approved → Implementing → Verified → Deprecated/Superseded`
+
+- **Draft / In Review:** research and proposals only; no feature implementation.
+- **Approved:** tests may be written (red) and implementation may start.
+- **Implementing:** code/tests in progress; spec remains the contract.
+- **Verified:** evidence exists, independent review passed, human gates signed.
+- **Deprecated / Superseded:** keep the file; state what replaces it.
+
+A behavior change after `Verified` requires a new spec change/approved revision before code changes. If code and spec conflict, **stop and reconcile**; do not silently choose code.
+
+## 6. TDD and change rules
+
+1. Write/update acceptance criteria and tests **first** (must fail for the right reason).
+2. Implement minimal code to pass; run `verify`.
+3. Refactor while green.
+4. Bug fix: add a failing regression test first.
+5. Any behavior change: update spec + acceptance/tests + baselines/fixtures + traceability + changelog in the same change set.
+6. Every test traces to an `AC/FR`; every approved `AC` has at least one test/gate.
+7. No merge/“done” with failing checks, missing evidence, or unexplained flaky tests.
+
+## 7. Human + AI audience rules
+
+| Human readers | AI coding agents |
+|---|---|
+| TL;DR, rationale, context, examples, diagrams | YAML frontmatter, stable IDs, explicit `MUST/SHOULD/MAY` |
+| Decisions/trade-offs and risks | Edge cases, state transitions, non-goals, data contracts |
+| Acceptance criteria in plain language | File paths, commands, test IDs, artifact expectations |
+| Reviewer/sign-off information | Status gates; “do not infer unstated behavior; ask/propose spec change on conflict” |
+
+- Specs must be self-contained and must not rely on chat history.
+- Normative text is **Vietnamese**; IDs, code, test names, and keys are **English**. Do not maintain two normative language versions; translations are informative only.
+- Use Markdown + YAML frontmatter; JSON Schema for data; text/Mermaid diagrams; link to other docs instead of copying rules.
+
+## 8. Automation of spec quality (harness)
+
+The harness will provide a spec linter (`verify --specs` or equivalent) checking:
+- frontmatter schema/status/version valid;
+- unique IDs; no broken internal links;
+- every feature folder has `spec.md`;
+- every approved `AC` maps to a test/human gate and vice versa;
+- no orphan tests/requirements; status consistency;
+- changelog updated on behavior change.
+
+## 9. Definition of Done
+
+- [ ] Spec `approved`; no blocking open questions.
+- [ ] FR/NFR → AC → tests/gates traceable.
+- [ ] Required automated tests pass; `verify` green; logs clean.
+- [ ] Visual/performance/accessibility checks pass where applicable.
+- [ ] Independent reviewer passes.
+- [ ] Human gates signed (science/ECE/culture/child safety/legal as applicable).
+- [ ] Spec index, changelog, asset/license ledger updated.
+- [ ] No undocumented behavior change.
+
+## 10. Ownership and gates
+
+- **Product owner/human:** approves specs, scope, human gates.
+- **Implementing agent/developer:** writes tests first, implements within spec, keeps artifacts.
+- **Independent reviewer:** fresh-context review of spec compliance, tests, edge cases.
+- **Human gates:** science accuracy, early-childhood education/accessibility, cultural review, child safety/privacy, legal counsel, playtest/fun/art direction.
