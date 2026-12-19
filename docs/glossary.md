@@ -2,9 +2,9 @@
 id: GLOSSARY
 title: "Glossary & Domain Model"
 status: draft
-version: 1
+version: 2
 owner: project
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 ---
 
 # Glossary & Domain Model
@@ -29,6 +29,9 @@ last_updated: 2026-12-18
 | **Age bands** | MVP core 4–5 and 6–7; stretch 7–8; 8+ not MVP core |
 | **Parent co-play** | Same-device mode where a parent is co-predictor/storyteller/real-world connector |
 | **Parent gate** | Adult-check gate before settings, purchases, external links, or invites; not the same as legal parental consent |
+| **Language-rich layer** | MVP optional Vietnamese–English vocabulary exposure in context (3–5 concrete word pairs/module) via a separate word-peek audio/caption interaction; no drill/assessment/reading requirement |
+| **English word peek** | Optional child/parent tap that plays one English word and shows its caption; never auto-played; parent-toggleable |
+| **Language-learning expansion (Option B)** | Deferred post-MVP dedicated language curriculum (phonics/reading/writing/speech); decision after real child usage; requires separate spec/reviewers/budget |
 | **Safe spooky** | Friendly, cute, comedic festival aesthetics; never threatening/scary |
 | **Spooky level** | 0 (default: no spooky elements), 1 (gentle costumes/lanterns), 2 (explicit opt-in mild spooky) |
 | **MVP** | Web-first PWA, 3 modules + culture corner, solo + parent co-play, no live online, no console, $0 cash priority |

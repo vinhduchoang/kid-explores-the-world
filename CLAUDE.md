@@ -2,7 +2,7 @@
 
 ## Project identity
 
-This repository is a **new, independent project**: a game for children ages **4+** (MVP core **4–6**, stretch 7) to explore science, physics, chemistry, culture, and the world; solo and parent co-play first, safe online co-op later.
+This repository is a **new, independent project**: a game for children ages **4+** (MVP core **4–6**, stretch 7) to explore science, physics, chemistry, culture, the world — and pick up language through context — solo and parent co-play first, safe online co-op later.
 
 **Working title / story frame:** “Hội Đèn Lồng Nhí” — a friendly, curiosity-driven festival world with no scary antagonist.
 
@@ -12,6 +12,7 @@ This repository is a **new, independent project**: a game for children ages **4+
 - **Rust:** backend co-op (`axum`/Tokio) in Phase 4B (optional stream), optional CLI validators/asset ledger, and native GDExtension for heavy simulation later **only if profiling proves it is needed**. **Do not use Rust GDExtension on the web MVP** (experimental web export).
 - **No live online co-op, no console, no mobile store submission in the MVP** unless explicitly approved.
 - **MVP budget priority: $0 cash**; assets are **CC0/free first, upgrade later**.
+- **Language-rich layer (MVP — Option A):** Vietnamese primary; optional 3–5 Vietnamese–English word pairs per module via separate tap-only “English word peek” audio/caption; no drill/assessment/reading requirement; pre-generated TTS; no child voice recording; validate with/without in Phase 1E before inclusion in 2A. Dedicated language-learning expansion (Option B: curriculum/phonics/speech) is deferred until after real child usage.
 - **Bevy 0.20 / Rust-first** remains a fallback only if “Rust-first client” becomes a hard requirement.
 
 ## Hard rules

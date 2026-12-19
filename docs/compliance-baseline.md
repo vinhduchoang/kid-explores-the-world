@@ -2,9 +2,9 @@
 id: COMPLIANCE-BASELINE
 title: "Compliance Baseline — Child Safety, Privacy, Legal, Licensing"
 status: draft
-version: 1
+version: 2
 owner: product
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 ---
 
 # Compliance Baseline
@@ -19,6 +19,7 @@ last_updated: 2026-12-18
 - **Parental gate** for settings/purchases/external links/invites; note parental gate is **not** legal parental consent (VPC).
 - No third-party analytics/advertising SDKs; avoid unnecessary SDKs; Apple Kids Category restricts third-party analytics/ads.
 - All assets/tools have a recorded license; prefer CC0, then CC-BY/OFL with notices; avoid NC/ND/SA unless understood and approved.
+- **Language-rich layer:** pre-generated adult/TTS audio only; **no child voice recording, no speech recognition, no runtime third-party TTS/API calls, no child data**; local parent toggle; captions; no assessment/scoring.
 
 ## Legal/regulatory landscape (verify before launch)
 
@@ -60,6 +61,7 @@ Ads/tracking; free chat/voice/UGC; child accounts/email/birthdate; exact locatio
 - Child safety/privacy reviewer
 - Science SME and early-childhood educator
 - Cultural reviewers for Tết/global festivals
+- Bilingual/English pronunciation reviewer for language-rich layer content
 - Parent/child playtest with consent (no PII)
 
 ## Related documents

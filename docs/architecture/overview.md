@@ -2,9 +2,9 @@
 id: ARCH-OVERVIEW
 title: "Architecture Overview"
 status: draft
-version: 1
+version: 2
 owner: engineering
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 ---
 
 # Architecture Overview
@@ -18,7 +18,8 @@ last_updated: 2026-12-18
 - **Scene/view layer:** Godot nodes, `Control` UI, `AnimationPlayer`, `AudioStreamPlayer`, input/touch, parent gate, localization, save.
 - **Visual effects:** Godot shaders, `Light2D`, `GPUParticles2D`; GPU/visual layer is not the authoritative simulation.
 - **Physics:** Godot Physics 2D for collisions/joints/raycasts; custom rule models for phenomenon-level simulations (buoyancy, shadow/light, heat/melting, sound, balance). Do not assume cross-platform physics determinism.
-- **Content:** JSON/Resource data + claim ledger + anchor cases; schemas versioned.
+- **Content:** JSON/Resource data + claim ledger + anchor cases + language-layer vocabulary/audio manifests; schemas versioned.
+- **Language-rich layer:** data-driven `vi`/`en` word entries with pre-generated audio/caption manifest; rendered by scene/view; optional word-peek trigger; **no runtime TTS/network, no speech recognition, no child voice capture**; `language` metadata in content packs.
 - **Web:** Godot web export (GDScript, Compatibility/WebGL2) + PWA manifest/service worker; **test bridge only in debug/test builds**.
 - **Backend:** none in MVP; **Phase 4B** (optional stream) Rust `axum`/Tokio room server for turn-based invite-only co-op; no free chat/voice.
 - **Rust:** optional CLI validators/asset ledger; native GDExtension only for profiling-proven heavy simulation later. **No Rust GDExtension on web MVP.**
@@ -54,6 +55,7 @@ last_updated: 2026-12-18
 
 - Local-first profiles; no child accounts/PII; no third-party analytics/ads in MVP.
 - Parent gate for settings/purchases/external links/invites; no network calls in MVP beyond static asset loading.
+- Language-layer audio is generated at build time and bundled; no runtime third-party calls, no child voice recording/speech recognition; language preference stored locally.
 - Test bridge disabled/removed in production builds; no secrets in client; secure headers/CSP for PWA.
 - Server authoritative if/when co-op launches; validate allowlisted messages, rate limit, tokens, log scrubbing.
 
@@ -63,6 +65,7 @@ last_updated: 2026-12-18
 - PWA wrapper approach and service worker caching strategy.
 - Local save persistence on iOS web storage.
 - Whether any module ever needs Rust native GDExtension (profiling-driven only).
+- English variety/TTS voice quality, caption layout, and child overload of the language-rich layer (validated in Phase 1E).
 
 ## Related documents
 

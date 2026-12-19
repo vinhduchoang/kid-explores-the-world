@@ -2,9 +2,9 @@
 id: GAME-DESIGN
 title: "Game Design Spec — Experience Framework"
 status: draft
-version: 1
+version: 2
 owner: product
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 ---
 
 # Game Design Spec
@@ -52,6 +52,17 @@ Harder means more steps/fewer hints/new context — not faster timing or more ab
 - **Async invite-code challenge (later, legal permitting):** families play their turn, combine results; no live rooms, no chat.
 - **Live co-op (Phase 4B, legal + safety first):** turn-based, invite-only 2–4 players, parent host, preset messages only, no free chat/voice; shared goals and complementary roles.
 
+## Language-rich exploration layer (MVP candidate — Option A)
+
+- **Vietnamese is primary** for all instructions, explanations, and parent prompts. English is an optional, separate vocabulary layer — never mixed into the same Vietnamese sentence.
+- **3–5 concrete Vietnamese–English word pairs per module**, tied to objects/actions children observe (e.g., `thuyền/boat`, `nổi/float`, `chìm/sink`, `nước/water`).
+- **“English word peek” interaction:** an optional tap/button shown after the Vietnamese explanation; it plays a clear, slow English word and shows its caption. It is **never auto-played** and never blocks the core flow.
+- **No drills, quizzes, scoring, streaks, assessment, or reading requirement.** English words are exposure and play, not a test.
+- **Parent control:** a setting can hide the English layer entirely; preference is local, no account.
+- **Audio:** pre-generated (TTS free tier or recorded later), consistent English variety, reviewed for pronunciation; captions always available; no runtime TTS/network; no speech recognition or child voice recording.
+- **Validate in Phase 1E:** prototype with/without the layer; measure child overload, fun, and parent-perceived value. Only include in 2A if it passes; otherwise defer.
+- **Dedicated language-learning expansion (Option B)** — formal curriculum, phonics, reading/writing, speech — is deferred until after real child usage; separate decision, spec, reviewers, and budget.
+
 ## MVP modules
 
 | Order | Module | Focus | Status |
@@ -71,6 +82,7 @@ MVP = first 3 modules + small culture corner; 4 and 5 after review.
 - No timed interactions; no fail state; pause/undo/reset; autosave.
 - Calm mode/reduce motion/reduce flashes (≤3 flashes/sec), high contrast, color not the only channel, captions, independent volume.
 - Parent gate before settings, purchases, external links, invites; no ads/analytics; no child accounts.
+- Language layer: optional word-peek tap only; English audio never auto-plays; captions for both languages; parent toggle to hide; no reading required; no assessment.
 - Sessions: 10–15 min (4–5), 15–20 min (6–7); parent daily cap; gentle break reminders.
 
 ## Safe spooky levels
@@ -86,7 +98,7 @@ Ad-free; no behavioral tracking; no IAP for children; free demo plus one-time co
 
 ## Non-goals (MVP)
 
-Live online co-op, console, app-store native release, UGC/chat/voice chat, user accounts for children, real chemistry/biology labs, open-world, competitive leaderboards.
+Live online co-op, console, app-store native release, UGC/chat/voice chat, user accounts for children, real chemistry/biology labs, open-world, competitive leaderboards, formal language-learning curriculum, phonics/reading/writing, speech recognition or child voice recording, language assessment.
 
 ## Related documents
 

@@ -2,9 +2,9 @@
 id: ROADMAP
 title: "Roadmap — Phases, Sub-phases, Gates"
 status: approved
-version: 1
+version: 2
 owner: project
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 ---
 
 # Roadmap — Phases, Sub-phases & Gates
@@ -39,7 +39,7 @@ Goal: prove specs, environment, verification harness, platform feasibility, cont
 | **1B — Environment bootstrap (S0a)** | Pin Godot 4.x; scaffold project; install test runner; Playwright; web export; repo hygiene; `docs/development-environment.md` | Reproducible bootstrap; project skeleton; export presets | **G2:** fresh clone bootstrap; `godot --version` pinned; headless import clean; sample test headless; web export + Playwright smoke; one-command check |
 | **1C — Verification harness walking skeleton (S0b)** | `verify` orchestrator, JSON report/artifacts, log scanner, spec linter, test bridge debug-only, anchor-case suite + E2E smoke on FEAT-001 | Harness skeleton; documented commands/versions; red→green demo | **G3:** deliberate red→green; exit code/JSON correct; artifacts captured; log scan catches `SCRIPT ERROR`; traceability linter works |
 | **1D — Engineering feasibility spikes** | S2 Godot web/device baseline; S3 GDScript simulation profiling; S4 PWA/offline/save | Measurements, go/no-go memo per spike, adjusted budgets | **G4a:** web/device load/FPS/RAM budgets pass or pivot; simulation anchor/frame-time acceptable; offline/save works with iOS storage fallback |
-| **1E — Content/UX/asset readiness** | S5 paper/clickable prototype + 5–10 family playtest (consent, no PII); S6 20 CC0/CC-BY assets + license ledger + style guide | Prototype findings; asset/style guide; license ledger; cost $0 | **G4b:** child can use without reading; parent co-play works; no fear; license clean; asset pipeline feasible |
+| **1E — Content/UX/asset readiness** | S5 paper/clickable prototype + 5–10 family playtest (consent, no PII); **language-rich layer prototype with/without word peek**; S6 20 CC0/CC-BY assets + license ledger + style guide | Prototype findings; language-layer decision memo; asset/style guide; license ledger; cost $0 | **G4b:** child can use without reading; parent co-play works; no fear; **English layer does not overload and parents see value (or defer it)**; license clean; asset pipeline feasible |
 | **1F — Legal/market gate (S1)** | Vietnamese counsel memo: web/PWA, online co-op, local entity/publisher, PDPL/COPPA/Apple/Google; target market decision | Legal memo; market/launch decision; compliance checklist | **G4c:** written go/no-go for public launch/online; required gates identified (runs in parallel; does not block internal spikes, but gates public launch) |
 | **1G — Foundation go/no-go** | Aggregate 1A–1F evidence; decision to enter Phase 2 | Foundation review pack | **G5:** go/pivot/stop decision; scope/risks/budget confirmed |
 
@@ -51,10 +51,10 @@ Goal: prove the full content→simulation→UX→verification→human-review pip
 
 | Sub-phase | Objective / contents | Outputs | Exit criteria / gate |
 |---|---|---|---|
-| **2A — FEAT-001 exemplar slice** | One module end-to-end: simulation core + UI + voice/captions + parent co-play + E2E/visual/perf + human review | FEAT-001 implementation; tests; artifacts; review signoffs | **G6:** FEAT-001 `verified`; full `verify` green; science/ECE/safety gates signed; pipeline proven |
+| **2A — FEAT-001 exemplar slice** | One module end-to-end: simulation core + UI + voice/captions + parent co-play + **language-rich layer (only if validated in 1E)** + E2E/visual/perf + human review | FEAT-001 implementation; tests; artifacts; review signoffs | **G6:** FEAT-001 `verified`; full `verify` green; science/ECE/safety gates signed; language review signed if layer included; pipeline proven |
 | **2B — Module production** | FEAT-002 *Shadow Play*, FEAT-003 *Melting & Freezing*; each has its own spec/content/design/tests/gates | Verified modules; per-module content/claim ledgers | **G7a:** each module `verified`; anchor cases/reviewers signed; no copy-paste drift |
 | **2C — Culture corner / Tết (conditional)** | Tết module only with 2–3 Vietnamese reviewers (North/Central/South + diaspora), folklorist, ECE | Cultural spec/content, reviewer signoff | **G7b:** cultural gate signed; otherwise defer or limited beta — does not block core MVP |
-| **2D — MVP integration & polish** | World map/navigation, profile/save, settings/accessibility, full l10n, audio integration, asset upgrade, performance | MVP feature-complete build; feature freeze | **G7c:** all MVP features implemented; no new scope; `verify` green; traceability current |
+| **2D — MVP integration & polish** | World map/navigation, profile/save, settings/accessibility, full l10n, **language-rich layer integration/toggle**, audio integration, asset upgrade, performance | MVP feature-complete build; feature freeze | **G7c:** all MVP features implemented; no new scope; `verify` green; traceability current |
 | **2E — Internal QA & content audit** | Full regression, spec/asset/license audit, accessibility/perf, science/ECE/child-safety review | Internal release candidate; audit reports | **G8:** no blocker bugs; all audits/reviews pass; RC pack ready |
 
 ## 5. Phase 3 — Release Hardening, Closed Beta & Exit
@@ -77,6 +77,8 @@ Each stream has its own spec, budget, legal/safety gate, and `verify` evidence. 
 | **4D — Real-time co-op** | Only if 4B validates demand; WebTransport/WebRTC relay-only | **G11d:** latency/performance/safety gate |
 | **4E — Console** | Only with partner/budget; 2027+ | **G11e:** partnership/budget gate |
 | **4F — Content ops/scaling** | New modules/festivals, localization, reviewer pipeline | **G11f:** per-content spec/content gate |
+
+**Deferred option (not committed):** **B — dedicated language-learning expansion** (formal curriculum, phonics/reading/writing, speech). Revisit only after MVP real-child usage; it requires its own decision, spec, reviewers, and budget gate. Option A (language-rich layer in MVP) is validated in **1E** and included in **2A/2D** only if it passes.
 
 ## 7. Gate IDs and evidence
 
@@ -120,5 +122,9 @@ Every gate requires: spec status, `verify` JSON/artifacts, independent review, h
 - **Harness integrity:** verification harness cannot reliably reproduce failures or keep flaky rate within budget after S0b.
 
 Any kill/pivot decision is recorded as a roadmap/ADR update with evidence.
+
+## 11. Changelog
+
+- 2026-12-19 — v2: added Option A language-rich layer validation in 1E, inclusion in 2A/2D if validated; recorded Option B dedicated language-learning expansion as deferred, decision after real child usage.
 
 *Durations are planning assumptions, not commitments; update this roadmap through spec/ADR change control.*

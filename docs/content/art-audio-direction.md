@@ -2,9 +2,9 @@
 id: ART-AUDIO-DIRECTION
 title: "Art & Audio Direction"
 status: draft
-version: 1
+version: 2
 owner: art
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 ---
 
 # Art & Audio Direction
@@ -32,7 +32,8 @@ last_updated: 2026-12-18
 - **Voice-over is primary instruction channel** for pre-readers: clear, slow Vietnamese; captions always available; independent voice/music/SFX volume; mute option; no essential info by sound alone.
 - SFX: soft, recognizable cause-effect (water splash, gentle chime, wooden clack); avoid startling volumes; normalize levels; test on device speakers.
 - Vietnamese TTS/voice: Google Cloud TTS free tier for MVP (40 vi-VN voices; check quality/license); recorded parent/educator/volunteer voices optional; ElevenLabs Starter only if licensed and approved; XTTS-v2 non-commercial (not allowed).
-- Voice/subtitle manifest: line ID, text, audio file, duration, speaker, language, license/source.
+- **Language-rich layer audio:** pre-generated English word audio (one consistent variety chosen in Phase 1E, e.g., en-US), slow/clear, separate from the Vietnamese instruction track; captions; triggered only by the optional “English word peek” tap — never auto-played. No runtime TTS/network, no speech recognition, no child voice recording.
+- Voice/subtitle manifest: line ID, text, audio file, duration, speaker, `language` (`vi`/`en`), license/source; language-layer entries use separate IDs and never replace Vietnamese lines.
 
 ## Accessibility
 
@@ -47,4 +48,5 @@ last_updated: 2026-12-18
 
 - Art direction/readability review with ECE/child-safety.
 - Audio loudness/scare review; voice pronunciation review by Vietnamese speaker.
+- Language layer: bilingual/English pronunciation and word-choice review; ECE check for cognitive load; compare with/without layer in Phase 1E.
 - Visual regression baselines approved deliberately; asset/license audit before release.

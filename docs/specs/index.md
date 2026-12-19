@@ -2,9 +2,9 @@
 id: SPEC-INDEX
 title: "Spec Index & Traceability"
 status: draft
-version: 1
+version: 2
 owner: project
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 ---
 
 # Spec Index & Traceability
@@ -29,7 +29,7 @@ last_updated: 2026-12-18
 
 | ID | Title | Age | Status | Spec | Content | Planned tests | Human reviewers |
 |---|---|---|---|---|---|---|---|
-| FEAT-001 | Bến Thuyền Nổi (Sink & Float Harbor) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-001-sink-and-float/spec.md` | `content.md` | UT-SIM-001..004, IT-SAVE-001, E2E-SINK-001..002, VIS-SINK-001, PERF-SINK-001, LINT-L10N-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001 | science, ECE, child-safety |
+| FEAT-001 | Bến Thuyền Nổi (Sink & Float Harbor) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-001-sink-and-float/spec.md` | `content.md` | UT-SIM-001..004, IT-SAVE-001, E2E-SINK-001..003, VIS-SINK-001, PERF-SINK-001, LINT-L10N-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001, MAN-LANG-001 | science, ECE, child-safety, language |
 
 ## Traceability matrix (fill when tests exist)
 
@@ -46,6 +46,8 @@ last_updated: 2026-12-18
 | FEAT-001 | NFR-003 | AC-009 | MAN-SCI-001 | TBD | Planned |
 | FEAT-001 | NFR-003, NFR-004 | AC-010 | MAN-ECE-001, MAN-SAFE-001 | TBD | Planned |
 | FEAT-001 | NFR-005 | AC-011 | LINT-L10N-001 | TBD | Planned |
+| FEAT-001 | FR-005 | AC-012 | E2E-SINK-003 | TBD | Planned |
+| FEAT-001 | NFR-006 | AC-012 | MAN-LANG-001, LINT-L10N-001 | TBD | Planned |
 
 ## Adding a new feature spec
 
