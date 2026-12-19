@@ -27,7 +27,7 @@ Evidence and source limits for findings. Project rules and human cultural review
 
 1. Real-world fireworks/altars described by tourism/VNA sources vs project child-content bans → project rules win for child-facing content; flag tension.
 2. "Lunar New Year"/"Chinese New Year" popular conflation → project rule forbids "Chinese New Year"; use "Tết — Vietnamese Lunar New Year"; do not invent origin history.
-3. UNESCO list state vs popular claim "Tết is UNESCO-listed" → state exactly what the checked list shows; route heritage claims to reviewers.
+3. UNESCO list state vs popular claim "Tết is UNESCO-listed" → UNESCO/ICH listing is not a validity requirement for Tết or any festival; if content claims UNESCO/World Heritage/ICH status, state exactly what the checked list shows and route heritage claims to reviewers.
 4. North/South pairing supported by official/VNA sources vs unsourced Central/diaspora specifics → treat supported pairing as descriptive; mark Central/diaspora as reviewer questions.
 5. Tourism/state-news pages vs peer-reviewed/primary sources → prefer primary/peer-reviewed; use official pages as descriptive leads and flag limitations.
 

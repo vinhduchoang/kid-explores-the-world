@@ -51,6 +51,7 @@ Advisory skill evaluation; it does not certify cultural accuracy or replace Viet
 
 - **False negatives:** none of the 12 seeded domains were missed.
 - **False positives:** none confirmed.
+- **UNESCO framing clarification (2026-12-19):** Tết is a Vietnamese holiday and does not need UNESCO recognition to be valid; the same applies to other Vietnamese and world festivals. The fixture's "Tết is a UNESCO World Heritage festival" claim is a seeded defect because it is an unsourced/false factual claim used as an acceptance criterion (and conflates World Heritage with Intangible Cultural Heritage), **not** because UNESCO listing is a requirement for cultural legitimacy. The skill was clarified (v1.1) to state this explicitly; no eval re-run was needed because the fixture still contains the false claim.
 - **Possible future improvement:** explicitly note in the rubric that "no Tết meaning/family-reunion context" is a Medium framing gap when a fixture omits context rather than asserting a false claim (already `CULT-M-01`); add a reviewer-question template row for leaf type (`lá dong` vs banana leaf) since project docs only say "green-leaf" — but keep it as a reviewer question, not a new unsourced rule.
 - No new source conflict found; the eval confirmed the dossier's conflict C2 (real-world fireworks vs project fire ban) and C5 (UNESCO list state vs unsupported claim).
 

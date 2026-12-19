@@ -26,7 +26,7 @@ Load on demand. Project rules and human cultural reviewers/folklorist govern ove
 |---|---|---|---|
 | CULT-C1 No sacred gamification | MUST | Altars, ancestor remembrance, temple/ritual practice are context only; not targets, collectibles, scores, or mechanics | Tap altar for points; ritual as mini-game; shrine as decoration/toy |
 | CULT-C2 No luck/gambling mechanics | MUST | No lì xì purchase/luck increase; no fortune-telling/gambling; lucky money as respectful gift context if approved | Lì xì bought with coins "for luck"; random luck packs; coin gambling |
-| CULT-C3 Related ritual elements | SHOULD | UNESCO-inscribed rituals (Hùng Kings worship, Mother Goddesses, Gióng, Bà Chúa Xứ, etc.) not used as game toys or decorative mascots | Temple festival ritual used as gameplay; deity/ritual figure as collectible |
+| CULT-C3 Related ritual elements | SHOULD | Ritual/religious practices (inscribed or living — e.g., Hùng Kings worship, Mother Goddesses, Gióng, Bà Chúa Xứ) not used as game toys or decorative mascots | Temple festival ritual used as gameplay; deity/ritual figure as collectible |
 | CULT-C4 Reviewer boundary | MUST | Doctrinal/boundary questions routed to cultural reviewers/folklorist; no AI ruling | Skill declares ritual treatment "correct" without human review |
 
 ## D. Visual and verbal symbols
@@ -44,7 +44,7 @@ Load on demand. Project rules and human cultural reviewers/folklorist govern ove
 | Check | MUST/SHOULD | Evidence | Flag if |
 |---|---|---|---|
 | CULT-E1 Claim ledger | MUST | Each non-obvious cultural claim → source URL + access date + type + primary/secondary + notes | Unsourced claims; invented citation; dead link without status |
-| CULT-E2 Heritage status | MUST | Checked UNESCO/current list accurately stated; no "Tết is UNESCO-listed" without source; no "Tết has no heritage" claim | False UNESCO claim; fabricated ritual list |
+| CULT-E2 Heritage status | MUST | Festivals are living cultural practices and need no UNESCO/ICH listing for legitimacy; if content claims UNESCO/World Heritage/ICH status, check a current official source and state what the list shows; no unsupported "Tết is UNESCO-listed" and no "Tết has no heritage" claim | Requiring UNESCO listing as validity; false/unsourced UNESCO claim; fabricated ritual list |
 | CULT-E3 Source quality | SHOULD | Prefer official/peer-reviewed; mark tourism/state-news as descriptive snapshots; note paywalled abstracts | Treating blogs/Quora/Facebook as authority; overstating source |
 | CULT-E4 Conflicts | MUST | Source conflicts surfaced to reviewers/owner, not silently resolved | "Chinese New Year" origin claims repeated as fact; firecracker practice vs project ban ignored |
 
@@ -65,7 +65,7 @@ For non-Vietnamese festivals/cultures: local voice/reviewer representation, loca
 
 - Do not flag a **friendly ghost** as a cultural violation by itself; check Tết mixing/fear content and project rules.
 - Do not claim a regional pairing is "wrong" when official/VNA sources support it; flag when unsourced regions are flattened or when sources conflict.
-- Do not say "Tết is UNESCO-listed" or "Tết is not heritage"; state only what the checked list shows.
+- Do not demand UNESCO/ICH listing as validation of Tết or any other festival; living cultural practice does not require international listing. Do not say "Tết is UNESCO-listed" without a current verified source, and do not say "Tết is not heritage"; if status is claimed, state only what the checked list shows.
 - Do not require a single "authentic" version; project requires regional options and reviewer judgment.
 - Do not invent historical origins (e.g., "Tết originates from...") without a verified source and reviewer sign-off.
 - Do not treat a missing reviewer sign-off in a draft as proof of cultural error; report the missing gate honestly.

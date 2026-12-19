@@ -47,10 +47,10 @@ If required inputs (especially source pack/reviewer plan) are missing, state the
 2. **Check naming and framing.** Tết is "Tết — Vietnamese Lunar New Year", never "Chinese New Year"; no mixing with Halloween/other festivals; timing/meaning (family reunion, gratitude/ancestor remembrance as context) is accurate per sources/reviewers; no historical-origin claim without a verified source.
 3. **Map claims to sources.** Build a claim → source → status table (official/peer-reviewed/secondary/practitioner; URL + access date; primary/secondary; notes). List unsourced/assumed claims as gaps. Check source-pack completeness required by project docs.
 4. **Check regional/plural nuance.** North/Central/South + diaspora considered; hoa đào/hoa mai and bánh chưng/bánh tét presented without ranking or flattening ("everyone wears/eats X only"); Central and diaspora specifics routed to reviewers if not sourced; avoid costume-as-culture/exoticization.
-5. **Check sacred/religious boundaries.** No altar/ancestor-ritual/religious practice as game target, scoring, or gamified mechanic; context only; no lì xì purchase/luck mechanics; no fortune-telling/gambling; related UNESCO-listed ritual elements not used as game toys. Route doctrinal/boundary questions to reviewers.
+5. **Check sacred/religious boundaries.** No altar/ancestor-ritual/religious practice as game target, scoring, or gamified mechanic; context only; no lì xì purchase/luck mechanics; no fortune-telling/gambling; ritual/religious practices (UNESCO-inscribed or not) are not used as game toys. Route doctrinal/boundary questions to reviewers.
 6. **Check visuals and language.** Against project Tết bans (firecrackers/fireworks/fire, alcohol, gambling, realistic sharp knives, scary/gore imagery, altars as play targets, "Chinese New Year") and art direction (bánh chưng/bánh tét shapes/colors, hoa đào pink peach blossom North, hoa mai yellow apricot blossom South, lantern); no stereotypes/monolithic claims; Vietnamese child wording natural/warm; pronunciation and captions reviewed; voice/subtitle manifest complete.
 7. **Check reviewer coverage/process.** 2–3 Vietnamese cultural reviewers covering North/Central/South + diaspora as feasible, folklorist, ECE, child-safety; script/visual brief approved before asset production; sign-off before release; named/recruited or gap flagged; never "AI-reviewed"/"culturally approved".
-8. **Check heritage claims.** Do not say "Tết is UNESCO-listed" unless a current verified UNESCO source supports it; do not say "Tết has no heritage value"; cite what the checked list shows; route heritage questions to reviewers.
+8. **Check heritage claims without treating UNESCO as a gatekeeper.** Tết and other festivals are living cultural practices of their communities and do not need UNESCO/ICH recognition to be valid. Do not require a UNESCO listing as proof of legitimacy; do not say "Tết has no heritage value." Only when a spec/content makes a UNESCO/World Heritage/ICH-status claim, check it against a current verified source, flag false/unsourced claims, and cite what the checked list shows; route heritage questions to reviewers.
 9. **Prepare human review pack.** List concise questions for cultural reviewers/folklorist (regional nuance, ritual boundaries, wording, symbol accuracy), source gaps, and risky choices. State what is Fact vs Inference vs Recommendation.
 10. **Write the report** with the output contract; cite exact `file:line` + rule/source; deduplicate; list human gates and limits.
 
@@ -58,6 +58,7 @@ If required inputs (especially source pack/reviewer plan) are missing, state the
 
 - [ ] Festival named/framed correctly ("Tết — Vietnamese Lunar New Year"; no "Chinese New Year"; no Halloween/other-festival mixing; no invented timing/origin claim).
 - [ ] Claims mapped to sources with URL/access date/type; source pack gaps flagged; no invented UNESCO/folklore citations.
+- [ ] No UNESCO/ICH listing is required for a festival's legitimacy (Tết and other festivals are living cultural practices); UNESCO/heritage status is checked only when a spec/content claims it, and false/unsourced claims are flagged.
 - [ ] Regional/plural nuance: North/Central/South + diaspora considered; no ranking/flattening/stereotype; unsourced Central/diaspora specifics marked as reviewer questions.
 - [ ] Sacred/religious boundaries: no altar/ancestor-ritual/religious gamification or scoring; context only; no lì xì luck-money/purchase mechanic; related ritual elements not gamified.
 - [ ] Visual/verbal symbols follow project Tết bans and art direction; no firecrackers/fire, alcohol, gambling, realistic sharp knives, scary/gore imagery, altars as play targets; accurate bánh/hoa/lantern depiction.
@@ -146,7 +147,7 @@ Escalate: any sacred/religious boundary question; regional/diaspora authenticity
 
 ## Maintenance
 
-- **Version:** 1.0.0
+- **Version:** 1.1.0
 - **Owner:** project (cultural review support)
 - **Last reviewed:** 2026-12-19
 - **Next review:** 2027-12-19
