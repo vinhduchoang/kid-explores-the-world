@@ -1,0 +1,42 @@
+---
+id: SOURCES-SKILL-AGE-4-6-EDUCATION-REVIEW
+title: "Source Register — age-4-6-education-review"
+skill: age-4-6-education-review
+status: research
+accessed: 2026-12-19
+owner: project
+---
+
+# Source Register — `age-4-6-education-review`
+
+All URLs accessed **2026-12-19** unless stated. External sources support the research; project docs remain authoritative for this repo.
+
+| ID | Source | Type / authority | URL | Supports | Confidence | Applicability / limitations |
+|---|---|---|---|---|---|---|
+| S-01 | CDC, *Positive Parenting Tips: Preschoolers (3–5 years old)* | US public-health agency guidance | https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html | Preschool developmental/behavioral features; limited choices, predictable guidance, play, safety/supervision, screen-time note | High | Accessed and read. US-oriented general parenting guidance; not a curriculum or diagnosis. |
+| S-02 | CDC, *Milestones by 4 Years* (Learn the Signs. Act Early.) | US public-health agency milestone checklist | https://www.cdc.gov/act-early/milestones/4-years.html | Age-4 milestones (language, cognitive, social-emotional, movement) | High | Accessed and read. Population indicator ("75% or more"); not an individual prescription. |
+| S-03 | CDC, *Milestones by 5 Years* | US public-health agency milestone checklist | https://www.cdc.gov/act-early/milestones/5-years.html | Age-5 milestones incl. 5–10 min attention in activities excluding screen use, story with two events, counting to 10 | High | Accessed and read. See S-02 limitation. |
+| S-04 | AAP HealthyChildren.org, *Kids & Screen Time: How to Use the 5 C's of Media Guidance* | Pediatric professional guidance | https://www.healthychildren.org/English/family-life/Media/Pages/kids-and-screen-time-how-to-use-the-5-cs-of-media-guidance.aspx | 5 Cs: Child, Content, Calm, Crowding Out, Communication | High | Accessed and read. US pediatric guidance; not Vietnam-specific. |
+| S-05 | Zero to Three, *Maximizing the Potential for Learning From Screen Experiences in Early Childhood: What the Research Says* (R. Barr, 2019) | Professional/journals resource summarizing research | https://www.zerotothree.org/resource/journal/maximizing-the-potential-for-learning-from-screen-experiences-in-early-childhood-what-the-research-says/ | Joint media engagement; parent questions/labelling/linking to daily life; 25% co-engage figure; E-AIMS; responsive co-viewing | High for summary | Accessed and read. Focuses on early childhood (many studies 0–3); transfer to 4–6 game contexts is an inference. |
+| S-06 | Grenell et al. (2024), *Preschool Children's Science Learning: Instructional Approaches and Individual Differences*, PMC11684770 | Peer-reviewed empirical study (randomized experiment) | https://pmc.ncbi.nlm.nih.gov/articles/PMC11684770/ | N=93 ages 4–5; explicit instruction vs. guided discovery vs. no-instruction; explicit outperformed discovery/control; limitations | High for what study reports; low generalizability | Accessed full text. Small, high-SES sample; 75 min; immediate posttest; no guided-play arm; not a "guided play study." |
+| S-07 | Zero to Three, *Nothing to Fear But Fear Itself: Responding to Toddlers' Fears* | Professional guidance | https://www.zerotothree.org/resource/nothing-to-fear-but-fear-itself-responding-to-toddlers-fears/ | Calm response, naming feelings, protection, routines/coping; avoid minimizing or forcing bravery | High | Accessed and read. Focus on toddlers; use as general young-child fear guidance, confirm with ECE. |
+| S-08 | PBS KIDS/PBS Parents, *Make Halloween Fun, Not Frightening!* | Practitioner/parent guidance | https://www.pbs.org/parents/thrive/scare-free-halloween-fun | Pretend play gives child control; avoid forced/intense scares; match to comfort; optional participation | Medium | Accessed and read. Seasonal Halloween context; use for general scare-free principles, not as a research trial. |
+| S-09 | Nielsen Norman Group, *Design for Kids Based on Their Stage of Physical Development* (F. Liu, 2018) | Practitioner UX research guidance | https://www.nngroup.com/articles/children-ux-physical-development/ | Ages 3–5 limited motor skills; ≥2 cm targets; allow tap+drag; avoid precise drag/two-handed/fast responses | Medium–High | Accessed and read. Heuristic/expert guidance, not a single controlled study; child-specific interaction rules in project docs are stricter/authoritative. |
+| S-10 | `docs/product-brief.md` (v6, draft) | Project normative/planning source | Repository path | Audience 4–6, pre-reader, no reading, modes, success criteria, gate list | High for project rule | Draft; project docs win over external guidance. |
+| S-11 | `docs/game-design.md` (v6, draft) | Project design spec | Repository path | Age-band implications, core learning loop, hints, no timer/fail, sessions, parent co-play, Spooky levels | High for project rule | Draft; see also `docs/design/interaction-design-rules.md`. |
+| S-12 | `docs/content/content-bible.md` (v5, draft) | Project content rules | Repository path | Tone/voice, pre-reader language, S1–S7 (S6/S7), claim ledger, review workflow/playtest (5–8 children per band + parents) | High for project rule | Draft; culture/science gates are human. |
+| S-13 | `docs/roadmap.md` (v6, approved) | Project roadmap/gates | Repository path | Phase 1E prototype playtest (5–10 families), G4b; Tết timing/reviewer track | High for project plan | Approved; note sample-size tension with S-12. |
+| S-14 | `docs/design/interaction-design-rules.md` (v1, draft) | Project interaction rules | Repository path | Motorically simple × cognitively rich; steps 4–5; 3-tier hints; tap-to-place; sessions; age implications | High for project rule | Draft; applies to every scene. |
+| S-15 | NSTA, *Position Statement: Early Childhood Science Education* (2014) | Professional education position statement | https://www.naeyc.org/sites/default/files/globally-shared/downloads/PDFs/resources/position-statements/Early%20Childhood%20FINAL%20FINAL%201-30-14%20%281%29%20%281%29.pdf | Young children's capacity for guided science investigation; adult support | Medium | PDF link returned HTTP 403 to fetch; metadata/title from search index. Not quoted verbatim. |
+| S-16 | NAEYC, *Developmentally Appropriate Practice (DAP) Position Statement* (2020, 4th ed.) | Professional education position statement | https://www.naeyc.org/resources/position-statements/dap/contents | Play-based, strengths-based DAP; three lenses (commonality, individuality, social/cultural contexts) | Medium | Page returned HTTP 403 to fetch; summary from NAEYC search metadata; not quoted verbatim. |
+| S-17 | WHO, *Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age* (2019) | Public-health guideline | https://www.who.int/publications/i/item/9789241550536 | 24-hour movement/screen/sleep guidance for under-5s (3–4 band includes screen limits) | High for scope; limitation | Page accessed; numeric limit not shown on landing page; scope ends at under 5, so do not extrapolate clinical limits to 5–6. |
+| S-18 | `docs/way-of-working.md` (v1, approved) | Project normative source | Repository path | Spec lifecycle, dual audience, human gates, TDD/traceability, DoD | High | Current repo version. |
+| S-19 | `docs/testing/verification-harness.md` (v1, draft) | Project target contract | Repository path | L4 human gates, playtest not automatable, artifacts/traceability | High for target | Harness not implemented; planned tests are not evidence. |
+| S-20 | `CLAUDE.md` | Project instructions | Repository path | Age core 4–6, no PII, child safety, spec-first, current phase | High | Current repo version. |
+
+## Source-handling notes
+
+- CDC/AAP/WHO/NAEYC/NSTA are population/professional guidance, not direct evidence about this game; playtest and human ECE review remain required.
+- No invented URLs, reviewer names, or credentials. Where a page blocked fetch (NAEYC, NSTA), the register states the limitation.
+- Project docs override external guidance where stricter (e.g., 2 cm targets vs. general child-UX heuristics; Vietnamese-first copy; no-timer/no-fail).
+- Access dates: 2026-12-19. Re-check before next skill review (2027-12-19) or when guidance/project docs change.

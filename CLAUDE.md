@@ -48,6 +48,8 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/specs/index.md` | Feature index + traceability |
 | `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
 | `.claude/agents/` | Project specialist review agents (advisory only; not human gates) — see `.claude/agents/README.md` |
+| `.claude/skills/` | Shared specialist review skills (`feature-spec-review`, `age-4-6-education-review`, `child-safety-content-review`, `interaction-accessibility-review`, `culture-festival-review`, `qa-traceability-review`) with on-demand `references/` and `CHANGELOG.md`; advisory only |
+| `docs/researchs/skills/` | Research dossiers, source registers, eval fixtures/results, and verification report for the specialist skills — see `docs/researchs/skills/README.md` |
 | `docs/templates/` | Spec/ADR templates |
 
 ## Current phase
