@@ -2,11 +2,11 @@
 id: FEAT-001-CONTENT
 title: "Bến Thuyền Nổi — Learning & Content Spec"
 status: draft
-version: 2
+version: 3
 owner: content
 feature: FEAT-001
 age_bands: [4-5, 6-7]
-reviewers: [science, ece, child-safety, language]
+reviewers: [science, ece, child-safety]
 last_updated: 2026-12-19
 ---
 
@@ -19,7 +19,6 @@ last_updated: 2026-12-19
 - Notice that the **same clay** can sink as a ball and float as a boat.
 - Notice that loading cargo changes water level/tilt and eventually sinks the boat.
 - Use age-appropriate words: nổi, chìm, rỗng, đặc, nước, thuyền, hàng; introduce “chỗ trống/chiếm chỗ” in child language; “mật độ” only in parent/educator notes.
-- Optional language-rich layer: hear 3–5 concrete English words in context (`boat`, `float`, `sink`, `water`) through an optional word-peek tap; no reading, drill, or assessment required.
 
 ## Key concepts and misconceptions
 
@@ -65,30 +64,12 @@ Additional optional cases (not MVP blockers): wooden block (~0.5–0.7), metal c
 3. **Load/design:** shape clay boat, add cargo, notice tilt/water level; find when it sinks.
 4. **Transfer (stretch 6–7):** suggest a safe home test; parent prompt.
 
-## Language-rich layer (MVP — Option A)
-
-> Separate from the science claim ledger; still requires language/ECE review before production.
-
-| Key | Vietnamese | English | Trigger / note |
-|---|---|---|---|
-| LANG-001 | thuyền | boat | Word-peek after clay boat appears; icon + audio |
-| LANG-002 | nổi | float | Word-peek when a floating outcome is shown |
-| LANG-003 | chìm | sink | Word-peek when a sinking outcome is shown |
-| LANG-004 | nước | water | Word-peek near tank/water |
-
-- **Interaction:** an optional “English word peek” button appears after the Vietnamese explanation; child/parent taps to hear one English word + caption. It is **never auto-played**, never pauses/blocks tank play, and never becomes a quiz/score/assessment.
-- **Audio:** pre-generated English TTS (free tier) in one consistent variety (default en-US; confirm in 1E), slow/clear, captions; pronunciation reviewed by a bilingual/English reviewer. Recorded voice optional later.
-- **Rules:** never mix English words into a Vietnamese sentence; keep Vietnamese festival/cultural terms in Vietnamese and explain them; no reading required; no speech recognition or child voice recording; parent setting hides the layer entirely; preference stored locally.
-- **Validation (Phase 1E):** compare prototype with/without the layer; check child overload/confusion, fun, and parent-perceived value. If it fails, defer the layer from 2A.
-- **Deferred (Option B):** formal language-learning curriculum (phonics/reading/writing/speech) is not part of this module or MVP; revisit after real child usage.
-
 ## Parent co-play prompts (Vietnamese examples)
 
 - “Con đoán vật nào sẽ nổi? Vì sao con nghĩ vậy?”
 - “Cùng một cục đất sét, vì sao vo tròn thì chìm mà gấp lại thành thuyền thì nổi?”
 - “Mình thử ở nhà với một cái chậu và vật an toàn nhé — nhớ có người lớn.”
 - “Nếu thêm nhiều hàng quá thì chuyện gì xảy ra?”
-- Optional: “Con có muốn nghe từ này bằng tiếng Anh không?” (only if the child is interested; never pressure).
 
 ## Safety, culture, and accessibility notes
 
@@ -101,9 +82,8 @@ Additional optional cases (not MVP blockers): wooden block (~0.5–0.7), metal c
 | Reviewer | Scope | Status | Evidence |
 |---|---|---|---|
 | Science SME | Claim ledger, anchor cases, density table, simplification wording | Pending | TBD |
-| Early-childhood educator | Age appropriateness, language, interaction, parent prompts, language-layer load | Pending | TBD |
-| Child-safety/privacy reviewer | No fear/hazard/PII; home-extension safety; no child voice capture | Pending | TBD |
-| Language reviewer (bilingual/English) | Word list, English audio pronunciation, captions, no mixed-language sentences | Pending | TBD |
+| Early-childhood educator | Age appropriateness, language, interaction, parent prompts | Pending | TBD |
+| Child-safety/privacy reviewer | No fear/hazard/PII; home-extension safety | Pending | TBD |
 
 ## Open questions
 
@@ -111,10 +91,9 @@ Additional optional cases (not MVP blockers): wooden block (~0.5–0.7), metal c
 - Confirm source citation for Archimedes/guided play framework.
 - Confirm Vietnamese child wording for “displaced space”; parent notes may use “mật độ.”
 - Confirm voice script and TTS/recorded voice choice.
-- Confirm language-layer English variety/voice, word list, captions, and parent toggle; validate overload in 1E.
-- Option B (dedicated language-learning expansion) deferred until after real child usage; no MVP scope.
+- Language layer and dedicated language-learning expansion are post-MVP/deferred; no MVP scope.
 
 ## Changelog
 
 - 2026-12-18 — v1 draft created; anchor cases/density values pending science review.
-- 2026-12-19 — v2 adds Option A language-rich layer pilot (4 words, optional word peek, pre-generated TTS, parent toggle, validation gate); adds language reviewer sign-off; Option B deferred.
+- 2026-12-19 — v2 added Option A language-rich layer pilot; later on 2026-12-19, v3 removed it from MVP (deferred post-MVP) per product decision.

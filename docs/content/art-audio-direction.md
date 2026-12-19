@@ -2,7 +2,7 @@
 id: ART-AUDIO-DIRECTION
 title: "Art & Audio Direction"
 status: draft
-version: 2
+version: 4
 owner: art
 last_updated: 2026-12-19
 ---
@@ -14,7 +14,7 @@ last_updated: 2026-12-19
 - **Bright, warm, positive, detailed, readable:** storybook/paper-cut/vector feel; rounded shapes; clear silhouettes; expressive friendly faces; rich but not noisy backgrounds.
 - **Safe spooky:** purple/orange/teal festival palette with warm lantern glow; cute pumpkins, friendly ghosts/bats/witches; never horror, gore, sharp threatening teeth, dark isolation, or realistic occult imagery.
 - **Readability for 4–6:** strong contrast for interactables; large icons; minimal text; visual demonstration for every instruction; background detail subordinate to interactive objects.
-- **2D/2.5D MVP pipeline:** frame-based/cutout sprites + sprite atlas + tween; Godot `AnimationPlayer`/`AnimatedSprite2D`; avoid Spine ($379) and official-Rust-runtime gaps in MVP.
+- **2D/2.5D MVP pipeline:** frame-based/cutout sprites + sprite atlas + tween; Godot `AnimationPlayer`/`AnimatedSprite2D`; avoid paid rigging/runtime tools in the $0 MVP.
 - **Asset provenance:** **CC0/free placeholders first, upgrade later**; every asset recorded in license ledger (`source`, `license`, `author`, `modified`, `credit`). No unlicensed AI art; AI-assisted assets only with explicit approval + provenance.
 
 ## Visual specs (initial, validate in spike)
@@ -26,14 +26,21 @@ last_updated: 2026-12-19
 - Asset formats: Godot-friendly PNG/WebP/SVG (as appropriate), sprite atlases; compressed/lazy-loaded for web.
 - Naming: `category_subject_variant_state` (e.g., `obj_pumpkin_idle_01`); stable IDs linked in `assets.md`.
 
+## Small Culture Corner — Góc Tết Nhỏ (FEAT-004) art/voice guidance
+
+- **Visual brief:** warm festival table/corner; hoa đào (pink peach blossom) and hoa mai (yellow apricot blossom) as clearly distinguishable branches; table + two chairs with ghost outlines; tea tray (teapot, two cups, small plates); bánh chưng (square green-leaf cake) and bánh tét (cylindrical leaf-wrapped cake); toy/wooden/plastic knife or pull-string pretend-cutting visual; plate with **4 portions baseline (8 stretch for 6–7)**; friendly lantern; soft warm light, readable silhouettes.
+- **Do not depict:** firecrackers/fire, alcohol, gambling/lì xì luck-money tray, realistic sharp knives/blades/butchering, ancestor altars/sacred ritual reenactment, or scary/spooky imagery. Pretend/toy cutting is allowed; real-world cutting is adult-only.
+- **Review:** cultural reviewers approve visual symbols/script before asset production; child-safety checks visuals; Vietnamese pronunciation review for voice-over.
+- **Assets/licensing:** placeholders CC0/free first; every asset in `docs/specs/features/FEAT-004-tet-culture-corner/assets.md`; no asset production before script/visual-brief approval.
+
 ## Audio direction
 
 - Warm, playful, calm festival music; loops gentle; no sudden loud stings or horror drones.
 - **Voice-over is primary instruction channel** for pre-readers: clear, slow Vietnamese; captions always available; independent voice/music/SFX volume; mute option; no essential info by sound alone.
 - SFX: soft, recognizable cause-effect (water splash, gentle chime, wooden clack); avoid startling volumes; normalize levels; test on device speakers.
 - Vietnamese TTS/voice: Google Cloud TTS free tier for MVP (40 vi-VN voices; check quality/license); recorded parent/educator/volunteer voices optional; ElevenLabs Starter only if licensed and approved; XTTS-v2 non-commercial (not allowed).
-- **Language-rich layer audio:** pre-generated English word audio (one consistent variety chosen in Phase 1E, e.g., en-US), slow/clear, separate from the Vietnamese instruction track; captions; triggered only by the optional “English word peek” tap — never auto-played. No runtime TTS/network, no speech recognition, no child voice recording.
-- Voice/subtitle manifest: line ID, text, audio file, duration, speaker, `language` (`vi`/`en`), license/source; language-layer entries use separate IDs and never replace Vietnamese lines.
+- **Language-rich layer audio (post-MVP/deferred):** if introduced after MVP, pre-generated English word audio (one consistent variety), slow/clear, separate from the Vietnamese instruction track; captions; triggered only by an optional word-peek tap — never auto-played; no runtime TTS/network, no speech recognition, no child voice recording. MVP has no English language layer.
+- Voice/subtitle manifest: line ID, text, audio file, duration, speaker, `language` (`vi`/`en`), license/source; when the future language layer is introduced, its entries use separate IDs and never replace Vietnamese lines.
 
 ## Accessibility
 
@@ -48,5 +55,9 @@ last_updated: 2026-12-19
 
 - Art direction/readability review with ECE/child-safety.
 - Audio loudness/scare review; voice pronunciation review by Vietnamese speaker.
-- Language layer: bilingual/English pronunciation and word-choice review; ECE check for cognitive load; compare with/without layer in Phase 1E.
+- When the post-MVP language layer is introduced: bilingual/English pronunciation and word-choice review; ECE check for cognitive load; compare with/without before approval. Not an MVP gate.
 - Visual regression baselines approved deliberately; asset/license audit before release.
+
+## Changelog
+
+- 2026-12-19 — v2: added language layer audio; v3: moved language layer to post-MVP, added Góc Tết Nhỏ art/voice guidance, removed stale Rust-runtime reference; v4: expanded Tết asset guidance for table/chairs, tea tray, bánh chưng/bánh tét, pretend cutting, plates/slices.

@@ -2,7 +2,7 @@
 id: COMPLIANCE-BASELINE
 title: "Compliance Baseline — Child Safety, Privacy, Legal, Licensing"
 status: draft
-version: 2
+version: 3
 owner: product
 last_updated: 2026-12-19
 ---
@@ -19,7 +19,7 @@ last_updated: 2026-12-19
 - **Parental gate** for settings/purchases/external links/invites; note parental gate is **not** legal parental consent (VPC).
 - No third-party analytics/advertising SDKs; avoid unnecessary SDKs; Apple Kids Category restricts third-party analytics/ads.
 - All assets/tools have a recorded license; prefer CC0, then CC-BY/OFL with notices; avoid NC/ND/SA unless understood and approved.
-- **Language-rich layer:** pre-generated adult/TTS audio only; **no child voice recording, no speech recognition, no runtime third-party TTS/API calls, no child data**; local parent toggle; captions; no assessment/scoring.
+- **Language-rich layer (post-MVP/deferred):** if introduced later, pre-generated adult/TTS audio only; **no child voice recording, no speech recognition, no runtime third-party TTS/API calls, no child data**; local parent toggle; captions; no assessment/scoring. Not part of MVP.
 
 ## Legal/regulatory landscape (verify before launch)
 
@@ -60,10 +60,14 @@ Ads/tracking; free chat/voice/UGC; child accounts/email/birthdate; exact locatio
 - Vietnamese legal counsel (public launch/online)
 - Child safety/privacy reviewer
 - Science SME and early-childhood educator
-- Cultural reviewers for Tết/global festivals
-- Bilingual/English pronunciation reviewer for language-rich layer content
+- Cultural reviewers for Tết/global festivals (2–3 Vietnamese covering North/Central/South + diaspora as feasible) and a folklorist; child-safety review required for Tết content
+- Bilingual/English pronunciation reviewer only when the post-MVP language-rich layer is introduced
 - Parent/child playtest with consent (no PII)
 
 ## Related documents
 
 `docs/product-brief.md`, `docs/game-design.md`, `docs/content/content-bible.md`, `docs/researchs/phase-0-deep-research.md`.
+
+## Changelog
+
+- 2026-12-19 — v2: added language-layer privacy rules; v3: moved language layer to post-MVP, added folklorist/child-safety review note for Tết content.

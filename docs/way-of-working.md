@@ -96,7 +96,7 @@ docs/
     verification-spec.md
 ```
 
-Naming: stable IDs use uppercase prefixes (`FEAT-`, `FR-`, `NFR-`, `AC-`, `UT-`, `IT-`, `E2E-`, `VIS-`, `PERF-`, `MAN-`, `ADR-`, `SCHEMA-`, `ASSET-`). Never renumber IDs; deprecate/supersede instead.
+Naming: stable IDs use uppercase prefixes (`FEAT-`, `FR-`, `NFR-`, `AC-`, `UT-`, `IT-`, `E2E-`, `VIS-`, `PERF-`, `LINT-`, `MAN-`, `ADR-`, `SCHEMA-`, `ASSET-`). Never renumber IDs; deprecate/supersede instead. IDs must be unique across the repo; reuse a shared global test only by linking to it, otherwise give feature-scoped IDs (e.g., `MAN-ECE-TET-001`, `LINT-L10N-TET-001`).
 
 ## 4. Frontmatter and templates
 
@@ -154,7 +154,7 @@ A behavior change after `Verified` requires a new spec change/approved revision 
 | Reviewer/sign-off information | Status gates; “do not infer unstated behavior; ask/propose spec change on conflict” |
 
 - Specs must be self-contained and must not rely on chat history.
-- Normative text is **Vietnamese**; IDs, code, test names, and keys are **English**. Do not maintain two normative language versions; translations are informative only.
+- **Language policy:** project/product/technical specs are normative in **English**; **Vietnamese is normative** for child-facing copy, voice-over scripts, captions, cultural wording, and Vietnamese examples/terms. IDs, code, test names, and keys are **English**. Do not maintain two normative versions of the same spec; translations are informative only. (Decision recorded 2026-12-19 to match current specs; confirm at G1.)
 - Use Markdown + YAML frontmatter; JSON Schema for data; text/Mermaid diagrams; link to other docs instead of copying rules.
 
 ## 8. Automation of spec quality (harness)

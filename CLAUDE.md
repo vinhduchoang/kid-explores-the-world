@@ -2,17 +2,18 @@
 
 ## Project identity
 
-This repository is a **new, independent project**: a game for children ages **4+** (MVP core **4–6**, stretch 7) to explore science, physics, chemistry, culture, the world — and pick up language through context — solo and parent co-play first, safe online co-op later.
+This repository is a **new, independent project**: a game for children ages **4+** (MVP core **4–6**, stretch 7) to explore science, physics, chemistry, culture, and the world; solo and parent co-play first, safe online co-op later.
 
 **Working title / story frame:** “Hội Đèn Lồng Nhí” — a friendly, curiosity-driven festival world with no scary antagonist.
 
-**MVP direction (approved 2026-12-18):**
+**MVP direction (approved 2026-12-18; updated 2026-12-19):**
 - **Web-first PWA**, 2D/2.5D, Vietnamese-first, offline-first, no ads/tracking, no child accounts.
 - **Client:** Godot 4 + GDScript; simulation core is **pure GDScript**, decoupled from the scene tree.
 - **Rust:** backend co-op (`axum`/Tokio) in Phase 4B (optional stream), optional CLI validators/asset ledger, and native GDExtension for heavy simulation later **only if profiling proves it is needed**. **Do not use Rust GDExtension on the web MVP** (experimental web export).
 - **No live online co-op, no console, no mobile store submission in the MVP** unless explicitly approved.
 - **MVP budget priority: $0 cash**; assets are **CC0/free first, upgrade later**.
-- **Language-rich layer (MVP — Option A):** Vietnamese primary; optional 3–5 Vietnamese–English word pairs per module via separate tap-only “English word peek” audio/caption; no drill/assessment/reading requirement; pre-generated TTS; no child voice recording; validate with/without in Phase 1E before inclusion in 2A. Dedicated language-learning expansion (Option B: curriculum/phonics/speech) is deferred until after real child usage.
+- **MVP includes Small Culture Corner — Góc Tết Nhỏ (`FEAT-004`)**: 1 scene, **5 short interactions (at least 4)**, **5–8 min**, not the full “Chợ Tết Nhỏ” module; table/chairs, tea tray, bánh chưng/bánh tét pretend-slicing + plate; 4-year-old scaffolding; requires 2–3 Vietnamese cultural reviewers (North/Central/South + diaspora as feasible), folklorist, ECE, and child-safety to approve script/visual brief before asset production and sign off before release.
+- **Language-rich layer (Option A) and dedicated language learning (Option B) are post-MVP/deferred**; MVP focuses on core play and experience first. No language layer in MVP; English-ready i18n keys only for localization readiness.
 - **Bevy 0.20 / Rust-first** remains a fallback only if “Rust-first client” becomes a hard requirement.
 
 ## Hard rules
@@ -24,8 +25,9 @@ This repository is a **new, independent project**: a game for children ages **4+
 5. **Verification harness is first-class.** No feature is done without the verification harness passing, independent review, and required human gates. See `docs/testing/verification-harness.md`. Do not fake green; scan logs for Godot `SCRIPT ERROR`/unexpected warnings even when exit code is 0.
 6. **Child safety and privacy by default.** No violence, gore, jump scares, threatening content, profanity, overstimulation, ads, behavioral tracking, free chat/voice/UGC, or child PII in the MVP. Parent gates for settings/purchases/external links. Legal review gates public launch and online features. Do not claim “COPPA/GDPR/PDPL compliant” without evidence and review.
 7. **$0 MVP discipline.** Prefer free tools, CC0/free assets, free TTS tier, and free static hosting. Do not buy stores/plugins/assets or sign up for paid services without explicit approval. Any spend must fit the ≤ $100 cap and be recorded.
-8. **Human + AI audience.** Write specs for both: Vietnamese normative text; English IDs/code/test names; machine-readable frontmatter; explicit `MUST/SHOULD/MAY`, edge cases, non-goals, file paths, test IDs, and acceptance criteria. No hidden requirements outside the spec. Do not rely on chat history as documentation.
+8. **Human + AI audience.** Write specs for both: **English normative specs/project docs; Vietnamese normative child-facing copy/voice scripts/cultural wording**; English IDs/code/test names; machine-readable frontmatter; explicit `MUST/SHOULD/MAY`, edge cases, non-goals, file paths, test IDs, and acceptance criteria. No hidden requirements outside the spec. Do not rely on chat history as documentation.
 9. **Scope discipline.** Do not add features or cross-cutting changes outside the approved spec. If you discover needed work, update the spec/plan first and call it out.
+10. **Interaction rule.** Follow `docs/design/interaction-design-rules.md`: motorically simple + cognitively rich; mouse and touch parity; tap-to-place fallback everywhere drag exists; targets ≥2 cm (prefer 2.5–3 cm); no hover-only/right-click/double-click/long-press/multi-touch/timed precision; use transformation chains where content supports them.
 
 ## Documentation map
 
@@ -36,13 +38,14 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/glossary.md` | Shared domain/spec vocabulary |
 | `docs/product-brief.md` | Vision, audience, pillars, constraints, success criteria |
 | `docs/game-design.md` | Core loop, modes, difficulty, UX/safety principles, MVP modules |
+| `docs/design/interaction-design-rules.md` | **Canonical interaction rules: motorically simple × cognitively rich, mouse/touch parity, targets, drag/tap, transformation chains** |
 | `docs/content/content-bible.md` | World, narrative canon, tone, safe spooky, cultural rules |
 | `docs/content/art-audio-direction.md` | Art/audio direction, asset/license rules |
 | `docs/compliance-baseline.md` | Child safety/privacy/legal baseline and gates |
 | `docs/architecture/overview.md` + `docs/architecture/adr/` | Architecture and decisions |
 | `docs/testing/verification-harness.md` | Test layers, `verify` contract, artifacts, gates |
 | `docs/specs/index.md` | Feature index + traceability |
-| `docs/specs/features/<FEAT-ID>/spec.md` | Feature/module source of truth |
+| `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
 | `docs/templates/` | Spec/ADR templates |
 
 ## Current phase
@@ -50,7 +53,7 @@ This repository is a **new, independent project**: a game for children ages **4+
 - Canonical phase/gate plan: **`docs/roadmap.md`**.
 - Status: Phase 0A research and Phase 0B way-of-working/documentation foundation are done (2026-12-18). **Next: Phase 1A — spec freeze/approval**.
 - **S0a environment bootstrap (`docs/development-environment.md` not created yet) and S0b verification harness are not implemented yet**; do not assume Godot/test/verify commands exist until documented and implemented.
-- First pilot spec: `docs/specs/features/FEAT-001-sink-and-float/spec.md` (**draft** — not yet approved for implementation).
+- Pilot specs: `docs/specs/features/FEAT-001-sink-and-float/spec.md` and `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` (**draft** — not yet approved for implementation).
 - Research history: `docs/researchs/phase-0-deep-research.md`; old Phase 1–4 labels there are superseded by `docs/roadmap.md`.
 
 ## Definition of Done (summary)
