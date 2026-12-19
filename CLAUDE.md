@@ -28,6 +28,7 @@ This repository is a **new, independent project**: a game for children ages **4+
 8. **Human + AI audience.** Write specs for both: **English normative specs/project docs; Vietnamese normative child-facing copy/voice scripts/cultural wording**; English IDs/code/test names; machine-readable frontmatter; explicit `MUST/SHOULD/MAY`, edge cases, non-goals, file paths, test IDs, and acceptance criteria. No hidden requirements outside the spec. Do not rely on chat history as documentation.
 9. **Scope discipline.** Do not add features or cross-cutting changes outside the approved spec. If you discover needed work, update the spec/plan first and call it out.
 10. **Interaction rule.** Follow `docs/design/interaction-design-rules.md`: motorically simple + cognitively rich; mouse and touch parity; tap-to-place fallback everywhere drag exists; targets ≥2 cm (prefer 2.5–3 cm); no hover-only/right-click/double-click/long-press/multi-touch/timed precision; use transformation chains where content supports them.
+11. **Specialist agents are advisory.** `.claude/agents/` reviewers cannot approve specs or sign human gates; they prepare findings/evidence for human review. An agent that drafted/changed a spec/code must not approve its own work.
 
 ## Documentation map
 
@@ -46,6 +47,7 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/testing/verification-harness.md` | Test layers, `verify` contract, artifacts, gates |
 | `docs/specs/index.md` | Feature index + traceability |
 | `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
+| `.claude/agents/` | Project specialist review agents (advisory only; not human gates) — see `.claude/agents/README.md` |
 | `docs/templates/` | Spec/ADR templates |
 
 ## Current phase

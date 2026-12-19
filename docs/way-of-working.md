@@ -157,6 +157,10 @@ A behavior change after `Verified` requires a new spec change/approved revision 
 - **Language policy:** project/product/technical specs are normative in **English**; **Vietnamese is normative** for child-facing copy, voice-over scripts, captions, cultural wording, and Vietnamese examples/terms. IDs, code, test names, and keys are **English**. Do not maintain two normative versions of the same spec; translations are informative only. (Decision recorded 2026-12-19 to match current specs; confirm at G1.)
 - Use Markdown + YAML frontmatter; JSON Schema for data; text/Mermaid diagrams; link to other docs instead of copying rules.
 
+## 7b. Specialist review agents
+
+Project-specific advisory agents live in `.claude/agents/` (see `.claude/agents/README.md`): game design, early-childhood education, child safety/privacy, culture/festival, interaction/accessibility, QA/test design. They may review specs/content/tests and prepare evidence, but they **cannot approve specs or sign human gates**. Use risk-based fan-out and ensure the agent that drafted/changed a spec does not approve its own work.
+
 ## 8. Automation of spec quality (harness)
 
 The harness will provide a spec linter (`verify --specs` or equivalent) checking:
