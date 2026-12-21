@@ -2,7 +2,7 @@
 id: GAME-DESIGN
 title: "Game Design Spec — Experience Framework"
 status: draft
-version: 8
+version: 9
 owner: product
 last_updated: 2026-12-21
 ---
@@ -57,7 +57,7 @@ Harder means more steps/fewer hints/new context — not faster timing or more ab
 
 - A **small seasonal cultural vignette** in the festival map — **not a full learning module** and not the full “Chợ Tết Nhỏ” module.
 - **Scope:** 1 scene, **5 short interactions** (project content floor: at least 4; MVP ships 5 and completion requires all 5), **5–8 minutes**, reusing existing interaction patterns; no new science simulation required. Tap-to-place fallback, ghost outlines, 3-tier hints, and auto-arrange/simplify fallback keep it usable for a 4-year-old.
-- **Pilot content:** prepare a simple Tết corner — (1) choose **hoa đào** or **hoa mai** for the vase (both valid; regional association without ranking); (2) arrange a table and two chairs on ghost outlines; (3) set a tea tray (teapot, two cups, small plates); (4) choose **bánh chưng** (North) or **bánh tét** (Central/South; Southern context focus), **pretend-slice** with a toy/wooden/plastic knife using tap-only large guided cut lines (no sharp blade, no pull-string/tracing) into **4 portions (MVP; 8 portions is post-MVP)**, arrange portions on a plate via ghost slots/tap-to-place with auto-arrange/simplify fallback; (5) place the cake plate and lantern on the table. Warm voice-over/script line introduces Tết as Vietnamese Lunar New Year and family reunion.
+- **Pilot content:** prepare a simple Tết corner — (1) choose **hoa đào** or **hoa mai** for the vase (both valid; non-exhaustive regional wording without ranking); (2) arrange a table and two chairs on ghost outlines; (3) set a tea tray (teapot, two cups, small plates); (4) choose **bánh chưng** or **bánh tét** (both are Tết cakes; regional names added only when reviewer-confirmed and woven naturally/systematically; “Southern context focus” = optional bánh tét regional note only, not scene-wide bias), **pretend-slice** with a toy/wooden/plastic knife using tap-only large guided cut lines (no sharp blade, no pull-string/tracing) into **4 portions (MVP; 8 portions is post-MVP)**, arrange portions on a plate via ghost slots/tap-to-place with auto-arrange/simplify fallback; (5) place the cake plate and lantern on the table. Warm voice-over/script lines introduce Tết as Vietnamese Lunar New Year and family reunion.
 - **No score/timer/fail;** warm completion + parent prompt (“Tết ở nhà mình có gì?”); local save/reset.
 - **Entry:** visible year-round in the festival map as a small festival corner (optional seasonal spotlight during Tết); no real-date dependency, so a post-Tết launch does not leave it dormant.
 - **Cultural/safety gate:** 2–3 Vietnamese reviewers (covering North/Central/South + diaspora as feasible), folklorist, ECE, and child-safety review approve script/visual brief before asset production and sign off before release; no sacred gamification, no “Chinese New Year”, no firecrackers/fire, alcohol, gambling, **realistic sharp knives/blades**, or lì xì luck-money mechanics. Pretend cutting only; real-world cutting is adult-only.
@@ -118,3 +118,4 @@ Live online co-op, async invite-code challenge, console, app-store native releas
 - 2026-12-19 — v3: removed async invite-code; v4: moved language layer to post-MVP, defined Small Culture Corner Góc Tết Nhỏ (FEAT-004), aligned age bands, reviewer gates, year-round entry, monetization hypothesis, related docs; v5: expanded FEAT-004 to five interactions (table/chairs, tea tray, bánh chưng/bánh tét pretend slicing + plate), 5–8 min, pretend-cutting safety; v6: adopted interaction-design-rules (mouse/touch parity, 4/8 portions, transformation chains).
 - 2026-12-21 — v7: capped all 4+ sessions at ≤15 min per owner decision (B3); 6–7 no longer 15–20 min; playtest sample aligned in related docs (4–5 children).
 - 2026-12-21 — v8: C3 review fixes — 4–5 step guidance aligned with interaction rules; FEAT-004 completion requires all 5 interactions (project content floor at least 4), 4 portions only in MVP (8 post-MVP), tap-only toy-knife cutting (no pull-string), auto-arrange/simplify fallback, family-reunion voice line; clarified child-accessible playback/accessibility controls vs parent gate.
+- 2026-12-21 — v9: pre-signoff review alignment — neutral regional wording default, regional names natural/systematic only when reviewer-confirmed, proposed “Southern context focus” = optional bánh tét regional note only.

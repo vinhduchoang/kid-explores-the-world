@@ -2,7 +2,7 @@
 id: FEAT-004-PRIVACY-SAFETY
 title: "Góc Tết Nhỏ — Privacy & Safety Note"
 status: draft
-version: 4
+version: 5
 owner: product
 feature: FEAT-004
 reviewers: [child-safety, cultural, folklorist, ece, voice-pronunciation]
@@ -29,7 +29,7 @@ last_updated: 2026-12-21
 - Warm, non-competitive completion; no timer, score, fail state, streak, or dark pattern.
 - Parent gate boundary: pause/resume, voice/music/SFX volume, master mute, captions, and reduce-motion are child-accessible; settings/profile/purchases/external links/invites/parent-prompt configuration require the parent gate (gate is not a VPC). Parent prompt is optional/non-coercive.
 - Cultural reviewers (2–3 Vietnamese covering North/Central/South + diaspora as feasible), folklorist, ECE, child-safety, and pronunciation/voice reviewer approve script/visual brief before asset production (`MAN-CULT-PRE-001`) and sign off before release (`MAN-CULT-001`, `MAN-ECE-TET-001`, `MAN-SAFE-TET-001`, `MAN-VOICE-TET-001`); never publish unreviewed cultural content.
-- **Kid-level validation:** 4–5 children counted per child (not per family; parents may accompany), 4-year-olds included; written protocol `docs/testing/playtest-protocol.md` (consent/assent, child can stop anytime, no names/faces/voices/birthdates, no recording without separate explicit consent, secure storage/retention/deletion, observation rubric/artifact, small-sample caveat); comprehension/fun/no-fear/no-reading/parent value/difficulty of 5-interaction flow (`MAN-PLAY-TET-001`).
+- **Kid-level validation:** 4–5 children counted per child (not per family); at least 3 in 4–5 band incl. 1–2 4-year-olds, up to 2 6–7 optional; parents may accompany. Parent/guardian must stay on site and in sight for the full session; never one adult alone with a child; written protocol `docs/testing/playtest-protocol.md` (consent/assent, child can stop immediately at any single verbal/non-verbal cue, no names/faces/voices/birthdates, no recording by default, secure storage/retention/deletion, observation rubric/artifact, safety escalation, small-sample caveat); comprehension/fun/no-fear/no-reading/parent value/difficulty of 5-interaction flow (`MAN-PLAY-TET-001`).
 
 ## Accessibility & 4-year-old usability
 
@@ -48,3 +48,4 @@ last_updated: 2026-12-21
 - 2026-12-19 — v2: added 5-interaction usability/difficulty validation and pretend-cutting safety rules.
 - 2026-12-21 — v3: aligned playtest sample with owner decision (4–5 children, counted per child, not per family; parents may accompany).
 - 2026-12-21 — v4: C3 review fixes — home-extension safety wording (hot tea/lit lantern/alcohol adult-only), tap-only toy-knife cutting/no pull-string/4 portions, friendly-guide no-Halloween rule, parent-gate boundary, adult-voice license/release, `LINT-SEC-001`, playtest protocol reference/consent-assent/no-recording/storage details, voice reviewer gate.
+- 2026-12-21 — v5: pre-signoff review alignment — parent/guardian on-site/in-sight, no one adult alone with child, sample composition, single-cue stop, no recording default, safety escalation per playtest-protocol v2.

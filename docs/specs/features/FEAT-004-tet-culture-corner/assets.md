@@ -2,7 +2,7 @@
 id: FEAT-004-ASSETS
 title: "Góc Tết Nhỏ — Asset & License Manifest"
 status: draft
-version: 4
+version: 5
 owner: art
 feature: FEAT-004
 reviewers: [cultural, folklorist, ece, child-safety]
@@ -20,7 +20,7 @@ last_updated: 2026-12-21
 - **Table + two chairs** with simple ghost outlines for tap-to-place (4-year-old usable).
 - **Tea tray:** teapot, two cups, small plates/tray; simple, friendly, no hot-water/steam hazard depiction.
 - **Bánh chưng** (square green-leaf cake) and **bánh tét** (cylindrical leaf-wrapped cake); both equally appealing, clearly distinguishable, regional-neutral presentation.
-- **Cake cut-face detail (pending cultural review):** show leaf wrapper/edge, white sticky rice, pork, and yellow mung-bean layers for the sliced cross-section; leaf type (lá dong vs lá chuối) is a reviewer-confirmation question, not an unsourced rule; keep both cake choices equal.
+- **Cake cut-face detail (pending cultural/folklorist confirmation):** cut-face layers/fillings (leaf wrapper/edge, white sticky rice, pork, yellow mung-bean), pork depiction, leaf type (lá dong vs lá chuối), and any regional variants are **all reviewer-confirmation questions**; keep schematic/generic until signed, do not present as already confirmed or universalize one filling/leaf, show cooked food layers only (no raw meat/blood/gore, no realistic blade), keep both cake choices equal.
 - **Pretend cutting:** toy/wooden/plastic knife with **large tap-only guided cut lines** (one tap on a large highlighted line = one guided cut; no pull-string, no tracing, no realistic sharp blade, no butchering/knife realism); slices appear as **4 friendly portions (MVP only; 8 portions post-MVP)**; plate with 4 ghost slots + auto-arrange/simplify fallback.
 - **Friendly guide in Tết scene:** warm lantern/festival styling; **no pumpkin/ghost/witch/Halloween motifs**.
 - Friendly lantern, flowers, warm light; no firecrackers/fire, alcohol, gambling/lì xì luck tray, ancestor altars/sacred ritual reenactment, scary/spooky imagery, or “Chinese New Year” symbols/words.
@@ -72,3 +72,4 @@ last_updated: 2026-12-21
 - 2026-12-19 — v1 draft asset manifest/visual brief created; assets pending reviewer approval and sourcing.
 - 2026-12-19 — v2: expanded assets for five interactions (table/chairs, tea tray, bánh chưng/bánh tét, toy cutting tool, plates/slices, ghost outlines); added pretend-cutting safety rules; v3: 4 baseline/8 stretch portions, guided cut lines/ghost plate slots, mouse/touch parity.
 - 2026-12-21 — v4: C3 review fixes — 4 portions MVP only (8 post-MVP), tap-only toy-knife cutting (no pull-string), cut-face detail brief, Tết friendly-guide styling (no Halloween motifs), added guide/hint/celebration assets, VO 001..013, adult-voice/license rules and `LINT-ASSET-TET-001`.
+- 2026-12-21 — v5: pre-signoff review fixes — cut-face layers/fillings/pork/leaf/regional variants marked pending cultural/folklorist confirmation; schematic until signed; cooked layers only, no raw/blood/gore/blade.

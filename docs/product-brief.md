@@ -2,9 +2,9 @@
 id: PRODUCT-BRIEF
 title: "Product Brief — Kid Explores the World"
 status: draft
-version: 6
+version: 7
 owner: product
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 ---
 
 # Product Brief
@@ -46,7 +46,7 @@ It is **not** a formal language course, drill app, open-world/UGC platform, or f
 
 - Web PWA, 2D/2.5D, Godot 4 + GDScript; simulation core pure GDScript; Godot web export (WebGL2/Compatibility) + PWA manifest/service worker — not a native WebView wrapper.
 - Three core modules: **Sink & Float Harbor**, **Shadow Play**, **Melting & Freezing Lab**.
-- **Small Culture Corner — “Góc Tết Nhỏ” (FEAT-004):** one small seasonal vignette in the festival map, **not a full learning module** and not the full “Chợ Tết Nhỏ (Little Tết Market)” module: 1 scene, **5 short interactions (at least 4)** — hoa đào/hoa mai; arrange table + two chairs; set tea tray; choose bánh chưng or bánh tét (Southern/Central focus), child-safe pretend-slice into 4 portions (baseline) or 8 (stretch) and arrange portions on plate; place cake plate + lantern — **5–8 minutes**, Vietnamese voice-over + captions, tap-to-place/ghost outlines/3-tier hints so a 4-year-old can complete, no score/fail; introduces Tết as Vietnamese Lunar New Year, family reunion, regional flowers/cakes in a warm, non-sacred, non-gamified way. **Pretend cutting only** (toy/wooden/plastic knife or pull-string; no sharp blade; real cutting adult-only). Cultural reviewers (2–3 Vietnamese covering North/Central/South + diaspora as feasible), folklorist, ECE, and child-safety approve script/visual brief before asset production and sign off before release.
+- **Small Culture Corner — “Góc Tết Nhỏ” (FEAT-004):** one small seasonal vignette in the festival map, **not a full learning module** and not the full “Chợ Tết Nhỏ (Little Tết Market)” module: 1 scene, **5 short interactions** (project content floor: at least 4; MVP ships 5 and completion requires all 5) — hoa đào/hoa mai; arrange table + two chairs; set tea tray; choose bánh chưng or bánh tét (both are Tết cakes; regional attribution only when reviewer-confirmed and woven naturally/systematically; proposed “Southern context focus” = optional bánh tét regional note only), child-safe pretend-slice into **4 portions (MVP; 8 portions post-MVP)** using tap-only guided lines + toy/wooden/plastic knife (no pull-string; no sharp blade) and arrange portions on plate; place cake plate + lantern — **5–8 minutes**, Vietnamese voice-over + captions, tap-to-place/ghost outlines/3-tier hints so a 4-year-old can complete, no score/fail; introduces Tết as Vietnamese Lunar New Year, family reunion, regional flowers/cakes in a warm, non-sacred, non-gamified way. **Pretend cutting only** (toy/wooden/plastic knife; no sharp blade; real cutting adult-only). Cultural reviewers (2–3 Vietnamese covering North/Central/South + diaspora as feasible), folklorist, ECE, child-safety, and Vietnamese pronunciation/voice reviewer approve script/visual brief before asset production and sign off before release.
 - Solo + parent co-play same device; local profiles; offline-first; Vietnamese voice-over primary; no child accounts; no ads/analytics.
 - **Explicitly out of MVP:** live online co-op, async invite-code challenge, console, native app-store releases, Rust client/GDExtension web, paid content, user-generated content, free chat/voice, **language-rich layer (Option A — post-MVP/deferred)**, dedicated language-learning curriculum (Option B), phonics/reading/writing, speech recognition or child voice recording, language assessment, full “Chợ Tết Nhỏ (Little Tết Market)” module.
 
@@ -84,3 +84,4 @@ It is **not** a formal language course, drill app, open-world/UGC platform, or f
 ## Changelog
 
 - 2026-12-19 — v2: added Option A language-rich layer; v3: removed async invite-code; v4: moved language layer to post-MVP, added Small Culture Corner Góc Tết Nhỏ, split core success criteria, added Why/Positioning, business-model constraint, PWA clarification, budget scope, and related docs; v5: expanded FEAT-004 to five interactions / 5–8 min with pretend cutting safety; v6: added interaction rules (motorically simple × cognitively rich, mouse/touch parity) and 4/8 portion chain.
+- 2026-12-21 — v7: C3/pre-signoff alignment — all-5 completion, 4 portions MVP/8 post-MVP, tap-only toy-knife cutting (no pull-string), neutral regional default/systematic regional naming, voice reviewer gate.

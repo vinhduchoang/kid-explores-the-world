@@ -2,7 +2,7 @@
 id: ART-AUDIO-DIRECTION
 title: "Art & Audio Direction"
 status: draft
-version: 5
+version: 6
 owner: art
 last_updated: 2026-12-21
 ---
@@ -29,7 +29,7 @@ last_updated: 2026-12-21
 ## Small Culture Corner — Góc Tết Nhỏ (FEAT-004) art/voice guidance
 
 - **Visual brief:** warm festival table/corner; hoa đào (pink peach blossom) and hoa mai (yellow apricot blossom) as clearly distinguishable branches; table + two chairs with ghost outlines; tea tray (teapot, two cups, small plates); bánh chưng (square green-leaf cake) and bánh tét (cylindrical leaf-wrapped cake); toy/wooden/plastic knife pretend-cutting visual with tap-only large guided cut lines (no pull-string); plate with **4 portions (MVP; 8 portions post-MVP)**; friendly lantern; soft warm light, readable silhouettes.
-- **Cake cut-face brief:** show the sliced cross-section in the visual brief — leaf wrapper/edge, white sticky rice, pork, and yellow mung-bean layers for bánh chưng/bánh tét as confirmed by cultural reviewers/source pack; leaf type (lá dong vs lá chuối) remains a reviewer-confirmation question, not an unsourced rule. The friendly guide in this scene uses warm lantern/festival styling with **no pumpkin/ghost/witch/Halloween motifs**.
+- **Cake cut-face brief (pending confirmation):** the sliced cross-section, fillings/layers (leaf wrapper/edge, white sticky rice, pork, yellow mung-bean), pork depiction, leaf type (lá dong vs lá chuối), and any regional variants require cultural reviewer/folklorist confirmation and remain schematic/generic until signed — do not present them as already confirmed or universalize one filling/leaf. Show cooked food layers only: no raw meat/blood/gore, no realistic blade. The friendly guide in this scene uses warm lantern/festival styling with **no pumpkin/ghost/witch/Halloween motifs**.
 - **Do not depict:** firecrackers/fire, alcohol, gambling/lì xì luck-money tray, realistic sharp knives/blades/butchering, ancestor altars/sacred ritual reenactment, or scary/spooky imagery. Pretend/toy cutting is allowed; real-world cutting is adult-only.
 - **Review:** cultural reviewers approve visual symbols/script before asset production; child-safety checks visuals; Vietnamese pronunciation/voice review is a named gate (`MAN-VOICE-TET-001` in FEAT-004).
 - **Assets/licensing:** placeholders CC0/free first; every asset in `docs/specs/features/FEAT-004-tet-culture-corner/assets.md`; no asset production before script/visual-brief approval.
@@ -63,3 +63,4 @@ last_updated: 2026-12-21
 
 - 2026-12-19 — v2: added language layer audio; v3: moved language layer to post-MVP, added Góc Tết Nhỏ art/voice guidance, removed stale Rust-runtime reference; v4: expanded Tết asset guidance for table/chairs, tea tray, bánh chưng/bánh tét, pretend cutting, plates/slices.
 - 2026-12-21 — v5: C3 review fixes — 4 portions only MVP (8 post-MVP), tap-only toy-knife cutting (no pull-string), cake cut-face brief, Tết guide styling without Halloween motifs, named pronunciation/voice gate, adult-only voice + written release/credit and TTS terms recorded.
+- 2026-12-21 — v6: pre-signoff culture/child-safety fixes — cut-face layers/fillings/pork depiction/leaf type all marked pending cultural/folklorist confirmation; schematic until signed; cooked layers only, no raw meat/blood/gore/sharp blade; removed “as confirmed” wording.
