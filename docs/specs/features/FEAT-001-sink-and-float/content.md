@@ -1,8 +1,8 @@
 ---
 id: FEAT-001-CONTENT
 title: "Bến Thuyền Nổi — Learning & Content Spec"
-status: draft
-version: 4
+status: approved
+version: 5
 owner: content
 feature: FEAT-001
 age_bands: [4-5, 6-7]
@@ -106,3 +106,4 @@ Additional **stretch-only optional cases** (not MVP tray; require SME review + a
 - 2026-12-18 — v1 draft created; anchor cases/density values pending science review.
 - 2026-12-19 — v2 added Option A language-rich layer pilot; later on 2026-12-19, v3 removed it from MVP (deferred post-MVP) per product decision.
 - 2026-12-21 — v4: C3 review fixes — observable objectives, corrected child wording (no “heavy = sinks”), source-pack link, PMC11684770 recharacterized, concrete placeholder anchor fixtures linked to `design.md`, MVP object set (cork + clay core; wood/metal stretch-only), concrete home-extension safety wording, all-lines captions/volume/reduce-motion notes, reviewer table adds voice + playtest rows and sign-off timing.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

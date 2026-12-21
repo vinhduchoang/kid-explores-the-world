@@ -1,8 +1,8 @@
 ---
 id: CONTENT-BIBLE
 title: "Content & Narrative Bible"
-status: draft
-version: 8
+status: approved
+version: 9
 owner: content
 last_updated: 2026-12-21
 ---
@@ -113,3 +113,4 @@ If no qualified reviewer is available, **do not label content “expert-reviewed
 - 2026-12-21 — v6: aligned playtest sample (4–5 children per child) per owner decision; v7: C3 review fixes — FEAT-004 completion requires all 5 interactions, 4 portions MVP/8 post-MVP, tap-only toy-knife cutting (no pull-string), auto-arrange/simplify fallback, family-reunion script line, Tết friendly-guide styling, playtest protocol reference.
 - 2026-12-21 — v8: pre-signoff review alignment — regional naming only when reviewer-confirmed, natural/systematic; neutral both-cakes default; define proposed “Southern context focus” as optional bánh tét regional note only.
 - 2026-12-21 — v6: aligned playtest sample with owner decision (B2): 4–5 children, counted per child, not per family; parents may accompany.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

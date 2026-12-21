@@ -1,8 +1,8 @@
 ---
 id: FEAT-004-CONTENT
 title: "Góc Tết Nhỏ — Cultural Content Spec"
-status: draft
-version: 11
+status: approved
+version: 12
 owner: content
 feature: FEAT-004
 age_bands: [4-5, 6-7]
@@ -115,3 +115,4 @@ last_updated: 2026-12-21
 - 2026-12-21 — v9 status update: recorded requested expert reviewer/contact “Anh Biết Tuốt” (role/qualification/coverage pending); no sign-off claimed.
 - 2026-12-21 — v10 owner assignment: Anh Biết Tuốt assigned all reviewer roles per owner; status remains Review requested — awaiting response; qualification/coverage and single-reviewer coverage exception pending; no sign-off claimed.
 - 2026-12-21 — v11 sign-off update: per owner report, Anh Biết Tuốt reviewed all materials, agreed with all proposals, and signed off cultural/folklorist/ECE/child-safety/voice roles 2026-12-21; single-reviewer coverage exception recorded; playtest still pending.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

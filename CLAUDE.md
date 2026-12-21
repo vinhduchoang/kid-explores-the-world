@@ -47,6 +47,7 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/testing/verification-harness.md` | Test layers, `verify` contract, artifacts, gates |
 | `docs/testing/playtest-protocol.md` | Kid playtest/evidence protocol (4–5 children per child, consent/assent, no PII) |
 | `docs/specs/index.md` | Feature index + traceability |
+| `docs/gate-records/` | Gate decision records (e.g., `G1.md` — 1A spec freeze approval) |
 | `docs/specs/schemas/` | JSON schemas for FEAT-001 material/anchor/save and FEAT-004 save contracts |
 | `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
 | `.claude/agents/` | Project specialist review agents (advisory only; not human gates) — see `.claude/agents/README.md` |
@@ -57,9 +58,9 @@ This repository is a **new, independent project**: a game for children ages **4+
 ## Current phase
 
 - Canonical phase/gate plan: **`docs/roadmap.md`**.
-- Status: Phase 0A research and Phase 0B way-of-working/documentation foundation are done (2026-12-18). **Next: Phase 1A — spec freeze/approval**.
+- Status: Phase 0A research, Phase 0B way-of-working/documentation foundation, and **Phase 1A spec freeze/approval (G1) are done (2026-12-21)**. **Next: Phase 1B — environment bootstrap (S0a)**.
 - **S0a environment bootstrap (`docs/development-environment.md` not created yet) and S0b verification harness are not implemented yet**; do not assume Godot/test/verify commands exist until documented and implemented.
-- Pilot specs: `docs/specs/features/FEAT-001-sink-and-float/spec.md` and `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` (**draft** — not yet approved for implementation).
+- Pilot specs `docs/specs/features/FEAT-001-sink-and-float/spec.md` and `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` are **approved at G1** (2026-12-21); see `docs/gate-records/G1.md`. FEAT-001 design/narrative/assets/source-pack remain draft pending SME/voice review; FEAT-004 claims and playtest gates remain pending human/evidence follow-up before their later gates.
 - Research history: `docs/researchs/phase-0-deep-research.md`; old Phase 1–4 labels there are superseded by `docs/roadmap.md`.
 
 ## Definition of Done (summary)

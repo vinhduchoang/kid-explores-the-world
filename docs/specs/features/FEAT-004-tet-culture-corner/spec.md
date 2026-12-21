@@ -2,10 +2,10 @@
 id: FEAT-004
 title: "Góc Tết Nhỏ (Small Culture Corner — Tết)"
 type: feature
-status: draft
+status: approved
 owner: content
 age_bands: [4-5, 6-7]
-version: 8
+version: 9
 requirements: [FR-001, FR-002, FR-003, FR-004, NFR-001, NFR-002, NFR-003, NFR-004]
 acceptance: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013]
 tests: [IT-CULT-001, E2E-TET-001, E2E-TET-002, E2E-TET-003, E2E-TET-004, E2E-TET-005, E2E-TET-006, E2E-TET-007, E2E-TET-008, VIS-TET-001, VIS-TET-002, TGT-TET-001, PERF-TET-001, LINT-L10N-TET-001, LINT-SAFE-TET-001, LINT-ASSET-TET-001, LINT-SEC-001, MAN-CULT-PRE-001, MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001, MAN-VOICE-TET-001]
@@ -150,3 +150,4 @@ Link: `docs/compliance-baseline.md` and `docs/testing/playtest-protocol.md`. No 
 - 2026-12-21 — v6: C3 review fixes — all five interactions required for completion; 4 portions MVP only (8 post-MVP); tap-only guided cutting/toy knife/no pull-string; auto-arrange/simplify + solo hint fallback; step-start instructions/family-reunion line; neutral dialect + voice reviewer gate; source pack/reviewer plan/pre-production gate; home-extension safety; parent gate boundary; split E2E-TET-005/006 plus E2E-TET-007/008; TGT/VIS-002/PERF/validators; atomic ACs and updated traceability/open questions.
 - 2026-12-21 — v7: pre-signoff review fixes — G1 accepts draft source-pack lead pack + reviewer plan with claims Pending (no cultural approval at G1); regional wording neutral default with regional names only when reviewer-confirmed/natural/systematic; proposed non-exhaustive flower line; define “Southern context focus” as optional bánh tét note only; proposed nationwide dialect default; cut-face/leaf/ancestor/source caveats reflected; reviewer coverage rule clarified.
 - 2026-12-21 — v8 sign-off update: per owner report, Anh Biết Tuốt (owner-assigned all roles) reviewed all materials, agreed with all proposals, and signed off 2026-12-21; single-reviewer coverage exception recorded; playtest and pre-production/release gates remain separate.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

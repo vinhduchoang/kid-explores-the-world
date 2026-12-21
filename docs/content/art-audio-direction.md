@@ -1,8 +1,8 @@
 ---
 id: ART-AUDIO-DIRECTION
 title: "Art & Audio Direction"
-status: draft
-version: 6
+status: approved
+version: 7
 owner: art
 last_updated: 2026-12-21
 ---
@@ -64,3 +64,4 @@ last_updated: 2026-12-21
 - 2026-12-19 — v2: added language layer audio; v3: moved language layer to post-MVP, added Góc Tết Nhỏ art/voice guidance, removed stale Rust-runtime reference; v4: expanded Tết asset guidance for table/chairs, tea tray, bánh chưng/bánh tét, pretend cutting, plates/slices.
 - 2026-12-21 — v5: C3 review fixes — 4 portions only MVP (8 post-MVP), tap-only toy-knife cutting (no pull-string), cake cut-face brief, Tết guide styling without Halloween motifs, named pronunciation/voice gate, adult-only voice + written release/credit and TTS terms recorded.
 - 2026-12-21 — v6: pre-signoff culture/child-safety fixes — cut-face layers/fillings/pork depiction/leaf type all marked pending cultural/folklorist confirmation; schematic until signed; cooked layers only, no raw meat/blood/gore/sharp blade; removed “as confirmed” wording.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

@@ -1,8 +1,8 @@
 ---
 id: FEAT-004-REVIEWER-PLAN
 title: "Góc Tết Nhỏ — Reviewer Recruitment & Coverage Plan"
-status: draft
-version: 6
+status: approved
+version: 7
 owner: product
 feature: FEAT-004
 reviewed_by: [Vinh Hoang]
@@ -75,3 +75,4 @@ last_updated: 2026-12-21
 - 2026-12-21 — v4 status update: recorded requested expert reviewer/contact “Anh Biết Tuốt” in frontmatter and review request log; role/qualification/coverage confirmation pending; no sign-off claimed.
 - 2026-12-21 — v5 owner assignment: Anh Biết Tuốt assigned all reviewer roles per owner; all roles remain Review requested — awaiting response; qualification/coverage and 2–3 cultural reviewer coverage exception pending; no sign-off claimed.
 - 2026-12-21 — v6 sign-off update: per owner report, Anh Biết Tuốt reviewed all materials, agreed with all proposals, and signed off all roles 2026-12-21; single-reviewer coverage exception recorded.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

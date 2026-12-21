@@ -1,8 +1,8 @@
 ---
 id: COMPLIANCE-BASELINE
 title: "Compliance Baseline — Child Safety, Privacy, Legal, Licensing"
-status: draft
-version: 4
+status: approved
+version: 5
 owner: product
 last_updated: 2026-12-21
 ---
@@ -72,3 +72,4 @@ Ads/tracking; free chat/voice/UGC; child accounts/email/birthdate; exact locatio
 
 - 2026-12-19 — v2: added language-layer privacy rules; v3: moved language layer to post-MVP, added folklorist/child-safety review note for Tết content.
 - 2026-12-21 — v4: clarified parent-gate boundary (child-accessible playback/accessibility controls are not gated; settings/profile/purchases/external links/invites/parent-prompt config are gated); linked written playtest protocol.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

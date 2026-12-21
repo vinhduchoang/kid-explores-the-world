@@ -2,10 +2,10 @@
 id: FEAT-001
 title: "Bến Thuyền Nổi (Sink & Float Harbor)"
 type: module
-status: draft
+status: approved
 owner: product
 age_bands: [4-5, 6-7]
-version: 6
+version: 7
 requirements: [FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, NFR-001, NFR-002, NFR-003, NFR-004, NFR-005]
 acceptance: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013, AC-014]
 tests: [UT-SIM-001, UT-SIM-002, UT-SIM-003, UT-SIM-004, IT-SAVE-001, E2E-SINK-001, E2E-SINK-002, E2E-SINK-004, E2E-SINK-005, E2E-SINK-006, E2E-SINK-007, VIS-SINK-001, VIS-SINK-002, TGT-SINK-001, PERF-SINK-001, LINT-L10N-001, LINT-SAFE-SINK-001, LINT-SEC-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001, MAN-VOICE-SINK-001]
@@ -138,3 +138,4 @@ Link: `docs/compliance-baseline.md` and `docs/testing/playtest-protocol.md`. No 
 - 2026-12-18 — v1 draft created as pilot spec; no implementation yet.
 - 2026-12-19 — v2 added Option A language-rich layer for validation; later on 2026-12-19, v3 removed it from MVP (deferred post-MVP); v4 aligned age bands, added accessibility checks and playtest gate (`MAN-PLAY-SINK-001`); v5 adopted `docs/design/interaction-design-rules.md` with mouse/touch parity (`E2E-SINK-004`); no implementation yet.
 - 2026-12-21 — v6: C3 review fixes — added `design.md`/schemas, narrative/assets/source-pack; defined deterministic model/fixtures/save; added FR-005/006/007 and AC-012..014; split compound ACs; added atomic E2E mouse/touch full flow, target audit, content/security validators, reduce-motion/caption/volume checks, parent-gate classification, named performance profiles, concrete home-extension safety, playtest protocol link; clarified sign-off timing/object set/step count; no implementation yet.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

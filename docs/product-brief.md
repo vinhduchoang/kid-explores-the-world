@@ -1,8 +1,8 @@
 ---
 id: PRODUCT-BRIEF
 title: "Product Brief — Kid Explores the World"
-status: draft
-version: 7
+status: approved
+version: 8
 owner: product
 last_updated: 2026-12-21
 ---
@@ -85,3 +85,4 @@ It is **not** a formal language course, drill app, open-world/UGC platform, or f
 
 - 2026-12-19 — v2: added Option A language-rich layer; v3: removed async invite-code; v4: moved language layer to post-MVP, added Small Culture Corner Góc Tết Nhỏ, split core success criteria, added Why/Positioning, business-model constraint, PWA clarification, budget scope, and related docs; v5: expanded FEAT-004 to five interactions / 5–8 min with pretend cutting safety; v6: added interaction rules (motorically simple × cognitively rich, mouse/touch parity) and 4/8 portion chain.
 - 2026-12-21 — v7: C3/pre-signoff alignment — all-5 completion, 4 portions MVP/8 post-MVP, tap-only toy-knife cutting (no pull-string), neutral regional default/systematic regional naming, voice reviewer gate.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

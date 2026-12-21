@@ -1,8 +1,8 @@
 ---
 id: FEAT-004-NARRATIVE
 title: "Góc Tết Nhỏ — Voice Script & VO Manifest"
-status: draft
-version: 5
+status: approved
+version: 6
 owner: content
 feature: FEAT-004
 reviewers: [cultural, folklorist, ece, child-safety, voice-pronunciation]
@@ -53,3 +53,4 @@ last_updated: 2026-12-21
 - 2026-12-19 — v2: expanded to 8 lines for five interactions (table/chairs, tea tray, cake choice, pretend slicing, arrange slices, completion) and added cutting-safety line; v3: 4-portion baseline/8-portion stretch wording, guided cut lines/tap-to-place.
 - 2026-12-21 — v4: C3 review fixes — reorganized into step-start instructions + feedback lines (TET-VO-001..013; no completion-only gap), added family-reunion line, split cake choice/regional line, added wrong-drop and hint-demo lines, neutral “đĩa/tách trà” default, removed pull-string/8-portion references, added adult-voice/license/caption rules and pronunciation reviewer gate.
 - 2026-12-21 — v5: pre-signoff review fixes — TET-VO-001 keeps Tết Nguyên Đán + family reunion; TET-VO-003 uses proposed non-exhaustive flower line; TET-VO-007 uses neutral “Bánh chưng và bánh tét đều là bánh Tết!” pending regional source; TET-VO-013 removes unconfirmed “cô” register; regional-naming systematic/natural rule and reviewer questions added.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

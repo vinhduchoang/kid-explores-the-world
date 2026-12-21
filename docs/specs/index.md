@@ -1,8 +1,8 @@
 ---
 id: SPEC-INDEX
 title: "Spec Index & Traceability"
-status: draft
-version: 8
+status: approved
+version: 9
 owner: project
 last_updated: 2026-12-21
 ---
@@ -15,26 +15,26 @@ last_updated: 2026-12-21
 |---|---|---|
 | DOC-WOW | `docs/way-of-working.md` | approved |
 | ROADMAP | `docs/roadmap.md` | approved |
-| PRODUCT-BRIEF | `docs/product-brief.md` | draft |
-| GAME-DESIGN | `docs/game-design.md` | draft |
-| INTERACTION-RULES | `docs/design/interaction-design-rules.md` | draft |
-| CONTENT-BIBLE | `docs/content/content-bible.md` | draft |
-| ART-AUDIO-DIRECTION | `docs/content/art-audio-direction.md` | draft |
-| COMPLIANCE-BASELINE | `docs/compliance-baseline.md` | draft |
-| ARCH-OVERVIEW | `docs/architecture/overview.md` | draft |
+| PRODUCT-BRIEF | `docs/product-brief.md` | approved |
+| GAME-DESIGN | `docs/game-design.md` | approved |
+| INTERACTION-RULES | `docs/design/interaction-design-rules.md` | approved |
+| CONTENT-BIBLE | `docs/content/content-bible.md` | approved |
+| ART-AUDIO-DIRECTION | `docs/content/art-audio-direction.md` | approved |
+| COMPLIANCE-BASELINE | `docs/compliance-baseline.md` | approved |
+| ARCH-OVERVIEW | `docs/architecture/overview.md` | approved |
 | ADR-0001 | `docs/architecture/adr/ADR-0001-godot-first-mvp.md` | accepted |
 | VERIFY-HARNESS | `docs/testing/verification-harness.md` | draft |
-| PLAYTEST-PROTOCOL | `docs/testing/playtest-protocol.md` | draft |
+| PLAYTEST-PROTOCOL | `docs/testing/playtest-protocol.md` | approved |
 | GLOSSARY | `docs/glossary.md` | draft |
 
 ## Features / modules
 
 | ID | Title | Age | Status | Spec | Content | Planned tests | Human reviewers |
 |---|---|---|---|---|---|---|---|
-| FEAT-001 | Bến Thuyền Nổi (Sink & Float Harbor) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-001-sink-and-float/spec.md` | `content.md`, `design.md`, `narrative.md`, `assets.md`, `source-pack.md` | UT-SIM-001..004, IT-SAVE-001, E2E-SINK-001, E2E-SINK-002, E2E-SINK-004, E2E-SINK-005, E2E-SINK-006, E2E-SINK-007, VIS-SINK-001..002, TGT-SINK-001, PERF-SINK-001, LINT-L10N-001, LINT-SAFE-SINK-001, LINT-SEC-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001, MAN-VOICE-SINK-001 | science, ECE, child-safety, voice-pronunciation |
+| FEAT-001 | Bến Thuyền Nổi (Sink & Float Harbor) | 4–5, 6–7 | approved | `docs/specs/features/FEAT-001-sink-and-float/spec.md` | `content.md`, `design.md`, `narrative.md`, `assets.md`, `source-pack.md` | UT-SIM-001..004, IT-SAVE-001, E2E-SINK-001, E2E-SINK-002, E2E-SINK-004, E2E-SINK-005, E2E-SINK-006, E2E-SINK-007, VIS-SINK-001..002, TGT-SINK-001, PERF-SINK-001, LINT-L10N-001, LINT-SAFE-SINK-001, LINT-SEC-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001, MAN-VOICE-SINK-001 | science, ECE, child-safety, voice-pronunciation |
 | FEAT-002 | Shadow Play | 4–5, 6–7 | planned | TBD | TBD | TBD | science, ECE |
 | FEAT-003 | Melting & Freezing | 4–5, 6–7 | planned | TBD | TBD | TBD | science, ECE |
-| FEAT-004 | Góc Tết Nhỏ (Small Culture Corner — Tết) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` | `content.md`, `narrative.md`, `assets.md`, `privacy-safety.md`, `source-pack.md`, `reviewer-plan.md` | IT-CULT-001, E2E-TET-001..008, VIS-TET-001..002, TGT-TET-001, PERF-TET-001, LINT-L10N-TET-001, LINT-SAFE-TET-001, LINT-ASSET-TET-001, LINT-SEC-001, MAN-CULT-PRE-001, MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001, MAN-VOICE-TET-001 | cultural (2–3 VN + diaspora as feasible), folklorist, ECE, child-safety, voice-pronunciation |
+| FEAT-004 | Góc Tết Nhỏ (Small Culture Corner — Tết) | 4–5, 6–7 | approved | `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` | `content.md`, `narrative.md`, `assets.md`, `privacy-safety.md`, `source-pack.md`, `reviewer-plan.md` | IT-CULT-001, E2E-TET-001..008, VIS-TET-001..002, TGT-TET-001, PERF-TET-001, LINT-L10N-TET-001, LINT-SAFE-TET-001, LINT-ASSET-TET-001, LINT-SEC-001, MAN-CULT-PRE-001, MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001, MAN-VOICE-TET-001 | cultural (2–3 VN + diaspora as feasible), folklorist, ECE, child-safety, voice-pronunciation |
 
 **ID scoping convention:** `UT-SIM-001..004` are FEAT-001-owned global simulation-anchor IDs; `LINT-L10N-001` and `LINT-SEC-001` are shared global tests (define once, link from features). All other test IDs are feature-scoped; future features MUST NOT reuse these IDs without linking them in the shared-test registry. Schema files live in `docs/specs/schemas/`.
 
@@ -83,3 +83,4 @@ last_updated: 2026-12-21
 
 - 2026-12-19 — v2: added FEAT-001 language-layer rows; v3: added FEAT-004 / removed language rows; v4: fixed VIS-SINK-001 mapping, added playtest gates, scoped FEAT-004 test IDs, added planned FEAT-002/003 rows; v5: expanded FEAT-004 to five interactions and E2E-TET-001..004 traceability; v6: added INTERACTION-RULES and input-parity tests; v7: added E2E-SINK-004/E2E-TET-005 and 4/8 portion schema.
 - 2026-12-21 — v8: C3 review fixes — added PLAYTEST-PROTOCOL, trigger docs/source packs/reviewer plans, schema folder; updated planned tests (E2E-SINK-005..007, E2E-TET-006..008, TGT/VIS-002/PERF-TET/LINT-SAFE/LINT-ASSET/LINT-SEC/MAN-VOICE gates); expanded traceability for new/ split ACs; documented shared ID scoping convention.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

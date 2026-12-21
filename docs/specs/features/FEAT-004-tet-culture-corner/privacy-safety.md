@@ -1,8 +1,8 @@
 ---
 id: FEAT-004-PRIVACY-SAFETY
 title: "Góc Tết Nhỏ — Privacy & Safety Note"
-status: draft
-version: 5
+status: approved
+version: 6
 owner: product
 feature: FEAT-004
 reviewers: [child-safety, cultural, folklorist, ece, voice-pronunciation]
@@ -49,3 +49,4 @@ last_updated: 2026-12-21
 - 2026-12-21 — v3: aligned playtest sample with owner decision (4–5 children, counted per child, not per family; parents may accompany).
 - 2026-12-21 — v4: C3 review fixes — home-extension safety wording (hot tea/lit lantern/alcohol adult-only), tap-only toy-knife cutting/no pull-string/4 portions, friendly-guide no-Halloween rule, parent-gate boundary, adult-voice license/release, `LINT-SEC-001`, playtest protocol reference/consent-assent/no-recording/storage details, voice reviewer gate.
 - 2026-12-21 — v5: pre-signoff review alignment — parent/guardian on-site/in-sight, no one adult alone with child, sample composition, single-cue stop, no recording default, safety escalation per playtest-protocol v2.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

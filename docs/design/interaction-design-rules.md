@@ -1,8 +1,8 @@
 ---
 id: INTERACTION-RULES
 title: "Interaction & Input Design Rules — Motorically Simple, Cognitively Rich"
-status: draft
-version: 3
+status: approved
+version: 4
 owner: product
 last_updated: 2026-12-21
 ---
@@ -113,3 +113,4 @@ Each chain step should:
 - 2026-12-21 — v3 reworded §3 proximity rationale to remove the leftover unqualified Fitts's-law parenthetical; cites child pointing research (Yadav et al., 2021); aligned all examples with owner decision that MVP uses 4 cake portions (8 post-MVP); keeps all interaction rules unchanged.
 - 2026-12-21 — v2 corrected the Yadav et al. (2021) citation in §7 to match the paper conclusion (ID–MT correlation not strong/significant; 4–10-year-olds' smartphone interaction does not obey Fitts' law; 4–6-year-olds slower with drag-and-drop than tap). No interaction-rule changes; the ≥2 cm rule remains independently supported.
 - 2026-12-19 — v1 created from user feedback + child motor/input research; applies to all scenes/modules.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

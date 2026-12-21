@@ -2,7 +2,7 @@
 id: ROADMAP
 title: "Roadmap — Phases, Sub-phases, Gates"
 status: approved
-version: 7
+version: 8
 owner: project
 last_updated: 2026-12-21
 ---
@@ -26,7 +26,7 @@ Canonical phase/gate plan for the project. Research history is in `docs/research
 |---|---|
 | **0A — Research** | Done (`docs/researchs/phase-0-deep-research.md`) |
 | **0B — Way-of-working & doc foundation** | Done 2026-12-18 (`CLAUDE.md`, `docs/way-of-working.md`, project docs, templates, FEAT-001 draft) |
-| **1A — Spec freeze / approval** | **Next** |
+| **1A — Spec freeze / approval** | **Done 2026-12-21 — G1 approved** |
 | Remaining phases | Planned |
 
 ## 3. Phase 1 — Foundation & Feasibility
@@ -112,7 +112,7 @@ Every gate requires: spec status, `verify` JSON/artifacts, independent review, h
 
 ## 9. Current next step
 
-1. **1A — Spec freeze:** review/approve `product-brief`, `game-design`, `compliance-baseline`, `FEAT-001` spec/content, `FEAT-004` Góc Tết Nhỏ spec/content; resolve open questions.
+1. **1A — Spec freeze: DONE 2026-12-21 — G1 approved** (see `docs/gate-records/G1.md`). Next: **1B — Environment bootstrap** (S0a `docs/development-environment.md`, Godot/test/Playwright/web-export toolchain).
 2. **1B — Environment bootstrap** per S0a; then 1C harness walking skeleton.
 3. Start FEAT-001 TDD implementation only after G1–G3 and spec approval.
 
@@ -136,3 +136,5 @@ Any kill/pivot decision is recorded as a roadmap/ADR update with evidence.
 - 2026-12-21 — v7: aligned 1E/3B playtest sample with owner decision (4–5 children, counted per child, not per family; parents may accompany). Durations unchanged in roadmap; sessions capped in `docs/game-design.md` (≤15 min for 4+).
 
 *Durations are planning assumptions, not commitments; update this roadmap through spec/ADR change control.*
+
+- 2026-12-21 — v8: G1 approved by product owner Vinh Hoang; 1A marked Done; next step 1B (environment bootstrap); G1 gate record: `docs/gate-records/G1.md`.

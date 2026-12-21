@@ -1,8 +1,8 @@
 ---
 id: FEAT-004-ASSETS
 title: "Góc Tết Nhỏ — Asset & License Manifest"
-status: draft
-version: 5
+status: approved
+version: 6
 owner: art
 feature: FEAT-004
 reviewers: [cultural, folklorist, ece, child-safety]
@@ -73,3 +73,4 @@ last_updated: 2026-12-21
 - 2026-12-19 — v2: expanded assets for five interactions (table/chairs, tea tray, bánh chưng/bánh tét, toy cutting tool, plates/slices, ghost outlines); added pretend-cutting safety rules; v3: 4 baseline/8 stretch portions, guided cut lines/ghost plate slots, mouse/touch parity.
 - 2026-12-21 — v4: C3 review fixes — 4 portions MVP only (8 post-MVP), tap-only toy-knife cutting (no pull-string), cut-face detail brief, Tết friendly-guide styling (no Halloween motifs), added guide/hint/celebration assets, VO 001..013, adult-voice/license rules and `LINT-ASSET-TET-001`.
 - 2026-12-21 — v5: pre-signoff review fixes — cut-face layers/fillings/pork/leaf/regional variants marked pending cultural/folklorist confirmation; schematic until signed; cooked layers only, no raw/blood/gore/blade.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).

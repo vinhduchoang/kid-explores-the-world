@@ -1,8 +1,8 @@
 ---
 id: GAME-DESIGN
 title: "Game Design Spec — Experience Framework"
-status: draft
-version: 9
+status: approved
+version: 10
 owner: product
 last_updated: 2026-12-21
 ---
@@ -119,3 +119,4 @@ Live online co-op, async invite-code challenge, console, app-store native releas
 - 2026-12-21 — v7: capped all 4+ sessions at ≤15 min per owner decision (B3); 6–7 no longer 15–20 min; playtest sample aligned in related docs (4–5 children).
 - 2026-12-21 — v8: C3 review fixes — 4–5 step guidance aligned with interaction rules; FEAT-004 completion requires all 5 interactions (project content floor at least 4), 4 portions only in MVP (8 post-MVP), tap-only toy-knife cutting (no pull-string), auto-arrange/simplify fallback, family-reunion voice line; clarified child-accessible playback/accessibility controls vs parent gate.
 - 2026-12-21 — v9: pre-signoff review alignment — neutral regional wording default, regional names natural/systematic only when reviewer-confirmed, proposed “Southern context focus” = optional bánh tét regional note only.
+- 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).
