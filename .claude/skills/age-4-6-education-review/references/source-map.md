@@ -9,10 +9,10 @@ Evidence behind the checks. Full URLs, access notes, and limitations: `docs/rese
 | P-CLAUDE | `CLAUDE.md` | Age core 4–6, child safety, spec-first, current phase, DoD. |
 | P-WOW | `docs/way-of-working.md` | Spec lifecycle, dual audience, human gates, DoD. |
 | P-BRIEF | `docs/product-brief.md` | Audience 4–6, pre-reader success criterion, modes, gates. |
-| P-DESIGN | `docs/game-design.md` | Age bands/table, core loop, hints, no timer/fail, sessions, parent co-play, Spooky levels. |
+| P-DESIGN | `docs/game-design.md` | Age bands/table, core loop, hints, no timer/fail, **sessions ≤15 min for all bands** (owner decision 2026-12-21), parent co-play, Spooky levels. |
 | P-INTERACTION | `docs/design/interaction-design-rules.md` | Motor simplicity, 3-tier hints, tap-to-place, ghost outlines, 4–5 step limits, age implications. |
-| P-CONTENT | `docs/content/content-bible.md` | Tone/voice, Vietnamese-first, S1–S7 (S6/S7), claim ledger, playtest (5–8 children/band + parents), reviewer rules. |
-| P-ROADMAP | `docs/roadmap.md` | Phase 1E playtest (5–10 families), G4b, gates. |
+| P-CONTENT | `docs/content/content-bible.md` | Tone/voice, Vietnamese-first, S1–S7 (S6/S7), claim ledger, playtest (4–5 children, per child), reviewer rules. |
+| P-ROADMAP | `docs/roadmap.md` | Phase 1E playtest (4–5 children, per child), G4b, gates. |
 | P-HARNESS | `docs/testing/verification-harness.md` | L4 human gates; playtest not automatable; planned ≠ evidence. |
 | P-COMPLIANCE | `docs/compliance-baseline.md` | Consent, no PII, child-safety gates. |
 
@@ -43,12 +43,12 @@ Evidence behind the checks. Full URLs, access notes, and limitations: `docs/rese
 | Scaffolding/pacing (AGE-D1–D4) | P-INTERACTION §1/§4/§6, P-DESIGN §Hints/Core loop | 3-tier hints, ghost outlines, tap-to-place, no dead ends. |
 | Learning design (AGE-E1–E4) | P-DESIGN §Core learning loop, P-CONTENT §Science/claim ledger, S-06 | Explicit/guided explanation + active manipulation; check study characterization. |
 | Emotional safety (AGE-F1–F4) | P-CONTENT S6/S7/Safe-spooky, P-DESIGN, S-07/S-08 | No forced bravery/fear/shame; home extension safety. |
-| Playtest (AGE-G1–G5) | P-CONTENT §Review workflow, P-ROADMAP 1E, P-COMPLIANCE, P-HARNESS | Consent/no PII/child stop; sample-size conflict flagged, not resolved silently. |
+| Playtest (AGE-G1–G5) | P-CONTENT §Review workflow, P-ROADMAP 1E, P-COMPLIANCE, P-HARNESS | Consent/no PII/child stop; **4–5 children counted per child** (owner decision 2026-12-21). |
 
 ## Conflict notes
 
-1. **Session length vs attention:** project 10–15 min sessions (4–5) vs CDC 5-year 5–10 min attention (non-screen). The 5–8 min activity target is consistent; require pause/break/segmentation and playtest validation; do not reject sessions outright.
-2. **Playtest sample size:** `content-bible.md` says 5–8 children per band + parents; `roadmap.md` 1E says 5–10 families. Flag and confirm with owner; do not invent a number.
+1. **Session length vs attention (RESOLVED 2026-12-21):** owner set **session max 15 min for all ages**; game design updated (was 10–15 min for 4–5 and 15–20 min for 6–7). CDC 5-year 5–10 min attention (non-screen) still warrants pause/break/segmentation and playtest validation; do not exceed 15 min.
+2. **Playtest sample size (RESOLVED 2026-12-21):** owner chose **4–5 children, counted per child (not per family)**; parents may accompany. `content-bible.md` and `roadmap.md` 1E updated; do not use old 5–8 children/5–10 families numbers.
 3. **Guided play vs explicit instruction:** PMC11684770 compared explicit instruction with guided discovery, not a guided-play trial; explicit instruction outperformed. Correct any "guided play study" characterization.
 4. **WHO scope:** guidance is for under-5s (3–4 screen band); do not turn it into a clinical rule for 5–6-year-olds.
 5. **External vs project:** project docs (Vietnamese-first, 4–6, 2 cm targets, no timer/fail) win over general US/English guidance.

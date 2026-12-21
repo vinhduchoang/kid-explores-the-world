@@ -71,12 +71,13 @@ Access date for external sources: **2026-12-19** unless noted in `sources.md`. C
 - **Inference:** "Ask if they liked it" is not enough; a useful protocol observes whether the child can start/complete without reading, what they predict/explain, where they hesitate/frustrate, and whether the parent co-play prompt works. Recording faces/voices or collecting names/birthdates without consent is a privacy/safety red flag.
 - **Recommendation:** require a written protocol with: purpose, age band, participant count consistent with the chosen gate, consent/assent process, no-PII data handling, stop signal, task/questions, observation rubric, and evidence artifact. Flag ambiguous sample sizes against `docs/roadmap.md`/`content-bible.md` for owner confirmation.
 - **Limitation:** exact sample-size conflict (5–8 children per band vs 5–10 families) is a project-doc inconsistency; the skill flags it rather than inventing a number.
+- **Owner update (2026-12-21):** resolved — playtest sample is **4–5 children, counted per child (not per family)**; parents may accompany. `content-bible.md` and `roadmap.md` updated; skill rubric/source map updated (v1.2.0).
 
 ### F6 — Project rules and source tensions
 
 - **Fact:** Project game design sets 4–5 primary band: voice-over + icons + animation, 1–2 steps/4–5 steps per scene, no timed tasks, no fail, 10–15 min sessions; 6–7: short optional text + read-aloud, 3-tier hints, 15–20 min sessions [S-11]. `content-bible.md` and `product-brief.md` require Vietnamese-first pre-reader copy, voice-over, captions, and family co-play [S-12, S-10].
-- **Conflict C1:** Project sessions 10–15 min (4–5) vs CDC 5-year attention 5–10 min in non-screen activities; the 5–8 min activity target is consistent, but session pacing/breaks needs playtest. Resolution: do not reject the 10–15 min session outright; require pause/break/segmentation and validate with children.
-- **Conflict C2:** Playtest sample size appears as "5–8 children per band + parents" (content-bible), "5–10 families" (roadmap 1E), and "5–10 families" in the ECE agent prompt. Resolution: flag the inconsistency; use the gate's own doc and confirm with product owner; do not silently pick one.
+- **Conflict C1 (RESOLVED 2026-12-21):** owner set **session max 15 min for all ages**; `docs/game-design.md` updated (was 10–15 / 15–20 min). CDC 5-year attention 5–10 min (non-screen) still argues for pause/break/segmentation and playtest validation.
+- **Conflict C2 (RESOLVED 2026-12-21):** owner chose **4–5 children, counted per child (not per family)**; parents may accompany. `content-bible.md` and `roadmap.md` 1E updated; old 5–8/5–10 numbers are superseded.
 - **Conflict C3:** NSTA/NAEYC guidance [S-15, S-16] is US-based and early-childhood-general; project docs define Vietnamese-first, 4–6 scope and interaction rules. Project docs win where they are stricter/more specific; external guidance supports, not overrides.
 
 ## 4. Implications for `age-4-6-education-review`

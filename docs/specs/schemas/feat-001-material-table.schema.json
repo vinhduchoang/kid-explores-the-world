@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "SCHEMA-FEAT-001-MATERIAL-TABLE",
+  "title": "FEAT-001 material/object table entry",
+  "type": "object",
+  "required": ["id", "label_vi", "label_en", "density_g_cm3", "volume_cm3", "shape", "anchor_outcome", "source_ref", "review_status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^SINK-(MAT|OBJ)-[0-9]{3}$" },
+    "label_vi": { "type": "string", "minLength": 1 },
+    "label_en": { "type": "string", "minLength": 1 },
+    "material": { "type": "string" },
+    "density_g_cm3": { "type": "number", "exclusiveMinimum": 0 },
+    "volume_cm3": { "type": "number", "exclusiveMinimum": 0 },
+    "shape": { "enum": ["solid", "boat", "hollow", "other"] },
+    "visual_asset_id": { "type": "string" },
+    "audio_asset_id": { "type": "string" },
+    "anchor_outcome": { "enum": ["floats", "sinks", "neutral"] },
+    "source_ref": { "type": "string" },
+    "review_status": { "enum": ["placeholder", "science_sme_pending", "approved"] }
+  },
+  "additionalProperties": false
+}

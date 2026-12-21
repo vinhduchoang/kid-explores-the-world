@@ -20,7 +20,7 @@ Research-backed, shared review skills for the project's specialist agents. Each 
 | Pilot | `feature-spec-review` | All six specialist agents (shared spec lens) | Complete — PASS (v1.1) |
 | 1 | `age-4-6-education-review` | `early-childhood-educator`, `kids-game-designer` | Complete — PASS (v1.1) |
 | 2 | `child-safety-content-review` | `child-safety-privacy-reviewer` | Complete — PASS (v1.0) |
-| 3 | `interaction-accessibility-review` | `interaction-accessibility-reviewer`, `early-childhood-educator` | Complete — PASS (v1.0; v1.1 rubric follow-up, no re-run) |
+| 3 | `interaction-accessibility-review` | `interaction-accessibility-reviewer`, `early-childhood-educator` | Complete — PASS (v1.0; v1.1 rubric + v1.1.1 source correction, no re-run) |
 | 4 | `culture-festival-review` | `culture-festival-reviewer` | Complete — PASS (v1.0; v1.1 UNESCO framing clarification, no re-run) |
 | 5 | `qa-traceability-review` | `qa-test-designer` | Complete — PASS (v1.0) |
 
@@ -84,7 +84,7 @@ Fixtures are synthetic and intentionally defective; baseline = fresh subagent wi
 | `feature-spec-review` | FIX-001 (16 seeds) + FIX-002 control + real FEAT-001/FEAT-004 | 16/16 / 16/16 (v1.0 and v1.1) | FIX-001: 6/3/2 → 11/4/1 (v1.1); FIX-002: 0/5/3 → 1/3/4; FEAT-001 4H/11M/4L; FEAT-004 0H/9M/2L | 0 | PASS (v1.1) — pilot verified `CONFIRMED WITH CORRECTIONS`; corrections applied |
 | `age-4-6-education-review` | FIX-AGE-001 (A1–A12) | 12/12 / 12/12; clear-High 8/8 | 12/6/3 → 8/3/2 | 0 | PASS (v1.1) |
 | `child-safety-content-review` | FIX-SAFE-001 (B1–B14) | 14/14 / 14/14; clear-High 12/12 | 13H/2M/0L (13 stop) → 18H/2M/2L | 0 | PASS (v1.0) |
-| `interaction-accessibility-review` | FIX-IA-001 (IA1–IA12) | 12/12 / 12/12 (IA12 "Open questions: None" sub-item missed in v1.0; fixed in v1.1 rubric); clear-High 9/9 | 16/7/5 → 15/6/3 | 0 | PASS (v1.0; v1.1 rubric follow-up, no re-run) |
+| `interaction-accessibility-review` | FIX-IA-001 (IA1–IA12) | 12/12 / 12/12 (IA12 "Open questions: None" sub-item missed in v1.0; fixed in v1.1 rubric); clear-High 9/9 | 16/7/5 → 15/6/3 | 0 | PASS (v1.0; v1.1 rubric + v1.1.1 source correction, no re-run) |
 | `culture-festival-review` | FIX-CULT-001 (CULT1–CULT12) | 12/12 / 12/12; clear-High 9/9 | 12/8/5 → 16/4/2 | 0 | PASS (v1.0; v1.1 UNESCO framing clarification, no re-run) |
 | `qa-traceability-review` | FIX-QA-001 (QA1–QA16) | 16/16 / 16/16; clear-High 11/11 | 16/8/3 → 26/6/2 | 0 | PASS (v1.0) — baseline verdict `blocked`, skill `needs changes` (recorded calibration note) |
 
@@ -100,13 +100,13 @@ Full eval details, seed→finding maps, false-positive/negative notes, and calib
 
 ## Project-doc issues surfaced by research/evals (reported only — no spec/doc edits made)
 
-1. **`docs/design/interaction-design-rules.md` §7 (line 88) — Yadav & Chakraborty (2021) characterization.** The doc states "Fitts's law applies to child touch pointing"; the research dossier found the Wiley page returns 403 and a search-index summary of the abstract reports children aged 4–10 **did not obey Fitts' law**. Owner should verify the full abstract/source and correct or soften the sentence. The ≥2 cm child target rule and reduced-distance guidance are independently supported by NN/g, Hourcade et al. (2004), Anthony et al., and Nacher et al.; no rule change is implied.
-2. **Playtest sample conflict:** `docs/content/content-bible.md` says 5–8 children per band + parents; `privacy-safety.md` says 5–10 families and `spec.md` references gates with different wording. Age/research evals flag the conflict for owner alignment (not silently resolved).
-3. **Session/activity duration wording:** 5–8 minute activity vs 10–15 minute session for 4–5 — flagged in age research as a possible tension/clarification (not edited).
+1. **`docs/design/interaction-design-rules.md` §7 (line 88) — Yadav & Chakraborty (2021) characterization (RESOLVED 2026-12-21).** The paper's conclusion (published page 1139 screenshot + OpenAlex abstract/metadata; Wiley epdf/abs still returns HTTP 403) reports no strong/statistically significant ID–MT correlation (−.142 ≤ r ≤ .292) and concludes that 4–10-year-olds' smartphone interaction **does not obey Fitts' law**; 4–6-year-olds take almost twice as long for drag-and-drop vs tap, so apps for this age should not require dragging and should use larger/closer targets if drag is used. Owner corrected `docs/design/interaction-design-rules.md` §7 (v2, 2026-12-21) to match the conclusion; the ≥2 cm target rule and tap-over-drag guidance remain unchanged and independently supported (NN/g, Hourcade et al. 2004, Anthony et al., Nacher et al.).
+2. **Playtest sample (RESOLVED 2026-12-21):** owner decided **4–5 children**, counted **per child, not per family**; parents may accompany. Updated `docs/content/content-bible.md` (v6), `docs/roadmap.md` (v7: 1E & 3B), and FEAT-004 `spec.md` (v5)/`content.md` (v5)/`privacy-safety.md` (v3).
+3. **Session duration (RESOLVED 2026-12-21):** owner decided children 4+ can focus for at most ~15 minutes and sessions must not exceed 15 minutes. Updated `docs/game-design.md` (v7): both 4–5 and 6–7 use 10–15 min sessions with a ≤15 min cap; Góc Tết Nhỏ activity remains 5–8 min (within the cap).
 4. **Tết/UNESCO framing (owner clarification 2026-12-19):** Tết is a Vietnamese holiday and a living cultural practice; it does **not** need UNESCO recognition to be valid, and neither do other Vietnamese or world festivals/events. UNESCO/ICH status is never a requirement for legitimacy or a gate for cultural content. The skill checks UNESCO status only when a spec/content makes a UNESCO/World Heritage/ICH claim: the fixture's "Tết is a UNESCO World Heritage festival" is a defect because it is an unsourced/false factual claim, not because listing is required. As of 2026-12-19 the checked UNESCO ICH Vietnam list showed no "Tết festival" element (related ritual elements are listed); absence from that list does not mean Tết lacks heritage value. Culture skill updated to v1.1.0 with this clarification; no eval re-run (fixture claim remains false).
 5. **QA/harness current state:** `docs/testing/verification-harness.md` is a target contract; S0a/S0b are not implemented. All FEAT-001/FEAT-004 test IDs are planned, not executed. QA eval findings are plan/testability findings, not runtime results; no test results/coverage exist.
 6. **Child-safety legal sources:** legal/platform summaries in `sources.md` are a 2026-12-19 snapshot; several are secondary law-firm summaries and one official Federal Register fetch redirected. The skill flags counsel review and is not legal advice.
-7. **Source availability limits:** some external sources were paywalled/403/JS-rendered or search-index snippets only (Yadav & Chakraborty 2021, AAP Pediatrics full text, Google Testing Blog bodies, ISO 29119 page); limitations are recorded rather than papered over. Tourism/state-news pages for Tết are undated/promotional/one has AI-translated footer caveat; Central Vietnam/diaspora specifics are routed to reviewers.
+7. **Source availability limits:** some external sources were paywalled/403/JS-rendered or search-index snippets only (Yadav et al. 2021 Wiley epdf/abs — conclusion later verified via published page 1139 screenshot + OpenAlex; AAP Pediatrics full text, Google Testing Blog bodies, ISO 29119 page); limitations are recorded rather than papered over. Tourism/state-news pages for Tết are undated/promotional/one has AI-translated footer caveat; Central Vietnam/diaspora specifics are routed to reviewers.
 
 ## Limitations and next steps
 
@@ -118,3 +118,4 @@ Full eval details, seed→finding maps, false-positive/negative notes, and calib
 ## Changelog
 
 - 2026-12-19 — v1: Batch 1 index/README, artifact map, wiring, eval summary, independent verification links, reported doc issues, limitations. Batch 2 not started.
+- 2026-12-21 — Owner accepted Batch 1 (B4). Recorded resolutions: Fitts/Yadav citation corrected in `interaction-design-rules.md` v2 + interaction skill v1.1.1; playtest sample unified to 4–5 children (counted per child) and sessions capped at ≤15 min for 4+ in project docs.

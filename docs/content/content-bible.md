@@ -2,9 +2,9 @@
 id: CONTENT-BIBLE
 title: "Content & Narrative Bible"
 status: draft
-version: 5
+version: 7
 owner: content
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 ---
 
 # Content & Narrative Bible
@@ -62,8 +62,9 @@ last_updated: 2026-12-19
 
 ### Small Culture Corner — “Góc Tết Nhỏ” (`FEAT-004`, MVP feature)
 
-- A **small seasonal vignette**, not a full module: 1 scene, **5 short interactions (at least 4)**, **5–8 minutes**; reuses drag/tap mechanics without a new simulation; tap-to-place/ghost outlines/3-tier hints for 4-year-olds.
-- Content: child chooses **hoa đào** or **hoa mai** (both valid; regional association without ranking); arranges table + two chairs; sets a tea tray (teapot, two cups, small plates); chooses **bánh chưng** (North) or **bánh tét** (Central/South; Southern context focus), pretend-slices with a toy/wooden/plastic knife or pull-string (no sharp blade) into 4 portions (baseline) or 8 (stretch) and arranges portions on a plate; places cake plate + lantern on the table; short voice-over on Tết as Vietnamese Lunar New Year and family reunion.
+- A **small seasonal vignette**, not a full module: 1 scene, **5 short interactions** (project content floor: at least 4; MVP ships 5 and completion requires all 5), **5–8 minutes**; reuses drag/tap mechanics without a new simulation; tap-to-place/ghost outlines/3-tier hints and auto-arrange/simplify fallback for 4-year-olds.
+- Content: child chooses **hoa đào** or **hoa mai** (both valid; regional association without ranking); arranges table + two chairs; sets a tea tray (teapot, two cups, small plates); chooses **bánh chưng** (North) or **bánh tét** (Central/South; Southern context focus), pretend-slices with a toy/wooden/plastic knife using tap-only guided cut lines (no sharp blade, no pull-string/tracing) into **4 portions (MVP; 8 post-MVP)** and arranges portions on a plate with auto-arrange/simplify fallback; places cake plate + lantern on the table; script includes a short voice-over line on Tết as Vietnamese Lunar New Year and family reunion.
+- **Friendly guide in Tết scene:** use warm lantern/festival styling; do not mix pumpkin/ghost/witch/Halloween motifs into Góc Tết Nhỏ.
 - Do **not** call Tết “Chinese New Year”; do not gamify ancestor remembrance or imply lì xì buys luck; omit firecrackers/fire, alcohol, gambling, **realistic sharp knives/blades**; pretend cutting only; real-world cutting is adult-only.
 - Same cultural reviewer gate as Tết (2–3 Vietnamese reviewers covering North/Central/South + diaspora as feasible, folklorist, ECE, child-safety); no asset production before script/visual-brief approval; no release without final sign-off.
 
@@ -101,7 +102,7 @@ Targets: S1–S2 = 0; S3 private-by-default; S4 reviewed; S5 anchor cases; S6 ge
 3. Simulation spec + anchor cases.
 4. Science modules: science SME + ECE. Cultural modules (`FEAT-004` Góc Tết Nhỏ): 2–3 Vietnamese cultural reviewers + folklorist + ECE + child-safety (science SME only if there are science claims). Add a bilingual/English reviewer only when the future post-MVP language-rich layer is introduced.
 5. Safety review against taxonomy.
-6. Kid-level validation with 5–8 children per band + parents (consent, no PII); for the future language layer, compare with/without and check overload/confusion/parent value.
+6. Kid-level validation with 4–5 children (counted per child, not per family; parents may accompany; consent/assent, no PII, child can stop, no recording without separate approval; written protocol in `docs/testing/playtest-protocol.md`); for the future language layer, compare with/without and check overload/confusion/parent value.
 7. Sign-off ledger; re-review when simulation/assets/voice/word list change.
 
 If no qualified reviewer is available, **do not label content “expert-reviewed.”**
@@ -109,3 +110,5 @@ If no qualified reviewer is available, **do not label content “expert-reviewed
 ## Changelog
 
 - 2026-12-19 — v2: added Option A language-rich layer rules; v3: moved language layer to post-MVP, added Small Culture Corner / Góc Tết Nhỏ rules, tightened Tết reviewer gate (no beta bypass), clarified reviewer scopes; v4: expanded Góc Tết Nhỏ to five interactions / 5–8 min, added pretend-cutting safety; v5: 4/8 portion cake chain and interaction-rule cross-reference.
+- 2026-12-21 — v6: aligned playtest sample (4–5 children per child) per owner decision; v7: C3 review fixes — FEAT-004 completion requires all 5 interactions, 4 portions MVP/8 post-MVP, tap-only toy-knife cutting (no pull-string), auto-arrange/simplify fallback, family-reunion script line, Tết friendly-guide styling, playtest protocol reference.
+- 2026-12-21 — v6: aligned playtest sample with owner decision (B2): 4–5 children, counted per child, not per family; parents may accompany.

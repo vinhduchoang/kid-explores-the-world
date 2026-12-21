@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "SCHEMA-FEAT-001-SAVE",
+  "title": "FEAT-001 local save/checkpoint",
+  "type": "object",
+  "required": ["schema_version", "module_id", "step", "placed_object_id", "clay_shape", "cargo_ids", "water_level", "tilt", "hint_tier", "locale", "completed"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "module_id": { "const": "FEAT-001" },
+    "step": { "type": "string" },
+    "placed_object_id": { "type": ["string", "null"] },
+    "prediction": { "enum": ["floats", "sinks", null] },
+    "clay_shape": { "enum": ["ball", "boat", "none"] },
+    "cargo_ids": { "type": "array", "items": { "type": "string" } },
+    "water_level": { "type": "number", "minimum": 0, "maximum": 1 },
+    "tilt": { "type": "number", "minimum": -1, "maximum": 1 },
+    "hint_tier": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "volume": {
+      "type": "object",
+      "required": ["voice", "music", "sfx", "master_mute"],
+      "properties": {
+        "voice": { "type": "number", "minimum": 0, "maximum": 1 },
+        "music": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sfx": { "type": "number", "minimum": 0, "maximum": 1 },
+        "master_mute": { "type": "boolean" }
+      }
+    },
+    "captions_enabled": { "type": "boolean" },
+    "reduce_motion": { "type": "boolean" },
+    "locale": { "type": "string" },
+    "completed": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

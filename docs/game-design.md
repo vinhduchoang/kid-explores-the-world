@@ -2,9 +2,9 @@
 id: GAME-DESIGN
 title: "Game Design Spec — Experience Framework"
 status: draft
-version: 6
+version: 8
 owner: product
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 ---
 
 # Game Design Spec
@@ -21,8 +21,8 @@ Children feel like curious explorers in a warm, friendly festival world. They ob
 
 | Age | Characteristics | Design implications |
 |---|---|---|
-| 4–5 | Pre-reader, concrete thinking, short attention, developing fine motor | Voice-over + icons + animation; 1–2 steps; tap targets ≥2 cm; tap-to-target fallback for drag; no timed tasks; no fail; 10–15 min sessions |
-| 6–7 | Early reader, multi-step, likes prediction/comparison | Short optional text + read-aloud; two variables; 3-tier hints; 15–20 min sessions |
+| 4–5 | Pre-reader, concrete thinking, short attention, developing fine motor | Voice-over + icons + animation; one primary action at a time; 4–5 steps max per scene (canonical: `docs/design/interaction-design-rules.md`); tap targets ≥2 cm; tap-to-target fallback for drag; no timed tasks; no fail; 10–15 min sessions (≤15 min cap) |
+| 6–7 | Early reader, multi-step, likes prediction/comparison | Short optional text + read-aloud; two variables; 3-tier hints; 10–15 min sessions (≤15 min cap) |
 | 8+ | Fluent reader, strategy/social | Stretch challenge cards only; not MVP core |
 
 MVP core = ages **4–6** (design bands **4–5** pre-reader and **6–7** early reader; 7 is stretch); 8+ is not MVP core.
@@ -56,8 +56,8 @@ Harder means more steps/fewer hints/new context — not faster timing or more ab
 ## Small Culture Corner — “Góc Tết Nhỏ” (`FEAT-004`, MVP feature)
 
 - A **small seasonal cultural vignette** in the festival map — **not a full learning module** and not the full “Chợ Tết Nhỏ” module.
-- **Scope:** 1 scene, **5 short interactions (at least 4)**, **5–8 minutes**, reusing existing interaction patterns; no new science simulation required. Tap-to-place fallback, ghost outlines, and 3-tier hints keep it usable for a 4-year-old.
-- **Pilot content:** prepare a simple Tết corner — (1) choose **hoa đào** or **hoa mai** for the vase (both valid; regional association without ranking); (2) arrange a table and two chairs on ghost outlines; (3) set a tea tray (teapot, two cups, small plates); (4) choose **bánh chưng** (North) or **bánh tét** (Central/South; Southern context focus), **pretend-slice** with a toy/wooden/plastic knife or pull-string (no sharp blade) into **4 portions (baseline) or 8 portions (stretch 6–7)**, arrange portions on a plate via ghost slots; (5) place the cake plate and lantern on the table. Warm voice-over introduces Tết as Vietnamese Lunar New Year and family reunion.
+- **Scope:** 1 scene, **5 short interactions** (project content floor: at least 4; MVP ships 5 and completion requires all 5), **5–8 minutes**, reusing existing interaction patterns; no new science simulation required. Tap-to-place fallback, ghost outlines, 3-tier hints, and auto-arrange/simplify fallback keep it usable for a 4-year-old.
+- **Pilot content:** prepare a simple Tết corner — (1) choose **hoa đào** or **hoa mai** for the vase (both valid; regional association without ranking); (2) arrange a table and two chairs on ghost outlines; (3) set a tea tray (teapot, two cups, small plates); (4) choose **bánh chưng** (North) or **bánh tét** (Central/South; Southern context focus), **pretend-slice** with a toy/wooden/plastic knife using tap-only large guided cut lines (no sharp blade, no pull-string/tracing) into **4 portions (MVP; 8 portions is post-MVP)**, arrange portions on a plate via ghost slots/tap-to-place with auto-arrange/simplify fallback; (5) place the cake plate and lantern on the table. Warm voice-over/script line introduces Tết as Vietnamese Lunar New Year and family reunion.
 - **No score/timer/fail;** warm completion + parent prompt (“Tết ở nhà mình có gì?”); local save/reset.
 - **Entry:** visible year-round in the festival map as a small festival corner (optional seasonal spotlight during Tết); no real-date dependency, so a post-Tết launch does not leave it dormant.
 - **Cultural/safety gate:** 2–3 Vietnamese reviewers (covering North/Central/South + diaspora as feasible), folklorist, ECE, and child-safety review approve script/visual brief before asset production and sign off before release; no sacred gamification, no “Chinese New Year”, no firecrackers/fire, alcohol, gambling, **realistic sharp knives/blades**, or lì xì luck-money mechanics. Pretend cutting only; real-world cutting is adult-only.
@@ -88,11 +88,11 @@ MVP = first 3 modules + **Góc Tết Nhỏ (FEAT-004)**. Sound Workshop is next 
 - Pre-reader default: voice-over for every instruction; icons; minimal text; no reliance on reading.
 - Tap/click primary; **tap-to-place mandatory fallback everywhere drag exists**; drag optional with ghost outlines/magnetic snap/return-to-origin; single-finger only; no two-handed tasks, multi-touch, double-click, right-click, hover-only, long-press, precision rotation, moving targets, or quick reactions.
 - Hit targets ≥2 cm × 2 cm equivalent (prefer 2.5–3 cm for primary actions), generous spacing, hit area ≥ visual, tray near drop zone.
-- Content richness via **multi-step transformation chains** (prepare → transform → arrange → present), e.g., cut cake into **4 (baseline) or 8 (stretch)** portions → arrange on plate → place on table — not one-tap placement; richness must not come from motor difficulty.
+- Content richness via **multi-step transformation chains** (prepare → transform → arrange → present), e.g., cut cake into **4 portions (MVP; 8 portions post-MVP)** → arrange on plate → place on table — not one-tap placement; richness must not come from motor difficulty.
 - No timed interactions; no fail state; pause/undo/reset; autosave.
 - Calm mode/reduce motion/reduce flashes (≤3 flashes/sec), high contrast, color not the only channel, captions, independent volume.
-- Parent gate before settings, purchases, external links, invites; no ads/analytics; no child accounts.
-- Sessions: 10–15 min (4–5), 15–20 min (6–7); parent daily cap; gentle break reminders.
+- Parent gate before settings, purchases, external links, invites; child-accessible playback/accessibility controls (pause/resume, audio/voice/music/SFX, captions, reduce motion) are not gated; no ads/analytics; no child accounts.
+- Sessions: ≤15 min for all ages 4+ (10–15 min suggested; no session may exceed 15 min); parent daily cap; gentle break reminders.
 
 ## Safe spooky levels
 
@@ -116,3 +116,5 @@ Live online co-op, async invite-code challenge, console, app-store native releas
 ## Changelog
 
 - 2026-12-19 — v3: removed async invite-code; v4: moved language layer to post-MVP, defined Small Culture Corner Góc Tết Nhỏ (FEAT-004), aligned age bands, reviewer gates, year-round entry, monetization hypothesis, related docs; v5: expanded FEAT-004 to five interactions (table/chairs, tea tray, bánh chưng/bánh tét pretend slicing + plate), 5–8 min, pretend-cutting safety; v6: adopted interaction-design-rules (mouse/touch parity, 4/8 portions, transformation chains).
+- 2026-12-21 — v7: capped all 4+ sessions at ≤15 min per owner decision (B3); 6–7 no longer 15–20 min; playtest sample aligned in related docs (4–5 children).
+- 2026-12-21 — v8: C3 review fixes — 4–5 step guidance aligned with interaction rules; FEAT-004 completion requires all 5 interactions (project content floor at least 4), 4 portions only in MVP (8 post-MVP), tap-only toy-knife cutting (no pull-string), auto-arrange/simplify fallback, family-reunion voice line; clarified child-accessible playback/accessibility controls vs parent gate.

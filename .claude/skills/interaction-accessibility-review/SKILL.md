@@ -139,7 +139,7 @@ Escalate when a finding needs ECE/accessibility judgment, WCAG conformance testi
 
 ## Maintenance
 
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **Owner:** project (interaction/accessibility review support)
 - **Last reviewed:** 2026-12-19
 - **Next review:** 2027-12-19

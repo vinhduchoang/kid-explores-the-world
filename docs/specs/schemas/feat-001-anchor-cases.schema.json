@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "SCHEMA-FEAT-001-ANCHOR-CASES",
+  "title": "FEAT-001 anchor-case fixture",
+  "type": "object",
+  "required": ["test_id", "object_id", "fluid_density_g_cm3", "expected_outcome", "review_status"],
+  "properties": {
+    "test_id": { "enum": ["UT-SIM-001", "UT-SIM-002", "UT-SIM-003", "UT-SIM-004"] },
+    "object_id": { "type": "string", "pattern": "^SINK-OBJ-[0-9]{3}$" },
+    "mass_g": { "type": "number", "exclusiveMinimum": 0 },
+    "volume_cm3": { "type": "number", "exclusiveMinimum": 0 },
+    "max_displaced_volume_cm3": { "type": "number", "exclusiveMinimum": 0 },
+    "cargo_mass_g": { "type": "number", "minimum": 0 },
+    "fluid_density_g_cm3": { "type": "number", "exclusiveMinimum": 0 },
+    "expected_outcome": { "enum": ["floats", "sinks"] },
+    "tolerance_g_cm3": { "type": "number", "minimum": 0 },
+    "tolerance_g": { "type": "number", "minimum": 0 },
+    "source_ref": { "type": "string" },
+    "review_status": { "enum": ["placeholder", "science_sme_pending", "approved"] }
+  },
+  "additionalProperties": false
+}

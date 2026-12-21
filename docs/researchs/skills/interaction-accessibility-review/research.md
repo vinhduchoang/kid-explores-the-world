@@ -26,7 +26,7 @@ Advisory research for reviewing mouse/touch parity, motor access for ages 4–6,
 
 1. **Project rules first:** `docs/design/interaction-design-rules.md`, `docs/game-design.md`, `docs/product-brief.md`, `docs/content/content-bible.md`, `docs/content/art-audio-direction.md`, `docs/compliance-baseline.md`, `docs/testing/verification-harness.md`, `CLAUDE.md`.
 2. **W3C normative/understanding docs:** WCAG 2.2 (Recommendation 12 Dec 2024) and WAI Understanding pages for 2.5.8, 2.5.7, 2.5.1.
-3. **Peer-reviewed/child-computer-interaction sources:** Hourcade et al. 2004; Anthony et al. 2013/2014; Nacher et al. 2015; Hiniker et al. 2015; Yadav & Chakraborty et al. 2021 (abstract access limited).
+3. **Peer-reviewed/child-computer-interaction sources:** Hourcade et al. 2004; Anthony et al. 2013/2014; Nacher et al. 2015; Hiniker et al. 2015; Yadav, Chakraborty, Meena, Yadav & Mittal 2021 (Wiley page 403; metadata/abstract via OpenAlex; conclusion checked from published page 1139 screenshot on 2026-12-21).
 4. **Practitioner guidance:** NN/g physical development; Game Accessibility Guidelines.
 5. **No memory-only claims:** external claims carry source IDs and access dates; where full text/abstract was inaccessible, limitations are recorded.
 
@@ -39,9 +39,9 @@ Advisory research for reviewing mouse/touch parity, motor access for ages 4–6,
 - **Fact:** Anthony et al. (2013 online/2014 print, *Personal and Ubiquitous Computing*) report young children's difficulty with drag-and-drop on touchscreens and discuss tap-centric design for educational contexts [S-14].
 - **Fact:** Nacher et al. (2015, IJHCS) studied touch interaction in children aged 3–6 and its relationship to motor skills; younger children need larger/forgiving targets [S-15].
 - **Fact:** Hiniker et al. (2015, IDC) studied prompting techniques for preschoolers learning gestures, including audio instructions, visual state changes, and a cartoon-hand demonstration [S-17].
-- **Fact:** Yadav & Chakraborty et al. (2021) studied children's touchscreen target acquisition; a search-index summary of the abstract reports children aged 4–10 **did not obey Fitts' law** [S-16]. (Full abstract page returned 403; treat as a source-characterization caution, not a new design threshold.)
-- **Inference:** Large targets, short travel, tap-to-place, ghost outlines, and visual demonstration are well-supported for 4–6. Fitts' law should not be asserted as validated for young children without careful citation; the design rule to reduce distance/target difficulty still follows from child-motor evidence [S-12–S-15].
-- **Project tension:** `docs/design/interaction-design-rules.md` §7 cites Yadav & Chakraborty (2021) as "Fitts's law applies to child touch pointing; target size/distance matter." That characterization may be inaccurate; flag for owner correction, but keep the project's target-size rule (it is separately supported and stricter).
+- **Fact:** Yadav, Chakraborty, Meena, Yadav & Mittal (2021) studied 30 children aged 4–10 using smartphones on a 2D target-selection task. The paper's conclusion (published page 1139 screenshot checked 2026-12-21; OpenAlex abstract/metadata) reports no strong or statistically significant correlation between ID and MT (−.142 ≤ r ≤ .292), and states that the interaction of 4–10-year-old children with smartphones **does not obey Fitts' law**; 4–6-year-olds took almost twice as long for drag-and-drop as for tap, so apps for this age should not require dragging icons, and targets should be larger and/or distances shorter where drag is used [S-16]. (Wiley epdf/abs returns HTTP 403; conclusions verified from the published-page screenshot and OpenAlex abstract; full tables/methods not read.)
+- **Inference:** Large targets, short travel, tap-to-place, ghost outlines, and visual demonstration are well-supported for 4–6. Fitts' law should not be asserted as validated for young children; the cited paper concludes the opposite for 4–10-year-olds on smartphones, while still recommending larger/closer targets when dragging. The design rule to reduce distance/target difficulty follows from child-motor evidence [S-12–S-15] and this paper's practical implications.
+- **Project tension (resolved 2026-12-21):** `docs/design/interaction-design-rules.md` §7 previously cited Yadav & Chakraborty (2021) as "Fitts's law applies to child touch pointing." Corrected to v2 on 2026-12-21 to match the paper's conclusion; the project's ≥2 cm target rule remains unchanged and independently supported.
 - **Limitation:** studies vary in age ranges, devices, tasks, and samples; child performance varies widely.
 
 ### F2 — WCAG 2.2 provides a necessary floor, but is not a complete child-UX or game-accessibility standard
@@ -78,7 +78,7 @@ Advisory research for reviewing mouse/touch parity, motor access for ages 4–6,
 | ID | Tension | Resolution in skill |
 |---|---|---|
 | C1 | WCAG 2.2 AA target size 24×24 CSS px [S-08, S-09] vs project ≥2 cm (~76 CSS px at 96 dpi) for 4–6 [S-01]. | Project rule is stricter and wins; WCAG is a floor. Flag specs using 24 px as the child threshold. |
-| C2 | Project §7 cites Yadav & Chakraborty 2021 as validating Fitts' law for child touch; search-index abstract summary reports children 4–10 did not obey Fitts' law [S-16]. | Do not repeat the claim as fact; flag source characterization for correction. Keep the design rule (large targets/short travel) supported by other evidence [S-12–S-15]. Verify full abstract before editing docs. |
+| C2 | Project §7 previously cited Yadav & Chakraborty 2021 as validating Fitts' law for child touch; the paper's conclusion states children 4–10 do not obey Fitts' law for smartphone interaction (−.142 ≤ r ≤ .292) and that 4–6-year-olds take almost twice as long for drag-and-drop vs tap [S-16]. | Do not repeat the claim as fact. Project §7 corrected 2026-12-21 (v2) to match the paper conclusion; keep the design rule (large targets/short travel, tap-to-place, avoid required drag for 4–6) supported by S-12–S-16. |
 | C3 | Hourcade et al. 2004 DOI: project uses `10.1145/1035575.1035577`; Crossref confirms that DOI is the correct paper (an earlier web-search summary suggested `...5576`, which is a different paper). | No error to report; keep project citation. Verified 2026-12-19. |
 | C4 | WCAG 2.3.3 Animation from Interactions is Level AAA; project reduce-motion requirement applies broadly. | Project requirement is stricter; use WCAG 2.3.3 as supporting guidance, not as the sole basis. |
 | C5 | Project interaction rules §7 cites Anthony et al. 2013; print issue is 2014 (online 2013). | Acceptable citation; note year nuance only if precision matters. |
@@ -120,8 +120,8 @@ Advisory research for reviewing mouse/touch parity, motor access for ages 4–6,
 
 - Child-motor studies are not specific to this game/Vietnamese context; playtest with target children is required.
 - WCAG conformance for a Godot canvas/PWA cannot be asserted from document review; manual/automated browser evidence is needed.
-- Some sources are paywalled/403 (Yadav & Chakraborty full abstract; ACM/IEEE pages); limitations recorded in `sources.md`.
-- Research snapshot 2026-12-19; re-review by 2027-12-19 or when WCAG/project rules change.
+- Some sources are paywalled/403 (Yadav et al. 2021 Wiley epdf/abs; ACM/IEEE pages); S-16 conclusion was verified from a published-page screenshot (p.1139) plus OpenAlex metadata/abstract on 2026-12-21, but full methods/tables were not reviewed. Limitations recorded in `sources.md`.
+- Research snapshot 2026-12-19, updated 2026-12-21 (Yadav et al. conclusion + project §7 correction); re-review by 2027-12-19 or when WCAG/project rules change.
 
 ## 8. References
 

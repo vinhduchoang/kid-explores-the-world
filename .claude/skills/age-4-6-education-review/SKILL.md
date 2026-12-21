@@ -140,7 +140,7 @@ Escalate when the finding needs ECE developmental judgment, science/culture accu
 
 ## Maintenance
 
-- **Version:** 1.1.0
+- **Version:** 1.2.0
 - **Owner:** project (content + ECE review support)
 - **Last reviewed:** 2026-12-19
 - **Next review:** 2027-12-19

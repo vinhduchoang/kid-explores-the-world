@@ -49,6 +49,7 @@ Advisory skill evaluation; it does not certify the skill or replace ECE/playtest
 - **v1.0 miss:** out-of-scope module map check → fixed in v1.1 (`AGE-A4`; `CHANGELOG.md`).
 - **Residual risk:** small synthetic fixture, one baseline and one skill run; no child playtest/ECE; results indicative, not statistical.
 - **No new research source conflict** found during this eval; the research dossier already flags 5–8 children/band vs 5–10 families and 5–8 min activity vs 10–15 min sessions.
+- **Post-eval owner update (2026-12-21):** both conflicts are resolved — playtest **4–5 children, per child**; sessions **≤15 min** for all ages. Skill rubric/source map updated to v1.2.0; synthetic fixture and eval counts unchanged (no re-run needed for this wording alignment).
 
 **Independent verification corrections (2026-12-19; report: `docs/researchs/skills/eval-verification-1.md`):** baseline sample-conflict cell corrected to "no" (only the skill run flagged the 5–8/5–10 conflict); A10/A12 mappings completed; raw-output subclaim in `AGE-H-01` that fixture lines 23/44 "disagree on input" is over-stated (the reading/typing defect stands) — raw outputs left unchanged; the v1.1 `AGE-A4` fix was not re-run (residual verification gap).
 

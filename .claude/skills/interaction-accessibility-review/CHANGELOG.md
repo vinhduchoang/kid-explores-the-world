@@ -1,5 +1,9 @@
 # Changelog — interaction-accessibility-review
 
+## 1.1.1 — 2026-12-21
+
+- Verified Yadav, Chakraborty, Meena, Yadav & Mittal (2021) conclusion from published page 1139 screenshot + OpenAlex abstract/metadata: 4–10-year-olds' smartphone interaction does not obey Fitts' law (ID–MT correlation −.142 ≤ r ≤ .292); 4–6-year-olds take almost twice as long for drag-and-drop vs tap. Updated `references/source-map.md` S-16/conflict rule 2 and research dossier accordingly; project `docs/design/interaction-design-rules.md` §7 corrected to v2 (no rule changes). Wiley epdf/abs remains 403; full methods/tables not reviewed.
+
 ## 1.1.0 — 2026-12-19
 
 - Eval verification follow-up (`eval.md`): added `IA-G1` and workflow step-1 check to flag unresolved decisions hidden as "Open questions: None" (the v1.0 eval missed the fixture's line 75 sub-item). No re-run was performed for this small rubric addition; residual verification gap noted in `eval.md`.

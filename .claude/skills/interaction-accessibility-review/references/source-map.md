@@ -25,14 +25,14 @@ Evidence and source limits for findings. Project rules govern; external sources 
 | S-13 | Hourcade et al. (2004, ACM ToCHI) | Preschool mouse pointing slower/less accurate; target size/distance matter | DOI verified via Crossref; mouse study, not touch. |
 | S-14 | Anthony et al. (2013/2014, JPUC) | Young children's touch drag-and-drop difficulty; tap-centric alternatives | Mixed child sample; online 2013/print 2014. |
 | S-15 | Nacher et al. (2015, IJHCS) | Ages 3–6 touch performance; younger children need larger/forgiving targets | Limited full-text verification in session; supporting. |
-| S-16 | Yadav & Chakraborty et al. (2021, HBET) | Children 4–10 target acquisition study; search-index abstract summary reports they did not obey Fitts' law | Wiley page 403; full abstract not verified. **Do not repeat as fact that Fitts' law applies to young children**; flag project §7 characterization for owner verification. |
+| S-16 | Yadav, Chakraborty, Meena, Yadav & Mittal (2021, HBET 3(5):1132–1140) | 30 children 4–10 on smartphones; ID–MT correlation not strong/significant (−.142 ≤ r ≤ .292); conclusion: smartphone interaction does not obey Fitts' law for 4–10-year-olds; 4–6-year-olds take almost twice as long for drag-and-drop vs tap; authors advise no required dragging for this age and larger/closer targets if drag is used | Wiley epdf/abs 403; conclusion verified from published-page screenshot + OpenAlex abstract (2026-12-21); full methods/tables not reviewed. **Do not repeat as fact that Fitts' law applies to young children**; project §7 corrected 2026-12-21 (v2). |
 | S-17 | Hiniker et al. (2015, IDC) | Audio instructions, visual state changes, cartoon-hand demonstration help preschoolers learn gestures | Metadata/abstract summary; supports visual demonstration. |
 | S-18 | Game Accessibility Guidelines | Large/well-spaced controls, captions, separate volume, no sound-only info, high contrast, color-not-only, adjustable speed, avoid flickering | Practitioner guidelines; project rules/WCAG win. |
 
 ## Source conflict rules
 
 1. WCAG AA 24 CSS px vs project ≥2 cm → project child rule wins; WCAG is a floor.
-2. Project §7 Fitts' law citation vs S-16 search-index abstract → do not assert; flag for verification/correction; keep target-size rule (supported independently).
+2. Project §7 Fitts' law citation vs S-16 paper conclusion → project §7 was corrected 2026-12-21 (v2); do not assert Fitts' law holds for young children; keep target-size/tap-over-drag rule (supported independently and by S-16's practical implications).
 3. Project reduce-motion requirement vs WCAG 2.3.3 AAA → project rule governs; use WCAG as supporting guidance.
 4. Draft project docs vs external standards → current project docs win; report conflict to owner.
 

@@ -12,7 +12,7 @@ This repository is a **new, independent project**: a game for children ages **4+
 - **Rust:** backend co-op (`axum`/Tokio) in Phase 4B (optional stream), optional CLI validators/asset ledger, and native GDExtension for heavy simulation later **only if profiling proves it is needed**. **Do not use Rust GDExtension on the web MVP** (experimental web export).
 - **No live online co-op, no console, no mobile store submission in the MVP** unless explicitly approved.
 - **MVP budget priority: $0 cash**; assets are **CC0/free first, upgrade later**.
-- **MVP includes Small Culture Corner — Góc Tết Nhỏ (`FEAT-004`)**: 1 scene, **5 short interactions (at least 4)**, **5–8 min**, not the full “Chợ Tết Nhỏ” module; table/chairs, tea tray, bánh chưng/bánh tét pretend-slicing + plate; 4-year-old scaffolding; requires 2–3 Vietnamese cultural reviewers (North/Central/South + diaspora as feasible), folklorist, ECE, and child-safety to approve script/visual brief before asset production and sign off before release.
+- **MVP includes Small Culture Corner — Góc Tết Nhỏ (`FEAT-004`)**: 1 scene, **5 short interactions** (project floor at least 4; MVP ships 5 and completion requires all 5), **5–8 min**, not the full “Chợ Tết Nhỏ” module; table/chairs, tea tray, bánh chưng/bánh tét pretend-slicing + plate; 4-year-old scaffolding; requires 2–3 Vietnamese cultural reviewers (North/Central/South + diaspora as feasible), folklorist, ECE, child-safety, and Vietnamese pronunciation/voice reviewer to approve script/visual brief before asset production and sign off before release.
 - **Language-rich layer (Option A) and dedicated language learning (Option B) are post-MVP/deferred**; MVP focuses on core play and experience first. No language layer in MVP; English-ready i18n keys only for localization readiness.
 - **Bevy 0.20 / Rust-first** remains a fallback only if “Rust-first client” becomes a hard requirement.
 
@@ -45,7 +45,9 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/compliance-baseline.md` | Child safety/privacy/legal baseline and gates |
 | `docs/architecture/overview.md` + `docs/architecture/adr/` | Architecture and decisions |
 | `docs/testing/verification-harness.md` | Test layers, `verify` contract, artifacts, gates |
+| `docs/testing/playtest-protocol.md` | Kid playtest/evidence protocol (4–5 children per child, consent/assent, no PII) |
 | `docs/specs/index.md` | Feature index + traceability |
+| `docs/specs/schemas/` | JSON schemas for FEAT-001 material/anchor/save and FEAT-004 save contracts |
 | `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
 | `.claude/agents/` | Project specialist review agents (advisory only; not human gates) — see `.claude/agents/README.md` |
 | `.claude/skills/` | Shared specialist review skills (`feature-spec-review`, `age-4-6-education-review`, `child-safety-content-review`, `interaction-accessibility-review`, `culture-festival-review`, `qa-traceability-review`) with on-demand `references/` and `CHANGELOG.md`; advisory only |

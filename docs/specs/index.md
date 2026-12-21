@@ -2,9 +2,9 @@
 id: SPEC-INDEX
 title: "Spec Index & Traceability"
 status: draft
-version: 7
+version: 8
 owner: project
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 ---
 
 # Spec Index & Traceability
@@ -24,16 +24,19 @@ last_updated: 2026-12-19
 | ARCH-OVERVIEW | `docs/architecture/overview.md` | draft |
 | ADR-0001 | `docs/architecture/adr/ADR-0001-godot-first-mvp.md` | accepted |
 | VERIFY-HARNESS | `docs/testing/verification-harness.md` | draft |
+| PLAYTEST-PROTOCOL | `docs/testing/playtest-protocol.md` | draft |
 | GLOSSARY | `docs/glossary.md` | draft |
 
 ## Features / modules
 
 | ID | Title | Age | Status | Spec | Content | Planned tests | Human reviewers |
 |---|---|---|---|---|---|---|---|
-| FEAT-001 | Bến Thuyền Nổi (Sink & Float Harbor) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-001-sink-and-float/spec.md` | `content.md` | UT-SIM-001..004, IT-SAVE-001, E2E-SINK-001..002, E2E-SINK-004, VIS-SINK-001, PERF-SINK-001, LINT-L10N-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001 | science, ECE, child-safety |
+| FEAT-001 | Bến Thuyền Nổi (Sink & Float Harbor) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-001-sink-and-float/spec.md` | `content.md`, `design.md`, `narrative.md`, `assets.md`, `source-pack.md` | UT-SIM-001..004, IT-SAVE-001, E2E-SINK-001, E2E-SINK-002, E2E-SINK-004, E2E-SINK-005, E2E-SINK-006, E2E-SINK-007, VIS-SINK-001..002, TGT-SINK-001, PERF-SINK-001, LINT-L10N-001, LINT-SAFE-SINK-001, LINT-SEC-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001, MAN-VOICE-SINK-001 | science, ECE, child-safety, voice-pronunciation |
 | FEAT-002 | Shadow Play | 4–5, 6–7 | planned | TBD | TBD | TBD | science, ECE |
 | FEAT-003 | Melting & Freezing | 4–5, 6–7 | planned | TBD | TBD | TBD | science, ECE |
-| FEAT-004 | Góc Tết Nhỏ (Small Culture Corner — Tết) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` | `content.md`, `narrative.md`, `assets.md`, `privacy-safety.md` | IT-CULT-001, E2E-TET-001..004, E2E-TET-005, VIS-TET-001, LINT-L10N-TET-001, MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001 | cultural (2–3 VN + diaspora as feasible), folklorist, ECE, child-safety |
+| FEAT-004 | Góc Tết Nhỏ (Small Culture Corner — Tết) | 4–5, 6–7 | draft | `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` | `content.md`, `narrative.md`, `assets.md`, `privacy-safety.md`, `source-pack.md`, `reviewer-plan.md` | IT-CULT-001, E2E-TET-001..008, VIS-TET-001..002, TGT-TET-001, PERF-TET-001, LINT-L10N-TET-001, LINT-SAFE-TET-001, LINT-ASSET-TET-001, LINT-SEC-001, MAN-CULT-PRE-001, MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001, MAN-VOICE-TET-001 | cultural (2–3 VN + diaspora as feasible), folklorist, ECE, child-safety, voice-pronunciation |
+
+**ID scoping convention:** `UT-SIM-001..004` are FEAT-001-owned global simulation-anchor IDs; `LINT-L10N-001` and `LINT-SEC-001` are shared global tests (define once, link from features). All other test IDs are feature-scoped; future features MUST NOT reuse these IDs without linking them in the shared-test registry. Schema files live in `docs/specs/schemas/`.
 
 ## Traceability matrix (fill when tests exist)
 
@@ -42,21 +45,30 @@ last_updated: 2026-12-19
 | FEAT-001 | FR-001 | AC-001 | UT-SIM-001 | TBD | Planned |
 | FEAT-001 | FR-001 | AC-002 | UT-SIM-002 | TBD | Planned |
 | FEAT-001 | FR-001 | AC-003 | UT-SIM-003 | TBD | Planned |
-| FEAT-001 | FR-003 | AC-004 | UT-SIM-004 | TBD | Planned |
+| FEAT-001 | FR-001, FR-003 | AC-004 | UT-SIM-004 | TBD | Planned |
 | FEAT-001 | FR-002 | AC-005 | E2E-SINK-001 | TBD | Planned |
-| FEAT-001 | FR-002, NFR-002 | AC-006 | E2E-SINK-002, E2E-SINK-004, VIS-SINK-001 | TBD | Planned |
+| FEAT-001 | NFR-002 | AC-006 | E2E-SINK-002, E2E-SINK-007, VIS-SINK-002 | TBD | Planned |
 | FEAT-001 | FR-004 | AC-007 | IT-SAVE-001 | TBD | Planned |
 | FEAT-001 | NFR-001 | AC-008 | PERF-SINK-001 | TBD | Planned |
-| FEAT-001 | NFR-003 | AC-009 | MAN-SCI-001 | TBD | Planned |
-| FEAT-001 | NFR-003, NFR-004 | AC-010 | MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001 | TBD | Planned |
+| FEAT-001 | NFR-003 | AC-009 | MAN-SCI-001, LINT-SAFE-SINK-001 | TBD | Planned |
+| FEAT-001 | NFR-003, NFR-004 | AC-010 | MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001, MAN-VOICE-SINK-001 | TBD | Planned |
 | FEAT-001 | NFR-005 | AC-011 | LINT-L10N-001 | TBD | Planned |
+| FEAT-001 | FR-002, FR-005, FR-006, FR-007 | AC-012 | E2E-SINK-005, E2E-SINK-006, VIS-SINK-001 | TBD | Planned |
+| FEAT-001 | FR-002, NFR-002 | AC-013 | TGT-SINK-001, E2E-SINK-004 | TBD | Planned |
+| FEAT-001 | NFR-002, NFR-004 | AC-014 | LINT-SAFE-SINK-001, LINT-SEC-001 | TBD | Planned |
 | FEAT-004 | FR-001 | AC-001 | E2E-TET-001, MAN-ECE-TET-001 | TBD | Planned |
 | FEAT-004 | FR-002 | AC-002 | E2E-TET-002, MAN-CULT-001 | TBD | Planned |
-| FEAT-004 | FR-003 | AC-003 | E2E-TET-003, MAN-SAFE-TET-001, MAN-CULT-001 | TBD | Planned |
-| FEAT-004 | FR-004 | AC-004 | E2E-TET-004, MAN-ECE-TET-001 | TBD | Planned |
-| FEAT-004 | NFR-003 | AC-005 | E2E-TET-005, VIS-TET-001, LINT-L10N-TET-001 | TBD | Planned |
-| FEAT-004 | FR-004 | AC-006 | IT-CULT-001 | TBD | Planned |
-| FEAT-004 | NFR-001, NFR-002 | AC-007 | MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001 | TBD | Planned |
+| FEAT-004 | FR-003 | AC-003 | E2E-TET-003, TGT-TET-001, MAN-SAFE-TET-001, MAN-CULT-001 | TBD | Planned |
+| FEAT-004 | FR-004, NFR-001 | AC-004 | E2E-TET-004, LINT-SAFE-TET-001, MAN-ECE-TET-001, MAN-CULT-001 | TBD | Planned |
+| FEAT-004 | FR-001, FR-002, FR-003 | AC-005 | E2E-TET-005 | TBD | Planned |
+| FEAT-004 | FR-001, FR-002, FR-003 | AC-006 | E2E-TET-006 | TBD | Planned |
+| FEAT-004 | NFR-003 | AC-007 | TGT-TET-001, VIS-TET-001, VIS-TET-002, LINT-L10N-TET-001, MAN-ECE-TET-001 | TBD | Planned |
+| FEAT-004 | FR-004 | AC-008 | IT-CULT-001 | TBD | Planned |
+| FEAT-004 | NFR-001, NFR-002 | AC-009 | MAN-CULT-PRE-001, MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001, MAN-VOICE-TET-001 | TBD | Planned |
+| FEAT-004 | FR-001 | AC-010 | E2E-TET-007 | TBD | Planned |
+| FEAT-004 | NFR-002 | AC-011 | E2E-TET-008 | TBD | Planned |
+| FEAT-004 | NFR-001, NFR-002 | AC-012 | LINT-SAFE-TET-001, LINT-ASSET-TET-001, LINT-SEC-001 | TBD | Planned |
+| FEAT-004 | NFR-004 | AC-013 | PERF-TET-001 | TBD | Planned |
 
 ## Adding a new feature spec
 
@@ -70,3 +82,4 @@ last_updated: 2026-12-19
 ## Changelog
 
 - 2026-12-19 — v2: added FEAT-001 language-layer rows; v3: added FEAT-004 / removed language rows; v4: fixed VIS-SINK-001 mapping, added playtest gates, scoped FEAT-004 test IDs, added planned FEAT-002/003 rows; v5: expanded FEAT-004 to five interactions and E2E-TET-001..004 traceability; v6: added INTERACTION-RULES and input-parity tests; v7: added E2E-SINK-004/E2E-TET-005 and 4/8 portion schema.
+- 2026-12-21 — v8: C3 review fixes — added PLAYTEST-PROTOCOL, trigger docs/source packs/reviewer plans, schema folder; updated planned tests (E2E-SINK-005..007, E2E-TET-006..008, TGT/VIS-002/PERF-TET/LINT-SAFE/LINT-ASSET/LINT-SEC/MAN-VOICE gates); expanded traceability for new/ split ACs; documented shared ID scoping convention.

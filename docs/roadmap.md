@@ -2,9 +2,9 @@
 id: ROADMAP
 title: "Roadmap — Phases, Sub-phases, Gates"
 status: approved
-version: 6
+version: 7
 owner: project
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 ---
 
 # Roadmap — Phases, Sub-phases & Gates
@@ -39,7 +39,7 @@ Goal: prove specs, environment, verification harness, platform feasibility, cont
 | **1B — Environment bootstrap (S0a)** | Pin Godot 4.x; scaffold project; install test runner; Playwright; web export; repo hygiene; `docs/development-environment.md` | Reproducible bootstrap; project skeleton; export presets | **G2:** fresh clone bootstrap; `godot --version` pinned; headless import clean; sample test headless; web export + Playwright smoke; one-command check |
 | **1C — Verification harness walking skeleton (S0b)** | `verify` orchestrator, JSON report/artifacts, log scanner, spec linter, test bridge debug-only, anchor-case suite + E2E smoke on FEAT-001 | Harness skeleton; documented commands/versions; red→green demo | **G3:** deliberate red→green; exit code/JSON correct; artifacts captured; log scan catches `SCRIPT ERROR`; traceability linter works |
 | **1D — Engineering feasibility spikes** | S2 Godot web/device baseline; S3 GDScript simulation profiling; S4 PWA/offline/save | Measurements, go/no-go memo per spike, adjusted budgets | **G4a:** web/device load/FPS/RAM budgets pass or pivot; simulation anchor/frame-time acceptable; offline/save works with iOS storage fallback |
-| **1E — Content/UX/asset readiness** | S5 paper/clickable prototype + 5–10 family playtest (consent, no PII); S6 20 CC0/CC-BY assets + license ledger + style guide; **FEAT-004 multi-step script/visual-brief review + placeholder asset pass**; reviewer confirmation status | Prototype findings; asset/style guide; license ledger; **Tết reviewer status**; cost $0 | **G4b:** child can use without reading; parent co-play works; no fear; license clean; asset pipeline feasible; **Tết reviewers named or deferral/preview decision recorded** |
+| **1E — Content/UX/asset readiness** | S5 paper/clickable prototype + 4–5 children playtest (counted per child, not per family; parents may accompany; consent, no PII); S6 20 CC0/CC-BY assets + license ledger + style guide; **FEAT-004 multi-step script/visual-brief review + placeholder asset pass**; reviewer confirmation status | Prototype findings; asset/style guide; license ledger; **Tết reviewer status**; cost $0 | **G4b:** child can use without reading; parent co-play works; no fear; license clean; asset pipeline feasible; **Tết reviewers named or deferral/preview decision recorded** |
 | **1F — Legal/market gate (S1)** | Vietnamese counsel memo: web/PWA, online co-op, local entity/publisher, PDPL/COPPA/Apple/Google; target market decision | Legal memo; market/launch decision; compliance checklist | **G4c:** written go/no-go for public launch/online; required gates identified (runs in parallel; does not block internal spikes, but gates public launch) |
 | **1G — Foundation go/no-go** | Aggregate 1A–1F evidence; decision to enter Phase 2 | Foundation review pack | **G5:** go/pivot/stop decision; scope/risks/budget confirmed |
 
@@ -64,7 +64,7 @@ Goal: prove the full content→simulation→UX→verification→human-review pip
 | Sub-phase | Objective / contents | Outputs | Exit criteria / gate |
 |---|---|---|---|
 | **3A — Release candidate hardening** | No new features: bug fixes, accessibility, low-end devices, offline/PWA, performance, security/privacy/spec/license audits | Hardened RC; final harness reports | **G9:** RC passes full harness; no blocker; sign-offs documented |
-| **3B — Closed family beta** | 5–10 families, consent, no PII, no analytics; observe comprehension/fun/frustration; bug triage + regression tests | Beta report; prioritized fixes; updated tests/specs | **G10a:** beta findings triaged; critical issues fixed with regression tests; privacy respected |
+| **3B — Closed family beta** | 4–5 children (counted per child, not per family; parents may accompany; consent, no PII, no analytics); observe comprehension/fun/frustration; bug triage + regression tests | Beta report; prioritized fixes; updated tests/specs | **G10a:** beta findings triaged; critical issues fixed with regression tests; privacy respected |
 | **3C — Beta exit / next-scope decision** | Go/no-go public web; decide next stream (mobile/online/content); legal/budget review | Decision memo; updated roadmap | **G10b:** explicit decision; do not start mobile/online/Rust server inside 3B |
 
 ## 6. Phase 4 — Optional Expansion Streams (gated independently)
@@ -133,5 +133,6 @@ Any kill/pivot decision is recorded as a roadmap/ADR update with evidence.
 - 2026-12-19 — v3: moved language-rich layer (Option A) to post-MVP/deferred; defined Small Culture Corner — Góc Tết Nhỏ (FEAT-004) as an MVP feature with cultural review gate; added Tết timing note.
 - 2026-12-19 — v4: added Tết reviewer recruitment track and G5 preview/launch decision; clarified G7b/G7c deferral exception, year-round corner, reviewer gates, and renamed 4B stream.
 - 2026-12-19 — v5: expanded FEAT-004 scope in 1E/2C to five interactions / 5–8 min with pretend-cutting safety; v6: referenced interaction-design rules and 4/8 portion slicing chain in 2C.
+- 2026-12-21 — v7: aligned 1E/3B playtest sample with owner decision (4–5 children, counted per child, not per family; parents may accompany). Durations unchanged in roadmap; sessions capped in `docs/game-design.md` (≤15 min for 4+).
 
 *Durations are planning assumptions, not commitments; update this roadmap through spec/ADR change control.*

@@ -2,9 +2,9 @@
 id: COMPLIANCE-BASELINE
 title: "Compliance Baseline — Child Safety, Privacy, Legal, Licensing"
 status: draft
-version: 3
+version: 4
 owner: product
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 ---
 
 # Compliance Baseline
@@ -16,7 +16,7 @@ last_updated: 2026-12-19
 - Child-directed design, **no violence/gore/jump scares/threats/profanity/overstimulation**; no ads, behavioral tracking, loot boxes, streak pressure, or dark patterns.
 - **No child PII** in MVP: local profiles only (avatar + generated/curated name); no child email/birthdate/location/photos/voice recordings.
 - **No free chat/voice/UGC**; no stranger contact/public matchmaking in MVP.
-- **Parental gate** for settings/purchases/external links/invites; note parental gate is **not** legal parental consent (VPC).
+- **Parental gate** for settings/profile/purchases/external links/invites/parent-prompt configuration; note parental gate is **not** legal parental consent (VPC). Child-accessible playback/accessibility controls (pause/resume, audio/voice/music/SFX volume, master mute, captions, reduce motion) are **not** gated.
 - No third-party analytics/advertising SDKs; avoid unnecessary SDKs; Apple Kids Category restricts third-party analytics/ads.
 - All assets/tools have a recorded license; prefer CC0, then CC-BY/OFL with notices; avoid NC/ND/SA unless understood and approved.
 - **Language-rich layer (post-MVP/deferred):** if introduced later, pre-generated adult/TTS audio only; **no child voice recording, no speech recognition, no runtime third-party TTS/API calls, no child data**; local parent toggle; captions; no assessment/scoring. Not part of MVP.
@@ -62,7 +62,7 @@ Ads/tracking; free chat/voice/UGC; child accounts/email/birthdate; exact locatio
 - Science SME and early-childhood educator
 - Cultural reviewers for Tết/global festivals (2–3 Vietnamese covering North/Central/South + diaspora as feasible) and a folklorist; child-safety review required for Tết content
 - Bilingual/English pronunciation reviewer only when the post-MVP language-rich layer is introduced
-- Parent/child playtest with consent (no PII)
+- Parent/child playtest with consent (no PII); written protocol: `docs/testing/playtest-protocol.md`
 
 ## Related documents
 
@@ -71,3 +71,4 @@ Ads/tracking; free chat/voice/UGC; child accounts/email/birthdate; exact locatio
 ## Changelog
 
 - 2026-12-19 — v2: added language-layer privacy rules; v3: moved language layer to post-MVP, added folklorist/child-safety review note for Tết content.
+- 2026-12-21 — v4: clarified parent-gate boundary (child-accessible playback/accessibility controls are not gated; settings/profile/purchases/external links/invites/parent-prompt config are gated); linked written playtest protocol.

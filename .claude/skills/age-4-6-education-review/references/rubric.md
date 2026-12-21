@@ -61,7 +61,7 @@ Use with `SKILL.md`. Check IDs are for reviewer traceability; project docs win o
 | Check | What to verify | Evidence prompt | Typical severity |
 |---|---|---|---|
 | AGE-G1 Consent/no PII | Consent/assent, no names/birthdates/faces/voices/child data, child can stop; no recording without explicit approval. | Playtest plan/protocol. | High if missing/unsafe. |
-| AGE-G2 Sample/gate | Participant count and band align with the chosen gate doc; note conflict between 5–8 children/band + parents and 5–10 families. | Playtest plan vs `docs/content/content-bible.md`/`docs/roadmap.md`. | Medium; High if gate evidence cannot be produced. |
+| AGE-G2 Sample/gate | Participant count and band align with current project gate docs: owner decision 2026-12-21 — **4–5 children, counted per child (not per family)**; parents may accompany. Flag any remaining doc conflict. | Playtest plan vs `docs/content/content-bible.md`/`docs/roadmap.md`. | Medium; High if gate evidence cannot be produced. |
 | AGE-G3 Measures | Comprehension ("Con làm gì? Vì sao? Nếu…?"), fun, frustration, no-fear, parent value, no-reading completion; not just "did they like it?". | Protocol/questions. | Medium. |
 | AGE-G4 Evidence | Observation notes/rubric/artifact, limitations, small-sample caution, no PII. | Protocol/report template. | Medium. |
 | AGE-G5 Human gates | ECE, child-safety, science/culture, playtest gates named; no "ECE-reviewed" claim before a real human signs. | Spec reviewers/tests/open questions. | High if omitted/false claim. |

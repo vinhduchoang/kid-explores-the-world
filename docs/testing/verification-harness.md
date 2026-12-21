@@ -2,9 +2,9 @@
 id: VERIFY-HARNESS
 title: "Verification Harness — TDD/ATDD, Gates, Artifacts"
 status: draft
-version: 1
+version: 2
 owner: engineering
-last_updated: 2026-12-18
+last_updated: 2026-12-21
 ---
 
 # Verification Harness
@@ -34,9 +34,11 @@ last_updated: 2026-12-18
 
 1. **`verify` orchestrator** — one command runs all automated layers, writes `artifacts/<run-id>/report.json`, screenshots/traces/logs, exits non-zero on failure. Planned JSON includes: run metadata (Godot version, commit/build id, seed), per-check status, requirement/test IDs, artifact paths, failure code/message, duration, flake flag.
 2. **Deterministic test mode** — `--fixed-fps`, fixed seed, injectable clock, disabled random animations; log seed/version; fixed viewport profiles.
-3. **Test bridge (debug/test only)** — minimal JS↔Godot semantic state/commands (`screen`, `module_id`, `sim_state`, `last_error`); disabled/removed in production; no PII.
+3. **Test bridge (debug/test only)** — minimal JS↔Godot semantic state/commands (`screen`, `module_id`, `sim_state`, `last_error`); disabled/removed in production; no PII. Feature keys:
+   - FEAT-001: `float_state`, `water_level`, `tilt`, `cargo_mass`, `clay_shape`, `step`, `hint_tier`.
+   - FEAT-004: `step`, `flower_choice`, `cake_choice`, `cut_progress`, `portion_count`, `plate_state`, `lantern_placed`, `hint_tier`.
 4. **Log/error scanner** — fail on `SCRIPT ERROR`, `push_error`, unexpected warnings; classify known harmless warnings; never rely only on exit code.
-5. **Content validators** — frontmatter/spec lint; JSON Schema; dialogue graph reachability/endings; voice/subtitle manifest; l10n key completeness; safety lexicon; claim ledger; anchor-case fixtures.
+5. **Content validators** — frontmatter/spec lint; JSON Schema; dialogue graph reachability/endings; voice/subtitle manifest; l10n key completeness; safety lexicon; claim ledger; anchor-case fixtures. Planned feature/shared validators: `LINT-L10N-001` (shared l10n keys/captions/no hard-coded strings), `LINT-L10N-TET-001`, `LINT-SAFE-SINK-001` (banned "heavy = sinks" wording + claim-ledger completeness), `LINT-SAFE-TET-001` (banned terms/mechanics + required adult-only cutting line), `LINT-ASSET-TET-001` (asset/license/credit complete, release fails on TBD), `LINT-SEC-001` (shared negative security check: no non-static network calls, no analytics/PII, debug bridge absent in release), `TGT-SINK-001`/`TGT-TET-001` (target/hit-area + spacing audit).
 6. **Visual regression** — baseline images, masks for dynamic regions, tolerance; baseline updates require explicit approval; store artifact diff.
 7. **Perf/a11y checks** — budgets for load, FPS, RAM, bundle size; target hit areas; captions; contrast; reduce motion/flashes.
 8. **Licensing/security checks** — no unknown/paid assets outside plan; credits complete; no analytics/PII; test bridge off in release; no unexpected network calls in MVP.
@@ -83,6 +85,11 @@ Fun/enjoyment, “not scary,” cultural nuance, science expert sign-off, child 
 ## S0b — Verification harness walking skeleton acceptance (Phase 1C)
 
 - `verify` runs L0–L2 on one pilot module (FEAT-001 Sink & Float) and returns JSON/exit code/artifacts.
+- FEAT-004 (Góc Tết Nhỏ) reuses the same harness components; its L1/L2/L3 validation coverage is added at Phase 2C before release.
 - One anchor-case unit suite, one content/story validator, one Playwright web E2E flow via debug-only test bridge, log scanner, spec linter.
 - Deliberate red→green demonstration recorded; failure artifacts captured; log scanner catches `SCRIPT ERROR` even if Godot exits 0.
 - Documented exact commands + pinned tool versions in this file and `docs/development-environment.md`.
+
+## Changelog
+
+- 2026-12-21 — v2: added feature test-bridge key lists, named content/target/security validators (`LINT-SAFE-SINK-001`, `LINT-SAFE-TET-001`, `LINT-ASSET-TET-001`, `LINT-SEC-001`, `TGT-SINK-001`, `TGT-TET-001`), and FEAT-004 Phase 2C harness coverage note per C3 review decisions.
