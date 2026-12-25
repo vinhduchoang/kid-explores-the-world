@@ -2,14 +2,14 @@
 id: ARCH-OVERVIEW
 title: "Architecture Overview"
 status: draft
-version: 4
+version: 5
 owner: engineering
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 ---
 
 # Architecture Overview
 
-> Initial architecture direction; detailed choices/versions/commands are validated in Phase 1B–1D per `docs/roadmap.md`. No runtime code exists yet.
+> Initial architecture direction. Phase 1B/S0a has an environment bootstrap and a non-gameplay placeholder skeleton; the pinned toolchain is documented in `docs/development-environment.md`. Feature runtime code does not exist yet. Detailed choices/versions/commands are validated in Phase 1B–1D per `docs/roadmap.md`.
 
 ## Current direction (ADR-0001)
 
@@ -61,16 +61,18 @@ last_updated: 2026-12-19
 
 ## Open architecture questions
 
-- Exact Godot version (4.7.2 vs 4.8) and MCP/plugin/test compatibility.
 - PWA wrapper approach and service worker caching strategy.
 - Local save persistence on iOS web storage.
 - Whether any module ever needs Rust native GDExtension (profiling-driven only).
 - Whether/when to pursue the post-MVP language-rich layer (deferred; validate with real children after MVP).
 
+**Resolved in S0a:** Godot **4.7.2-stable** and GUT **9.7.1** are pinned for the bootstrap; Playwright 1.66.1 covers the web smoke. The Godot 4.8 upgrade path remains a future change that must revalidate the test runner and web export. MCP and other editor plugins are not adopted in S0a.
+
 ## Related documents
 
-`docs/roadmap.md`, `docs/architecture/adr/ADR-0001-godot-first-mvp.md`, `docs/testing/verification-harness.md`, `docs/way-of-working.md`, `docs/researchs/phase-0-deep-research.md`.
+`docs/roadmap.md`, `docs/architecture/adr/ADR-0001-godot-first-mvp.md`, `docs/testing/verification-harness.md`, `docs/way-of-working.md`, `docs/development-environment.md`, `docs/researchs/phase-0-deep-research.md`.
 
 ## Changelog
 
 - 2026-12-19 — v2: added language layer; v3: room code wording; v4: moved language layer to post-MVP, clarified MVP simulation scope (sound/balance future).
+- 2026-12-21 — v5: recorded S0a bootstrap skeleton and pinned Godot 4.7.2 / GUT 9.7.1 / Playwright 1.66.1; linked `docs/development-environment.md`; removed the resolved Godot-version question.

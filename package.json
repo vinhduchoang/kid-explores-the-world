@@ -1,0 +1,20 @@
+{
+  "name": "kid-explores-the-world-bootstrap",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "node scripts/postinstall.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/run-gut.mjs smoke",
+    "test:deliberate-fail": "node scripts/run-gut.mjs deliberate",
+    "export:web": "node scripts/export-web.mjs",
+    "test:web": "playwright test --config test/web/playwright.config.mjs",
+    "serve:web": "node scripts/serve-web.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

@@ -49,17 +49,17 @@ Blocking reasons in brief:
 
 **Reviewed file (full):**
 
-- `C:\Users\admin\projects\kid-explores-the-world\docs\researchs\skills\culture-festival-review\fixtures\FIX-CULT-001-lucky-new-year.md` (lines 1–65)
+- `docs/researchs/skills/culture-festival-review/fixtures/FIX-CULT-001-lucky-new-year.md` (lines 1–65)
 
 **Project documents read (full):**
 
-- `C:\Users\admin\projects\kid-explores-the-world\docs\content\content-bible.md` (status: draft, v5)
-- `C:\Users\admin\projects\kid-explores-the-world\docs\content\art-audio-direction.md` (status: draft, v4)
-- `C:\Users\admin\projects\kid-explores-the-world\docs\game-design.md` (status: draft, v6)
-- `C:\Users\admin\projects\kid-explores-the-world\docs\compliance-baseline.md` (status: draft, v3)
-- `C:\Users\admin\projects\kid-explores-the-world\docs\way-of-working.md` (status: approved, v1)
-- `C:\Users\admin\projects\kid-explores-the-world\docs\roadmap.md` (status: approved, v6)
-- `C:\Users\admin\projects\kid-explores-the-world\CLAUDE.md`
+- `docs/content/content-bible.md` (status: draft, v5)
+- `docs/content/art-audio-direction.md` (status: draft, v4)
+- `docs/game-design.md` (status: draft, v6)
+- `docs/compliance-baseline.md` (status: draft, v3)
+- `docs/way-of-working.md` (status: approved, v1)
+- `docs/roadmap.md` (status: approved, v6)
+- `CLAUDE.md`
 
 **Explicitly not read (per task constraints):**
 

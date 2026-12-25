@@ -48,7 +48,7 @@ Each skill states its own conflict rule: current project docs/specs win over the
 - Use **risk-based fan-out**: do not call every agent for every small change.
 - Independent review: an agent that drafted/changed a spec/code does not approve its own work.
 - Do not edit/commit by default; reviewer agents are read-only unless explicitly asked to implement an approved change.
-- Pi compatibility: frontmatter intentionally has only `name`/`description` (no `model`, no tool allowlist); restrictions live in the prompt body. If using Pi, mirror generic agents to `C:\Users\admin\.claude\agents\` as needed.
+- Pi compatibility: frontmatter intentionally has only `name`/`description` (no `model`, no tool allowlist); restrictions live in the prompt body. If using Pi, mirror generic agents to the user agent directory (`~/.claude/agents/`) as needed.
 
 ## Output contract (all agents)
 

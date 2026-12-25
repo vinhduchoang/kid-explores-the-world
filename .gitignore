@@ -1,0 +1,40 @@
+# Godot caches and generated import data
+.godot/
+
+# Web export and local build output
+build/
+
+# Local verification artifacts
+artifacts/
+
+# Node tooling and Playwright outputs
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local tool installations and downloads
+.tools/
+
+# Environment, credentials, and secrets
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+export_credentials.cfg
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# OS and IDE clutter
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

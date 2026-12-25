@@ -45,9 +45,10 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/compliance-baseline.md` | Child safety/privacy/legal baseline and gates |
 | `docs/architecture/overview.md` + `docs/architecture/adr/` | Architecture and decisions |
 | `docs/testing/verification-harness.md` | Test layers, `verify` contract, artifacts, gates |
+| `docs/development-environment.md` | Pinned Godot/GUT/Playwright toolchain, S0a bootstrap commands, licenses, clean-clone procedure |
 | `docs/testing/playtest-protocol.md` | Kid playtest/evidence protocol (4–5 children per child, consent/assent, no PII) |
 | `docs/specs/index.md` | Feature index + traceability |
-| `docs/gate-records/` | Gate decision records (e.g., `G1.md` — 1A spec freeze approval) |
+| `docs/gate-records/` | Gate decision records (`G1.md` — 1A spec freeze approval; `G2.md` — 1B bootstrap approval) |
 | `docs/specs/schemas/` | JSON schemas for FEAT-001 material/anchor/save and FEAT-004 save contracts |
 | `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
 | `.claude/agents/` | Project specialist review agents (advisory only; not human gates) — see `.claude/agents/README.md` |
@@ -58,8 +59,8 @@ This repository is a **new, independent project**: a game for children ages **4+
 ## Current phase
 
 - Canonical phase/gate plan: **`docs/roadmap.md`**.
-- Status: Phase 0A research, Phase 0B way-of-working/documentation foundation, and **Phase 1A spec freeze/approval (G1) are done (2026-12-21)**. **Next: Phase 1B — environment bootstrap (S0a)**.
-- **S0a environment bootstrap (`docs/development-environment.md` not created yet) and S0b verification harness are not implemented yet**; do not assume Godot/test/verify commands exist until documented and implemented.
+- Status: Phase 0A research, Phase 0B way-of-working/documentation foundation, and **Phase 1A spec freeze/approval (G1) are done (2026-12-21)**. **Phase 1B S0a environment bootstrap is done (2026-12-25) — G2 approved** (see `docs/gate-records/G2.md`). **Next: Phase 1C — verification harness walking skeleton (S0b).**
+- S0a commands (`npm run check`, `npm test`, `npm run export:web`, `npm run test:web`) and approved `docs/development-environment.md` exist. **S0b verification harness (`verify`, full JSON contract/log scanner/spec linter/test bridge) and FEAT runtime code are not implemented yet**; do not treat `npm run check` as the final verification harness.
 - Pilot specs `docs/specs/features/FEAT-001-sink-and-float/spec.md` and `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` are **approved at G1** (2026-12-21); see `docs/gate-records/G1.md`. FEAT-001 design/narrative/assets/source-pack remain draft pending SME/voice review; FEAT-004 claims and playtest gates remain pending human/evidence follow-up before their later gates.
 - Research history: `docs/researchs/phase-0-deep-research.md`; old Phase 1–4 labels there are superseded by `docs/roadmap.md`.
 
