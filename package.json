@@ -8,6 +8,8 @@
   "scripts": {
     "postinstall": "node scripts/postinstall.mjs",
     "check": "node scripts/check.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test:harness": "node --test \"scripts/verify/tests/*.test.mjs\"",
     "test": "node scripts/run-gut.mjs smoke",
     "test:deliberate-fail": "node scripts/run-gut.mjs deliberate",
     "export:web": "node scripts/export-web.mjs",
@@ -15,6 +17,8 @@
     "serve:web": "node scripts/serve-web.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "ajv": "8.20.0",
+    "yaml": "2.9.1"
   }
 }

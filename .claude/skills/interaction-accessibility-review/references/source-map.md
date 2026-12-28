@@ -10,7 +10,7 @@ Evidence and source limits for findings. Project rules govern; external sources 
 | UX/accessibility principles | `docs/game-design.md` | "UX and accessibility principles" (lines 85–94): no-reading, tap-to-place, ≥2 cm, chains 4/8, calm mode/reduce motion/flashes ≤3/sec, contrast, color-not-only, captions, volume, parent gate, sessions |
 | Pre-reader/no-reading/captions | `docs/content/content-bible.md` | Voice-over primary; captions every spoken line (81–83); S7 sensory/accessibility (93); no reading required (35) |
 | Visual/audio accessibility | `docs/content/art-audio-direction.md` | Contrast/large icons/visual demonstration (16); target ≥2 cm, hit ≥ visual (23); color-blind/never color alone (24); reduce motion/no flashing >3/sec/no sudden zoom/shake (25); VO primary/captions/independent volume (39–40); accessibility list (47) |
-| Harness test layers | `docs/testing/verification-harness.md` | L2 E2E via Godot web + Playwright + debug test bridge (29); L3 visual/perf/a11y (30, 41); harness not yet implemented (78–86) |
+| Harness test layers | `docs/testing/verification-harness.md` | S0b walking skeleton implemented (L0–L2 pilot, debug bridge, spec/content checks); L3 visual/perf/a11y and full interaction coverage remain planned; G3 pending |
 | Parent gate / child safety | `docs/game-design.md`, `docs/compliance-baseline.md`, `CLAUDE.md` | Parent gate settings/purchases/external links/invites; no reading for child; keyboard/gamepad parent menus |
 
 ## External sources (supporting; see `docs/researchs/skills/interaction-accessibility-review/sources.md`)

@@ -2,14 +2,14 @@
 id: ARCH-OVERVIEW
 title: "Architecture Overview"
 status: draft
-version: 5
+version: 6
 owner: engineering
-last_updated: 2026-12-21
+last_updated: 2026-12-25
 ---
 
 # Architecture Overview
 
-> Initial architecture direction. Phase 1B/S0a has an environment bootstrap and a non-gameplay placeholder skeleton; the pinned toolchain is documented in `docs/development-environment.md`. Feature runtime code does not exist yet. Detailed choices/versions/commands are validated in Phase 1B–1D per `docs/roadmap.md`.
+> Initial architecture direction. Phase 1B/S0a has an environment bootstrap and a non-gameplay placeholder skeleton; the pinned toolchain is documented in `docs/development-environment.md`. Phase 1C/S0b adds a harness-only pilot and debug bridge under `verification/`, excluded from release builds; **production feature runtime code does not exist yet**. Detailed choices/versions/commands are validated in Phase 1B–1D per `docs/roadmap.md`.
 
 ## Current direction (ADR-0001)
 
@@ -76,3 +76,4 @@ last_updated: 2026-12-21
 
 - 2026-12-19 — v2: added language layer; v3: room code wording; v4: moved language layer to post-MVP, clarified MVP simulation scope (sound/balance future).
 - 2026-12-21 — v5: recorded S0a bootstrap skeleton and pinned Godot 4.7.2 / GUT 9.7.1 / Playwright 1.66.1; linked `docs/development-environment.md`; removed the resolved Godot-version question.
+- 2026-12-25 — v6: recorded S0b harness-only pilot/debug bridge under `verification/`, excluded from release; production feature runtime remains absent.

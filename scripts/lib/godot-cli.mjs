@@ -2,6 +2,12 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  ALLOWED_GODOT_LOG_LINES,
+  formatLogScanFailures,
+  scanGodotLog,
+  scanLogFile,
+} from "../verify/log-scanner.mjs";
 
 export const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const ARTIFACTS_DIR = path.join(ROOT_DIR, "artifacts", "s0a");
@@ -10,15 +16,7 @@ export const WEB_BUILD_DIR = path.join(ROOT_DIR, "build", "web");
 export const GODOT_VERSION_PIN = "4.7.2";
 export const GODOT_VERSION_PREFIX = "4.7.2.stable.official";
 
-// Exact warning/error substrings that have been reviewed and documented as benign.
-// Reason: GUT 9.7.1 GUI theme/font resources were authored with different UIDs
-// than Godot generates for the vendored font imports; Godot falls back to the
-// text path and loads the fonts successfully. See docs/development-environment.md.
-export const ALLOWED_GODOT_LOG_LINES = [
-  "WARNING: res://addons/gut/gui/GutSceneTheme.tres:3 - ext_resource, invalid UID: uid://c6c7gnx36opr0 - using text path instead: res://addons/gut/fonts/AnonymousPro-Regular.ttf",
-  "WARNING: res://addons/gut/gui/NormalGui.tscn:5 - ext_resource, invalid UID: uid://bnh0lslf4yh87 - using text path instead: res://addons/gut/fonts/CourierPrime-Regular.ttf",
-  "WARNING: res://addons/gut/gui/MinGui.tscn:4 - ext_resource, invalid UID: uid://bnh0lslf4yh87 - using text path instead: res://addons/gut/fonts/CourierPrime-Regular.ttf",
-];
+export { ALLOWED_GODOT_LOG_LINES, formatLogScanFailures, scanGodotLog, scanLogFile };
 
 export function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -149,42 +147,6 @@ export async function readGodotVersion({ logPath, echo = true } = {}) {
   }
 
   return { ...result, versionLine };
-}
-
-export function scanGodotLog(text, allowlist = ALLOWED_GODOT_LOG_LINES) {
-  const blocking = [];
-  const allowed = [];
-  const lines = text.split(/\r?\n/);
-
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index];
-    const isScriptError = /SCRIPT ERROR:/.test(line);
-    const isEngineDiagnostic = /^\s*(?:ERROR|WARNING):\s*/.test(line);
-    const isParseFailure = /(?:Parse Error:|Failed to load script)/.test(line);
-    if (!isScriptError && !isEngineDiagnostic && !isParseFailure) {
-      continue;
-    }
-
-    const entry = { line: index + 1, text: line.trim() };
-    if (allowlist.some((allowedText) => line.includes(allowedText))) {
-      allowed.push(entry);
-    } else {
-      blocking.push(entry);
-    }
-  }
-
-  return { ok: blocking.length === 0, blocking, allowed };
-}
-
-export function scanLogFile(filePath, allowlist = ALLOWED_GODOT_LOG_LINES) {
-  if (!fs.existsSync(filePath)) {
-    return { ok: false, blocking: [{ line: 0, text: `Log file missing: ${filePath}` }], allowed: [] };
-  }
-  return scanGodotLog(fs.readFileSync(filePath, "utf8"), allowlist);
-}
-
-export function formatLogScanFailures(scan) {
-  return scan.blocking.map((entry) => `  line ${entry.line}: ${entry.text}`).join("\n");
 }
 
 export function writeJsonFile(filePath, value) {

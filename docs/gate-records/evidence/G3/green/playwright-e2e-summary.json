@@ -1,0 +1,24 @@
+{
+  "specs": [
+    {
+      "title": "E2E-HARNESS-SINK-001 mouse click flow reaches float/sink/reset via bridge",
+      "ok": true,
+      "status": "passed",
+      "retries": 0
+    },
+    {
+      "title": "E2E-HARNESS-SINK-002 single-finger touch flow reaches float/sink/reset via bridge",
+      "ok": true,
+      "status": "passed",
+      "retries": 0
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-28T02:17:45.526Z",
+    "duration": 7527.842000000001,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

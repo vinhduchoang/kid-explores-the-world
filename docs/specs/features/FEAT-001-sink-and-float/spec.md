@@ -5,13 +5,13 @@ type: module
 status: approved
 owner: product
 age_bands: [4-5, 6-7]
-version: 7
+version: 8
 requirements: [FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, NFR-001, NFR-002, NFR-003, NFR-004, NFR-005]
 acceptance: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013, AC-014]
 tests: [UT-SIM-001, UT-SIM-002, UT-SIM-003, UT-SIM-004, IT-SAVE-001, E2E-SINK-001, E2E-SINK-002, E2E-SINK-004, E2E-SINK-005, E2E-SINK-006, E2E-SINK-007, VIS-SINK-001, VIS-SINK-002, TGT-SINK-001, PERF-SINK-001, LINT-L10N-001, LINT-SAFE-SINK-001, LINT-SEC-001, MAN-SCI-001, MAN-ECE-001, MAN-SAFE-001, MAN-PLAY-SINK-001, MAN-VOICE-SINK-001]
 reviewers: [science, ece, child-safety, voice-pronunciation]
 related: [GAME-DESIGN, CONTENT-BIBLE, ART-AUDIO-DIRECTION, COMPLIANCE-BASELINE, GLOSSARY, INTERACTION-RULES, VERIFY-HARNESS, PLAYTEST-PROTOCOL, DESIGN-FEAT-001, FEAT-001-CONTENT, FEAT-001-NARRATIVE, FEAT-001-ASSETS, FEAT-001-SOURCE-PACK]
-last_updated: 2026-12-21
+last_updated: 2026-12-25
 ---
 
 # FEAT-001 — Bến Thuyền Nổi (Sink & Float Harbor)
@@ -20,7 +20,7 @@ last_updated: 2026-12-21
 
 A calm, playful harbor activity where children ages 4–6 predict and test whether objects float or sink, shape the same clay from a sinking ball into a floating boat, load cargo, and discover that **material, shape, hollow space, and displaced volume** matter — not simply “heavy = sinks.” The 4–5 baseline activity is **5–8 minutes** (within the 4–5 steps/scene rule and ≤15-minute session cap) with a short 6–7 stretch path. Voice-over/icon-led; no reading required; parent co-play prompts included.
 
-**Status: draft — not approved for implementation. Tests are planned IDs, not implemented. All numeric model values are placeholders pending `MAN-SCI-001`; tests must use the approved table.**
+**Implementation status (S0b, 2026-12-25): approved at G1; verification-harness walking skeleton only. `UT-SIM-001..004` remain planned and unimplemented; the harness placeholder fixtures do not verify AC-001..AC-004. All numeric model values remain placeholders pending `MAN-SCI-001`; tests must use the approved table.**
 
 ## Context and audience
 
@@ -139,3 +139,4 @@ Link: `docs/compliance-baseline.md` and `docs/testing/playtest-protocol.md`. No 
 - 2026-12-19 — v2 added Option A language-rich layer for validation; later on 2026-12-19, v3 removed it from MVP (deferred post-MVP); v4 aligned age bands, added accessibility checks and playtest gate (`MAN-PLAY-SINK-001`); v5 adopted `docs/design/interaction-design-rules.md` with mouse/touch parity (`E2E-SINK-004`); no implementation yet.
 - 2026-12-21 — v6: C3 review fixes — added `design.md`/schemas, narrative/assets/source-pack; defined deterministic model/fixtures/save; added FR-005/006/007 and AC-012..014; split compound ACs; added atomic E2E mouse/touch full flow, target audit, content/security validators, reduce-motion/caption/volume checks, parent-gate classification, named performance profiles, concrete home-extension safety, playtest protocol link; clarified sign-off timing/object set/step count; no implementation yet.
 - 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).
+- 2026-12-25 — v8: reconciled the body implementation-status line with the approved frontmatter for S0b; explicitly records that harness placeholder tests do not verify AC-001..AC-004 and that `UT-SIM-001..004` remain planned pending `MAN-SCI-001`. No requirement change.

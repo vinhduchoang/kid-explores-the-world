@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "SCHEMA-VERIFY-REPORT",
+  "title": "S0b verification report",
+  "description": "Machine-readable contract for artifacts/verify/<run-id>/report.json. S0b grants no acceptance-criterion credit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "run_id",
+    "started_at",
+    "finished_at",
+    "duration_ms",
+    "result",
+    "exit_code",
+    "seed",
+    "build_id",
+    "environment",
+    "flake",
+    "checks",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "verify-report" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "started_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" },
+    "finished_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "result": { "enum": ["pass", "fail", "error"] },
+    "exit_code": { "enum": [0, 1, 2] },
+    "seed": { "const": 0 },
+    "build_id": { "type": "string", "minLength": 1 },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node", "godot", "playwright", "gut"],
+      "properties": {
+        "node": { "type": "string" },
+        "godot": { "type": ["string", "null"] },
+        "playwright": { "type": "string" },
+        "gut": { "type": ["string", "null"] }
+      }
+    },
+    "flake": { "$ref": "#/$defs/flake" },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/check" }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checks_total",
+        "checks_passed",
+        "checks_failed",
+        "checks_skipped",
+        "tests_executed",
+        "tests_passed",
+        "tests_failed",
+        "zero_test_checks",
+        "verified_acceptance_criteria"
+      ],
+      "properties": {
+        "checks_total": { "type": "integer", "minimum": 0 },
+        "checks_passed": { "type": "integer", "minimum": 0 },
+        "checks_failed": { "type": "integer", "minimum": 0 },
+        "checks_skipped": { "type": "integer", "minimum": 0 },
+        "tests_executed": { "type": "integer", "minimum": 0 },
+        "tests_passed": { "type": "integer", "minimum": 0 },
+        "tests_failed": { "type": "integer", "minimum": 0 },
+        "zero_test_checks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "verified_acceptance_criteria": {
+          "type": "array",
+          "maxItems": 0,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "traceability_artifact": { "type": ["string", "null"] }
+  },
+  "$defs": {
+    "flake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["retries", "retried", "status"],
+      "properties": {
+        "retries": { "const": 0 },
+        "retried": { "const": false },
+        "status": { "const": "none" }
+      }
+    },
+    "test_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$" },
+        "status": { "enum": ["passed", "failed", "skipped"] }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "bytes", "sha256"],
+      "properties": {
+        "kind": {
+          "enum": ["log", "junit", "json", "screenshot", "trace", "export", "tap", "scan", "text"]
+        },
+        "path": { "type": "string", "pattern": "^(?!/)(?![A-Za-z]:).+$" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "TOOLCHAIN_MISSING",
+            "TOOLCHAIN_VERSION_MISMATCH",
+            "ZERO_TESTS",
+            "TEST_FAILURE",
+            "PROCESS_EXIT_NONZERO",
+            "LOG_SCAN_BLOCKED",
+            "MISSING_ARTIFACT",
+            "SPEC_LINT_FAILED",
+            "CONTENT_INVALID",
+            "BRIDGE_PRESENT_IN_RELEASE",
+            "EXTERNAL_REQUEST",
+            "CONSOLE_ERROR",
+            "TRACEABILITY_FAILED",
+            "DEPENDENCY_FAILED",
+            "UNEXPECTED_TEST_ID",
+            "MISSING_TEST_ID",
+            "ASSERTION_FAILED",
+            "PLAYWRIGHT_FAILED",
+            "JSON_SCHEMA_INVALID",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "details": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "log_scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "blocking", "allowed"],
+      "properties": {
+        "status": { "enum": ["pass", "fail"] },
+        "blocking": { "type": "integer", "minimum": 0 },
+        "allowed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executed", "passed", "failed", "skipped"],
+      "properties": {
+        "executed": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "layer",
+        "status",
+        "duration_ms",
+        "requires_tests",
+        "test_ids",
+        "test_results",
+        "tests",
+        "failure",
+        "artifacts",
+        "log_scan",
+        "flake"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]+$" },
+        "layer": { "enum": ["infra", "harness", "L0", "L1", "L2", "security", "build", "traceability"] },
+        "status": { "enum": ["pass", "fail", "skipped"] },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "requires_tests": { "type": "boolean" },
+        "test_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "test_results": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/test_result" }
+        },
+        "tests": { "$ref": "#/$defs/counts" },
+        "failure": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/failure" }] },
+        "artifacts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/artifact" }
+        },
+        "log_scan": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/log_scan" }] },
+        "flake": { "$ref": "#/$defs/flake" }
+      }
+    }
+  }
+}

@@ -19,26 +19,44 @@ function errorWithExit(message, exitCode = 1) {
   return error;
 }
 
-export async function exportWeb({ logPath, echo = true } = {}) {
+function assertSafeBuildDir(root, buildDir) {
+  const allowedRoots = [path.join(root, "build"), path.join(root, "artifacts", "verify")];
+  const safe = allowedRoots.some((base) => buildDir.startsWith(`${base}${path.sep}`));
+  if (!safe) {
+    throw errorWithExit("Refusing to export into an unsafe build directory (must be under build/ or artifacts/verify/).", 1);
+  }
+}
+
+export async function exportWeb({
+  logPath,
+  echo = true,
+  preset = "Web",
+  buildDir = WEB_BUILD_DIR,
+  mode = "release",
+  root = ROOT_DIR,
+  env = process.env,
+} = {}) {
+  const resolvedRoot = path.resolve(root);
   const resolvedLogPath = logPath ?? path.join(ARTIFACTS_DIR, "export.log");
+  const resolvedBuildDir = path.resolve(buildDir);
+  assertSafeBuildDir(resolvedRoot, resolvedBuildDir);
   ensureDir(path.dirname(resolvedLogPath));
-  fs.rmSync(WEB_BUILD_DIR, { recursive: true, force: true });
-  ensureDir(WEB_BUILD_DIR);
-  markGodotIgnored(path.join(ROOT_DIR, "build"));
+  fs.rmSync(resolvedBuildDir, { recursive: true, force: true });
+  ensureDir(resolvedBuildDir);
+  markGodotIgnored(path.dirname(resolvedBuildDir));
 
-  const relativeOutput = path.relative(ROOT_DIR, path.join(WEB_BUILD_DIR, "index.html")).split(path.sep).join("/");
-  const args = [
-    "--headless",
-    "--path",
-    ROOT_DIR,
-    "--export-release",
-    "Web",
-    relativeOutput,
-  ];
+  const relativeOutput = path
+    .relative(resolvedRoot, path.join(resolvedBuildDir, "index.html"))
+    .split(path.sep)
+    .join("/");
+  const exportFlag = mode === "debug" ? "--export-debug" : "--export-release";
+  const args = ["--headless", "--path", resolvedRoot, exportFlag, preset, relativeOutput];
 
-  const result = await runProcess(resolveGodotBin(), args, {
+  const result = await runProcess(resolveGodotBin(env), args, {
     logPath: resolvedLogPath,
     echo,
+    env,
+    cwd: resolvedRoot,
   });
   const scan = scanLogFile(resolvedLogPath);
 
@@ -50,7 +68,7 @@ export async function exportWeb({ logPath, echo = true } = {}) {
   }
 
   const requiredFiles = ["index.html", "index.js", "index.wasm", "index.pck"];
-  const missing = requiredFiles.filter((name) => !fs.existsSync(path.join(WEB_BUILD_DIR, name)));
+  const missing = requiredFiles.filter((name) => !fs.existsSync(path.join(resolvedBuildDir, name)));
   if (missing.length > 0) {
     throw errorWithExit(`Web export is incomplete; missing: ${missing.join(", ")}.`, 1);
   }
@@ -58,7 +76,7 @@ export async function exportWeb({ logPath, echo = true } = {}) {
   return {
     ...result,
     logPath: resolvedLogPath,
-    buildDir: WEB_BUILD_DIR,
+    buildDir: resolvedBuildDir,
     scan,
   };
 }

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "note": "S0b harness-only IDs. Aligned placeholder cases are not approved FEAT-001 tests and grant no acceptance credit.",
+  "tests": {
+    "UT-HARNESS-SINK-001": {
+      "layer": "L0",
+      "scope": "harness",
+      "aligned_spec_case": "UT-SIM-001",
+      "acceptance": []
+    },
+    "UT-HARNESS-SINK-002": {
+      "layer": "L0",
+      "scope": "harness",
+      "aligned_spec_case": "UT-SIM-002",
+      "acceptance": []
+    },
+    "UT-HARNESS-SINK-003": {
+      "layer": "L0",
+      "scope": "harness",
+      "aligned_spec_case": "UT-SIM-003",
+      "acceptance": []
+    },
+    "UT-HARNESS-SINK-004": {
+      "layer": "L0",
+      "scope": "harness",
+      "aligned_spec_case": "UT-SIM-004",
+      "acceptance": []
+    },
+    "UT-HARNESS-BRIDGE-001": {
+      "layer": "L0",
+      "scope": "harness",
+      "aligned_spec_case": null,
+      "acceptance": []
+    },
+    "LINT-HARNESS-SPEC-001": {
+      "layer": "L1",
+      "scope": "harness",
+      "aligned_spec_case": null,
+      "acceptance": []
+    },
+    "LINT-HARNESS-CONTENT-001": {
+      "layer": "L1",
+      "scope": "harness",
+      "aligned_spec_case": null,
+      "acceptance": []
+    },
+    "LINT-HARNESS-BRIDGE-001": {
+      "layer": "L2",
+      "scope": "harness",
+      "aligned_spec_case": null,
+      "acceptance": []
+    },
+    "E2E-HARNESS-SINK-001": {
+      "layer": "L2",
+      "scope": "harness",
+      "aligned_spec_case": null,
+      "acceptance": []
+    },
+    "E2E-HARNESS-SINK-002": {
+      "layer": "L2",
+      "scope": "harness",
+      "aligned_spec_case": null,
+      "acceptance": []
+    },
+    "UT-HARNESS-LOG-001": {
+      "layer": "harness",
+      "scope": "harness",
+      "aligned_spec_case": null,
+      "acceptance": []
+    }
+  }
+}

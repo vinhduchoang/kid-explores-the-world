@@ -1,0 +1,604 @@
+{
+  "schema_version": 1,
+  "kind": "verify-report",
+  "run_id": "20261228T021452892Z-09b9",
+  "started_at": "2026-12-28T02:14:52.893Z",
+  "finished_at": "2026-12-28T02:15:25.867Z",
+  "duration_ms": 32974,
+  "result": "pass",
+  "exit_code": 0,
+  "seed": 0,
+  "build_id": "local-unversioned",
+  "environment": {
+    "node": "22.22.2",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "playwright": "1.66.1",
+    "gut": "9.7.1"
+  },
+  "flake": {
+    "retries": 0,
+    "retried": false,
+    "status": "none"
+  },
+  "checks": [
+    {
+      "id": "toolchain",
+      "layer": "infra",
+      "status": "pass",
+      "duration_ms": 81,
+      "requires_tests": false,
+      "test_ids": [],
+      "test_results": [],
+      "tests": {
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "log",
+          "path": "checks/toolchain/godot-version.log",
+          "bytes": 33,
+          "sha256": "bf8803022b574250bb04dea65053a46b7c58570725316c1f7fe2aa6735706498"
+        }
+      ],
+      "log_scan": {
+        "status": "pass",
+        "blocking": 0,
+        "allowed": 0
+      },
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "harness-self-tests",
+      "layer": "harness",
+      "status": "pass",
+      "duration_ms": 543,
+      "requires_tests": true,
+      "test_ids": [],
+      "test_results": [],
+      "tests": {
+        "executed": 41,
+        "passed": 41,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "tap",
+          "path": "checks/harness-self-tests/node-test.tap",
+          "bytes": 7752,
+          "sha256": "17e68fb7030fb68999bfbe2963376ca09e1e920d7d49179517981bf5c95b5272"
+        }
+      ],
+      "log_scan": null,
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "godot-import",
+      "layer": "infra",
+      "status": "pass",
+      "duration_ms": 7826,
+      "requires_tests": false,
+      "test_ids": [],
+      "test_results": [],
+      "tests": {
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "log",
+          "path": "checks/godot-import/import.log",
+          "bytes": 13402,
+          "sha256": "02237970d64d817127d608ce6927a6782fd324ba5c5551a4285683b8cc0ed322"
+        },
+        {
+          "kind": "scan",
+          "path": "checks/godot-import/import-scan.json",
+          "bytes": 52,
+          "sha256": "e3d29cd5c3ef1946b6c293731ebf537d0a71d6b4804191763ae07028f7a17844"
+        }
+      ],
+      "log_scan": {
+        "status": "pass",
+        "blocking": 0,
+        "allowed": 0
+      },
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "spec-lint",
+      "layer": "L1",
+      "status": "pass",
+      "duration_ms": 53,
+      "requires_tests": false,
+      "test_ids": [
+        "LINT-HARNESS-SPEC-001"
+      ],
+      "test_results": [
+        {
+          "id": "LINT-HARNESS-SPEC-001",
+          "status": "passed"
+        }
+      ],
+      "tests": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "json",
+          "path": "checks/spec-lint/spec-lint.json",
+          "bytes": 133,
+          "sha256": "2f5776602893c84b7b7e3b9c77d0eac484f71a6ddbf0c751a4fa9a51f542be39"
+        }
+      ],
+      "log_scan": null,
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "content-validator",
+      "layer": "L1",
+      "status": "pass",
+      "duration_ms": 40,
+      "requires_tests": false,
+      "test_ids": [
+        "LINT-HARNESS-CONTENT-001"
+      ],
+      "test_results": [
+        {
+          "id": "LINT-HARNESS-CONTENT-001",
+          "status": "passed"
+        }
+      ],
+      "tests": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "json",
+          "path": "checks/content-validator/content-validator.json",
+          "bytes": 87,
+          "sha256": "60ec2db278e44a9e9a1b74bde1b006d98289d362d95671baeae8eda8cfd35ddd"
+        }
+      ],
+      "log_scan": null,
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "l0-anchor",
+      "layer": "L0",
+      "status": "pass",
+      "duration_ms": 1451,
+      "requires_tests": true,
+      "test_ids": [
+        "UT-HARNESS-SINK-001",
+        "UT-HARNESS-SINK-002",
+        "UT-HARNESS-SINK-003",
+        "UT-HARNESS-SINK-004",
+        "UT-HARNESS-BRIDGE-001"
+      ],
+      "test_results": [
+        {
+          "id": "UT-HARNESS-SINK-001",
+          "status": "passed"
+        },
+        {
+          "id": "UT-HARNESS-SINK-002",
+          "status": "passed"
+        },
+        {
+          "id": "UT-HARNESS-SINK-003",
+          "status": "passed"
+        },
+        {
+          "id": "UT-HARNESS-SINK-004",
+          "status": "passed"
+        },
+        {
+          "id": "UT-HARNESS-BRIDGE-001",
+          "status": "passed"
+        }
+      ],
+      "tests": {
+        "executed": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "log",
+          "path": "checks/l0-anchor/gut.log",
+          "bytes": 2626,
+          "sha256": "24dd1de4dd9d6be535dda85938aace36e9e0c4fa8e3b632cd6c4ab6109611368"
+        },
+        {
+          "kind": "junit",
+          "path": "checks/l0-anchor/gut.junit.xml",
+          "bytes": 1190,
+          "sha256": "5cb3a1d80138784e080d1e94bc10fc4abb8bdddf8101c65a9584af3b4e397f7c"
+        },
+        {
+          "kind": "scan",
+          "path": "checks/l0-anchor/gut-scan.json",
+          "bytes": 1295,
+          "sha256": "7306eb65b2f2a22c776dfd2ed69f2faf8b0b3caaceabfc2a98e6c3132cc02608"
+        }
+      ],
+      "log_scan": {
+        "status": "pass",
+        "blocking": 0,
+        "allowed": 3
+      },
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "build-release",
+      "layer": "build",
+      "status": "pass",
+      "duration_ms": 3413,
+      "requires_tests": false,
+      "test_ids": [],
+      "test_results": [],
+      "tests": {
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "log",
+          "path": "checks/build-release/export.log",
+          "bytes": 1784,
+          "sha256": "17d9657a355e5a00aba025d3b4e289fe9ff3d86959ff6a6083c9377560b0c8f4"
+        },
+        {
+          "kind": "scan",
+          "path": "checks/build-release/export-scan.json",
+          "bytes": 52,
+          "sha256": "e3d29cd5c3ef1946b6c293731ebf537d0a71d6b4804191763ae07028f7a17844"
+        },
+        {
+          "kind": "export",
+          "path": "checks/build-release/export-manifest.json",
+          "bytes": 664,
+          "sha256": "54c26639dce05af1270b189b6f1755cdd5220bb92d7c260a5b41c1d208d7ab35"
+        }
+      ],
+      "log_scan": {
+        "status": "pass",
+        "blocking": 0,
+        "allowed": 0
+      },
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "sec-bridge-release",
+      "layer": "security",
+      "status": "pass",
+      "duration_ms": 6861,
+      "requires_tests": true,
+      "test_ids": [
+        "LINT-HARNESS-BRIDGE-001"
+      ],
+      "test_results": [
+        {
+          "id": "LINT-HARNESS-BRIDGE-001",
+          "status": "passed"
+        }
+      ],
+      "tests": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "json",
+          "path": "checks/sec-bridge-release/artifacts/release-bridge-probe.json",
+          "bytes": 58,
+          "sha256": "765bf61dd358b44d6601bc65056b58b2b488ed235b0931f98cd4e1bea0d11414"
+        },
+        {
+          "kind": "screenshot",
+          "path": "checks/sec-bridge-release/artifacts/release-bridge-probe.png",
+          "bytes": 19648,
+          "sha256": "a0763e540dd03b9962e2e7c27827a23136f8131fbb0f8b690dc3270ea29df20f"
+        },
+        {
+          "kind": "json",
+          "path": "checks/sec-bridge-release/playwright-output/.last-run.json",
+          "bytes": 45,
+          "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+        },
+        {
+          "kind": "json",
+          "path": "checks/sec-bridge-release/playwright.json",
+          "bytes": 4734,
+          "sha256": "737df856b5a25c2debd7059b915e16a0b83872245d90e6add906a29ab3bf4830"
+        },
+        {
+          "kind": "log",
+          "path": "checks/sec-bridge-release/playwright.log",
+          "bytes": 184,
+          "sha256": "4b1a65c6dec2167c8b41b161a47498c4577dae174c46ad74252f8e766f8777bf"
+        },
+        {
+          "kind": "json",
+          "path": "checks/sec-bridge-release/release-static-scan.json",
+          "bytes": 72,
+          "sha256": "442aada5b89a2d4b9db43e036e3155bff5c46587353c2449f2072e5ba24a0f9e"
+        }
+      ],
+      "log_scan": null,
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "build-debug",
+      "layer": "build",
+      "status": "pass",
+      "duration_ms": 4121,
+      "requires_tests": false,
+      "test_ids": [],
+      "test_results": [],
+      "tests": {
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "log",
+          "path": "checks/build-debug/export.log",
+          "bytes": 3495,
+          "sha256": "31569cfb26de9e7b02ca59b194a3483ac79bc3170d01278aaa80207549bc969a"
+        },
+        {
+          "kind": "scan",
+          "path": "checks/build-debug/export-scan.json",
+          "bytes": 52,
+          "sha256": "e3d29cd5c3ef1946b6c293731ebf537d0a71d6b4804191763ae07028f7a17844"
+        },
+        {
+          "kind": "export",
+          "path": "checks/build-debug/export-manifest.json",
+          "bytes": 669,
+          "sha256": "1cff9c743e776620679ebd8ea0983a9152bcbc3929c7998d9cb25b245e8b16c1"
+        }
+      ],
+      "log_scan": {
+        "status": "pass",
+        "blocking": 0,
+        "allowed": 0
+      },
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "l2-e2e-bridge",
+      "layer": "L2",
+      "status": "pass",
+      "duration_ms": 7187,
+      "requires_tests": true,
+      "test_ids": [
+        "E2E-HARNESS-SINK-001",
+        "E2E-HARNESS-SINK-002"
+      ],
+      "test_results": [
+        {
+          "id": "E2E-HARNESS-SINK-001",
+          "status": "passed"
+        },
+        {
+          "id": "E2E-HARNESS-SINK-002",
+          "status": "passed"
+        }
+      ],
+      "tests": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "json",
+          "path": "checks/l2-e2e-bridge/artifacts/pilot-mouse-snapshots.json",
+          "bytes": 1541,
+          "sha256": "21d2e6a9ad1f84ddcc961f2023707ba44c87b2cfba14f821fb72560ed6afb074"
+        },
+        {
+          "kind": "screenshot",
+          "path": "checks/l2-e2e-bridge/artifacts/pilot-mouse.png",
+          "bytes": 25742,
+          "sha256": "f3e8ce41ab583fe2a14411ff0c48906abbb59ceae6b52e98ce0ff7041c6d11e3"
+        },
+        {
+          "kind": "json",
+          "path": "checks/l2-e2e-bridge/artifacts/pilot-touch-snapshots.json",
+          "bytes": 1541,
+          "sha256": "21d2e6a9ad1f84ddcc961f2023707ba44c87b2cfba14f821fb72560ed6afb074"
+        },
+        {
+          "kind": "screenshot",
+          "path": "checks/l2-e2e-bridge/artifacts/pilot-touch.png",
+          "bytes": 25742,
+          "sha256": "f3e8ce41ab583fe2a14411ff0c48906abbb59ceae6b52e98ce0ff7041c6d11e3"
+        },
+        {
+          "kind": "json",
+          "path": "checks/l2-e2e-bridge/playwright-output/.last-run.json",
+          "bytes": 45,
+          "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+        },
+        {
+          "kind": "json",
+          "path": "checks/l2-e2e-bridge/playwright.json",
+          "bytes": 5768,
+          "sha256": "f9a262f3a36760bb0eaa0b7756f6b2fb0c7d703be8347ceee6b8df937c37c1d9"
+        },
+        {
+          "kind": "log",
+          "path": "checks/l2-e2e-bridge/playwright.log",
+          "bytes": 311,
+          "sha256": "077d85fc4616dfabc314ff9ded0a97a5ec28beaea21dd8655c5848b80e3275cc"
+        }
+      ],
+      "log_scan": null,
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "log-scan-proof",
+      "layer": "harness",
+      "status": "pass",
+      "duration_ms": 1351,
+      "requires_tests": false,
+      "test_ids": [
+        "UT-HARNESS-LOG-001"
+      ],
+      "test_results": [
+        {
+          "id": "UT-HARNESS-LOG-001",
+          "status": "passed"
+        }
+      ],
+      "tests": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "log",
+          "path": "checks/log-scan-proof/godot.log",
+          "bytes": 687,
+          "sha256": "53f84a4b987eee0e797168e7b181de11875bdce0bbee02f8e3e32687b52b1a67"
+        },
+        {
+          "kind": "scan",
+          "path": "checks/log-scan-proof/log-scan.json",
+          "bytes": 321,
+          "sha256": "7011bb7b486350a9ce2a9895e793e9fb1aaed0ec2fdabf4a5027ca4afca4fb44"
+        },
+        {
+          "kind": "json",
+          "path": "checks/log-scan-proof/log-scan-proof.json",
+          "bytes": 445,
+          "sha256": "2b63b84a6e1b9d7d666dee71cb4e7da99765f34d68f900abbb23b6d9503e1bc3"
+        }
+      ],
+      "log_scan": null,
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    },
+    {
+      "id": "traceability",
+      "layer": "traceability",
+      "status": "pass",
+      "duration_ms": 37,
+      "requires_tests": false,
+      "test_ids": [],
+      "test_results": [],
+      "tests": {
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failure": null,
+      "artifacts": [
+        {
+          "kind": "json",
+          "path": "traceability.json",
+          "bytes": 25277,
+          "sha256": "11644b89bc8285ecb9dcbbcf860480f96d814de648ff3ff76621a6e7468a06a5"
+        }
+      ],
+      "log_scan": null,
+      "flake": {
+        "retries": 0,
+        "retried": false,
+        "status": "none"
+      }
+    }
+  ],
+  "summary": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "checks_failed": 0,
+    "checks_skipped": 0,
+    "tests_executed": 52,
+    "tests_passed": 52,
+    "tests_failed": 0,
+    "zero_test_checks": [],
+    "verified_acceptance_criteria": []
+  },
+  "traceability_artifact": "traceability.json"
+}

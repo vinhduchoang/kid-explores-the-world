@@ -1,15 +1,15 @@
 ---
 id: DEV-ENV
-title: "Development Environment — Pinned Toolchain and S0a Bootstrap"
-status: approved
-version: 2
+title: "Development Environment — Pinned Toolchain, S0a Bootstrap, and S0b Verify"
+status: review
+version: 3
 owner: engineering
 last_updated: 2026-12-25
 ---
 
 # Development Environment
 
-> Scope: **Phase 1B / S0a environment bootstrap only**. This document describes the pinned toolchain, setup, sample checks, and known limitations. It is not the S0b verification harness (`docs/testing/verification-harness.md`). Approved at gate G2 (2026-12-25).
+> Scope: pinned toolchain and setup (approved at G2 as v2 for **S0a** bootstrap) plus the **S0b** verification-harness commands and artifacts added on 2026-12-25. The S0b section is pending G3 owner review; it does not change S0a setup. The harness contract is `docs/testing/verification-harness.md`.
 
 ## 1. Pinned versions
 
@@ -21,6 +21,8 @@ last_updated: 2026-12-25
 | npm | **10.9.7** | Dependency installation and lockfile | Artistic-2.0 |
 | `@playwright/test` | **1.66.1** | Browser smoke test | Apache-2.0 |
 | Playwright-managed Chromium (Chrome for Testing) | **161.0.8219.4**, Playwright revision **1260** | Headless browser for the web smoke | BSD-3-Clause and bundled third-party licenses |
+| `yaml` (S0b, dev-only) | **2.9.1** | Spec frontmatter parser | ISC |
+| `ajv` (S0b, dev-only) | **8.20.0** | JSON Schema validator for fixtures and report | MIT |
 | Project placeholder icon `icon.svg` | Repository original | App icon / hidden boot image | CC0-1.0 |
 
 **Why Godot 4.7.2:** it is the newest stable release with a documented test-runner pairing in this repository (GUT 9.7.1 on 4.7.2). Godot 4.8-stable was released later (2026-12-10) and GUT 9.7.1 predates it; upgrading is a separate change that must revalidate GUT, web export, and the browser smoke before the pin changes.
@@ -121,7 +123,7 @@ npm ci
 npx playwright install chromium
 ```
 
-- `npm ci` installs the exact `@playwright/test` version from `package-lock.json`. Its `postinstall` step writes `node_modules/.gdignore` so Godot does not scan Playwright's bundled report SVGs as game assets.
+- `npm ci` installs the exact `@playwright/test`, `yaml`, and `ajv` versions from `package-lock.json`. Its `postinstall` step writes `node_modules/.gdignore` so Godot does not scan Playwright's bundled report SVGs as game assets.
 - `npx playwright install chromium` downloads the browser revision selected by Playwright 1.66.1 (tested: Chrome for Testing 161.0.8219.4, revision 1260). The observed Windows download URL was <https://cdn.playwright.dev/builds/cft/161.0.8219.4/win64/chrome-win64.zip>; Playwright also installs its headless shell. The browser is not committed. Pin integrity comes from the locked Playwright version/revision (the package exposes no separate static browser digest). Set `PLAYWRIGHT_BROWSERS_PATH` first if a non-default browser cache is required.
 - On Linux, Playwright may additionally need OS libraries installed with `npx playwright install --with-deps chromium`; that was not tested in S0a.
 
@@ -231,9 +233,27 @@ All of `artifacts/`, `build/`, `.godot/`, and `node_modules/` are ignored.
 
 ### Log scan rules
 
-The bootstrap scanner fails on `SCRIPT ERROR`, parse/script-load failures, and any `ERROR:`/`WARNING:` line not in the exact allowlist in `scripts/lib/godot-cli.mjs`. It is intentionally narrower than the S0b log scanner.
+The shared scanner (`scripts/verify/log-scanner.mjs`, re-exported by `scripts/lib/godot-cli.mjs`) fails on `SCRIPT ERROR`, parse/script-load failures, and any `ERROR:`/`WARNING:` line not in the exact allowlist. S0b uses the same scanner plus Playwright console/network assertions.
 
 Three GUT 9.7.1 GUI-resource warnings are allowlisted by exact text and resource path: `GutSceneTheme.tres`, `NormalGui.tscn`, and `MinGui.tscn` reference font UIDs that differ from the UIDs Godot generates for the vendored font imports. Godot falls back to the text path, loads the fonts, and the suite passes. Do not broaden the allowlist to all invalid-UID warnings; new warnings must be investigated or recorded explicitly.
+
+## 7b. Verification harness (S0b)
+
+```bash
+GODOT_BIN="$GODOT_BIN" npm run verify
+GODOT_BIN="$GODOT_BIN" npm run test:harness
+```
+
+`npm run verify` is the single S0b verification command (not `npm run check`). It runs 12 serial checks: toolchain, harness self-tests, Godot headless import, spec/traceability lint, anchor-fixture validator, GUT L0 anchor suite, release web export, release bridge-absence proof, debug verification export, Playwright debug E2E (mouse + single-finger touch), log-scanner exit-0 proof, and traceability generation. Exact check IDs, dependencies, failure codes, and the full report contract are in `docs/testing/verification-harness.md` and `docs/testing/verify-report.schema.json`.
+
+- Requires the same prerequisites as S0a plus `npm ci` for `yaml@2.9.1` / `ajv@8.20.0`. Uses the same Godot 4.7.2, GUT 9.7.1, Playwright 1.66.1, and managed Chromium.
+- Exit `0`: all checks/tests pass; `1`: verification failure (test, log, spec, content, bridge, traceability, zero tests, or skipped dependency); `2`: missing/mismatched toolchain or internal harness error.
+- Report: `artifacts/verify/<run-id>/report.json` (validated against `docs/testing/verify-report.schema.json`). The CLI prints the run path.
+- Artifacts: `artifacts/verify/<run-id>/checks/<check-id>/` (logs, JUnit, Playwright JSON, screenshots, traces, scans), `build/release/`, `build/debug/`, and `traceability.json`. The directory is ignored and not auto-pruned.
+- `npm run test:harness` runs the Node unit/negative tests for the report, log scanner, spec/traceability linter, content validator, and bridge exclusion without exporting builds.
+- Release proof: the `Web` preset excludes `verification/*`; `WebVerify` is a debug-only preset with custom feature `verify_bridge`. `sec-bridge-release` statically scans release output and launches it in Chromium to assert `window.__lanternVerify` is `undefined`.
+- Pilot boundary: the web debug pilot under `verification/` uses FEAT-001 placeholder values and verifies no FEAT-001 acceptance criterion. `UT-SIM-001..004` remain planned; `MAN-SCI-001` remains pending.
+- Tested on this host with the pins above. Linux/macOS and mobile browsers are not exercised; artifacts grow by roughly two web exports per run.
 
 ## 8. Fresh-clone and clean-directory procedure
 
@@ -259,9 +279,10 @@ export PLAYWRIGHT_BROWSERS_PATH="$pw"
 npm ci
 npx playwright install chromium
 GODOT_BIN="$GODOT_BIN" npm run check
+GODOT_BIN="$GODOT_BIN" npm run verify
 ```
 
-The copy contains no `.godot`, `build`, `artifacts`, or `node_modules`. Godot, its export templates, and Node remain the documented machine prerequisites. `PLAYWRIGHT_BROWSERS_PATH` makes the browser a clean download rather than reusing an existing cache.
+The copy contains no `.godot`, `build`, `artifacts`, or `node_modules`. Godot, its export templates, and Node remain the documented machine prerequisites. `PLAYWRIGHT_BROWSERS_PATH` makes the browser a clean download rather than reusing an existing cache. `npm run verify` requires no ignored files from the original checkout; it creates its own exports under `artifacts/verify/<run-id>/build/`.
 
 ## 9. Troubleshooting
 
@@ -274,14 +295,16 @@ The copy contains no `.godot`, `build`, `artifacts`, or `node_modules`. Godot, i
 - **Port 4173 in use:** use `npm run serve:web -- build/web 4174`, or let the Playwright test choose an ephemeral port.
 - **Stale generated data:** `npm run check` resets `artifacts/s0a` and `build/web`. Remove `.godot/` only when diagnosing a corrupt import cache; it is regenerated by the import step.
 - **GUT font UID warnings:** expected and allowlisted as described in section 7; they do not indicate test failure.
+- **`verify` reports zero tests or a clean process with log errors:** inspect `report.json` for `ZERO_TESTS` or `LOG_SCAN_BLOCKED`; the command intentionally does not trust process exit codes alone.
+- **Playwright bridge timeout in debug flow:** confirm `verification/e2e/playwright.config.mjs` is used (not `test/web/playwright.config.mjs`) and that `WebVerify` exported with the `verify_bridge` custom feature.
 
 ## 10. Known limitations and out of scope
 
-- **S0b is not implemented.** There is no `verify` command, JSON report contract, full log scanner, spec linter, debug test bridge, content validator, or visual/perf/a11y harness yet. `npm run check` is a bootstrap-only predecessor.
-- **No gameplay/content.** No FEAT-001 or FEAT-004 simulation, UI, content, save system, audio, localization, parent gate, or online behavior exists. The main scene is a placeholder.
+- **S0b walking skeleton only.** `npm run verify` covers the FEAT-001 placeholder pilot, spec/content checks, release bridge absence, and the scanner proof. L3 visual/perf/a11y, claim/l10n/save/asset validators, full FEAT-001 gameplay, and FEAT-004 are not implemented. `npm run check` remains S0a bootstrap evidence only.
+- **No gameplay/content.** No production FEAT-001 or FEAT-004 simulation, UI, content, save system, audio, localization, parent gate, or online behavior exists. The main scene is still the S0a placeholder; the debug-only pilot under `verification/` is harness scaffolding.
 - **No PWA/offline support or service worker yet.** Web export is a static WebGL2 build; PWA work belongs to Phase 1D.
-- **Single-browser coverage.** The smoke uses Playwright-managed Chromium on Windows only. Mobile Safari, touch, low-end devices, and FPS/RAM budgets are not covered.
-- **Canvas assertions are visual.** Playwright checks the canvas, screenshot, console, page errors, and network requests; it cannot read canvas text. GUT covers the label text, and the screenshot is inspected manually.
+- **Browser coverage.** S0b adds a single-finger touch pilot flow using Playwright `hasTouch` on desktop Chromium (Windows host) plus a mouse flow. Real mobile devices, mobile Safari, low-end hardware, and FPS/RAM budgets remain uncovered.
+- **Canvas assertions are visual.** Playwright checks the canvas, screenshot, console/page errors, failed requests, and local-only network requests; it cannot read canvas text. GUT covers the label text and the S0b bridge exposes semantic pilot state.
 - **Godot/templates are not automatically installed.** They are checksum-verified machine prerequisites. Repository-internal dependencies are reproducible from the lockfile and Playwright pin.
 - **No public-release notice bundle yet.** Web builds embed Godot Engine; public distribution must include Godot's MIT license/notice (and any later asset notices). S0a builds are local bootstrap evidence only.
 
@@ -299,6 +322,8 @@ The copy contains no `.godot`, `build`, `artifacts`, or `node_modules`. Godot, i
 | Godot Engine 4.7.2-stable | <https://github.com/godotengine/godot/releases/tag/4.7.2-stable> | MIT; notice in Godot's `COPYRIGHT.txt` / license files |
 | GUT 9.7.1 | <https://github.com/bitwes/Gut/releases/tag/v9.7.1> | MIT (`addons/gut/LICENSE.md`); bundled fonts SIL OFL 1.1 (`addons/gut/fonts/OFL.txt`) |
 | `@playwright/test` 1.66.1 and `playwright` / `playwright-core` | <https://www.npmjs.com/package/@playwright/test/v/1.66.1> | Apache-2.0; package `NOTICE` and `ThirdPartyNotices.txt` |
+| `yaml` 2.9.1 (S0b, dev-only) | <https://www.npmjs.com/package/yaml/v/2.9.1> | ISC |
+| `ajv` 8.20.0 (S0b, dev-only) | <https://www.npmjs.com/package/ajv/v/8.20.0> | MIT |
 | Playwright-managed Chromium (Chrome for Testing 161.0.8219.4) | Installed by `npx playwright install chromium` | BSD-3-Clause and third-party notices bundled with the browser; development/test only |
 | Node.js 22.22.2 / npm 10.9.7 | <https://nodejs.org/> | MIT / Artistic-2.0; machine prerequisites |
 | `icon.svg` | Repository original, created for S0a | CC0-1.0 |
@@ -308,4 +333,5 @@ No paid tools, fonts, assets, or services are used.
 ## Changelog
 
 - 2026-12-21 — v1: initial S0a environment bootstrap documentation; Godot 4.7.2-stable, GUT 9.7.1, Playwright 1.66.1; pending G2 owner review.
-- 2026-12-25 — v2: incorporated independent-review fixes: standalone GUT auto-import (logged and log-scanned), malformed-path server guard and regression, narrower preview-server CLI root, disk-space estimate, log-scan line accuracy, and wording corrections. Approved at G2 by product owner Vinh Hoang on 2026-12-25.
+- 2026-12-25 — v2: incorporated independent-review fixes (standalone GUT auto-import, malformed-path server guard and regression, narrower preview-server CLI root, disk-space estimate, log-scan line accuracy, wording corrections). Approved at G2 by product owner Vinh Hoang on 2026-12-25.
+- 2026-12-25 — v3: added S0b `npm run verify`/`npm run test:harness`, report/artifact locations, `yaml`/`ajv` pins, `WebVerify` debug preset, release bridge proof, clean-copy and troubleshooting notes; S0a content retained. Status `review` pending G3 owner review.

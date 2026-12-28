@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-28T02:17:53.992Z",
+  "scope": "S0b harness walking skeleton — placeholder anchors grant no acceptance credit",
+  "acceptance_summary": {
+    "verified": [],
+    "not_verified": [
+      "FEAT-001/AC-001",
+      "FEAT-001/AC-002",
+      "FEAT-001/AC-003",
+      "FEAT-001/AC-004",
+      "FEAT-001/AC-005",
+      "FEAT-001/AC-006",
+      "FEAT-001/AC-007",
+      "FEAT-001/AC-008",
+      "FEAT-001/AC-009",
+      "FEAT-001/AC-010",
+      "FEAT-001/AC-011",
+      "FEAT-001/AC-012",
+      "FEAT-001/AC-013",
+      "FEAT-001/AC-014",
+      "FEAT-004/AC-001",
+      "FEAT-004/AC-002",
+      "FEAT-004/AC-003",
+      "FEAT-004/AC-004",
+      "FEAT-004/AC-005",
+      "FEAT-004/AC-006",
+      "FEAT-004/AC-007",
+      "FEAT-004/AC-008",
+      "FEAT-004/AC-009",
+      "FEAT-004/AC-010",
+      "FEAT-004/AC-011",
+      "FEAT-004/AC-012",
+      "FEAT-004/AC-013"
+    ],
+    "note": "No FEAT-001 or FEAT-004 acceptance criterion is verified by S0b."
+  },
+  "spec_tests": [
+    {
+      "id": "UT-SIM-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-001"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": [
+        "UT-HARNESS-SINK-001"
+      ]
+    },
+    {
+      "id": "UT-SIM-002",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-002"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": [
+        "UT-HARNESS-SINK-002"
+      ]
+    },
+    {
+      "id": "UT-SIM-003",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-003"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": [
+        "UT-HARNESS-SINK-003"
+      ]
+    },
+    {
+      "id": "UT-SIM-004",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-004"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": [
+        "UT-HARNESS-SINK-004"
+      ]
+    },
+    {
+      "id": "IT-SAVE-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-007"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-SINK-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-005"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-SINK-002",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-006"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-SINK-004",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-013"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-SINK-005",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-012"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-SINK-006",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-012"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-SINK-007",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-006"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "VIS-SINK-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-012"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "VIS-SINK-002",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-006"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "TGT-SINK-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-013"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "PERF-SINK-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-008"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "LINT-L10N-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-011"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "LINT-SAFE-SINK-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-009",
+        "AC-014"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "LINT-SEC-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-014"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-SCI-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-009"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-ECE-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-010"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-SAFE-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-010"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-PLAY-SINK-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-010"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-VOICE-SINK-001",
+      "feature": "FEAT-001",
+      "planned": true,
+      "mapped_from": [
+        "AC-010"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "IT-CULT-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-008"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-001"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-002",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-002"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-003",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-003"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-004",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-004"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-005",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-005"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-006",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-006"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-007",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-010"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "E2E-TET-008",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-011"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "VIS-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-007"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "VIS-TET-002",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-007"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "TGT-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-003",
+        "AC-007"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "PERF-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-013"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "LINT-L10N-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-007"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "LINT-SAFE-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-004",
+        "AC-012"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "LINT-ASSET-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-012"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "LINT-SEC-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-012"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-CULT-PRE-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-009"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-CULT-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-009"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-ECE-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-001",
+        "AC-004",
+        "AC-007",
+        "AC-009"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-SAFE-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-003",
+        "AC-009"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-PLAY-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-009"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    },
+    {
+      "id": "MAN-VOICE-TET-001",
+      "feature": "FEAT-004",
+      "planned": true,
+      "mapped_from": [
+        "AC-009"
+      ],
+      "implemented": false,
+      "status": "not_implemented",
+      "aligned_harness_ids": []
+    }
+  ],
+  "spec_acceptance": [
+    {
+      "id": "FEAT-001/AC-001",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "UT-SIM-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "UT-SIM-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-002",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "UT-SIM-002"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "UT-SIM-002",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-003",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "UT-SIM-003"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "UT-SIM-003",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-004",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "UT-SIM-004"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "UT-SIM-004",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-005",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "E2E-SINK-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "E2E-SINK-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-006",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "E2E-SINK-002",
+        "E2E-SINK-007",
+        "VIS-SINK-002"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "E2E-SINK-002",
+          "status": "not_implemented"
+        },
+        {
+          "id": "E2E-SINK-007",
+          "status": "not_implemented"
+        },
+        {
+          "id": "VIS-SINK-002",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-007",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "IT-SAVE-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "IT-SAVE-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-008",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "PERF-SINK-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "PERF-SINK-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-009",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "MAN-SCI-001",
+        "LINT-SAFE-SINK-001"
+      ],
+      "manual_gates": [
+        "MAN-SCI-001"
+      ],
+      "automated_tests": [
+        {
+          "id": "LINT-SAFE-SINK-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-010",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "MAN-ECE-001",
+        "MAN-SAFE-001",
+        "MAN-PLAY-SINK-001",
+        "MAN-VOICE-SINK-001"
+      ],
+      "manual_gates": [
+        "MAN-ECE-001",
+        "MAN-SAFE-001",
+        "MAN-PLAY-SINK-001",
+        "MAN-VOICE-SINK-001"
+      ],
+      "automated_tests": [],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-011",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "LINT-L10N-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "LINT-L10N-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-012",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "E2E-SINK-005",
+        "E2E-SINK-006",
+        "VIS-SINK-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "E2E-SINK-005",
+          "status": "not_implemented"
+        },
+        {
+          "id": "E2E-SINK-006",
+          "status": "not_implemented"
+        },
+        {
+          "id": "VIS-SINK-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-013",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "TGT-SINK-001",
+        "E2E-SINK-004"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "TGT-SINK-001",
+          "status": "not_implemented"
+        },
+        {
+          "id": "E2E-SINK-004",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-001/AC-014",
+      "feature": "FEAT-001",
+      "verification_ids": [
+        "LINT-SAFE-SINK-001",
+        "LINT-SEC-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "LINT-SAFE-SINK-001",
+          "status": "not_implemented"
+        },
+        {
+          "id": "LINT-SEC-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-001",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-001",
+        "MAN-ECE-TET-001"
+      ],
+      "manual_gates": [
+        "MAN-ECE-TET-001"
+      ],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-002",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-002",
+        "MAN-CULT-001"
+      ],
+      "manual_gates": [
+        "MAN-CULT-001"
+      ],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-002",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-003",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-003",
+        "TGT-TET-001",
+        "MAN-SAFE-TET-001",
+        "MAN-CULT-001"
+      ],
+      "manual_gates": [
+        "MAN-SAFE-TET-001",
+        "MAN-CULT-001"
+      ],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-003",
+          "status": "not_implemented"
+        },
+        {
+          "id": "TGT-TET-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-004",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-004",
+        "LINT-SAFE-TET-001",
+        "MAN-ECE-TET-001",
+        "MAN-CULT-001"
+      ],
+      "manual_gates": [
+        "MAN-ECE-TET-001",
+        "MAN-CULT-001"
+      ],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-004",
+          "status": "not_implemented"
+        },
+        {
+          "id": "LINT-SAFE-TET-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-005",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-005"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-005",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-006",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-006"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-006",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-007",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "TGT-TET-001",
+        "VIS-TET-001",
+        "VIS-TET-002",
+        "LINT-L10N-TET-001",
+        "MAN-ECE-TET-001"
+      ],
+      "manual_gates": [
+        "MAN-ECE-TET-001"
+      ],
+      "automated_tests": [
+        {
+          "id": "TGT-TET-001",
+          "status": "not_implemented"
+        },
+        {
+          "id": "VIS-TET-001",
+          "status": "not_implemented"
+        },
+        {
+          "id": "VIS-TET-002",
+          "status": "not_implemented"
+        },
+        {
+          "id": "LINT-L10N-TET-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-008",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "IT-CULT-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "IT-CULT-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-009",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "MAN-CULT-PRE-001",
+        "MAN-CULT-001",
+        "MAN-ECE-TET-001",
+        "MAN-SAFE-TET-001",
+        "MAN-PLAY-TET-001",
+        "MAN-VOICE-TET-001"
+      ],
+      "manual_gates": [
+        "MAN-CULT-PRE-001",
+        "MAN-CULT-001",
+        "MAN-ECE-TET-001",
+        "MAN-SAFE-TET-001",
+        "MAN-PLAY-TET-001",
+        "MAN-VOICE-TET-001"
+      ],
+      "automated_tests": [],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-010",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-007"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-007",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-011",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "E2E-TET-008"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "E2E-TET-008",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-012",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "LINT-SAFE-TET-001",
+        "LINT-ASSET-TET-001",
+        "LINT-SEC-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "LINT-SAFE-TET-001",
+          "status": "not_implemented"
+        },
+        {
+          "id": "LINT-ASSET-TET-001",
+          "status": "not_implemented"
+        },
+        {
+          "id": "LINT-SEC-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    },
+    {
+      "id": "FEAT-004/AC-013",
+      "feature": "FEAT-004",
+      "verification_ids": [
+        "PERF-TET-001"
+      ],
+      "manual_gates": [],
+      "automated_tests": [
+        {
+          "id": "PERF-TET-001",
+          "status": "not_implemented"
+        }
+      ],
+      "status": "not_verified"
+    }
+  ],
+  "harness_tests": [
+    {
+      "id": "UT-HARNESS-SINK-001",
+      "layer": "L0",
+      "aligned_spec_case": "UT-SIM-001",
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "UT-HARNESS-SINK-002",
+      "layer": "L0",
+      "aligned_spec_case": "UT-SIM-002",
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "UT-HARNESS-SINK-003",
+      "layer": "L0",
+      "aligned_spec_case": "UT-SIM-003",
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "UT-HARNESS-SINK-004",
+      "layer": "L0",
+      "aligned_spec_case": "UT-SIM-004",
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "UT-HARNESS-BRIDGE-001",
+      "layer": "L0",
+      "aligned_spec_case": null,
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "LINT-HARNESS-SPEC-001",
+      "layer": "L1",
+      "aligned_spec_case": null,
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "LINT-HARNESS-CONTENT-001",
+      "layer": "L1",
+      "aligned_spec_case": null,
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "LINT-HARNESS-BRIDGE-001",
+      "layer": "L2",
+      "aligned_spec_case": null,
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "E2E-HARNESS-SINK-001",
+      "layer": "L2",
+      "aligned_spec_case": null,
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "E2E-HARNESS-SINK-002",
+      "layer": "L2",
+      "aligned_spec_case": null,
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    },
+    {
+      "id": "UT-HARNESS-LOG-001",
+      "layer": "harness",
+      "aligned_spec_case": null,
+      "acceptance": [],
+      "verification_credit": "none",
+      "status": "passed"
+    }
+  ],
+  "issues": []
+}

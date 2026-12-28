@@ -1,0 +1,77 @@
+[
+  {
+    "label": "initial",
+    "value": {
+      "last_error": null,
+      "module_id": "FEAT-001-HARNESS",
+      "schema_version": 1,
+      "screen": "pilot",
+      "sim_state": {
+        "clay_shape": "none",
+        "float_state": "none",
+        "step": 0,
+        "water_level": 0
+      }
+    }
+  },
+  {
+    "label": "cork",
+    "value": {
+      "last_error": null,
+      "module_id": "FEAT-001-HARNESS",
+      "schema_version": 1,
+      "screen": "pilot",
+      "sim_state": {
+        "clay_shape": "none",
+        "float_state": "floats",
+        "step": 1,
+        "water_level": 0.25
+      }
+    }
+  },
+  {
+    "label": "ball",
+    "value": {
+      "last_error": null,
+      "module_id": "FEAT-001-HARNESS",
+      "schema_version": 1,
+      "screen": "pilot",
+      "sim_state": {
+        "clay_shape": "ball",
+        "float_state": "sinks",
+        "step": 2,
+        "water_level": 1
+      }
+    }
+  },
+  {
+    "label": "boat",
+    "value": {
+      "last_error": null,
+      "module_id": "FEAT-001-HARNESS",
+      "schema_version": 1,
+      "screen": "pilot",
+      "sim_state": {
+        "clay_shape": "boat",
+        "float_state": "floats",
+        "step": 3,
+        "water_level": 0.666666666666667
+      }
+    }
+  },
+  {
+    "label": "reset",
+    "value": {
+      "last_error": null,
+      "module_id": "FEAT-001-HARNESS",
+      "schema_version": 1,
+      "screen": "pilot",
+      "sim_state": {
+        "clay_shape": "none",
+        "float_state": "none",
+        "step": 0,
+        "water_level": 0
+      }
+    }
+  }
+]

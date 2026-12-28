@@ -48,8 +48,10 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/development-environment.md` | Pinned Godot/GUT/Playwright toolchain, S0a bootstrap commands, licenses, clean-clone procedure |
 | `docs/testing/playtest-protocol.md` | Kid playtest/evidence protocol (4–5 children per child, consent/assent, no PII) |
 | `docs/specs/index.md` | Feature index + traceability |
-| `docs/gate-records/` | Gate decision records (`G1.md` — 1A spec freeze approval; `G2.md` — 1B bootstrap approval) |
+| `docs/gate-records/` | Gate decision records (`G1.md` — 1A spec freeze approval; `G2.md` — 1B bootstrap approval; `G3.md` — 1C S0b draft evidence pending owner approval) and sanitized evidence under `docs/gate-records/evidence/` |
 | `docs/specs/schemas/` | JSON schemas for FEAT-001 material/anchor/save and FEAT-004 save contracts |
+| `docs/testing/verify-report.schema.json` | S0b verification report JSON contract |
+| `scripts/verify/`, `verification/` | S0b orchestrator/validators/tests and the debug-only FEAT-001 harness pilot (excluded from release) |
 | `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
 | `.claude/agents/` | Project specialist review agents (advisory only; not human gates) — see `.claude/agents/README.md` |
 | `.claude/skills/` | Shared specialist review skills (`feature-spec-review`, `age-4-6-education-review`, `child-safety-content-review`, `interaction-accessibility-review`, `culture-festival-review`, `qa-traceability-review`) with on-demand `references/` and `CHANGELOG.md`; advisory only |
@@ -59,9 +61,9 @@ This repository is a **new, independent project**: a game for children ages **4+
 ## Current phase
 
 - Canonical phase/gate plan: **`docs/roadmap.md`**.
-- Status: Phase 0A research, Phase 0B way-of-working/documentation foundation, and **Phase 1A spec freeze/approval (G1) are done (2026-12-21)**. **Phase 1B S0a environment bootstrap is done (2026-12-25) — G2 approved** (see `docs/gate-records/G2.md`). **Next: Phase 1C — verification harness walking skeleton (S0b).**
-- S0a commands (`npm run check`, `npm test`, `npm run export:web`, `npm run test:web`) and approved `docs/development-environment.md` exist. **S0b verification harness (`verify`, full JSON contract/log scanner/spec linter/test bridge) and FEAT runtime code are not implemented yet**; do not treat `npm run check` as the final verification harness.
-- Pilot specs `docs/specs/features/FEAT-001-sink-and-float/spec.md` and `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` are **approved at G1** (2026-12-21); see `docs/gate-records/G1.md`. FEAT-001 design/narrative/assets/source-pack remain draft pending SME/voice review; FEAT-004 claims and playtest gates remain pending human/evidence follow-up before their later gates.
+- Status: Phase 0A research, Phase 0B way-of-working/documentation foundation, and **Phase 1A spec freeze/approval (G1) are done (2026-12-21)**. **Phase 1B S0a environment bootstrap is done (2026-12-25) — G2 approved** (see `docs/gate-records/G2.md`). **Phase 1C S0b verification harness is implemented (2026-12-25); G3 evidence is a draft pending owner approval — G3 is NOT passed** (see `docs/gate-records/G3.md`). Next: G3 owner review.
+- S0a commands (`npm run check`, `npm test`, `npm run export:web`, `npm run test:web`) and S0b commands (`npm run verify`, `npm run test:harness`) exist; `docs/development-environment.md` and `docs/testing/verification-harness.md` document the contracts. `npm run verify` currently covers only the FEAT-001 placeholder walking-skeleton pilot; **production FEAT-001/FEAT-004 runtime code does not exist**.
+- Pilot specs `docs/specs/features/FEAT-001-sink-and-float/spec.md` and `docs/specs/features/FEAT-004-tet-culture-corner/spec.md` are **approved at G1** (2026-12-21); see `docs/gate-records/G1.md`. Their body status lines were reconciled in S0b. FEAT-001 design/narrative/assets/source-pack remain draft pending SME/voice review; `MAN-SCI-001` is pending and harness placeholder tests verify no FEAT-001 AC. FEAT-004 claims and playtest gates remain pending human/evidence follow-up before their later gates.
 - Research history: `docs/researchs/phase-0-deep-research.md`; old Phase 1–4 labels there are superseded by `docs/roadmap.md`.
 
 ## Definition of Done (summary)

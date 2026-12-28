@@ -31,7 +31,7 @@ Do not use as:
 
 1. Target `spec.md` (FR/NFR/AC, verification matrix), linked `content.md`/trigger docs, test files/IDs, traceability matrix, `docs/specs/index.md`, test plan/harness docs.
 2. `docs/way-of-working.md` (§6 TDD/change rules, §8 harness automation, §9 DoD, §10 gates, stable-ID rules).
-3. `docs/testing/verification-harness.md` (layers L0–L4, components, flake policy, spec linter, S0a/S0b; currently target/not implemented).
+3. `docs/testing/verification-harness.md` (layers L0–L4, S0b harness contract and implemented components, flake policy, spec linter; S0b implemented, G3 pending; L3/human and feature coverage remain planned).
 4. `docs/design/interaction-design-rules.md` §9 (mouse + touch E2E, target/hit audit, human 4yo checks).
 5. `CLAUDE.md` (hard rules, DoD, current phase).
 

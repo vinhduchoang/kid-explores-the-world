@@ -2,7 +2,7 @@
 id: ROADMAP
 title: "Roadmap — Phases, Sub-phases, Gates"
 status: approved
-version: 9
+version: 10
 owner: project
 last_updated: 2026-12-25
 ---
@@ -28,6 +28,7 @@ Canonical phase/gate plan for the project. Research history is in `docs/research
 | **0B — Way-of-working & doc foundation** | Done 2026-12-18 (`CLAUDE.md`, `docs/way-of-working.md`, project docs, templates, FEAT-001 draft) |
 | **1A — Spec freeze / approval** | **Done 2026-12-21 — G1 approved** |
 | **1B — Environment bootstrap (S0a)** | **Done 2026-12-25 — G2 approved** |
+| **1C — Verification harness walking skeleton (S0b)** | **Implemented 2026-12-25 — G3 evidence draft pending owner approval; not passed** |
 | Remaining phases | Planned |
 
 ## 3. Phase 1 — Foundation & Feasibility
@@ -113,8 +114,8 @@ Every gate requires: spec status, `verify` JSON/artifacts, independent review, h
 
 ## 9. Current next step
 
-1. **1A — Spec freeze: DONE 2026-12-21 — G1 approved** (see `docs/gate-records/G1.md`). **1B — Environment bootstrap: DONE 2026-12-25 — G2 approved** (see `docs/gate-records/G2.md` and `docs/development-environment.md`). Next: **1C — Verification harness walking skeleton (S0b)**.
-2. **1C — Verification harness walking skeleton** per S0b; then 1D+ per this roadmap.
+1. **1A — Spec freeze: DONE 2026-12-21 — G1 approved** (see `docs/gate-records/G1.md`). **1B — Environment bootstrap: DONE 2026-12-25 — G2 approved** (see `docs/gate-records/G2.md` and `docs/development-environment.md`). **1C — Verification harness walking skeleton (S0b): implemented 2026-12-25; G3 evidence is a draft pending owner approval — G3 is NOT passed** (see `docs/gate-records/G3.md`).
+2. Next: product owner reviews the G3 draft and records the decision. Do not move to 1D or feature implementation until G3 is recorded.
 3. Start FEAT-001 TDD implementation only after G1–G3 and spec approval.
 
 ## 10. Stop / pivot / kill criteria
@@ -140,3 +141,4 @@ Any kill/pivot decision is recorded as a roadmap/ADR update with evidence.
 
 - 2026-12-21 — v8: G1 approved by product owner Vinh Hoang; 1A marked Done; next step 1B (environment bootstrap); G1 gate record: `docs/gate-records/G1.md`.
 - 2026-12-25 — v9: G2 approved by product owner Vinh Hoang; 1B/S0a marked Done; next step 1C (S0b verification harness walking skeleton); G2 gate record: `docs/gate-records/G2.md`.
+- 2026-12-25 — v10: recorded 1C/S0b implementation and G3 draft evidence pending owner approval (not passed); no phase moved to Done and no later phase started.

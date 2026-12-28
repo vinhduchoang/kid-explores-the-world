@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "expected": "exit 0 with blocking push_error and SCRIPT ERROR entries",
+  "detected_push_error": true,
+  "detected_script_error": true,
+  "blocking": [
+    {
+      "line": 3,
+      "text": "ERROR: S0B_LIVE_LOG_PROOF deliberate push_error",
+      "rule": "engine_diagnostic"
+    },
+    {
+      "line": 7,
+      "text": "SCRIPT ERROR: Cannot call method 'get_name' on a null value.",
+      "rule": "script_error"
+    }
+  ]
+}

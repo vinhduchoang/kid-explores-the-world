@@ -5,13 +5,13 @@ type: feature
 status: approved
 owner: content
 age_bands: [4-5, 6-7]
-version: 9
+version: 10
 requirements: [FR-001, FR-002, FR-003, FR-004, NFR-001, NFR-002, NFR-003, NFR-004]
 acceptance: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013]
 tests: [IT-CULT-001, E2E-TET-001, E2E-TET-002, E2E-TET-003, E2E-TET-004, E2E-TET-005, E2E-TET-006, E2E-TET-007, E2E-TET-008, VIS-TET-001, VIS-TET-002, TGT-TET-001, PERF-TET-001, LINT-L10N-TET-001, LINT-SAFE-TET-001, LINT-ASSET-TET-001, LINT-SEC-001, MAN-CULT-PRE-001, MAN-CULT-001, MAN-ECE-TET-001, MAN-SAFE-TET-001, MAN-PLAY-TET-001, MAN-VOICE-TET-001]
 reviewers: [cultural, folklorist, ece, child-safety, voice-pronunciation]
 related: [PRODUCT-BRIEF, GAME-DESIGN, CONTENT-BIBLE, ART-AUDIO-DIRECTION, COMPLIANCE-BASELINE, GLOSSARY, INTERACTION-RULES, VERIFY-HARNESS, PLAYTEST-PROTOCOL, FEAT-004-CONTENT, FEAT-004-NARRATIVE, FEAT-004-ASSETS, FEAT-004-PRIVACY-SAFETY, FEAT-004-SOURCE-PACK, FEAT-004-REVIEWER-PLAN, SCHEMA-FEAT-004-SAVE]
-last_updated: 2026-12-21
+last_updated: 2026-12-25
 ---
 
 # FEAT-004 — Góc Tết Nhỏ (Small Culture Corner — Tết)
@@ -20,7 +20,7 @@ last_updated: 2026-12-21
 
 A small, warm seasonal vignette in the festival map — **not a full learning module** and not the full “Chợ Tết Nhỏ (Little Tết Market)” module. The child prepares a Tết corner through **5 short interactions** (project content floor: at least 4; MVP ships 5 and completion requires all 5): choose hoa đào or hoa mai; arrange a table and two chairs; set a tea tray (teapot, two cups, plates); choose **bánh chưng** or **bánh tét** (both are Tết cakes; regional associations are added only when reviewer-confirmed and woven naturally/systematically), **pretend-slice into 4 portions (MVP only; 8 portions post-MVP)** using **tap-only large guided cut lines and a toy/wooden/plastic knife** (no sharp blade, no pull-string/tracing), and arrange portions on a plate via ghost slots/tap-to-place with auto-arrange/simplify fallback; then place the cake plate and lantern on the table. 5–8 minutes; Vietnamese voice-over + captions for every spoken line; icon-led, no reading required; tap-to-place fallback, ghost outlines, 3-tier hints with solo fallback, and auto-arrange/simplify so a 4-year-old can complete it without frustration. Script includes a family-reunion line; no score, timer, fail, sacred gamification, or luck-money mechanics.
 
-**Status: draft — not approved for implementation; source pack (`source-pack.md`) and reviewer plan (`reviewer-plan.md`) are required at 1A/G1.** Per owner report 2026-12-21, **Anh Biết Tuốt** (owner-assigned to all reviewer roles) completed review, agreed with all proposals, and signed off; single-reviewer coverage exception recorded (baseline specifies 2–3 Vietnamese cultural reviewers + folklorist); script/visual-brief approval remains at `MAN-CULT-PRE-001` before asset production and final release at `MAN-CULT-001`.
+**Implementation status (S0b, 2026-12-25): approved at G1 (2026-12-21); not implemented. The S0b verification harness does not cover FEAT-004.** Per owner report 2026-12-21, **Anh Biết Tuốt** (owner-assigned to all reviewer roles) completed review, agreed with all proposals, and signed off; single-reviewer coverage exception recorded (baseline specifies 2–3 Vietnamese cultural reviewers + folklorist); script/visual-brief approval remains at `MAN-CULT-PRE-001` before asset production and final release at `MAN-CULT-001`.
 
 ## Context and audience
 
@@ -151,3 +151,4 @@ Link: `docs/compliance-baseline.md` and `docs/testing/playtest-protocol.md`. No 
 - 2026-12-21 — v7: pre-signoff review fixes — G1 accepts draft source-pack lead pack + reviewer plan with claims Pending (no cultural approval at G1); regional wording neutral default with regional names only when reviewer-confirmed/natural/systematic; proposed non-exhaustive flower line; define “Southern context focus” as optional bánh tét note only; proposed nationwide dialect default; cut-face/leaf/ancestor/source caveats reflected; reviewer coverage rule clarified.
 - 2026-12-21 — v8 sign-off update: per owner report, Anh Biết Tuốt (owner-assigned all roles) reviewed all materials, agreed with all proposals, and signed off 2026-12-21; single-reviewer coverage exception recorded; playtest and pre-production/release gates remain separate.
 - 2026-12-21 — Approved at G1 by product owner Vinh Hoang (G1 gate record: `docs/gate-records/G1.md`).
+- 2026-12-25 — v10: reconciled the body implementation-status line with the approved frontmatter for S0b; records that FEAT-004 remains unimplemented and outside the S0b harness scope. No requirement change.

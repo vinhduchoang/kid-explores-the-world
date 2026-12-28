@@ -1,0 +1,47 @@
+[
+  {
+    "test_id": "UT-SIM-001",
+    "object_id": "SINK-OBJ-001",
+    "mass_g": 20,
+    "volume_cm3": 80,
+    "fluid_density_g_cm3": 1.0,
+    "expected_outcome": "floats",
+    "tolerance_g_cm3": 0.02,
+    "source_ref": "docs/specs/features/FEAT-001-sink-and-float/design.md placeholder; MAN-SCI-001 pending",
+    "review_status": "placeholder"
+  },
+  {
+    "test_id": "UT-SIM-002",
+    "object_id": "SINK-OBJ-002",
+    "mass_g": 120,
+    "volume_cm3": 60,
+    "fluid_density_g_cm3": 1.0,
+    "expected_outcome": "sinks",
+    "tolerance_g_cm3": 0.02,
+    "source_ref": "docs/specs/features/FEAT-001-sink-and-float/design.md placeholder; MAN-SCI-001 pending",
+    "review_status": "placeholder"
+  },
+  {
+    "test_id": "UT-SIM-003",
+    "object_id": "SINK-OBJ-003",
+    "mass_g": 120,
+    "max_displaced_volume_cm3": 180,
+    "fluid_density_g_cm3": 1.0,
+    "expected_outcome": "floats",
+    "tolerance_g": 1.0,
+    "source_ref": "docs/specs/features/FEAT-001-sink-and-float/design.md placeholder; MAN-SCI-001 pending",
+    "review_status": "placeholder"
+  },
+  {
+    "test_id": "UT-SIM-004",
+    "object_id": "SINK-OBJ-004",
+    "mass_g": 120,
+    "max_displaced_volume_cm3": 180,
+    "cargo_mass_g": 80,
+    "fluid_density_g_cm3": 1.0,
+    "expected_outcome": "sinks",
+    "tolerance_g": 1.0,
+    "source_ref": "docs/specs/features/FEAT-001-sink-and-float/design.md placeholder; MAN-SCI-001 pending",
+    "review_status": "placeholder"
+  }
+]
