@@ -1,0 +1,612 @@
+{
+  "spike": "S4",
+  "runId": "20261228T150944082Z-f1b1",
+  "environment": {
+    "capturedAt": "2026-12-28T15:12:43.400Z",
+    "hostPlatform": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "cpuModel": "AMD Ryzen 5 7500F 6-Core Processor             ",
+    "totalMemoryBytes": 16636239872,
+    "node": "v22.22.2",
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "build": {
+    "digest": "a92b88bab00145377c7ade24b1af8ced86cbfe39622b436db6b470f721cf59db",
+    "files": 13
+  },
+  "godotVersion": "4.7.2.stable.official.ed1daf0bf",
+  "pwa": {
+    "version": "ec5a47094aed",
+    "manifest": {
+      "name": "S1D S4 throwaway PWA save spike",
+      "short_name": "S4 spike",
+      "start_url": "./",
+      "scope": "./",
+      "display": "standalone",
+      "background_color": "#2a2233",
+      "theme_color": "#2a2233",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        },
+        {
+          "src": "icon-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    "precache": [
+      "./",
+      "./icon-192.png",
+      "./icon-512.png",
+      "./index.audio.position.worklet.js",
+      "./index.audio.worklet.js",
+      "./index.js",
+      "./index.pck",
+      "./index.png",
+      "./index.wasm",
+      "./manifest.webmanifest",
+      "./pwa-register.js",
+      "./s4-bridge.js",
+      "./index.html"
+    ],
+    "buildFiles": [
+      "icon-192.png",
+      "icon-512.png",
+      "index.audio.position.worklet.js",
+      "index.audio.worklet.js",
+      "index.html",
+      "index.js",
+      "index.pck",
+      "index.png",
+      "index.wasm",
+      "manifest.webmanifest",
+      "pwa-register.js",
+      "s4-bridge.js",
+      "sw.js"
+    ]
+  },
+  "persistence": {
+    "localstorage": {
+      "backend": "localstorage",
+      "initial": {
+        "state": {
+          "backend": "localstorage",
+          "counter": 0,
+          "save_status": "new",
+          "save_detail": "",
+          "loaded_status": "absent",
+          "confirmation": "localStorage setItem + read-back",
+          "ready": true
+        },
+        "pwa": {
+          "ready": true,
+          "controlled": true,
+          "error": null,
+          "registered": true,
+          "scope": "http://127.0.0.1:54553/"
+        }
+      },
+      "pwa": {
+        "ready": true,
+        "controlled": true,
+        "error": null,
+        "registered": true,
+        "scope": "http://127.0.0.1:54553/"
+      },
+      "cacheKeys": [
+        "s1d-s4-ec5a47094aed"
+      ],
+      "cachedPaths": [
+        "/",
+        "/icon-192.png",
+        "/icon-512.png",
+        "/index.audio.position.worklet.js",
+        "/index.audio.worklet.js",
+        "/index.js",
+        "/index.pck",
+        "/index.png",
+        "/index.wasm",
+        "/manifest.webmanifest",
+        "/pwa-register.js",
+        "/s4-bridge.js",
+        "/index.html"
+      ],
+      "installability": {
+        "available": true,
+        "errors": []
+      },
+      "persistRequest": {
+        "ok": true,
+        "value": {
+          "granted": false,
+          "persisted": false
+        },
+        "error": null
+      },
+      "postSaveSettleMs": 0,
+      "afterSave": {
+        "state": {
+          "backend": "localstorage",
+          "counter": 1,
+          "save_status": "saved",
+          "save_detail": "localStorage setItem plus read-back",
+          "loaded_status": "absent",
+          "confirmation": "localStorage setItem + read-back",
+          "ready": true
+        }
+      },
+      "afterReload": {
+        "state": {
+          "backend": "localstorage",
+          "counter": 1,
+          "save_status": "saved_restored",
+          "save_detail": "",
+          "loaded_status": "loaded_storage",
+          "confirmation": "localStorage setItem + read-back",
+          "ready": true
+        }
+      },
+      "afterRestart": {
+        "state": {
+          "backend": "localstorage",
+          "counter": 1,
+          "save_status": "saved_restored",
+          "save_detail": "",
+          "loaded_status": "loaded_storage",
+          "confirmation": "localStorage setItem + read-back",
+          "ready": true
+        }
+      },
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "userfs": {
+      "backend": "userfs",
+      "initial": {
+        "state": {
+          "backend": "userfs",
+          "counter": 0,
+          "save_status": "new",
+          "save_detail": "",
+          "loaded_status": "absent",
+          "confirmation": "user:// file close + read-back",
+          "ready": true
+        },
+        "pwa": {
+          "ready": true,
+          "controlled": true,
+          "error": null,
+          "registered": true,
+          "scope": "http://127.0.0.1:54553/"
+        }
+      },
+      "pwa": {
+        "ready": true,
+        "controlled": true,
+        "error": null,
+        "registered": true,
+        "scope": "http://127.0.0.1:54553/"
+      },
+      "cacheKeys": [
+        "s1d-s4-ec5a47094aed"
+      ],
+      "cachedPaths": [
+        "/",
+        "/icon-192.png",
+        "/icon-512.png",
+        "/index.audio.position.worklet.js",
+        "/index.audio.worklet.js",
+        "/index.js",
+        "/index.pck",
+        "/index.png",
+        "/index.wasm",
+        "/manifest.webmanifest",
+        "/pwa-register.js",
+        "/s4-bridge.js",
+        "/index.html"
+      ],
+      "installability": {
+        "available": true,
+        "errors": []
+      },
+      "persistRequest": {
+        "ok": true,
+        "value": {
+          "granted": false,
+          "persisted": false
+        },
+        "error": null
+      },
+      "postSaveSettleMs": 1000,
+      "afterSave": {
+        "state": {
+          "backend": "userfs",
+          "counter": 1,
+          "save_status": "saved_pending_sync",
+          "save_detail": "user:// file closed and read back; browser storage sync is not confirmed until reload",
+          "loaded_status": "absent",
+          "confirmation": "user:// file close + read-back",
+          "ready": true
+        }
+      },
+      "afterReload": {
+        "state": {
+          "backend": "userfs",
+          "counter": 1,
+          "save_status": "saved_restored",
+          "save_detail": "",
+          "loaded_status": "loaded_file",
+          "confirmation": "user:// file close + read-back",
+          "ready": true
+        }
+      },
+      "afterRestart": {
+        "state": {
+          "backend": "userfs",
+          "counter": 1,
+          "save_status": "saved_restored",
+          "save_detail": "",
+          "loaded_status": "loaded_file",
+          "confirmation": "user:// file close + read-back",
+          "ready": true
+        }
+      },
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  },
+  "clearSave": {
+    "localstorage": {
+      "after": {
+        "backend": "localstorage",
+        "counter": 0,
+        "save_status": "new",
+        "save_detail": "",
+        "loaded_status": "absent",
+        "confirmation": "localStorage setItem + read-back",
+        "ready": true
+      },
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    "userfs": {
+      "after": {
+        "backend": "userfs",
+        "counter": 0,
+        "save_status": "new",
+        "save_detail": "",
+        "loaded_status": "absent",
+        "confirmation": "user:// file close + read-back",
+        "ready": true
+      },
+      "pageErrors": [],
+      "externalRequests": []
+    }
+  },
+  "pendingReload": {
+    "localstorage": {
+      "backend": "localstorage",
+      "stateSeenBeforeReload": {
+        "backend": "localstorage",
+        "button_rect": [
+          220,
+          150,
+          520,
+          240
+        ],
+        "confirmation": "localStorage setItem + read-back",
+        "counter": 1,
+        "loaded_status": "absent",
+        "ready": true,
+        "save_detail": "localStorage setItem plus read-back",
+        "save_status": "saved"
+      },
+      "survived": true,
+      "afterReload": {
+        "backend": "localstorage",
+        "button_rect": [
+          220,
+          150,
+          520,
+          240
+        ],
+        "confirmation": "localStorage setItem + read-back",
+        "counter": 1,
+        "loaded_status": "loaded_storage",
+        "ready": true,
+        "save_detail": "",
+        "save_status": "saved_restored"
+      },
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    "userfs": {
+      "backend": "userfs",
+      "stateSeenBeforeReload": {
+        "backend": "userfs",
+        "button_rect": [
+          220,
+          150,
+          520,
+          240
+        ],
+        "confirmation": "user:// file close + read-back",
+        "counter": 1,
+        "loaded_status": "absent",
+        "ready": true,
+        "save_detail": "user:// file closed and read back; browser storage sync is not confirmed until reload",
+        "save_status": "saved_pending_sync"
+      },
+      "survived": true,
+      "afterReload": {
+        "backend": "userfs",
+        "button_rect": [
+          220,
+          150,
+          520,
+          240
+        ],
+        "confirmation": "user:// file close + read-back",
+        "counter": 1,
+        "loaded_status": "loaded_file",
+        "ready": true,
+        "save_detail": "",
+        "save_status": "saved_restored"
+      },
+      "pageErrors": [],
+      "externalRequests": []
+    }
+  },
+  "denied": {
+    "localstorage": {
+      "backend": "localstorage",
+      "injectedFault": "browser storage API throws on setItem",
+      "counterIncremented": true,
+      "saveStatus": "not_saved",
+      "notShownAsSaved": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "usedInjection": true
+    },
+    "userfs": {
+      "backend": "userfs",
+      "injectedFault": "deny-userfs-write",
+      "counterIncremented": true,
+      "saveStatus": "not_saved",
+      "notShownAsSaved": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "usedInjection": true
+    }
+  },
+  "offline": {
+    "backend": "localstorage",
+    "serverProvenUnreachable": true,
+    "reloadFromServiceWorker": true,
+    "offlineState": {
+      "backend": "localstorage",
+      "counter": 1,
+      "save_status": "saved_restored",
+      "save_detail": "",
+      "loaded_status": "loaded_storage",
+      "confirmation": "localStorage setItem + read-back",
+      "ready": true
+    },
+    "offlinePwa": {
+      "ready": true,
+      "controlled": true,
+      "error": null,
+      "registered": true,
+      "scope": "http://127.0.0.1:54601/"
+    },
+    "offlineDiagnosticsClean": true,
+    "fullSiteClear": {
+      "offlineAfterClear": false,
+      "error": "page.reload: net::ERR_INTERNET_DISCONNECTED"
+    },
+    "pageErrorsBeforeFullClear": [],
+    "consoleErrorsBeforeFullClear": [],
+    "externalRequests": []
+  },
+  "criteria": [
+    {
+      "id": "S4-OFFLINE-RELOAD",
+      "target": "first load online, then reload offline from the service worker",
+      "value": {
+        "serverProvenUnreachable": true,
+        "reloadFromServiceWorker": true,
+        "counterRestored": 1,
+        "diagnosticsClean": true
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Local server was stopped and proven unreachable, browser offline mode was enabled, and the controlled page reloaded from the worker.",
+      "limitation": "Browser-tab offline in Chromium only; installed PWA launch and iOS/Safari offline are unverified."
+    },
+    {
+      "id": "S4-LOCALSTORAGE-PERSIST",
+      "target": "save/restore across reload and browser reopen",
+      "value": {
+        "afterReload": 1,
+        "afterRestart": 1
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "localStorage commit was followed by reload and a persistent-profile browser restart.",
+      "limitation": "Chromium desktop only; backgrounding/OS suspension was not exercised; no real eviction, quota pressure or iOS Safari."
+    },
+    {
+      "id": "S4-USERFS-PERSIST",
+      "target": "Godot user:// save restores across reload and browser reopen",
+      "value": {
+        "afterReload": 1,
+        "afterRestart": 1,
+        "confirmation": "user:// file close + read-back"
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "The user:// file was closed and read back and given a 1 s post-save dwell; reload and reopen restored the counter in this Chromium profile.",
+      "limitation": "Chromium desktop only; backgrounding/OS suspension was not exercised; user:// durability is asynchronous browser storage and was not tested under iOS eviction or quota pressure. Immediate reload without dwell is reported separately."
+    },
+    {
+      "id": "S4-PENDING-RELOAD",
+      "target": "an immediate reload after mutation never claims unconfirmed user:// data is saved; pending loss is reported",
+      "value": {
+        "localstorage": {
+          "survived": true,
+          "saveStatusBeforeReload": "saved",
+          "afterReloadCounter": 1
+        },
+        "userfs": {
+          "survived": true,
+          "saveStatusBeforeReload": "saved_pending_sync",
+          "afterReloadCounter": 1,
+          "afterReloadStatus": "saved_restored"
+        }
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "localStorage survived an immediate reload after its synchronous commit; user:// was labelled saved_pending_sync rather than saved, and its immediate-reload outcome is recorded explicitly.",
+      "limitation": "An immediate reload after user:// write can lose the value while browser storage sync is pending; this is a known save-latency limitation, not a durability pass."
+    },
+    {
+      "id": "S4-DENIED-LOCALSTORAGE",
+      "target": "rejected storage write keeps the app usable and never shows saved",
+      "value": {
+        "counterIncremented": true,
+        "saveStatus": "not_saved",
+        "notShownAsSaved": true
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Storage.prototype.setItem threw QuotaExceededError before app boot; the app incremented in memory and reported not_saved without an uncaught error.",
+      "limitation": "Fault injection does not reproduce Safari private mode or browser-blocked-storage policy."
+    },
+    {
+      "id": "S4-DENIED-USERFS",
+      "target": "a rejected user:// write keeps the app usable and never shows saved",
+      "value": {
+        "counterIncremented": true,
+        "saveStatus": "not_saved",
+        "notShownAsSaved": true,
+        "injection": "spike-only app fault flag, not browser IndexedDB denial"
+      },
+      "kind": "emulated",
+      "status": "unknown",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Only an app-level write-failure path was injected; a real IndexedDB denial that still boots the Godot runtime was not established.",
+      "limitation": "Do not use as evidence that Godot user:// fallback works under blocked IndexedDB."
+    },
+    {
+      "id": "S4-CLEARED-SAVE",
+      "target": "cleared save data reloads to a safe default without crashing",
+      "value": {
+        "localstorage": {
+          "counter": 0,
+          "status": "new"
+        },
+        "userfs": {
+          "counter": 0,
+          "status": "new"
+        }
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "Removing the save key or IndexedDB data while leaving the worker cache in place reloaded a clean zero state without an uncaught error.",
+      "limitation": "Progress is unrecoverable after cleared save data; a full site-data clear also removes offline capability."
+    },
+    {
+      "id": "S4-FULL-SITE-CLEAR",
+      "target": "clearing all site data removes offline capability too (recorded limitation, not a save pass)",
+      "value": {
+        "offlineAfterClear": false,
+        "error": "page.reload: net::ERR_INTERNET_DISCONNECTED"
+      },
+      "kind": "measured",
+      "status": "unknown",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "A full origin clear is destructive; the expected loss of offline reload is recorded rather than treated as retained progress.",
+      "limitation": "No client-side scheme can retain save data when all origin storage is erased."
+    },
+    {
+      "id": "S4-INSTALLABILITY-DIAGNOSTIC",
+      "target": "Chromium exposes no installability blocker for the throwaway manifest/worker",
+      "value": {
+        "available": true,
+        "diagnostics": [
+          {
+            "available": true,
+            "errors": []
+          },
+          {
+            "available": true,
+            "errors": []
+          }
+        ],
+        "missingPrecacheLocal": [],
+        "missingPrecacheUser": []
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "Chromium diagnostics returned no errors and every build file was present in the worker cache.",
+      "limitation": "Diagnostics are not an install or Home Screen launch; real installation is unverified."
+    },
+    {
+      "id": "S4-IOS-STORAGE",
+      "target": "iOS Safari storage eviction and Home Screen persistence",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "ios",
+      "reason": "No iOS/Safari hardware or simulator was available.",
+      "limitation": null
+    },
+    {
+      "id": "S4-HOME-SCREEN",
+      "target": "install to Home Screen and launch offline as an installed app",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "ios",
+      "reason": "No real device install or installed-app launch was performed.",
+      "limitation": null
+    }
+  ],
+  "limitations": [
+    "Chromium 161 on Windows 11 only; no Android, iOS Safari, installed PWA launch or Home Screen test.",
+    "Backgrounding/OS suspension/freeze lifecycle was not exercised; only reload and browser-restart persistence are claimed.",
+    "localStorage and user:// both rely on browser origin storage; they are alternatives, not independent backups.",
+    "Complete site-data clearing removes both save and offline cache; progress is then unrecoverable.",
+    "Installability diagnostics are not real installation."
+  ]
+}

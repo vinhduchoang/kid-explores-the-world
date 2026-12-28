@@ -2,7 +2,7 @@
 id: ROADMAP
 title: "Roadmap — Phases, Sub-phases, Gates"
 status: approved
-version: 12
+version: 13
 owner: project
 last_updated: 2026-12-28
 ---
@@ -115,7 +115,7 @@ Every gate requires: spec status, `verify` JSON/artifacts, independent review, h
 ## 9. Current next step
 
 1. **1A — Spec freeze: DONE 2026-12-21 — G1 approved** (see `docs/gate-records/G1.md`). **1B — Environment bootstrap: DONE 2026-12-25 — G2 approved** (see `docs/gate-records/G2.md` and `docs/development-environment.md`). **1C — Verification harness walking skeleton (S0b): DONE 2026-12-28 — G3 approved** (see `docs/gate-records/G3.md`).
-2. Next: **1D — Engineering feasibility spikes** (S2/S3/S4) toward G4a; 1E/1F may run in parallel, and 1G waits for all three.
+2. Next: **1D — Engineering feasibility spikes** (S2/S3/S4) toward G4a. The 1D evidence package is prepared (`docs/feasibility/1d/`, curated evidence under `docs/gate-records/evidence/G4a/`, draft `docs/gate-records/G4a.md`) and remains **pending owner review**; 1D/G4a are not done. 1E/1F may run in parallel, and 1G waits for all three.
 3. Start FEAT-001 TDD implementation only after G1–G3, spec approval, and the relevant 1D feasibility evidence/`MAN-SCI-001` are in place.
 
 ## 10. Stop / pivot / kill criteria
@@ -144,3 +144,4 @@ Any kill/pivot decision is recorded as a roadmap/ADR update with evidence.
 - 2026-12-25 — v10: recorded 1C/S0b implementation and G3 draft evidence pending owner approval (not passed); no phase moved to Done and no later phase started.
 - 2026-12-28 — v11: recorded independent-review remediation and refreshed evidence while G3 remains pending owner approval; no phase status change.
 - 2026-12-28 — v12: G3 approved by product owner Vinh Hoang; 1C/S0b marked Done; next step 1D feasibility spikes toward G4a (1E/1F may run in parallel).
+- 2026-12-28 — v13: recorded the 1D S2/S3/S4 evidence package and draft G4a record for owner review; G4a/1D remain pending and no phase status changes.

@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-28T15:27:43.488Z",
+  "ok": true,
+  "build": {
+    "digest": "c5adada4da3a5081e907029f5736a9eeefae6854c5d74a5bf7556a5aae41b526",
+    "files": 9,
+    "bytes": 39833568
+  },
+  "scan": {
+    "files": 9,
+    "bytes": 39833568,
+    "matches": []
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:54955",
+    "globals": {
+      "s2Probe": "undefined",
+      "s2State": "undefined",
+      "s2Update": "undefined",
+      "s2SampleFps": "undefined",
+      "s2AudioStates": "undefined",
+      "s3Done": "undefined",
+      "s3Result": "undefined",
+      "s4Bridge": "undefined",
+      "s4Backend": "undefined",
+      "s4Events": "undefined",
+      "s4State": "undefined",
+      "s4Pwa": "undefined",
+      "s4Update": "undefined",
+      "s4Persist": "undefined",
+      "lanternVerify": "undefined",
+      "hasCanvas": true,
+      "title": "Hội Đèn Lồng Nhí"
+    },
+    "bridgeGlobalsAbsent": true,
+    "serviceWorker": {
+      "controller": false,
+      "cacheKeys": []
+    },
+    "workerAbsent": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": []
+  }
+}

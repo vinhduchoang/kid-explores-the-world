@@ -14,7 +14,14 @@
     "test:deliberate-fail": "node scripts/run-gut.mjs deliberate",
     "export:web": "node scripts/export-web.mjs",
     "test:web": "playwright test --config test/web/playwright.config.mjs",
-    "serve:web": "node scripts/serve-web.mjs"
+    "serve:web": "node scripts/serve-web.mjs",
+    "spike:1d:test": "node --test \"spikes/1d/tests/*.test.mjs\"",
+    "spike:1d": "node spikes/1d/tools/run-all.mjs",
+    "spike:1d:s2": "node spikes/1d/tools/run-s2.mjs",
+    "spike:1d:s3": "node spikes/1d/tools/run-s3.mjs",
+    "spike:1d:s4": "node spikes/1d/tools/run-s4.mjs",
+    "spike:1d:release": "node spikes/1d/tools/check-release-isolation.mjs",
+    "spike:1d:curate": "node spikes/1d/tools/curate-evidence.mjs --run"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

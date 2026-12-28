@@ -1,0 +1,451 @@
+{
+  "runId": "20261228T150944082Z-f1b1",
+  "curatedAt": "2026-12-28T15:27:43.961Z",
+  "noGateDecision": true,
+  "criteria": [
+    {
+      "id": "S2-DESKTOP-FPS",
+      "target": "60 FPS desktop (mean >= 59.5 FPS; p95 frame interval <= 20 ms; frames >20 ms <= 1%)",
+      "value": {
+        "worstP95Ms": 16.799999999999272,
+        "worstDroppedRatio": 0,
+        "worstMeanFps": 59.99820005399838,
+        "meanFpsValues": [
+          59.99880002399953,
+          59.99820005399838,
+          59.99820005399838
+        ],
+        "observedRafHz": 60,
+        "validRuns": 3
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1800,
+      "deviceClass": "desktop-chromium",
+      "reason": "Worst mean was 60.00 FPS with p95 16.80 ms.",
+      "limitation": "One Windows desktop and Chromium build only; observed rAF cadence is not an independent hardware-refresh measurement and no phone/tablet GPU was measured.",
+      "spike": "S2"
+    },
+    {
+      "id": "S2-DESKTOP-START",
+      "target": "first interactive start screen loads; first tap starts scene",
+      "value": {
+        "loadToStartScreenMs": [
+          2531.3000000044703,
+          2501.10000000149,
+          2528
+        ],
+        "tapToGameplayMs": [
+          2.899999998509884,
+          3.2999999970197678,
+          2.7999999970197678
+        ]
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 3,
+      "deviceClass": "desktop-chromium",
+      "reason": "Playwright mouse interaction reached start screen and gameplay in 3 runs.",
+      "limitation": null,
+      "spike": "S2"
+    },
+    {
+      "id": "S2-4G-LOAD",
+      "target": "<= 10 s to interactive start screen on a 4G connection",
+      "value": {
+        "loadMs": [
+          11365.5,
+          11346.19999999553,
+          11390
+        ],
+        "profile": {
+          "latency": 170,
+          "downloadBytesPerSec": 1125000,
+          "uploadBytesPerSec": 187500
+        },
+        "transferredBytes": [
+          9515220,
+          9515220,
+          9515220
+        ]
+      },
+      "kind": "proxy",
+      "status": "unknown",
+      "samples": 3,
+      "deviceClass": "real-network",
+      "reason": "Only CDP 4G-shaped network throttling on localhost HTTP/1.1 was measured; not a real 4G device/network.",
+      "limitation": "CDP proxy does not slow CPU/GPU or emulate TLS variability; real network and mobile remain unverified.",
+      "spike": "S2"
+    },
+    {
+      "id": "S2-AUDIO-FIRST-TAP",
+      "target": "audio is gated by one tap and functions after it",
+      "value": {
+        "suspendedBeforeTap": true,
+        "runningAfterTap": true,
+        "audioPlayingAfterTap": true,
+        "foregroundValid": true,
+        "gestureActivated": true,
+        "errors": []
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Visible, focused raw Chromium started with a suspended AudioContext under the explicit activation policy; the first tap activated the page and started it.",
+      "limitation": "Context state is measured; audible output was not judged by a human and mobile audio is unverified.",
+      "spike": "S2"
+    },
+    {
+      "id": "S2-TOUCH-START",
+      "target": "single-finger tap starts the scene on phone/tablet layouts",
+      "value": [
+        {
+          "viewport": "phone",
+          "started": true,
+          "hudInside": true,
+          "statusInside": true,
+          "tapToGameplayMs": 3.4000000059604645,
+          "audioAfter": [
+            "running"
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "started": true,
+          "hudInside": true,
+          "statusInside": true,
+          "tapToGameplayMs": 2.899999998509884,
+          "audioAfter": [
+            "running"
+          ]
+        }
+      ],
+      "kind": "emulated",
+      "status": "unknown",
+      "samples": 2,
+      "deviceClass": "mobile",
+      "reason": "Playwright touchscreen taps in resized desktop Chromium are an emulation, not phone/tablet hardware.",
+      "limitation": "No real mobile device or browser is available.",
+      "spike": "S2"
+    },
+    {
+      "id": "S2-LAYOUT",
+      "target": "UI is not obscured at tested layouts",
+      "value": [
+        {
+          "viewport": "phone",
+          "hudInside": true,
+          "statusInside": true,
+          "overlap": false,
+          "minTargetPx": 1280
+        },
+        {
+          "viewport": "tablet",
+          "hudInside": true,
+          "statusInside": true,
+          "overlap": false,
+          "minTargetPx": 960
+        }
+      ],
+      "kind": "emulated",
+      "status": "unknown",
+      "samples": 2,
+      "deviceClass": "mobile",
+      "reason": "Viewport resize and touch are emulated; screenshots are available for human review.",
+      "limitation": "Real device safe areas, notches, text scaling and performance are unverified.",
+      "spike": "S2"
+    },
+    {
+      "id": "S2-RAM",
+      "target": "RAM budget (numeric threshold not approved)",
+      "value": {
+        "before": {
+          "available": true,
+          "bytes": 663179264,
+          "processes": 12
+        },
+        "after": {
+          "available": true,
+          "bytes": 987697152,
+          "processes": 13
+        },
+        "deltaBytes": 324517888,
+        "note": "visible, focused page; process-tree working set for a dedicated Chromium profile; includes browser overhead and excludes GPU/driver internals"
+      },
+      "kind": "proxy",
+      "status": "unknown",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Browser process-tree working set is a proxy, not app-private memory; no numeric budget is approved.",
+      "limitation": "Includes browser overhead; excludes GPU/driver memory; no mobile measurement.",
+      "spike": "S2"
+    },
+    {
+      "id": "S2-MOBILE-FPS",
+      "target": ">= 30 FPS on mid-range Android and older iPhone/iPad",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "mobile",
+      "reason": "No real Android or iOS hardware was available.",
+      "limitation": null,
+      "spike": "S2"
+    },
+    {
+      "id": "S2-MOBILE-LOAD",
+      "target": "<= 10 s on real 4G mobile devices",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "mobile",
+      "reason": "No real mobile device or cellular network was available.",
+      "limitation": null,
+      "spike": "S2"
+    },
+    {
+      "id": "S3-BENCHMARK-VALID",
+      "target": "deterministic kernels, above-resolution timing samples, headless and web runs complete",
+      "value": {
+        "invariantsNative": true,
+        "invariantsWeb": true,
+        "zeroTimingRejectedBySelftest": true,
+        "positiveTimingAcceptedBySelftest": true,
+        "nativeBatches": 1,
+        "webBatches": 2,
+        "webPasses": 3
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 875,
+      "deviceClass": "desktop-chromium",
+      "reason": "Within-platform repeatability, seed sensitivity, finiteness, above-resolution p95/max samples and both execution paths passed; selftest rejected zero timing.",
+      "limitation": "Synthetic kernels only; no FEAT-001/FEAT-004 simulation values or science validity is represented.",
+      "spike": "S3"
+    },
+    {
+      "id": "S3-WEB-FRAME-BUDGET",
+      "target": "simulation share of a 16.67 ms / 33.33 ms frame budget (no approved share threshold)",
+      "value": {
+        "maxP95ShareOf60FpsPct": 50.99999989799999,
+        "maxP95ShareOf30FpsPct": 25.500000025500004,
+        "worstStressP95Us": 8500,
+        "nativeReferenceMaxP95Us": 1242.5,
+        "web1xMaxP95Us": 2300,
+        "web4xMaxP95Us": 8500
+      },
+      "kind": "measured",
+      "status": "unknown",
+      "samples": 750,
+      "deviceClass": "desktop-chromium",
+      "reason": "Measured shares are reported; no share-of-frame budget has been approved, so this cannot be marked pass.",
+      "limitation": "No mobile hardware; 4x CPU throttle is a sensitivity proxy, not a phone; rendering and real algorithms are excluded.",
+      "spike": "S3"
+    },
+    {
+      "id": "S3-MOBILE-FRAME-COST",
+      "target": "simulation frame cost on mid-range mobile web",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "mobile",
+      "reason": "No physical Android or iOS device was available.",
+      "limitation": null,
+      "spike": "S3"
+    },
+    {
+      "id": "S4-OFFLINE-RELOAD",
+      "target": "first load online, then reload offline from the service worker",
+      "value": {
+        "serverProvenUnreachable": true,
+        "reloadFromServiceWorker": true,
+        "counterRestored": 1,
+        "diagnosticsClean": true
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Local server was stopped and proven unreachable, browser offline mode was enabled, and the controlled page reloaded from the worker.",
+      "limitation": "Browser-tab offline in Chromium only; installed PWA launch and iOS/Safari offline are unverified.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-LOCALSTORAGE-PERSIST",
+      "target": "save/restore across reload and browser reopen",
+      "value": {
+        "afterReload": 1,
+        "afterRestart": 1
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "localStorage commit was followed by reload and a persistent-profile browser restart.",
+      "limitation": "Chromium desktop only; backgrounding/OS suspension was not exercised; no real eviction, quota pressure or iOS Safari.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-USERFS-PERSIST",
+      "target": "Godot user:// save restores across reload and browser reopen",
+      "value": {
+        "afterReload": 1,
+        "afterRestart": 1,
+        "confirmation": "user:// file close + read-back"
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "The user:// file was closed and read back and given a 1 s post-save dwell; reload and reopen restored the counter in this Chromium profile.",
+      "limitation": "Chromium desktop only; backgrounding/OS suspension was not exercised; user:// durability is asynchronous browser storage and was not tested under iOS eviction or quota pressure. Immediate reload without dwell is reported separately.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-PENDING-RELOAD",
+      "target": "an immediate reload after mutation never claims unconfirmed user:// data is saved; pending loss is reported",
+      "value": {
+        "localstorage": {
+          "survived": true,
+          "saveStatusBeforeReload": "saved",
+          "afterReloadCounter": 1
+        },
+        "userfs": {
+          "survived": true,
+          "saveStatusBeforeReload": "saved_pending_sync",
+          "afterReloadCounter": 1,
+          "afterReloadStatus": "saved_restored"
+        }
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "localStorage survived an immediate reload after its synchronous commit; user:// was labelled saved_pending_sync rather than saved, and its immediate-reload outcome is recorded explicitly.",
+      "limitation": "An immediate reload after user:// write can lose the value while browser storage sync is pending; this is a known save-latency limitation, not a durability pass.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-DENIED-LOCALSTORAGE",
+      "target": "rejected storage write keeps the app usable and never shows saved",
+      "value": {
+        "counterIncremented": true,
+        "saveStatus": "not_saved",
+        "notShownAsSaved": true
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Storage.prototype.setItem threw QuotaExceededError before app boot; the app incremented in memory and reported not_saved without an uncaught error.",
+      "limitation": "Fault injection does not reproduce Safari private mode or browser-blocked-storage policy.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-DENIED-USERFS",
+      "target": "a rejected user:// write keeps the app usable and never shows saved",
+      "value": {
+        "counterIncremented": true,
+        "saveStatus": "not_saved",
+        "notShownAsSaved": true,
+        "injection": "spike-only app fault flag, not browser IndexedDB denial"
+      },
+      "kind": "emulated",
+      "status": "unknown",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Only an app-level write-failure path was injected; a real IndexedDB denial that still boots the Godot runtime was not established.",
+      "limitation": "Do not use as evidence that Godot user:// fallback works under blocked IndexedDB.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-CLEARED-SAVE",
+      "target": "cleared save data reloads to a safe default without crashing",
+      "value": {
+        "localstorage": {
+          "counter": 0,
+          "status": "new"
+        },
+        "userfs": {
+          "counter": 0,
+          "status": "new"
+        }
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "Removing the save key or IndexedDB data while leaving the worker cache in place reloaded a clean zero state without an uncaught error.",
+      "limitation": "Progress is unrecoverable after cleared save data; a full site-data clear also removes offline capability.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-FULL-SITE-CLEAR",
+      "target": "clearing all site data removes offline capability too (recorded limitation, not a save pass)",
+      "value": {
+        "offlineAfterClear": false,
+        "error": "page.reload: net::ERR_INTERNET_DISCONNECTED"
+      },
+      "kind": "measured",
+      "status": "unknown",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "A full origin clear is destructive; the expected loss of offline reload is recorded rather than treated as retained progress.",
+      "limitation": "No client-side scheme can retain save data when all origin storage is erased.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-INSTALLABILITY-DIAGNOSTIC",
+      "target": "Chromium exposes no installability blocker for the throwaway manifest/worker",
+      "value": {
+        "available": true,
+        "diagnostics": [
+          {
+            "available": true,
+            "errors": []
+          },
+          {
+            "available": true,
+            "errors": []
+          }
+        ],
+        "missingPrecacheLocal": [],
+        "missingPrecacheUser": []
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 2,
+      "deviceClass": "desktop-chromium",
+      "reason": "Chromium diagnostics returned no errors and every build file was present in the worker cache.",
+      "limitation": "Diagnostics are not an install or Home Screen launch; real installation is unverified.",
+      "spike": "S4"
+    },
+    {
+      "id": "S4-IOS-STORAGE",
+      "target": "iOS Safari storage eviction and Home Screen persistence",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "ios",
+      "reason": "No iOS/Safari hardware or simulator was available.",
+      "limitation": null,
+      "spike": "S4"
+    },
+    {
+      "id": "S4-HOME-SCREEN",
+      "target": "install to Home Screen and launch offline as an installed app",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "ios",
+      "reason": "No real device install or installed-app launch was performed.",
+      "limitation": null,
+      "spike": "S4"
+    }
+  ]
+}

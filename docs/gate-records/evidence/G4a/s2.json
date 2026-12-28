@@ -1,0 +1,637 @@
+{
+  "spike": "S2",
+  "runId": "20261228T150944082Z-f1b1",
+  "environment": {
+    "chromiumVersion": "161.0.8219.4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",
+    "webgl": {
+      "webgl": true,
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "observedRafHz": 60,
+    "displayMode": "headed",
+    "flags": [
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-default-apps",
+      "--disable-sync",
+      "--no-first-run",
+      "--autoplay-policy=document-user-activation-required"
+    ],
+    "os": "10.0.26300"
+  },
+  "build": {
+    "digest": "ec7f220f6a29fad7838699a36b60248c6aca2ed68d7f107e3cab06f8f91b2944",
+    "files": 10
+  },
+  "godotVersion": "4.7.2.stable.official.ed1daf0bf",
+  "scenario": {
+    "version": 1,
+    "name": "S2 synthetic 2D baseline (not production)",
+    "logical_viewport": [
+      1280,
+      720
+    ],
+    "sprites": 300,
+    "textures": 6,
+    "texture_size": 512,
+    "audio_streams": 1,
+    "fps_seconds": 10,
+    "warmup_seconds": 2,
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "class": "measured-host"
+      },
+      {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "class": "layout-emulation"
+      },
+      {
+        "name": "tablet",
+        "width": 1024,
+        "height": 768,
+        "dpr": 2,
+        "class": "layout-emulation"
+      }
+    ],
+    "omitted_costs": [
+      "production art and voice assets",
+      "shaders and particles",
+      "localization fonts",
+      "parent gate",
+      "save",
+      "network"
+    ]
+  },
+  "assets": {
+    "generated": "spikes/1d/tools/generate-s2-assets.mjs",
+    "license": "repository-original synthetic placeholder; no external asset",
+    "totalBytes": 2560711,
+    "files": [
+      {
+        "file": "spark_0.png",
+        "bytes": 449883,
+        "sha256": "c980aad28642839d952e909bf3dfa8d32294e84900b118b5a13bdc607de556e8"
+      },
+      {
+        "file": "spark_1.png",
+        "bytes": 459029,
+        "sha256": "4b2fcba9e790c7e24331ebd1d3a786e101dab6ebfa17034eb251fa6cf39e3872"
+      },
+      {
+        "file": "spark_2.png",
+        "bytes": 398254,
+        "sha256": "171e54d7a2bee343e87e3d91cfc920991ae6e7dca09f08fafb05563fb9b07438"
+      },
+      {
+        "file": "spark_3.png",
+        "bytes": 415711,
+        "sha256": "dbced2c8ef9572fc6cac1f831c8828927dc753bce5f02d13c8e5fb2e1117e43c"
+      },
+      {
+        "file": "spark_4.png",
+        "bytes": 414444,
+        "sha256": "9746dc73012e08ccbe1c31874eddcfb389ec898528ebbe82a4a4ee7872d0ed1b"
+      },
+      {
+        "file": "spark_5.png",
+        "bytes": 401296,
+        "sha256": "b1db52f72969ed2d428b21e0fe65df420bc00f17e945a12d350ce77ddf6b61bb"
+      },
+      {
+        "file": "tone.wav",
+        "bytes": 22094,
+        "sha256": "f3a71ef2e693f17a4edd4ca7642745d8a593eb325f8003fbe766ea78efc90ebe"
+      }
+    ]
+  },
+  "rendererValid": {
+    "ok": true,
+    "reason": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "fpsRuns": [
+    {
+      "run": 0,
+      "valid": true,
+      "invalidReason": null,
+      "loadToStartScreenMs": 2531.3000000044703,
+      "tapToGameplayMs": 2.899999998509884,
+      "visible": true,
+      "visibleAfter": true,
+      "audioBefore": [
+        "running"
+      ],
+      "audioAfter": [
+        "running"
+      ],
+      "fps": {
+        "count": 600,
+        "durationMs": 10002.19999999851,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 17.099999999999454,
+        "droppedOver20Ms": 0,
+        "meanFps": 59.99880002399953
+      },
+      "droppedRatio": 0,
+      "sceneContentValid": true,
+      "drawCalls": 305,
+      "textureMemoryBytes": 14829169,
+      "sprites": 300,
+      "textures": 6,
+      "frame": 745,
+      "probeErrors": [],
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "desktop-start-0.png",
+        "desktop-running-0.png"
+      ]
+    },
+    {
+      "run": 1,
+      "valid": true,
+      "invalidReason": null,
+      "loadToStartScreenMs": 2501.10000000149,
+      "tapToGameplayMs": 3.2999999970197678,
+      "visible": true,
+      "visibleAfter": true,
+      "audioBefore": [
+        "running"
+      ],
+      "audioAfter": [
+        "running"
+      ],
+      "fps": {
+        "count": 600,
+        "durationMs": 10008.69999999702,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 16.80000000000109,
+        "droppedOver20Ms": 0,
+        "meanFps": 59.99820005399838
+      },
+      "droppedRatio": 0,
+      "sceneContentValid": true,
+      "drawCalls": 305,
+      "textureMemoryBytes": 14829169,
+      "sprites": 300,
+      "textures": 6,
+      "frame": 745,
+      "probeErrors": [],
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "desktop-start-1.png",
+        "desktop-running-1.png"
+      ]
+    },
+    {
+      "run": 2,
+      "valid": true,
+      "invalidReason": null,
+      "loadToStartScreenMs": 2528,
+      "tapToGameplayMs": 2.7999999970197678,
+      "visible": true,
+      "visibleAfter": true,
+      "audioBefore": [
+        "running"
+      ],
+      "audioAfter": [
+        "running"
+      ],
+      "fps": {
+        "count": 600,
+        "durationMs": 10008.8,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 16.900000000001455,
+        "droppedOver20Ms": 0,
+        "meanFps": 59.99820005399838
+      },
+      "droppedRatio": 0,
+      "sceneContentValid": true,
+      "drawCalls": 305,
+      "textureMemoryBytes": 14829169,
+      "sprites": 300,
+      "textures": 6,
+      "frame": 745,
+      "probeErrors": [],
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "desktop-start-2.png",
+        "desktop-running-2.png"
+      ]
+    }
+  ],
+  "loadProxyRuns": [
+    {
+      "run": 0,
+      "valid": true,
+      "loadToStartScreenMs": 11365.5,
+      "tapToGameplayMs": 3,
+      "transferredBytes": 9515220,
+      "requestCount": 9,
+      "compression": [
+        "br",
+        "identity"
+      ],
+      "profile": {
+        "latency": 170,
+        "downloadBytesPerSec": 1125000,
+        "uploadBytesPerSec": 187500
+      },
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "run": 1,
+      "valid": true,
+      "loadToStartScreenMs": 11346.19999999553,
+      "tapToGameplayMs": 3.600000001490116,
+      "transferredBytes": 9515220,
+      "requestCount": 9,
+      "compression": [
+        "br",
+        "identity"
+      ],
+      "profile": {
+        "latency": 170,
+        "downloadBytesPerSec": 1125000,
+        "uploadBytesPerSec": 187500
+      },
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "run": 2,
+      "valid": true,
+      "loadToStartScreenMs": 11390,
+      "tapToGameplayMs": 3.7000000029802322,
+      "transferredBytes": 9515220,
+      "requestCount": 9,
+      "compression": [
+        "br",
+        "identity"
+      ],
+      "profile": {
+        "latency": 170,
+        "downloadBytesPerSec": 1125000,
+        "uploadBytesPerSec": 187500
+      },
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "layoutRuns": [
+    {
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "class": "layout-emulation"
+      },
+      "started": true,
+      "startScreenRect": [
+        0,
+        0,
+        1280,
+        2770
+      ],
+      "hudRect": [
+        24,
+        24,
+        460,
+        128
+      ],
+      "statusRect": [
+        24,
+        620,
+        380,
+        72
+      ],
+      "hudInsideViewport": true,
+      "statusInsideViewport": true,
+      "hudStatusOverlap": false,
+      "minTargetPx": 1280,
+      "tapToGameplayMs": 3.4000000059604645,
+      "audioAfter": [
+        "running"
+      ],
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "probeErrors": [],
+      "screenshots": [
+        "phone-start.png",
+        "phone-running.png"
+      ]
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 1024,
+        "height": 768,
+        "dpr": 2,
+        "class": "layout-emulation"
+      },
+      "started": true,
+      "startScreenRect": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "hudRect": [
+        24,
+        24,
+        460,
+        128
+      ],
+      "statusRect": [
+        24,
+        620,
+        380,
+        72
+      ],
+      "hudInsideViewport": true,
+      "statusInsideViewport": true,
+      "hudStatusOverlap": false,
+      "minTargetPx": 960,
+      "tapToGameplayMs": 2.899999998509884,
+      "audioAfter": [
+        "running"
+      ],
+      "externalRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "probeErrors": [],
+      "screenshots": [
+        "tablet-start.png",
+        "tablet-running.png"
+      ]
+    }
+  ],
+  "rawAudioAndMemory": {
+    "audio": {
+      "audioBefore": [
+        "suspended"
+      ],
+      "audioAfter": [
+        "running"
+      ],
+      "activationBefore": false,
+      "activationAfter": true,
+      "gestureActivated": true,
+      "contextStartedSuspended": true,
+      "contextRunningAfterTap": true,
+      "started": true,
+      "audioStarted": true,
+      "startedAtMs": 2836.2999999970198,
+      "visibility": "visible",
+      "focused": true,
+      "foregroundValid": true,
+      "rawErrors": [],
+      "screenshots": [
+        "raw-start.png",
+        "raw-running.png"
+      ]
+    },
+    "memory": {
+      "before": {
+        "available": true,
+        "bytes": 663179264,
+        "processes": 12
+      },
+      "after": {
+        "available": true,
+        "bytes": 987697152,
+        "processes": 13
+      },
+      "deltaBytes": 324517888,
+      "note": "visible, focused page; process-tree working set for a dedicated Chromium profile; includes browser overhead and excludes GPU/driver internals"
+    },
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+    }
+  },
+  "criteria": [
+    {
+      "id": "S2-DESKTOP-FPS",
+      "target": "60 FPS desktop (mean >= 59.5 FPS; p95 frame interval <= 20 ms; frames >20 ms <= 1%)",
+      "value": {
+        "worstP95Ms": 16.799999999999272,
+        "worstDroppedRatio": 0,
+        "worstMeanFps": 59.99820005399838,
+        "meanFpsValues": [
+          59.99880002399953,
+          59.99820005399838,
+          59.99820005399838
+        ],
+        "observedRafHz": 60,
+        "validRuns": 3
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1800,
+      "deviceClass": "desktop-chromium",
+      "reason": "Worst mean was 60.00 FPS with p95 16.80 ms.",
+      "limitation": "One Windows desktop and Chromium build only; observed rAF cadence is not an independent hardware-refresh measurement and no phone/tablet GPU was measured."
+    },
+    {
+      "id": "S2-DESKTOP-START",
+      "target": "first interactive start screen loads; first tap starts scene",
+      "value": {
+        "loadToStartScreenMs": [
+          2531.3000000044703,
+          2501.10000000149,
+          2528
+        ],
+        "tapToGameplayMs": [
+          2.899999998509884,
+          3.2999999970197678,
+          2.7999999970197678
+        ]
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 3,
+      "deviceClass": "desktop-chromium",
+      "reason": "Playwright mouse interaction reached start screen and gameplay in 3 runs.",
+      "limitation": null
+    },
+    {
+      "id": "S2-4G-LOAD",
+      "target": "<= 10 s to interactive start screen on a 4G connection",
+      "value": {
+        "loadMs": [
+          11365.5,
+          11346.19999999553,
+          11390
+        ],
+        "profile": {
+          "latency": 170,
+          "downloadBytesPerSec": 1125000,
+          "uploadBytesPerSec": 187500
+        },
+        "transferredBytes": [
+          9515220,
+          9515220,
+          9515220
+        ]
+      },
+      "kind": "proxy",
+      "status": "unknown",
+      "samples": 3,
+      "deviceClass": "real-network",
+      "reason": "Only CDP 4G-shaped network throttling on localhost HTTP/1.1 was measured; not a real 4G device/network.",
+      "limitation": "CDP proxy does not slow CPU/GPU or emulate TLS variability; real network and mobile remain unverified."
+    },
+    {
+      "id": "S2-AUDIO-FIRST-TAP",
+      "target": "audio is gated by one tap and functions after it",
+      "value": {
+        "suspendedBeforeTap": true,
+        "runningAfterTap": true,
+        "audioPlayingAfterTap": true,
+        "foregroundValid": true,
+        "gestureActivated": true,
+        "errors": []
+      },
+      "kind": "measured",
+      "status": "pass",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Visible, focused raw Chromium started with a suspended AudioContext under the explicit activation policy; the first tap activated the page and started it.",
+      "limitation": "Context state is measured; audible output was not judged by a human and mobile audio is unverified."
+    },
+    {
+      "id": "S2-TOUCH-START",
+      "target": "single-finger tap starts the scene on phone/tablet layouts",
+      "value": [
+        {
+          "viewport": "phone",
+          "started": true,
+          "hudInside": true,
+          "statusInside": true,
+          "tapToGameplayMs": 3.4000000059604645,
+          "audioAfter": [
+            "running"
+          ]
+        },
+        {
+          "viewport": "tablet",
+          "started": true,
+          "hudInside": true,
+          "statusInside": true,
+          "tapToGameplayMs": 2.899999998509884,
+          "audioAfter": [
+            "running"
+          ]
+        }
+      ],
+      "kind": "emulated",
+      "status": "unknown",
+      "samples": 2,
+      "deviceClass": "mobile",
+      "reason": "Playwright touchscreen taps in resized desktop Chromium are an emulation, not phone/tablet hardware.",
+      "limitation": "No real mobile device or browser is available."
+    },
+    {
+      "id": "S2-LAYOUT",
+      "target": "UI is not obscured at tested layouts",
+      "value": [
+        {
+          "viewport": "phone",
+          "hudInside": true,
+          "statusInside": true,
+          "overlap": false,
+          "minTargetPx": 1280
+        },
+        {
+          "viewport": "tablet",
+          "hudInside": true,
+          "statusInside": true,
+          "overlap": false,
+          "minTargetPx": 960
+        }
+      ],
+      "kind": "emulated",
+      "status": "unknown",
+      "samples": 2,
+      "deviceClass": "mobile",
+      "reason": "Viewport resize and touch are emulated; screenshots are available for human review.",
+      "limitation": "Real device safe areas, notches, text scaling and performance are unverified."
+    },
+    {
+      "id": "S2-RAM",
+      "target": "RAM budget (numeric threshold not approved)",
+      "value": {
+        "before": {
+          "available": true,
+          "bytes": 663179264,
+          "processes": 12
+        },
+        "after": {
+          "available": true,
+          "bytes": 987697152,
+          "processes": 13
+        },
+        "deltaBytes": 324517888,
+        "note": "visible, focused page; process-tree working set for a dedicated Chromium profile; includes browser overhead and excludes GPU/driver internals"
+      },
+      "kind": "proxy",
+      "status": "unknown",
+      "samples": 1,
+      "deviceClass": "desktop-chromium",
+      "reason": "Browser process-tree working set is a proxy, not app-private memory; no numeric budget is approved.",
+      "limitation": "Includes browser overhead; excludes GPU/driver memory; no mobile measurement."
+    },
+    {
+      "id": "S2-MOBILE-FPS",
+      "target": ">= 30 FPS on mid-range Android and older iPhone/iPad",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "mobile",
+      "reason": "No real Android or iOS hardware was available.",
+      "limitation": null
+    },
+    {
+      "id": "S2-MOBILE-LOAD",
+      "target": "<= 10 s on real 4G mobile devices",
+      "value": null,
+      "kind": "unverified",
+      "status": "unknown",
+      "samples": 0,
+      "deviceClass": "mobile",
+      "reason": "No real mobile device or cellular network was available.",
+      "limitation": null
+    }
+  ],
+  "limitations": [
+    "Synthetic workload and synthetic placeholder assets; not production art, audio, voice, text or effects.",
+    "One Windows 11 desktop host and Playwright Chromium 161; no physical Android/iOS devices.",
+    "CDP 4G profile is a network-only proxy; no mobile CPU/GPU slowdown.",
+    "Memory is browser process-tree working set, not app-private memory or VRAM.",
+    "AudioContext state proves unlocking, not audible sound quality."
+  ]
+}
