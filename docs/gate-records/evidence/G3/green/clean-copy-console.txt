@@ -1,0 +1,19 @@
+
+> verify
+> node scripts/verify.mjs
+
+[PASS] toolchain (60 ms)
+[PASS] harness-self-tests (379 ms)
+[PASS] godot-import (4847 ms)
+[PASS] spec-lint (40 ms)
+[PASS] content-validator (21 ms)
+[PASS] l0-anchor (1124 ms)
+[PASS] build-release (2437 ms)
+[PASS] sec-bridge-release (4252 ms)
+[PASS] build-debug (2436 ms)
+[PASS] l2-e2e-bridge (5255 ms)
+[PASS] log-scan-proof (379 ms)
+[PASS] traceability (22 ms)
+RESULT: PASS — 12/12 checks passed, 60 test(s) executed, 0 failed, exit 0.
+Report: artifacts/verify/20261228T045431206Z-9c52/report.json
+Artifacts: artifacts/verify/20261228T045431206Z-9c52/

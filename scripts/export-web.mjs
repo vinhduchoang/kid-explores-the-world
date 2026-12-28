@@ -36,6 +36,9 @@ export async function exportWeb({
   root = ROOT_DIR,
   env = process.env,
 } = {}) {
+  if (preset === "WebVerify" && mode !== "debug") {
+    throw errorWithExit("WebVerify is a debug-only verification preset; never export it in release mode.", 1);
+  }
   const resolvedRoot = path.resolve(root);
   const resolvedLogPath = logPath ?? path.join(ARTIFACTS_DIR, "export.log");
   const resolvedBuildDir = path.resolve(buildDir);
@@ -67,7 +70,17 @@ export async function exportWeb({
     throw errorWithExit(`Web export failed with exit code ${result.exitCode}.`, result.exitCode);
   }
 
-  const requiredFiles = ["index.html", "index.js", "index.wasm", "index.pck"];
+  const requiredFiles = [
+    "index.html",
+    "index.js",
+    "index.wasm",
+    "index.pck",
+    "index.audio.worklet.js",
+    "index.audio.position.worklet.js",
+    "index.png",
+    "index.icon.png",
+    "index.apple-touch-icon.png",
+  ];
   const missing = requiredFiles.filter((name) => !fs.existsSync(path.join(resolvedBuildDir, name)));
   if (missing.length > 0) {
     throw errorWithExit(`Web export is incomplete; missing: ${missing.join(", ")}.`, 1);

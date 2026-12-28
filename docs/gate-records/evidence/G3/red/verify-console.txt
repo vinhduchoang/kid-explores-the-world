@@ -2,18 +2,18 @@
 > verify
 > node scripts/verify.mjs
 
-[PASS] toolchain (80 ms)
-[PASS] harness-self-tests (543 ms)
-[PASS] godot-import (3609 ms)
-[PASS] spec-lint (37 ms)
-[PASS] content-validator (24 ms)
-[FAIL] l0-anchor (1521 ms) — TEST_FAILURE: 1 GUT test(s) failed
-[PASS] build-release (3191 ms)
-[PASS] sec-bridge-release (5821 ms)
-[PASS] build-debug (5580 ms)
-[PASS] l2-e2e-bridge (6865 ms)
-[PASS] log-scan-proof (903 ms)
-[PASS] traceability (31 ms)
-RESULT: FAIL — 11/12 checks passed, 52 test(s) executed, 1 failed, exit 1.
-Report: artifacts/verify/20261228T021330939Z-9913/report.json
-Artifacts: artifacts/verify/20261228T021330939Z-9913/
+[PASS] toolchain (56 ms)
+[PASS] harness-self-tests (337 ms)
+[PASS] godot-import (2266 ms)
+[PASS] spec-lint (41 ms)
+[PASS] content-validator (23 ms)
+[FAIL] l0-anchor (1217 ms) — TEST_FAILURE: 1 GUT test(s) failed
+[PASS] build-release (2524 ms)
+[PASS] sec-bridge-release (4146 ms)
+[PASS] build-debug (2435 ms)
+[PASS] l2-e2e-bridge (5059 ms)
+[PASS] log-scan-proof (371 ms)
+[PASS] traceability (16 ms)
+RESULT: FAIL — 11/12 checks passed, 60 test(s) executed, 1 failed, exit 1.
+Report: artifacts/verify/20261228T045327647Z-b9be/report.json
+Artifacts: artifacts/verify/20261228T045327647Z-b9be/

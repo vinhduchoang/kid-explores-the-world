@@ -1,15 +1,15 @@
 ---
 id: VERIFY-HARNESS
 title: "Verification Harness — TDD/ATDD, Gates, Artifacts"
-status: draft
-version: 3
+status: approved
+version: 5
 owner: engineering
-last_updated: 2026-12-25
+last_updated: 2026-12-28
 ---
 
 # Verification Harness
 
-> First-class project component. **S0b walking skeleton implemented 2026-12-25; G3 evidence is a draft pending owner approval — G3 is not passed.** Canonical phase/gate plan: `docs/roadmap.md`. S0a (G2) bootstrapped the environment; S0b added `npm run verify`, the report contract, scanner, spec linter, debug bridge, and a FEAT-001 pilot. Full L3/visual/perf/a11y and feature coverage remain planned.
+> First-class project component. **S0b walking skeleton implemented 2026-12-25; approved at G3 on 2026-12-28.** Canonical phase/gate plan: `docs/roadmap.md`. S0a (G2) bootstrapped the environment; S0b added `npm run verify`, the report contract, scanner, spec linter, debug bridge, and a FEAT-001 pilot. Full L3/visual/perf/a11y and feature coverage remain planned.
 
 ## Principles
 
@@ -42,7 +42,7 @@ npm run test:harness    # node --test "scripts/verify/tests/*.test.mjs"
 | # | Check ID | Layer | Evidence / requirement |
 |---|---|---|---|
 | 1 | `toolchain` | infra | Node ≥22, Playwright CLI, Godot `4.7.2.stable.official*`; no git command |
-| 2 | `harness-self-tests` | harness | Node unit/negative tests; >0 tests |
+| 2 | `harness-self-tests` | harness | Node unit/negative tests; expected count pinned by code, no skip/todo/cancel |
 | 3 | `godot-import` | infra | clean headless import and log |
 | 4 | `spec-lint` | L1 | `LINT-HARNESS-SPEC-001` (positive run; negative cases in self-tests) |
 | 5 | `content-validator` | L1 | `LINT-HARNESS-CONTENT-001` (schema-valid placeholder fixture) |
@@ -52,7 +52,7 @@ npm run test:harness    # node --test "scripts/verify/tests/*.test.mjs"
 | 9 | `build-debug` | build | debug `WebVerify` export with `verify_bridge` feature |
 | 10 | `l2-e2e-bridge` | L2 | `E2E-HARNESS-SINK-001` mouse, `E2E-HARNESS-SINK-002` single-finger touch |
 | 11 | `log-scan-proof` | harness | `UT-HARNESS-LOG-001`: `push_error` + `SCRIPT ERROR` fixture exits 0, scanner blocks |
-| 12 | `traceability` | L1 | generated `traceability.json`; unknown IDs fail; no AC credit |
+| 12 | `traceability` | traceability | generated `traceability.json`; unknown IDs fail; no AC credit |
 
 `sec-bridge-release` requires `build-release`; `l2-e2e-bridge` requires `build-debug`; `l0-anchor` requires `godot-import`; other checks depend on `toolchain`. A failed prerequisite marks dependants `skipped` (exit 1 or 2); independent checks still run. `traceability` and the report always run when the toolchain exists.
 
@@ -79,7 +79,7 @@ Exit code alone never proves green: JUnit/Playwright JSON counts, expected test 
 - `report.json` conforms to `docs/testing/verify-report.schema.json` (schema version 1). It records run metadata (`run_id`, start/finish/duration, seed `0`, `build_id` from `VERIFY_BUILD_ID` or `local-unversioned`, tool versions), ordered checks, summary, and `traceability_artifact`.
 - Each check records `id`, `layer`, `status`, duration, `requires_tests`, declared `test_ids`, per-ID `test_results`, counts `{executed,passed,failed,skipped}`, `failure: {code,message,details?}`, `artifacts: [{kind,path,bytes,sha256}]`, and `flake: {retries:0,retried:false,status:"none"}`. Checks that scan Godot logs also record `log_scan: {status,blocking,allowed}`; otherwise it is `null`. `log-scan-proof` intentionally produces blocking entries and records them in its proof artifact rather than a passing `log_scan`. Playwright and GUT retries are 0.
 - Artifact paths are relative to the run directory; messages sanitize absolute repo/home paths. Raw logs remain in ignored artifacts.
-- `summary.verified_acceptance_criteria` is `[]` by contract in S0b. `traceability.json` lists every spec test/AC and every harness ID with `verification_credit: "none"`.
+- `summary.verified_acceptance_criteria` is `[]` by contract in S0b. `traceability.json` lists every spec test/AC with `implemented`/`status`, and lists harness IDs with `verification_credit: "none"`.
 - Layout: `checks/<check-id>/` contains logs, JUnit/JSON, scans, screenshots, and Playwright traces; `build/release/` and `build/debug/` hold exports; `traceability.json` and `report.json` sit at the run root.
 
 ## Log/error scanner
@@ -90,9 +90,9 @@ The allowlist contains three exact GUT 9.7.1 font-UID warnings (GutSceneTheme, N
 
 ## Spec and traceability linter
 
-`spec-linter.mjs` uses YAML frontmatter parsing and checks: required fields by doc type (spec/project vs ADR), allowed status, positive integer version, ISO dates, inline bold `**Status:**` contradiction, feature folders have `spec.md`, unique document IDs (including schema `$id`), `related` IDs resolve, feature FR/NFR/AC/test ID patterns and uniqueness (shared IDs `LINT-SEC-001`, `LINT-L10N-001` allowed across features), acceptance matrix rows match frontmatter ACs, every AC has verification, every listed test is mapped, and local Markdown links resolve. Code-formatted paths are not links; that is a documented limitation.
+`spec-linter.mjs` uses YAML frontmatter parsing and checks: required fields by doc type (spec/project vs ADR), allowed status, positive integer version, ISO dates, inline bold `**Status:**` contradiction, feature folders have `spec.md` (at least one feature spec required), unique document IDs (including schema `$id`), `related` IDs resolve, feature FR/NFR/AC/test ID patterns and uniqueness (shared IDs `LINT-SEC-001`, `LINT-L10N-001` allowed across features), acceptance matrix rows match frontmatter ACs, every AC has verification, every listed test is mapped, local Markdown links resolve, and concrete `` `docs/...` `` code paths exist (wildcard/illustrative paths are skipped). It also parses `docs/specs/index.md` and cross-checks, per feature, FR/NFR requirements, acceptance criteria, and mapped tests against the spec. At least one index traceability row and one acceptance row are required, so deleting feature specs or rows fails instead of passing vacuously.
 
-`traceability.mjs` builds `traceability.json` from parsed specs, executed `test_results`, and `verification/traceability-map.json`. Unknown executed IDs fail. Harness IDs declare `acceptance: []`; an AC becomes verified only when all its automated verification IDs passed and it has no pending human gate. S0b grants no AC credit, and `UT-SIM-001..004` remain unimplemented.
+`traceability.mjs` builds `traceability.json` from parsed specs, executed `test_results`, and `verification/traceability-map.json`. Unknown executed IDs, unexecuted registered harness tests, empty feature/AC coverage, and unknown `aligned_spec_case` values fail. Harness IDs declare `acceptance: []`; an AC becomes verified only when all its automated verification IDs passed and it has no pending human gate. S0b grants no AC credit, and `UT-SIM-001..004` remain unimplemented.
 
 ## Content validator
 
@@ -100,9 +100,9 @@ The allowlist contains three exact GUT 9.7.1 font-UID warnings (GutSceneTheme, N
 
 ## Debug bridge and release exclusion
 
-- `WebVerify` is a debug web export preset with custom feature `verify_bridge`; the release `Web` preset excludes `verification/*`. `scripts/main.gd` loads the pilot only when `OS.is_debug_build()`, `OS.has_feature("web")`, and `OS.has_feature("verify_bridge")`. The guarded loader reference is the only harness seam in release code; bridge implementation/global and pilot resources are absent.
-- `verification/bridge/bridge_policy.gd` requires both debug build and feature. `verify_bridge.gd` registers `window.__lanternVerify = {version:1, state:<JSON string>, refresh:<callback>}`. `state` is fixed-key JSON: `schema_version`, `screen`, `module_id`, `sim_state {float_state, water_level, clay_shape, step}`, `last_error` (enum or null). There are no commands, free text, PII, storage, analytics, or network APIs. S0b tests drive real input and only read state; add commands only if a future flow cannot be reached through input.
-- Release proof: `sec-bridge-release` scans release artifacts for any `verification/` path plus `__lanternVerify`, `S0B_HARNESS_PILOT`, `verify_bridge.gd`, `verification/bridge`, and `verification/pilot`, then a Playwright probe asserts `window.__lanternVerify` is `undefined`, canvas loads, and console/network are clean. Compiled GDScript literals are not reliably visible in the PCK, so the static scan proves resource absence while the browser probe is authoritative for the JS global. The proof covers resources under `verification/`; copied code outside that boundary would need its own review. `verification/` is never exported in `Web`.
+- `WebVerify` is a debug web export preset with custom feature `verify_bridge`; it is used only with `--export-debug` (the harness rejects `WebVerify` in release mode). The release `Web` preset excludes `verification/*`. `scripts/main.gd` loads the pilot only when `OS.is_debug_build()`, `OS.has_feature("web")`, and `OS.has_feature("verify_bridge")`. The guarded loader reference is the only harness seam in release code; bridge implementation/global and pilot resources are absent.
+- `verification/bridge/bridge_policy.gd` requires both debug build and feature. `verify_bridge.gd` registers `window.__lanternVerify = {version:1, state:<JSON string>, refresh:<callback>}`. `state` is fixed-key JSON: `schema_version`, `screen`, `module_id`, `sim_state {float_state, water_level, clay_shape, step}`, `last_error` (enum or null). There are no commands, free text, PII, storage, analytics, or network APIs. S0b implements only the FEAT-001 bridge keys needed by the pilot; `tilt`, `cargo_mass`, and `hint_tier` remain planned until the production pilot models them. Add commands only if a future flow cannot be reached through input.
+- Release proof: `sec-bridge-release` scans release artifacts for any `verification/` path plus `__lanternVerify`, `S0B_HARNESS_PILOT`, `verify_bridge.gd`, `verification/bridge`, and `verification/pilot`, then a Playwright probe asserts `window.__lanternVerify` is `undefined`, canvas loads, and console/page errors, warnings, failed requests, and non-local requests are empty; the probe records those diagnostics. Compiled GDScript literals are not reliably visible in the PCK, so the static scan proves resource absence while the browser probe records the JS global at probe time (after load/network-idle/two frames). The proof covers resources under `verification/` and the loaded page; copied code outside that boundary or installed later would need its own review. `verification/` is never exported in `Web`.
 
 ## FEAT-001 pilot boundary
 
@@ -120,6 +120,7 @@ Visual regression and baseline approval, performance/load/RAM/FPS budgets (`PERF
 
 - **Deterministic test mode (planned):** `--fixed-fps`, fixed seed, injectable clock, disabled random animations, and fixed viewport profiles. S0b's pilot already avoids timers/randomness and uses a fixed 1280×720 viewport; it does not yet implement the general clock/seed harness.
 - **FEAT-004 bridge keys (planned for Phase 2C, not implemented in S0b):** `step`, `flower_choice`, `cake_choice`, `cut_progress`, `portion_count`, `plate_state`, `lantern_placed`, `hint_tier`. S0b implements only the FEAT-001 subset needed by the pilot and MUST NOT claim FEAT-004 coverage.
+- **FEAT-001 bridge keys remaining planned:** `tilt`, `cargo_mass`, `hint_tier`; S0b exposes `float_state`, `water_level`, `clay_shape`, and `step` only.
 - FEAT-004 reuses these components in Phase 2C, with its own L1/L2/L3 validation coverage, not in S0b.
 
 ## Human gates and non-automatable items
@@ -128,7 +129,7 @@ Fun/enjoyment, “not scary,” cultural nuance, science expert sign-off, child 
 
 ## S0a — Environment bootstrap acceptance (Phase 1B, G2 approved)
 
-Historical acceptance: fresh clone bootstrap, pinned Godot, clean headless import, sample GUT, web export + Playwright smoke, deliberate failing test, repo hygiene. Evidence is in `docs/gate-records/G2.md`; S0a commands remain `npm run check`, `npm test`, `npm run export:web`, `npm run test:web`.
+Historical acceptance: fresh clone bootstrap, pinned Godot, clean headless import, sample GUT, web export + Playwright smoke, deliberate failing test, repo hygiene. Evidence is in `docs/gate-records/G2.md`; S0a commands remain `npm run check`, `npm test`, `npm run export:web`, `npm run test:web`. S0b `verify` does not include the S0a bootstrap smoke suite or the placeholder title assertion; run `npm run check`/`npm test` as the required separate S0a regression. The release probe checks canvas load/bridge absence/diagnostics, not canvas text.
 
 ## S0b — Walking skeleton acceptance status (Phase 1C, G3 pending)
 
@@ -136,7 +137,7 @@ Historical acceptance: fresh clone bootstrap, pinned Godot, clean headless impor
 - One anchor suite, one content validator, one Playwright flow through the debug bridge, log scanner, spec linter: implemented.
 - Deliberate red→green recorded; failure artifacts captured; log scanner catches `SCRIPT ERROR` at exit 0: implemented; evidence in G3 draft.
 - Exact commands/versions documented here and in `docs/development-environment.md`: implemented.
-- G3 is **pending owner approval**; this file is not a gate approval.
+- G3 is **approved (2026-12-28)**; this file records the approved contract, not independent sign-off for future features.
 
 ## Known limitations
 
@@ -144,10 +145,13 @@ Historical acceptance: fresh clone bootstrap, pinned Godot, clean headless impor
 - Placeholder anchor values are not science-approved; no acceptance criterion is verified.
 - Tested on Windows 11 with Playwright Chromium 1.66.1 only; no mobile browsers.
 - Report/artifacts are serial-run only and not auto-pruned; two web exports per run use appreciable disk.
-- Spec linter checks Markdown links only (not code-formatted paths) and does not automate changelog freshness.
+- Spec linter checks Markdown links and concrete `docs/...` code paths (wildcards/illustrative paths skipped), not arbitrary inline code; changelog freshness is not automated. Fixture-vs-`design.md` value consistency is manual until `MAN-SCI-001`; the L0 suite checks fixture expectation vs oracle, not design-table drift.
+- S0a bootstrap smoke and placeholder title assertions remain separate `npm run check`/`npm test` checks, not part of `verify`.
 - Release exclusion is proven for the web export only; native platforms are out of scope.
 
 ## Changelog
 
 - 2026-12-21 — v2: added feature test-bridge key lists, named content/target/security validators, and FEAT-004 Phase 2C harness coverage note per C3 review decisions.
 - 2026-12-25 — v3: documented the implemented S0b walking skeleton: `npm run verify`, report contract/exit codes/artifacts, scanner allowlist, spec/traceability linter, content validator, debug bridge and release proof, pilot boundary, red→green evidence, and limitations; status remains draft pending G3.
+- 2026-12-28 — v4: hardened TAP todo/cancel/expected-count handling, required feature/index/FR-NFR coverage and concrete doc-path checks, enforced WebVerify debug-only, added full browser diagnostics/warnings, retry reporting, stricter export file set, and documented remaining FEAT-001 keys and S0a boundary; pending G3.
+- 2026-12-28 — v5: G3 approved by product owner Vinh Hoang; status set to `approved` (contract content unchanged from v4).

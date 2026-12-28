@@ -13,16 +13,19 @@ export const BUTTON_CENTERS = {
 export function artifactDir() {
   const dir = process.env.VERIFY_ARTIFACT_DIR || path.join(process.cwd(), "artifacts", "verify", "manual", "e2e");
   fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, ".gdignore"), "", "utf8");
   return dir;
 }
 
 export function collectDiagnostics(page, serverUrl) {
   const consoleErrors = [];
+  const consoleWarnings = [];
   const pageErrors = [];
   const requests = [];
   const failedRequests = [];
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());
+    if (message.type() === "warning") consoleWarnings.push(message.text());
   });
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("request", (request) => requests.push(request.url()));
@@ -35,14 +38,25 @@ export function collectDiagnostics(page, serverUrl) {
         !url.startsWith("data:") &&
         !url.startsWith("blob:"),
     );
-  return { consoleErrors, pageErrors, requests, failedRequests, externalRequests };
+  return { consoleErrors, consoleWarnings, pageErrors, requests, failedRequests, externalRequests };
 }
 
 export function assertCleanDiagnostics(diagnostics) {
   assert.deepEqual(diagnostics.consoleErrors, [], "browser console errors");
+  assert.deepEqual(diagnostics.consoleWarnings, [], "browser console warnings");
   assert.deepEqual(diagnostics.pageErrors, [], "uncaught page errors");
   assert.deepEqual(diagnostics.failedRequests, [], "failed network requests");
   assert.deepEqual(diagnostics.externalRequests(), [], "requests outside the local static server");
+}
+
+export function diagnosticsSnapshot(diagnostics) {
+  return {
+    console_errors: diagnostics.consoleErrors,
+    console_warnings: diagnostics.consoleWarnings,
+    page_errors: diagnostics.pageErrors,
+    failed_requests: diagnostics.failedRequests,
+    external_requests: diagnostics.externalRequests(),
+  };
 }
 
 export async function snapshot(page) {
@@ -142,6 +156,7 @@ export async function runPilotFlow(page, { mode, serverUrl }) {
 
     assertCleanDiagnostics(diagnostics);
     writeJson(path.join(dir, `pilot-${mode}-snapshots.json`), snapshots);
+    writeJson(path.join(dir, `pilot-${mode}-diagnostics.json`), diagnosticsSnapshot(diagnostics));
     await page.screenshot({ path: path.join(dir, `pilot-${mode}.png`), fullPage: true });
   } catch (error) {
     writeJson(path.join(dir, `pilot-${mode}-snapshots.json`), snapshots);

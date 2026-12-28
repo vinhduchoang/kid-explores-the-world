@@ -41,6 +41,11 @@ function makeRepo(t) {
     "docs/example.md",
     "---\nid: EXAMPLE\ntitle: \"Example\"\nstatus: approved\nversion: 1\nowner: project\nrelated: [FEAT-001, SCHEMA-DEMO]\nlast_updated: 2026-12-25\n---\n\n# Example\n",
   );
+  write(
+    root,
+    "docs/specs/index.md",
+    "---\nid: SPEC-INDEX\ntitle: \"Index\"\nstatus: approved\nversion: 1\nowner: project\nlast_updated: 2026-12-25\n---\n\n# Index\n\n## Traceability matrix\n\n| Feature | Requirement | Acceptance | Tests/gates | Evidence | Status |\n|---|---|---|---|---|---|\n| FEAT-001 | FR-001 | AC-001 | UT-DEMO-001 | TBD | Planned |\n",
+  );
   write(root, "docs/specs/features/FEAT-001-demo/spec.md", FEATURE_SPEC);
   write(root, "docs/specs/schemas/demo.schema.json", JSON.stringify({ $id: "SCHEMA-DEMO" }));
   return root;
@@ -112,6 +117,32 @@ test("a feature folder without spec.md fails", (t) => {
   const root = makeRepo(t);
   fs.mkdirSync(path.join(root, "docs/specs/features/FEAT-002-empty"), { recursive: true });
   assert.ok(codes(lintSpecs({ root })).includes("MISSING_FEATURE_SPEC"));
+});
+
+test("a requirement or acceptance missing from the index fails", (t) => {
+  const root = makeRepo(t);
+  write(
+    root,
+    "docs/specs/features/FEAT-001-demo/spec.md",
+    FEATURE_SPEC.replace("requirements: [FR-001]", "requirements: [FR-001, FR-999]"),
+  );
+  assert.ok(codes(lintSpecs({ root })).includes("INDEX_REQUIREMENT_MISSING"));
+  write(
+    root,
+    "docs/specs/index.md",
+    "---\nid: SPEC-INDEX\ntitle: \"Index\"\nstatus: approved\nversion: 1\nowner: project\nlast_updated: 2026-12-25\n---\n\n## Traceability matrix\n",
+  );
+  assert.ok(codes(lintSpecs({ root })).includes("MISSING_TRACEABILITY_ROWS"));
+});
+
+test("a concrete documented path that does not exist fails", (t) => {
+  const root = makeRepo(t);
+  write(
+    root,
+    "docs/links.md",
+    "---\nid: LINKS\ntitle: \"Links\"\nstatus: approved\nversion: 1\nowner: x\nlast_updated: 2026-12-25\n---\n\nSee `docs/missing-file.md`.\n",
+  );
+  assert.ok(codes(lintSpecs({ root })).includes("BROKEN_CODE_PATH"));
 });
 
 test("duplicate non-shared test IDs across features fail, shared IDs are allowed", (t) => {

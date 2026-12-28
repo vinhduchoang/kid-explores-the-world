@@ -38,7 +38,7 @@ export function createContext({ root, runDir, env = process.env, environment = {
         for (const item of fs.readdirSync(current, { withFileTypes: true })) {
           const full = path.join(current, item.name);
           if (item.isDirectory()) walk(full);
-          else if (item.isFile()) {
+          else if (item.isFile() && item.name !== ".gdignore") {
             const ext = path.extname(item.name).toLowerCase();
             const kind = ext === ".json" ? "json" : ext === ".png" ? "screenshot" : ext === ".zip" ? "trace" : ext === ".log" ? "log" : "text";
             entries.push({ path: full, kind });

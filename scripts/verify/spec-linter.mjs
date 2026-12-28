@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  extractCodePaths,
   extractLocalLinks,
   loadSpecDocuments,
   parseAcceptanceMatrix,
 } from "./spec-model.mjs";
+import { checkTraceabilityIndex } from "./spec-index-check.mjs";
 
 const DOC_STATUSES = new Set(["draft", "review", "approved", "implementing", "verified", "deprecated"]);
 const ADR_STATUSES = new Set(["proposed", "accepted", "rejected", "superseded", "deprecated"]);
@@ -73,6 +75,17 @@ function checkLinks(root, doc, issues) {
   return count;
 }
 
+function checkCodePaths(root, doc, issues) {
+  let count = 0;
+  for (const target of extractCodePaths(doc.body)) {
+    count += 1;
+    if (!fs.existsSync(path.resolve(root, target))) {
+      add(issues, "BROKEN_CODE_PATH", doc.file, `documented path is missing: ${target}`);
+    }
+  }
+  return count;
+}
+
 function checkList(fm, field, pattern, doc, issues) {
   const values = fm[field];
   if (!Array.isArray(values)) {
@@ -126,7 +139,9 @@ export function lintSpecs({ root }) {
   const { documents, schemas, featureDirs } = loadSpecDocuments(root);
   const knownIds = new Map();
   const featureTests = new Map();
+  const featureSpecs = new Map();
   let linkCount = 0;
+  let codePathCount = 0;
 
   for (const doc of documents) {
     if (doc.error || !doc.frontmatter) {
@@ -136,6 +151,7 @@ export function lintSpecs({ root }) {
     checkRequiredFields(doc, issues);
     checkInlineStatus(doc, issues);
     linkCount += checkLinks(root, doc, issues);
+    codePathCount += checkCodePaths(root, doc, issues);
     if (typeof doc.frontmatter.id === "string") {
       if (knownIds.has(doc.frontmatter.id)) {
         add(issues, "DUPLICATE_DOC_ID", doc.file, `duplicate id ${doc.frontmatter.id} (also ${knownIds.get(doc.frontmatter.id)})`);
@@ -168,7 +184,8 @@ export function lintSpecs({ root }) {
     }
   }
 
-  let featureSpecs = 0;
+  let featureSpecCount = 0;
+  const featureSpecMap = new Map();
   for (const dir of featureDirs) {
     const relSpec = `docs/specs/features/${dir}/spec.md`;
     if (!fs.existsSync(path.join(root, relSpec))) {
@@ -177,7 +194,8 @@ export function lintSpecs({ root }) {
   }
   for (const doc of documents) {
     if (!doc.isFeatureSpec || !doc.frontmatter) continue;
-    featureSpecs += 1;
+    featureSpecCount += 1;
+    featureSpecMap.set(doc.frontmatter.id, doc);
     const parsed = checkFeatureSpec(doc, issues);
     const owner = doc.frontmatter.id ?? doc.file;
     for (const testId of parsed.tests) {
@@ -188,11 +206,22 @@ export function lintSpecs({ root }) {
       featureTests.set(testId, owner);
     }
   }
+  if (featureSpecCount === 0) add(issues, "NO_FEATURE_SPECS", "docs/specs", "no feature spec.md found");
+  const indexDoc = documents.find((doc) => doc.file === "docs/specs/index.md");
+  const indexStats = checkTraceabilityIndex(indexDoc, featureSpecMap, issues, add);
 
   return {
     ok: issues.length === 0,
     issues,
     documents,
-    stats: { documents: documents.length, featureSpecs, schemas: schemas.length, localLinks: linkCount },
+    stats: {
+      documents: documents.length,
+      featureSpecs: featureSpecCount,
+      schemas: schemas.length,
+      localLinks: linkCount,
+      codePaths: codePathCount,
+      indexRows: indexStats.rows,
+      indexAcceptanceRows: indexStats.acceptanceRows,
+    },
   };
 }

@@ -100,7 +100,11 @@ export function sanitizeMessage(text, rootDir = process.cwd()) {
   for (const home of new Set([os.homedir(), process.env.USERPROFILE, process.env.HOME])) {
     if (home) value = value.split(home).join("~");
   }
-  return value.replace(/[A-Za-z]:[\\/]Users[\\/][^\\/\r\n]+/g, "~").trim();
+  return value
+    .replace(/[A-Za-z]:[\\/]Users[\\/][^\\/\r\n]+/g, "~")
+    .replace(/[A-Za-z]:[\\/][^\s"'<>]+/g, "<abs>")
+    .replace(/\\\\[^\s"'<>]+/g, "<unc>")
+    .trim();
 }
 
 export function artifactRecord(runDir, absPath, kind) {

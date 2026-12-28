@@ -54,8 +54,9 @@ function flattenSuites(suites, collected = []) {
       const retries = Math.max(0, results.length - 1);
       let state = "failed";
       if (last?.status === "skipped") state = "skipped";
-      else if (last?.status === "passed" && spec.ok) state = "passed";
-      const error = results.map((result) => result.error?.message).filter(Boolean).at(-1) ?? null;
+      else if (last?.status === "passed" && spec.ok && retries === 0) state = "passed";
+      const retryError = retries > 0 ? `Test retried ${retries} time(s); retries are not allowed` : null;
+      const error = results.map((result) => result.error?.message).filter(Boolean).at(-1) ?? retryError;
       collected.push({
         title: spec.title,
         id: idFromName(spec.title),

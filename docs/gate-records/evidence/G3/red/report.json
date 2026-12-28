@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "verify-report",
-  "run_id": "20261228T021330939Z-9913",
-  "started_at": "2026-12-28T02:13:30.940Z",
-  "finished_at": "2026-12-28T02:13:59.148Z",
-  "duration_ms": 28208,
+  "run_id": "20261228T045327647Z-b9be",
+  "started_at": "2026-12-28T04:53:27.648Z",
+  "finished_at": "2026-12-28T04:53:46.141Z",
+  "duration_ms": 18493,
   "result": "fail",
   "exit_code": 1,
   "seed": 0,
@@ -25,7 +25,7 @@
       "id": "toolchain",
       "layer": "infra",
       "status": "pass",
-      "duration_ms": 80,
+      "duration_ms": 56,
       "requires_tests": false,
       "test_ids": [],
       "test_results": [],
@@ -59,13 +59,13 @@
       "id": "harness-self-tests",
       "layer": "harness",
       "status": "pass",
-      "duration_ms": 543,
+      "duration_ms": 337,
       "requires_tests": true,
       "test_ids": [],
       "test_results": [],
       "tests": {
-        "executed": 41,
-        "passed": 41,
+        "executed": 49,
+        "passed": 49,
         "failed": 0,
         "skipped": 0
       },
@@ -74,8 +74,8 @@
         {
           "kind": "tap",
           "path": "checks/harness-self-tests/node-test.tap",
-          "bytes": 7746,
-          "sha256": "3841748bcfbdca9dfb86b30327376460f0f3c7b8b16c6d6ea6f71e220751e055"
+          "bytes": 9110,
+          "sha256": "d1593c5b9984d57996857d10929f237708e03c40c2a7cb21c02c01053a4dc7dc"
         }
       ],
       "log_scan": null,
@@ -89,7 +89,7 @@
       "id": "godot-import",
       "layer": "infra",
       "status": "pass",
-      "duration_ms": 3609,
+      "duration_ms": 2266,
       "requires_tests": false,
       "test_ids": [],
       "test_results": [],
@@ -129,7 +129,7 @@
       "id": "spec-lint",
       "layer": "L1",
       "status": "pass",
-      "duration_ms": 37,
+      "duration_ms": 41,
       "requires_tests": false,
       "test_ids": [
         "LINT-HARNESS-SPEC-001"
@@ -151,8 +151,8 @@
         {
           "kind": "json",
           "path": "checks/spec-lint/spec-lint.json",
-          "bytes": 133,
-          "sha256": "2f5776602893c84b7b7e3b9c77d0eac484f71a6ddbf0c751a4fa9a51f542be39"
+          "bytes": 207,
+          "sha256": "4c7654e3230cb71382842e7038e4c216e29302d1deda0b20e240ab713564e7d6"
         }
       ],
       "log_scan": null,
@@ -166,7 +166,7 @@
       "id": "content-validator",
       "layer": "L1",
       "status": "pass",
-      "duration_ms": 24,
+      "duration_ms": 23,
       "requires_tests": false,
       "test_ids": [
         "LINT-HARNESS-CONTENT-001"
@@ -203,7 +203,7 @@
       "id": "l0-anchor",
       "layer": "L0",
       "status": "fail",
-      "duration_ms": 1521,
+      "duration_ms": 1217,
       "requires_tests": true,
       "test_ids": [
         "UT-HARNESS-SINK-001",
@@ -249,13 +249,13 @@
           "kind": "log",
           "path": "checks/l0-anchor/gut.log",
           "bytes": 3038,
-          "sha256": "87184810265f55a2f2c3ebf679b92b613fc155a5ded1018a79d21dffb741bd92"
+          "sha256": "170ef495c8488f3b5ae41c86fb83177422bdd50fa119a89b7e7742e62f262d67"
         },
         {
           "kind": "junit",
           "path": "checks/l0-anchor/gut.junit.xml",
           "bytes": 1357,
-          "sha256": "bdc0f7af31ae3ee7f15ddab9e19b29686c72284323664e2fb4f51cfc917c4fd5"
+          "sha256": "cfbfb5efc31b9b8bb55c967a90488d5541863803859f4c534d678e04b828fc31"
         },
         {
           "kind": "scan",
@@ -279,7 +279,7 @@
       "id": "build-release",
       "layer": "build",
       "status": "pass",
-      "duration_ms": 3191,
+      "duration_ms": 2524,
       "requires_tests": false,
       "test_ids": [],
       "test_results": [],
@@ -325,7 +325,7 @@
       "id": "sec-bridge-release",
       "layer": "security",
       "status": "pass",
-      "duration_ms": 5821,
+      "duration_ms": 4146,
       "requires_tests": true,
       "test_ids": [
         "LINT-HARNESS-BRIDGE-001"
@@ -347,8 +347,8 @@
         {
           "kind": "json",
           "path": "checks/sec-bridge-release/artifacts/release-bridge-probe.json",
-          "bytes": 58,
-          "sha256": "765bf61dd358b44d6601bc65056b58b2b488ed235b0931f98cd4e1bea0d11414"
+          "bytes": 188,
+          "sha256": "9f563d695e2b4ba990c1eceb3094deee7caa3edcba4e2d6e7281096e90916600"
         },
         {
           "kind": "screenshot",
@@ -366,13 +366,13 @@
           "kind": "json",
           "path": "checks/sec-bridge-release/playwright.json",
           "bytes": 4704,
-          "sha256": "76305e667dcce498821da324bd479b07b305ed747c72b7626d81ae42cbb4a882"
+          "sha256": "aa9e37bccc6f8fb02c892c2bfeb403b54c13d0f86972e35bf86fa67821581de3"
         },
         {
           "kind": "log",
           "path": "checks/sec-bridge-release/playwright.log",
           "bytes": 184,
-          "sha256": "399f3e687f60bb66f37ce6b61059a4f18834eafe64b79f5d9ec886de08972a40"
+          "sha256": "d274f84ce854f1b3a3463f9cebde52e2dd351b144775979ad363430ed1b3f848"
         },
         {
           "kind": "json",
@@ -392,7 +392,7 @@
       "id": "build-debug",
       "layer": "build",
       "status": "pass",
-      "duration_ms": 5580,
+      "duration_ms": 2435,
       "requires_tests": false,
       "test_ids": [],
       "test_results": [],
@@ -438,7 +438,7 @@
       "id": "l2-e2e-bridge",
       "layer": "L2",
       "status": "pass",
-      "duration_ms": 6865,
+      "duration_ms": 5059,
       "requires_tests": true,
       "test_ids": [
         "E2E-HARNESS-SINK-001",
@@ -464,6 +464,12 @@
       "artifacts": [
         {
           "kind": "json",
+          "path": "checks/l2-e2e-bridge/artifacts/pilot-mouse-diagnostics.json",
+          "bytes": 126,
+          "sha256": "283af7ba6ecc1f6c7a8f9795044461534e5f2e7dc120a1124c2f8fad2dc891ff"
+        },
+        {
+          "kind": "json",
           "path": "checks/l2-e2e-bridge/artifacts/pilot-mouse-snapshots.json",
           "bytes": 1541,
           "sha256": "21d2e6a9ad1f84ddcc961f2023707ba44c87b2cfba14f821fb72560ed6afb074"
@@ -473,6 +479,12 @@
           "path": "checks/l2-e2e-bridge/artifacts/pilot-mouse.png",
           "bytes": 25742,
           "sha256": "f3e8ce41ab583fe2a14411ff0c48906abbb59ceae6b52e98ce0ff7041c6d11e3"
+        },
+        {
+          "kind": "json",
+          "path": "checks/l2-e2e-bridge/artifacts/pilot-touch-diagnostics.json",
+          "bytes": 126,
+          "sha256": "283af7ba6ecc1f6c7a8f9795044461534e5f2e7dc120a1124c2f8fad2dc891ff"
         },
         {
           "kind": "json",
@@ -495,14 +507,14 @@
         {
           "kind": "json",
           "path": "checks/l2-e2e-bridge/playwright.json",
-          "bytes": 5748,
-          "sha256": "08f135966cb87786f095c2a30b73d3b27fb64f354bc2fff43e36c023041ae0d8"
+          "bytes": 5737,
+          "sha256": "1ae8e09259fec3fc989a50610085a85397de566d4bd0dadec6726f24cf153b70"
         },
         {
           "kind": "log",
           "path": "checks/l2-e2e-bridge/playwright.log",
           "bytes": 311,
-          "sha256": "213aab9c6bf7bfabd1181f374cd709c52da76a348a61b8bfde23342367462c14"
+          "sha256": "4f8b77acaf6577546ecb9149085c97b19437567c4c637a240e995fe104b9c3bb"
         }
       ],
       "log_scan": null,
@@ -516,7 +528,7 @@
       "id": "log-scan-proof",
       "layer": "harness",
       "status": "pass",
-      "duration_ms": 903,
+      "duration_ms": 371,
       "requires_tests": false,
       "test_ids": [
         "UT-HARNESS-LOG-001"
@@ -565,7 +577,7 @@
       "id": "traceability",
       "layer": "traceability",
       "status": "pass",
-      "duration_ms": 31,
+      "duration_ms": 16,
       "requires_tests": false,
       "test_ids": [],
       "test_results": [],
@@ -581,7 +593,7 @@
           "kind": "json",
           "path": "traceability.json",
           "bytes": 25277,
-          "sha256": "0878d5a3f950d172c74a39f96e33205cbe8901ba9628cc5b378ffd3a774de95d"
+          "sha256": "f547ace8ecb11a3691e9dbc8de1f9bba1e33248a81a8c6ad90df5731c5e6ec9d"
         }
       ],
       "log_scan": null,
@@ -597,8 +609,8 @@
     "checks_passed": 11,
     "checks_failed": 1,
     "checks_skipped": 0,
-    "tests_executed": 52,
-    "tests_passed": 51,
+    "tests_executed": 60,
+    "tests_passed": 59,
     "tests_failed": 1,
     "zero_test_checks": [],
     "verified_acceptance_criteria": []

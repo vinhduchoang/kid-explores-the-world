@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test, expect } from "@playwright/test";
 import { startStaticServer } from "../../scripts/serve-web.mjs";
-import { artifactDir, assertCleanDiagnostics, collectDiagnostics } from "./pilot-driver.mjs";
+import { artifactDir, assertCleanDiagnostics, collectDiagnostics, diagnosticsSnapshot } from "./pilot-driver.mjs";
 
 let server;
 
@@ -43,9 +43,10 @@ test("LINT-HARNESS-BRIDGE-001 release build has no debug bridge or external netw
   assertCleanDiagnostics(diagnostics);
 
   const dir = artifactDir();
+  const snapshot = diagnosticsSnapshot(diagnostics);
   fs.writeFileSync(
     path.join(dir, "release-bridge-probe.json"),
-    `${JSON.stringify({ bridgeType, externalRequests: diagnostics.externalRequests() }, null, 2)}\n`,
+    `${JSON.stringify({ bridgeType, diagnostics: snapshot }, null, 2)}\n`,
   );
   await page.screenshot({ path: path.join(dir, "release-bridge-probe.png"), fullPage: true });
 });

@@ -2,18 +2,18 @@
 > verify
 > node scripts/verify.mjs
 
-[PASS] toolchain (634 ms)
-[PASS] harness-self-tests (433 ms)
-[PASS] godot-import (3954 ms)
-[PASS] spec-lint (35 ms)
-[PASS] content-validator (23 ms)
-[PASS] l0-anchor (1426 ms)
-[PASS] build-release (3308 ms)
-[PASS] sec-bridge-release (7366 ms)
-[PASS] build-debug (4839 ms)
-[PASS] l2-e2e-bridge (8211 ms)
-[PASS] log-scan-proof (915 ms)
-[PASS] traceability (34 ms)
-RESULT: PASS — 12/12 checks passed, 52 test(s) executed, 0 failed, exit 0.
-Report: artifacts/verify/20261228T021722844Z-daf2/report.json
-Artifacts: artifacts/verify/20261228T021722844Z-daf2/
+[PASS] toolchain (53 ms)
+[PASS] harness-self-tests (342 ms)
+[PASS] godot-import (2260 ms)
+[PASS] spec-lint (48 ms)
+[PASS] content-validator (18 ms)
+[PASS] l0-anchor (1231 ms)
+[PASS] build-release (2422 ms)
+[PASS] sec-bridge-release (4081 ms)
+[PASS] build-debug (2434 ms)
+[PASS] l2-e2e-bridge (5263 ms)
+[PASS] log-scan-proof (376 ms)
+[PASS] traceability (16 ms)
+RESULT: PASS — 12/12 checks passed, 60 test(s) executed, 0 failed, exit 0.
+Report: artifacts/verify/20261228T050152851Z-5a8d/report.json
+Artifacts: artifacts/verify/20261228T050152851Z-5a8d/

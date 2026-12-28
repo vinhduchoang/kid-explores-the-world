@@ -18,7 +18,7 @@ export function classifyPlaywrightFailure(errorText) {
   if (/requests outside the local static server|external request|failed network requests/i.test(text)) {
     return "EXTERNAL_REQUEST";
   }
-  if (/console errors|uncaught page errors/i.test(text)) return "CONSOLE_ERROR";
+  if (/console (?:errors|warnings)|uncaught page errors/i.test(text)) return "CONSOLE_ERROR";
   return "TEST_FAILURE";
 }
 

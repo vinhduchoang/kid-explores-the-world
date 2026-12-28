@@ -37,3 +37,23 @@ test("Playwright specs without any result are failed, not passed", () => {
   };
   assert.equal(parsePlaywrightJson(document).specs[0].status, "failed");
 });
+
+test("a Playwright spec that needed a retry is reported failed", () => {
+  const document = {
+    suites: [
+      {
+        specs: [
+          {
+            title: "E2E-HARNESS-SINK-001 retried",
+            ok: true,
+            tests: [{ results: [{ status: "failed" }, { status: "passed" }] }],
+          },
+        ],
+      },
+    ],
+  };
+  const spec = parsePlaywrightJson(document).specs[0];
+  assert.equal(spec.status, "failed");
+  assert.equal(spec.retries, 1);
+  assert.match(spec.error, /retried/);
+});

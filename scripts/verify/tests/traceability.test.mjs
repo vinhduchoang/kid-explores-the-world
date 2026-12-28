@@ -115,3 +115,15 @@ test("a harness alignment to an unknown spec case fails", (t) => {
   });
   assert.ok(result.issues.some((issue) => issue.code === "UNKNOWN_ALIGNED_SPEC_CASE"));
 });
+
+test("traceability fails when no feature spec exists", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "s0b-trace-empty-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "verification"), { recursive: true });
+  fs.writeFileSync(path.join(root, "verification/traceability-map.json"), JSON.stringify(MAP), "utf8");
+  const result = buildTraceability({
+    root,
+    testResults: [{ id: "UT-HARNESS-SINK-001", status: "passed" }],
+  });
+  assert.ok(result.issues.some((issue) => issue.code === "NO_FEATURE_SPECS"));
+});

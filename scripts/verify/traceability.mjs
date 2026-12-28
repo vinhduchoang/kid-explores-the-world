@@ -65,6 +65,9 @@ export function buildTraceability({ root, testResults = [], now = new Date().toI
   const specTests = featureSpecs.flatMap(specTestsForFeature);
   const specTestIds = new Set(specTests.map((item) => item.id));
   const acceptance = featureSpecs.flatMap((doc) => acceptanceRowsForFeature(doc, executed));
+  if (featureSpecs.length === 0) add(issues, "NO_FEATURE_SPECS", "no feature spec was found for traceability");
+  if (specTests.length === 0) add(issues, "NO_SPEC_TESTS", "no spec test IDs were found for traceability");
+  if (acceptance.length === 0) add(issues, "NO_ACCEPTANCE_CRITERIA", "no acceptance criteria were found for traceability");
 
   const map = loadTraceabilityMap(root);
   if (map.error) add(issues, "TRACEABILITY_MAP_INVALID", map.error);

@@ -148,4 +148,7 @@ test("sanitizeMessage removes repository and user-home absolute paths", () => {
   assert.equal(windows.includes("alice"), false);
   assert.equal(windows.includes("bob"), false);
   assert.match(windows, /~\/godot\.exe/);
+  const generic = sanitizeMessage("GODOT_BIN missing at D:/Tools/godot.exe", root);
+  assert.equal(generic.includes("D:/Tools"), false);
+  assert.match(generic, /<abs>/);
 });

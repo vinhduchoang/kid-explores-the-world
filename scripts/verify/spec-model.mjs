@@ -105,6 +105,35 @@ export function parseAcceptanceMatrix(body) {
   return rows;
 }
 
+export function parseTraceabilityIndex(body) {
+  const lines = body.split(/\r?\n/);
+  const start = lines.findIndex((line) => /^##\s+Traceability matrix\b/i.test(line));
+  const rows = [];
+  if (start === -1) return rows;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (/^##\s+/.test(line)) break;
+    if (!line.trim().startsWith("|")) continue;
+    const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+    if (cells.length < 4 || !/^FEAT-\d+$/.test(cells[0])) continue;
+    rows.push({
+      feature: cells[0],
+      requirements: extractIds(cells[1]),
+      acceptance: extractIds(cells[2]),
+      tests: extractIds(cells[3]),
+    });
+  }
+  return rows;
+}
+
+export function extractCodePaths(body) {
+  const paths = [];
+  const regex = /`(docs\/[^`\s*]+\.(?:md|json))`/g;
+  let match;
+  while ((match = regex.exec(body))) paths.push(match[1]);
+  return paths;
+}
+
 export function extractLocalLinks(body) {
   const links = [];
   const regex = /!?\[[^\]]*\]\(([^)]+)\)/g;

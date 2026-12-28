@@ -9,8 +9,9 @@ import { scanLogFile } from "./log-scanner.mjs";
 import { lintSpecs } from "./spec-linter.mjs";
 import { validateAnchorFixture } from "./content-validator.mjs";
 import { buildTraceability } from "./traceability.mjs";
+import { summarizeTap } from "./tap-summary.mjs";
 
-const EXPECTED_HARNESS_TESTS = 41;
+const EXPECTED_HARNESS_TESTS = 49;
 
 function failure(code, message, details = undefined) {
   return details?.length ? { code, message, details } : { code, message };
@@ -74,23 +75,13 @@ export async function runHarnessSelfTests(ctx) {
     { logPath, echo: false, cwd: ctx.root },
   );
   const text = fs.readFileSync(logPath, "utf8");
-  const number = (label) => Number(text.match(new RegExp(`^# ${label} (\\d+)$`, "m"))?.[1] ?? 0);
-  const total = number("tests");
-  const passed = number("pass");
-  const failed = number("fail");
-  const skipped = number("skipped");
-  const tests = { executed: passed + failed, passed, failed, skipped };
-  let fail = null;
-  if (result.exitCode !== 0 || failed > 0) fail = failure("TEST_FAILURE", `Harness tests: ${failed} failed`);
-  else if (skipped > 0) fail = failure("TEST_FAILURE", `Harness tests: ${skipped} skipped or pending`);
-  else if (total === 0 || tests.executed === 0) fail = failure("ZERO_TESTS", "Harness self-tests executed zero tests");
-  else if (total !== EXPECTED_HARNESS_TESTS) {
-    fail = failure("TEST_FAILURE", `Expected ${EXPECTED_HARNESS_TESTS} harness tests; got ${total}`);
-  }
+  const summary = summarizeTap(text, EXPECTED_HARNESS_TESTS);
+  let fail = summary.failure;
+  if (result.exitCode !== 0 && !fail) fail = failure("PROCESS_EXIT_NONZERO", `Node test runner exited ${result.exitCode}`);
   return {
     status: fail ? "fail" : "pass",
     failure: fail,
-    tests,
+    tests: summary.tests,
     artifacts: ctx.artifacts([{ path: logPath, kind: "tap" }]),
   };
 }
@@ -123,7 +114,11 @@ export function runSpecLint(ctx) {
     stats: result.stats,
     issues: result.issues,
   });
-  const executed = result.ok && result.stats.documents > 0;
+  const executed =
+    result.ok &&
+    result.stats.documents > 0 &&
+    result.stats.featureSpecs > 0 &&
+    result.stats.indexRows > 0;
   const status = executed ? "passed" : "failed";
   const fail = executed
     ? null

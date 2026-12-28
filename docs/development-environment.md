@@ -1,15 +1,15 @@
 ---
 id: DEV-ENV
 title: "Development Environment — Pinned Toolchain, S0a Bootstrap, and S0b Verify"
-status: review
-version: 3
+status: approved
+version: 5
 owner: engineering
-last_updated: 2026-12-25
+last_updated: 2026-12-28
 ---
 
 # Development Environment
 
-> Scope: pinned toolchain and setup (approved at G2 as v2 for **S0a** bootstrap) plus the **S0b** verification-harness commands and artifacts added on 2026-12-25. The S0b section is pending G3 owner review; it does not change S0a setup. The harness contract is `docs/testing/verification-harness.md`.
+> Scope: pinned toolchain and setup (approved at G2 as v2 for **S0a** bootstrap) plus the **S0b** verification-harness commands and artifacts added on 2026-12-25 and approved at G3 on 2026-12-28. The harness contract is `docs/testing/verification-harness.md`.
 
 ## 1. Pinned versions
 
@@ -251,7 +251,8 @@ GODOT_BIN="$GODOT_BIN" npm run test:harness
 - Report: `artifacts/verify/<run-id>/report.json` (validated against `docs/testing/verify-report.schema.json`). The CLI prints the run path.
 - Artifacts: `artifacts/verify/<run-id>/checks/<check-id>/` (logs, JUnit, Playwright JSON, screenshots, traces, scans), `build/release/`, `build/debug/`, and `traceability.json`. The directory is ignored and not auto-pruned.
 - `npm run test:harness` runs the Node unit/negative tests for the report, log scanner, spec/traceability linter, content validator, and bridge exclusion without exporting builds.
-- Release proof: the `Web` preset excludes `verification/*`; `WebVerify` is a debug-only preset with custom feature `verify_bridge`. `sec-bridge-release` statically scans release output and launches it in Chromium to assert `window.__lanternVerify` is `undefined`.
+- Release proof: the `Web` preset excludes `verification/*`; `WebVerify` is the debug verification preset with custom feature `verify_bridge` and the harness rejects it in release mode. Never ship a `WebVerify` output. `sec-bridge-release` statically scans release output and launches it in Chromium to assert `window.__lanternVerify` is `undefined` with clean diagnostics.
+- S0a bootstrap smoke (`npm run check`, `npm test`) remains a separate required regression; `verify` does not include the placeholder title/content assertion.
 - Pilot boundary: the web debug pilot under `verification/` uses FEAT-001 placeholder values and verifies no FEAT-001 acceptance criterion. `UT-SIM-001..004` remain planned; `MAN-SCI-001` remains pending.
 - Tested on this host with the pins above. Linux/macOS and mobile browsers are not exercised; artifacts grow by roughly two web exports per run.
 
@@ -335,3 +336,5 @@ No paid tools, fonts, assets, or services are used.
 - 2026-12-21 — v1: initial S0a environment bootstrap documentation; Godot 4.7.2-stable, GUT 9.7.1, Playwright 1.66.1; pending G2 owner review.
 - 2026-12-25 — v2: incorporated independent-review fixes (standalone GUT auto-import, malformed-path server guard and regression, narrower preview-server CLI root, disk-space estimate, log-scan line accuracy, wording corrections). Approved at G2 by product owner Vinh Hoang on 2026-12-25.
 - 2026-12-25 — v3: added S0b `npm run verify`/`npm run test:harness`, report/artifact locations, `yaml`/`ajv` pins, `WebVerify` debug preset, release bridge proof, clean-copy and troubleshooting notes; S0a content retained. Status `review` pending G3 owner review.
+- 2026-12-28 — v4: clarified `WebVerify` is rejected in release mode and never shippable, documented clean diagnostics, S0a smoke boundary, and review-driven hardening; status remains `review` pending G3.
+- 2026-12-28 — v5: G3 approved by product owner Vinh Hoang; status set to `approved` (S0b commands/contract unchanged from v4).

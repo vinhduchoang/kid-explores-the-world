@@ -1,33 +1,33 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Godot Engine v4.7.2.stable.official.ed1daf0bf - http<abs>
 
-WARNING: res://addons/gut/gui/GutSceneTheme.tres:3 - ext_resource, invalid UID: uid://c6c7gnx36opr0 - using text path instead: res://addons/gut/fonts/AnonymousPro-Regular.ttf
+WARNING: re<abs> - ext_resource, invalid UID: ui<abs> - using text path instead: re<abs>
    at: load (scene/resources/resource_format_text.cpp:501)
    GDScript backtrace (most recent call first):
-       [0] @static_initializer (res://addons/gut/utils.gd:55)
-       [1] _static_init (res://addons/gut/gut_loader.gd:40)
-       [2] @static_initializer (res://addons/gut/gut_loader.gd:1)
-       [3] _init (res://addons/gut/gut_cmdln.gd:24)
-WARNING: res://addons/gut/gui/NormalGui.tscn:5 - ext_resource, invalid UID: uid://bnh0lslf4yh87 - using text path instead: res://addons/gut/fonts/CourierPrime-Regular.ttf
+       [0] @static_initializer (re<abs>
+       [1] _static_init (re<abs>
+       [2] @static_initializer (re<abs>
+       [3] _init (re<abs>
+WARNING: re<abs> - ext_resource, invalid UID: ui<abs> - using text path instead: re<abs>
    at: load (scene/resources/resource_format_text.cpp:501)
    GDScript backtrace (most recent call first):
-       [0] @static_initializer (res://addons/gut/utils.gd:55)
-       [1] _static_init (res://addons/gut/gut_loader.gd:40)
-       [2] @static_initializer (res://addons/gut/gut_loader.gd:1)
-       [3] _init (res://addons/gut/gut_cmdln.gd:24)
-WARNING: res://addons/gut/gui/MinGui.tscn:4 - ext_resource, invalid UID: uid://bnh0lslf4yh87 - using text path instead: res://addons/gut/fonts/CourierPrime-Regular.ttf
+       [0] @static_initializer (re<abs>
+       [1] _static_init (re<abs>
+       [2] @static_initializer (re<abs>
+       [3] _init (re<abs>
+WARNING: re<abs> - ext_resource, invalid UID: ui<abs> - using text path instead: re<abs>
    at: load (scene/resources/resource_format_text.cpp:501)
    GDScript backtrace (most recent call first):
-       [0] @static_initializer (res://addons/gut/utils.gd:55)
-       [1] _static_init (res://addons/gut/gut_loader.gd:40)
-       [2] @static_initializer (res://addons/gut/gut_loader.gd:1)
-       [3] _init (res://addons/gut/gut_cmdln.gd:24)
+       [0] @static_initializer (re<abs>
+       [1] _static_init (re<abs>
+       [2] @static_initializer (re<abs>
+       [3] _init (re<abs>
 ---  GUT  ---
 [1m[INFO]:  [0musing [<redacted>/AppData/Roaming/Godot/app_userdata/Hội Đèn Lồng Nhí] for temporary output.
 Godot version:  4.7.2
 GUT version:  9.7.1
 [4m
 
-res://verification/gut/test_anchor_cases.gd
+re<abs>
 [0m* test_UT_HARNESS_SINK_001_placeholder_cork_floats
 [31m    [Failed]:  [0m["floats"] expected to equal ["sinks"]:  S0b deliberate red: controlled failure for G3 evidence
       at line 24
@@ -44,7 +44,7 @@ res://verification/gut/test_anchor_cases.gd
 [0m[33m= Run Summary
 [0m[33m==============================================
 [0m[4m
-res://verification/gut/test_anchor_cases.gd
+re<abs>
 [0m- test_UT_HARNESS_SINK_001_placeholder_cork_floats
 [31m    [Failed]:  [0m["floats"] expected to equal ["sinks"]:  S0b deliberate red: controlled failure for G3 evidence
           at line 24
@@ -56,9 +56,9 @@ Tests                 5
 Passing Tests         4
 Failing Tests         1
 Asserts           12/13
-Time              0.411s
+Time              0.436s
 
 
 [31m---- 1 failing tests ----
 [0m
-Results saved to res://artifacts/verify/20261228T021330939Z-9913/checks/l0-anchor/gut.junit.xml
+Results saved to re<abs>
