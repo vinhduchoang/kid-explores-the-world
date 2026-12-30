@@ -28,7 +28,7 @@ This repository is a **new, independent project**: a game for children ages **4+
 8. **Human + AI audience.** Write specs for both: **English normative specs/project docs; Vietnamese normative child-facing copy/voice scripts/cultural wording**; English IDs/code/test names; machine-readable frontmatter; explicit `MUST/SHOULD/MAY`, edge cases, non-goals, file paths, test IDs, and acceptance criteria. No hidden requirements outside the spec. Do not rely on chat history as documentation.
 9. **Scope discipline.** Do not add features or cross-cutting changes outside the approved spec. If you discover needed work, update the spec/plan first and call it out.
 10. **Interaction rule.** Follow `docs/design/interaction-design-rules.md`: motorically simple + cognitively rich; mouse and touch parity; tap-to-place fallback everywhere drag exists; targets ≥2 cm (prefer 2.5–3 cm); no hover-only/right-click/double-click/long-press/multi-touch/timed precision; use transformation chains where content supports them.
-11. **Specialist agents are advisory.** `.claude/agents/` reviewers cannot approve specs or sign human gates; they prepare findings/evidence for human review. An agent that drafted/changed a spec/code must not approve its own work.
+11. **Agents cannot approve gates or their own work.** Specialist reviewers are advisory; workflow delivery agents (`product-owner`, `qa-lead`, `technical-lead`, `developer`) may draft/implement only within owner-approved scope, while `code-reviewer`/specialist reviewers stay independent and read-only. No agent can approve specs/plans or sign human gates on the owner's behalf; an agent that drafted/changed a spec/code must not approve its own work. Roadmap-plan/review/retro workflow contracts are in `docs/roadmap-plans/` and `docs/retros/` and orchestrated by `/deep-plan` and `/deep-implement`.
 
 ## Documentation map
 
@@ -48,15 +48,18 @@ This repository is a **new, independent project**: a game for children ages **4+
 | `docs/development-environment.md` | Pinned Godot/GUT/Playwright toolchain, S0a bootstrap commands, licenses, clean-clone procedure |
 | `docs/testing/playtest-protocol.md` | Kid playtest/evidence protocol (4–5 children per child, consent/assent, no PII) |
 | `docs/specs/index.md` | Feature index + traceability |
-| `docs/gate-records/` | Gate decision records (`G1.md` — 1A spec freeze approval; `G2.md` — 1B bootstrap approval; `G3.md` — 1C S0b draft evidence pending owner approval) and sanitized evidence under `docs/gate-records/evidence/` |
+| `docs/gate-records/` | Gate decision records (`G1.md` — 1A spec freeze approval; `G2.md` — 1B bootstrap approval; `G3.md` — 1C S0b verification harness approval) and sanitized evidence under `docs/gate-records/evidence/` |
 | `docs/specs/schemas/` | JSON schemas for FEAT-001 material/anchor/save and FEAT-004 save contracts |
 | `docs/testing/verify-report.schema.json` | S0b verification report JSON contract |
 | `scripts/verify/`, `verification/` | S0b orchestrator/validators/tests and the debug-only FEAT-001 harness pilot (excluded from release) |
 | `docs/specs/features/<FEAT-ID>-<slug>/spec.md` + `content.md` | Feature/module source of truth and content spec |
-| `.claude/agents/` | Project specialist review agents (advisory only; not human gates) — see `.claude/agents/README.md` |
-| `.claude/skills/` | Shared specialist review skills (`feature-spec-review`, `age-4-6-education-review`, `child-safety-content-review`, `interaction-accessibility-review`, `culture-festival-review`, `qa-traceability-review`) with on-demand `references/` and `CHANGELOG.md`; advisory only |
+| `.claude/agents/` | Specialist review agents (advisory only) and workflow agents (`product-owner`, `qa-lead`, `technical-lead`, `developer`, `code-reviewer`, `retrospective-facilitator`); none can approve gates — see `.claude/agents/README.md` |
+| `.claude/skills/` | Specialist review skills (`feature-spec-review`, `age-4-6-education-review`, `child-safety-content-review`, `interaction-accessibility-review`, `culture-festival-review`, `qa-traceability-review`), workflow skills (`deep-plan`, `deep-implement`), and role skills (`product-owner-planning`, `qa-lead-test-planning`, `technical-lead-planning`, `tdd-ddd-implementation`, `evidence-based-code-review`, `agent-retrospective`) with on-demand `references/` and `CHANGELOG.md` |
 | `docs/researchs/skills/` | Research dossiers, source registers, eval fixtures/results, and verification report for the specialist skills — see `docs/researchs/skills/README.md` |
-| `docs/templates/` | Spec/ADR templates |
+| `docs/researchs/workflows/` | Research, sources, eval fixtures/keys/runs for `/deep-plan`, `/deep-implement`, role agents/skills, and the retrospective loop — see `docs/researchs/workflows/README.md` |
+| `docs/roadmap-plans/` + `docs/templates/roadmap-plan.md` | Durable roadmap plan coordination artifacts (active plans + `archive/`; link canonical specs, never replace them) — see `docs/roadmap-plans/README.md` |
+| `docs/retros/` + `docs/templates/retrospective.md` | Session/plan-close retrospectives and role playbooks (`docs/retros/playbook/`) — see `docs/retros/README.md` |
+| `docs/templates/` | Spec/ADR, roadmap-plan, and retrospective templates |
 
 ## Current phase
 

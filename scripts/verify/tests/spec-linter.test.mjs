@@ -145,6 +145,15 @@ test("a concrete documented path that does not exist fails", (t) => {
   assert.ok(codes(lintSpecs({ root })).includes("BROKEN_CODE_PATH"));
 });
 
+test("workflow records under docs/roadmap-plans and docs/retros are excluded from spec lint", (t) => {
+  const root = makeRepo(t);
+  write(root, "docs/roadmap-plans/PLAN-1E.md", "---\nid: PLAN-1E\nstatus: closed\n---\n# Coordination plan\n");
+  write(root, "docs/roadmap-plans/archive/PLAN-1D.md", "---\nid: PLAN-1D\nstatus: closed\n---\n# Archived plan\n");
+  write(root, "docs/retros/playbook/developer.md", "---\nrole: developer\nversion: 1\nlast_updated: 2026-12-28\n---\n# Playbook\n");
+  const result = lintSpecs({ root });
+  assert.deepEqual(result.issues, []);
+});
+
 test("duplicate non-shared test IDs across features fail, shared IDs are allowed", (t) => {
   const root = makeRepo(t);
   const first = FEATURE_SPEC

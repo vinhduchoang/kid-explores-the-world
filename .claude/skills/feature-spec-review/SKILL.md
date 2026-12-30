@@ -187,9 +187,9 @@ This skill **cannot** mark a spec `approved`, sign off any `MAN-*` gate, claim "
 
 ## Maintenance
 
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **Owner:** project (product + QA)
-- **Last reviewed:** 2026-12-19
+- **Last reviewed:** 2026-12-29
 - **Next review:** 2027-12-19
 - **Cadence:** every 12 months, and on any change to `docs/way-of-working.md`, the feature-spec template, verification harness, interaction rules, compliance baseline, or after a pilot/eval failure.
 - **Research dossier:** `docs/researchs/skills/feature-spec-review/research.md` + `sources.md`

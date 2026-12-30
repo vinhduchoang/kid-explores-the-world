@@ -1,5 +1,9 @@
 # Changelog — qa-traceability-review
 
+## 1.0.1 — 2026-12-28
+
+- Reconciled the harness status reference with G3 approval (2026-12-28); no rubric or verdict change.
+
 ## 1.0.0 — 2026-12-19
 
 - Created skill from research dossier `docs/researchs/skills/qa-traceability-review/`.

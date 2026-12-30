@@ -11,7 +11,7 @@ import { validateAnchorFixture } from "./content-validator.mjs";
 import { buildTraceability } from "./traceability.mjs";
 import { summarizeTap } from "./tap-summary.mjs";
 
-const EXPECTED_HARNESS_TESTS = 49;
+const EXPECTED_HARNESS_TESTS = 50;
 
 function failure(code, message, details = undefined) {
   return details?.length ? { code, message, details } : { code, message };

@@ -2,9 +2,9 @@
 id: DOC-WOW
 title: "Way of Working — Spec-Driven Development + TDD"
 status: approved
-version: 1
+version: 2
 owner: project
-last_updated: 2026-12-18
+last_updated: 2026-12-28
 ---
 
 # Way of Working
@@ -161,6 +161,15 @@ A behavior change after `Verified` requires a new spec change/approved revision 
 
 Project-specific advisory agents live in `.claude/agents/` (see `.claude/agents/README.md`): game design, early-childhood education, child safety/privacy, culture/festival, interaction/accessibility, QA/test design. They may review specs/content/tests and prepare evidence, but they **cannot approve specs or sign human gates**. Use risk-based fan-out and ensure the agent that drafted/changed a spec does not approve its own work.
 
+## 7c. Workflow agents and retrospectives
+
+- **Workflow skills:** `/deep-plan` orchestrates `product-owner`, `qa-lead`, and `technical-lead` to synchronize business specs, derive test scenarios/traceability, and produce a technical/task plan; `/deep-implement` orchestrates `developer`, independent `code-reviewer` fix loops, fresh verification, and a closing retrospective.
+- **Roadmap plan:** coordination artifact under `docs/roadmap-plans/` (closed plans archived under `docs/roadmap-plans/archive/`, not auto-loaded) created from `docs/templates/roadmap-plan.md`. It links canonical specs and never overrides them; plan approval is not spec approval or a gate signature.
+- **Agent authority:** the human product owner approves plans, scope, specs, and gates. Workflow agents may draft/implement only within owner-approved scope; `code-reviewer` and specialist reviewers stay independent/read-only; no agent approves its own work. Implementation requires approved specs and an approved roadmap plan (or explicit approved plan path).
+- **Review gate:** `/deep-implement` fixes Critical/High/Medium findings at root cause with fresh evidence and regression tests until none remain; loop bounds/escalation are recorded rather than silently waived. Low findings are recorded/fixed when in scope.
+- **Retrospectives:** every `/deep-plan` planning session and `/deep-implement` session ends with a blameless retro; plan close runs a full role retro. Records live in `docs/retros/` (`docs/templates/retrospective.md`), and evidence-linked role lessons live under `docs/retros/playbook/` as itemized per-role deltas with helpful/harmed counters. Prompt/skill changes require human owner approval, `CHANGELOG.md`, and eval/re-run; retro does not silently rewrite agent prompts.
+- **Research/evaluation:** workflow research, sources, fixtures, and eval records live in `docs/researchs/workflows/`.
+
 ## 8. Automation of spec quality (harness)
 
 The harness will provide a spec linter (`verify --specs` or equivalent) checking:
@@ -184,7 +193,13 @@ The harness will provide a spec linter (`verify --specs` or equivalent) checking
 
 ## 10. Ownership and gates
 
-- **Product owner/human:** approves specs, scope, human gates.
-- **Implementing agent/developer:** writes tests first, implements within spec, keeps artifacts.
-- **Independent reviewer:** fresh-context review of spec compliance, tests, edge cases.
+- **Product owner/human:** approves plans, specs, scope, human gates.
+- **Planning roles:** `product-owner` synchronizes business specs/scope; `qa-lead` owns test strategy/traceability; `technical-lead` owns architecture/feasibility/task plan. All are advisory to the human owner and cannot approve gates.
+- **Implementing agent/developer:** writes tests first, implements within approved spec/plan, keeps fresh artifacts/evidence, root-cause fixes review findings.
+- **Independent reviewer/code-reviewer:** fresh-context review of spec compliance, code/tests, evidence, edge cases; read-only and separate from the author.
+- **Retrospective facilitator:** blameless retro/action items/playbook deltas; does not approve/close work or rewrite prompts.
 - **Human gates:** science accuracy, early-childhood education/accessibility, cultural review, child safety/privacy, legal counsel, playtest/fun/art direction.
+
+## 11. Changelog
+
+- 2026-12-28 — v2: added workflow agents/retro loop (§7c), updated ownership roles (§10), and linked `docs/roadmap-plans/` + `docs/retros/` workflows. Existing spec lifecycle/TDD/gate rules unchanged.

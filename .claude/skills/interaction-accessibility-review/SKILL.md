@@ -139,9 +139,9 @@ Escalate when a finding needs ECE/accessibility judgment, WCAG conformance testi
 
 ## Maintenance
 
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **Owner:** project (interaction/accessibility review support)
-- **Last reviewed:** 2026-12-19
+- **Last reviewed:** 2026-12-29
 - **Next review:** 2027-12-19
 - **Cadence:** every 12 months, or when `docs/design/interaction-design-rules.md`, WCAG, project accessibility/UX rules, or engine input handling change; also after a playtest/UX finding or eval failure.
 - **Research dossier:** `docs/researchs/skills/interaction-accessibility-review/research.md` + `sources.md`

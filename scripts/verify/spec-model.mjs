@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 
-const EXCLUDED_DIRS = new Set(["gate-records", "researchs", "templates"]);
+const EXCLUDED_DIRS = new Set(["gate-records", "roadmap-plans", "researchs", "retros", "templates"]);
 
 function toPosix(filePath) {
   return filePath.split(path.sep).join("/");

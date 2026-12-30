@@ -2,7 +2,7 @@
 id: VERIFY-HARNESS
 title: "Verification Harness — TDD/ATDD, Gates, Artifacts"
 status: approved
-version: 5
+version: 6
 owner: engineering
 last_updated: 2026-12-28
 ---
@@ -92,6 +92,8 @@ The allowlist contains three exact GUT 9.7.1 font-UID warnings (GutSceneTheme, N
 
 `spec-linter.mjs` uses YAML frontmatter parsing and checks: required fields by doc type (spec/project vs ADR), allowed status, positive integer version, ISO dates, inline bold `**Status:**` contradiction, feature folders have `spec.md` (at least one feature spec required), unique document IDs (including schema `$id`), `related` IDs resolve, feature FR/NFR/AC/test ID patterns and uniqueness (shared IDs `LINT-SEC-001`, `LINT-L10N-001` allowed across features), acceptance matrix rows match frontmatter ACs, every AC has verification, every listed test is mapped, local Markdown links resolve, and concrete `` `docs/...` `` code paths exist (wildcard/illustrative paths are skipped). It also parses `docs/specs/index.md` and cross-checks, per feature, FR/NFR requirements, acceptance criteria, and mapped tests against the spec. At least one index traceability row and one acceptance row are required, so deleting feature specs or rows fails instead of passing vacuously.
 
+Workflow records under `docs/roadmap-plans/` and `docs/retros/` are intentionally excluded from spec-lint: they are operational coordination/retrospective records with their own templates, not normative specs. Canonical project/spec docs remain linted.
+
 `traceability.mjs` builds `traceability.json` from parsed specs, executed `test_results`, and `verification/traceability-map.json`. Unknown executed IDs, unexecuted registered harness tests, empty feature/AC coverage, and unknown `aligned_spec_case` values fail. Harness IDs declare `acceptance: []`; an AC becomes verified only when all its automated verification IDs passed and it has no pending human gate. S0b grants no AC credit, and `UT-SIM-001..004` remain unimplemented.
 
 ## Content validator
@@ -131,11 +133,11 @@ Fun/enjoyment, “not scary,” cultural nuance, science expert sign-off, child 
 
 Historical acceptance: fresh clone bootstrap, pinned Godot, clean headless import, sample GUT, web export + Playwright smoke, deliberate failing test, repo hygiene. Evidence is in `docs/gate-records/G2.md`; S0a commands remain `npm run check`, `npm test`, `npm run export:web`, `npm run test:web`. S0b `verify` does not include the S0a bootstrap smoke suite or the placeholder title assertion; run `npm run check`/`npm test` as the required separate S0a regression. The release probe checks canvas load/bridge absence/diagnostics, not canvas text.
 
-## S0b — Walking skeleton acceptance status (Phase 1C, G3 pending)
+## S0b — Walking skeleton acceptance status (Phase 1C, G3 approved 2026-12-28)
 
-- `verify` runs L0–L2 on the FEAT-001 pilot and writes JSON/artifacts: implemented; see `docs/gate-records/G3.md` (draft).
+- `verify` runs L0–L2 on the FEAT-001 pilot and writes JSON/artifacts: implemented; see `docs/gate-records/G3.md` (approved 2026-12-28).
 - One anchor suite, one content validator, one Playwright flow through the debug bridge, log scanner, spec linter: implemented.
-- Deliberate red→green recorded; failure artifacts captured; log scanner catches `SCRIPT ERROR` at exit 0: implemented; evidence in G3 draft.
+- Deliberate red→green recorded; failure artifacts captured; log scanner catches `SCRIPT ERROR` at exit 0: implemented; evidence in G3 record.
 - Exact commands/versions documented here and in `docs/development-environment.md`: implemented.
 - G3 is **approved (2026-12-28)**; this file records the approved contract, not independent sign-off for future features.
 
@@ -155,3 +157,4 @@ Historical acceptance: fresh clone bootstrap, pinned Godot, clean headless impor
 - 2026-12-25 — v3: documented the implemented S0b walking skeleton: `npm run verify`, report contract/exit codes/artifacts, scanner allowlist, spec/traceability linter, content validator, debug bridge and release proof, pilot boundary, red→green evidence, and limitations; status remains draft pending G3.
 - 2026-12-28 — v4: hardened TAP todo/cancel/expected-count handling, required feature/index/FR-NFR coverage and concrete doc-path checks, enforced WebVerify debug-only, added full browser diagnostics/warnings, retry reporting, stricter export file set, and documented remaining FEAT-001 keys and S0a boundary; pending G3.
 - 2026-12-28 — v5: G3 approved by product owner Vinh Hoang; status set to `approved` (contract content unchanged from v4).
+- 2026-12-28 — v6: excluded workflow records under `docs/roadmap-plans/` and `docs/retros/` from spec-lint (non-spec coordination/retro artifacts); added spec-linter test (harness self-test expectation 49 → 50); canonical specs still linted.

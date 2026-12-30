@@ -56,7 +56,7 @@ Evidence behind the skill's checks. Full URLs, access notes, and limitations: `d
 2. **PWA installability vs. offline-first:** project requires offline-first; a manifest alone is insufficient.
 3. **Template "User flows (Given/When/Then)" vs. actual AC matrix:** accept equivalent unambiguous/traceable layouts; report material traceability gaps, not layout preference.
 4. **Draft project docs:** review against current versions, record status, and flag contradictions; draft status does not authorize ignoring project rules.
-5. **Harness status:** S0b walking skeleton exists with `npm run verify`; G3 is pending, and planned feature tests/ACs remain unimplemented. Never cite planned tests or placeholder harness IDs as feature evidence.
+5. **Harness status:** S0b walking skeleton exists with `npm run verify`; G3 was approved 2026-12-28, and planned feature tests/ACs remain unimplemented. Never cite planned tests or placeholder harness IDs as feature evidence.
 
 ## Maintenance trigger
 
